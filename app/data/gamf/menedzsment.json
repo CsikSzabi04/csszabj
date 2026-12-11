@@ -4,7 +4,7 @@
   "subjectIds": [
     "menedzsment"
   ],
-  "intro": "A Menedzsment tárgy két dolgozatának összes fogalma kifejtve, a Neptunban kiadott témalisták alapján. Az 1–4. szakasz az októberi zárthelyi témái (menedzsment-alapfogalmak, hatékonyság és eredményesség, erőforrások, klasszikus iskola), az 5–14. szakasz a novemberi kérdéslista (humán reláció, személyiség, alkalmazkodás és kontingencia, szervezetelméleti irányzatok, szervezeti struktúra, koordináció, szervezeti formák), a 15. szakasz önellenőrző kvíz és kifejtős kérdések mintaválasszal.\n\nMinden kártya első bekezdése a dolgozatba írható definíció, utána jön a kifejtés, a példa és a kapcsolódó fogalmak. A definíciók a magyar menedzsment- és szervezetelméleti tananyag (pl. Dobák Miklós szervezeti formákról szóló könyve) szokásos megfogalmazását követik. Ahol az órai diák másképp fogalmaznak, azt kövesd.",
+  "intro": "A Menedzsment tárgy két dolgozatának összes fogalma kifejtve, a Neptunban kiadott témalisták alapján. Az 1–4. szakasz az októberi zárthelyi témái (menedzsment-alapfogalmak, hatékonyság és eredményesség, erőforrások, klasszikus iskola), az 5–14. szakasz a novemberi kérdéslista (humán reláció, személyiség, alkalmazkodás és kontingencia, szervezetelméleti irányzatok, szervezeti struktúra, koordináció, szervezeti formák), a 15. szakasz önellenőrző kvíz és kifejtős kérdések mintaválasszal, a 16. pedig vizsgafelkészítő: a vizsga témakörei, az eddig hiányzó fogalmak (informális kommunikáció, konfliktusok, alkalmazkodás és interakció, innováció), öt esetfeladat megoldással és vizsgateszt a laptopon.\n\nMinden kártya első bekezdése a dolgozatba írható definíció, utána jön a kifejtés, a példa és a kapcsolódó fogalmak. A definíciók a magyar menedzsment- és szervezetelméleti tananyag (pl. Dobák Miklós szervezeti formákról szóló könyve) szokásos megfogalmazását követik. Ahol az órai diák másképp fogalmaznak, azt kövesd.",
   "sources": [],
   "sections": [
     {
@@ -1101,6 +1101,917 @@
           "title": "Mutasd be a tranzakciós költségelméletet és a kapcsolatát a kiszervezéssel!",
           "body": "Mi a tranzakciós költség, mitől nő, és hogyan dönt ez alapján a vállalat a piac és a hierarchia között?",
           "solution": "- Coase (1937) kérdése: miért léteznek vállalatok? Azért, mert a piac használata is költséges. Williamson (1975) dolgozta ki részletesen.\n- Tranzakciós költség: a partner keresésének, az alkudozásnak, a szerződéskötésnek, az ellenőrzésnek és az érvényesítésnek a költsége.\n- Okai: korlátozott racionalitás és opportunizmus; a tranzakció eszközspecifikussága, bizonytalansága és gyakorisága.\n- Döntés: ha a piaci tranzakciós költség magas → hierarchia (saját előállítás, menedzseri koordináció); ha alacsony → piac (vásárlás, piaci koordináció). Köztes megoldás a hibrid forma (hosszú távú szerződés, szövetség).\n- Kiszervezés: a vállalat egy addig házon belül végzett tevékenységet külső szolgáltatóra bíz, vagyis a menedzseri koordinációt piaci koordinációra cseréli. Akkor éri meg, ha a tevékenység szabványos, nem stratégiai, és sok szolgáltató közül lehet választani. Előnye a költségcsökkenés, a fókusz a fő tevékenységre és a rugalmasság; kockázata a függés, a minőségromlás és a tranzakciós költségek (szerződés, ellenőrzés)."
+        }
+      ]
+    },
+    {
+      "title": "Vizsgafelkészítő: témakörök, esetfeladatok és vizsgateszt",
+      "items": [
+        {
+          "type": "concept",
+          "title": "A vizsga témakörei és a kérdések formája",
+          "body": "A vizsga négy témakörre épül, mellettük kiemelten fontosak a szervezeti formák (divizionális, mátrix) és az innováció. Minden pontnál ott van, hol találod az anyagot a könyvben:\n- 1. Általános menedzsmentkérdések: mi a menedzsment, milyen részei vannak (tervezés, szervezés, irányítás, vezetés, ellenőrzés), hatékonyság és eredményesség, a hatékonyságot kikényszerítő tényezők (verseny, szűkös erőforrások), erőforrások. → 1–3. fejezet\n- 2. Klasszikus menedzsment: racionális munkamegosztás, a bürokrácia és ismérvei, a merev, szabályozott (mechanikus) rendszer. → 4. fejezet\n- 3. Emberközpontú menedzsment: személyiség, kompetencia, jellem, attitűd; informális csoportok; informális kommunikáció; konfliktusok és autonóm munkavégzés. → 3., 5. és 6. fejezet, valamint lent az informális kommunikáció és a konfliktusok\n- 4. Alkalmazkodás és interakció: adaptáció, kontingencia, intézményi irányzat; interakció, amikor a szervezet a saját képére próbálja formálni a környezetét. → 7–8. fejezet, lent az összefoglaló kártya\n- Szervezeti formák és innováció: divizionális és mátrix szervezet (ez fontos), innováció. → 11. és 13. fejezet, lent az innováció\n\nA kérdések várhatóan esetfeladatok lesznek, ilyen formában: „Önt megkérte a cég vezetősége, hogy … csinálja meg a cégben.” A válaszban meg kell nevezni, melyik modellt vagy szervezeti formát alkalmaznád (pl. a klasszikus menedzsment modelljét), miért illik a helyzethez, és mit jelentene a gyakorlatban; érdemes a gyengeségeire is kitérni. Lent öt ilyen mintafeladat van megoldással, a fejezet végén pedig vizsgateszt a laptopon."
+        },
+        {
+          "type": "concept",
+          "title": "Az informális kommunikáció",
+          "body": "Az informális kommunikáció a szervezet hivatalos csatornáin (szolgálati út, értekezlet, körlevél) kívül, személyes kapcsolatokon keresztül zajló információcsere. Legismertebb formája a szóbeszéd, a pletyka (angolul grapevine), amely előre nem rögzített útvonalon, emberről emberre terjed.\n\nA formális kommunikációt a szervezet írja elő, és a struktúra vonalain halad:\n- lefelé: utasítás, tájékoztatás a vezetőtől a beosztott felé;\n- felfelé: jelentés, beszámoló, javaslat a beosztottól a vezető felé;\n- vízszintesen (oldalirányban): az azonos szinten lévő egységek egyeztetése, koordináció.\n\nAz informális kommunikáció jellemzői:\n- Spontán: senki nem írja elő, az informális csoportokban és a személyes kapcsolatokban jön létre (ebédnél, a folyosón, csevegőcsoportban).\n- Gyors, minden irányba halad, és átlépi a hierarchiát.\n- Az információ gyakran igaz, de hiányos vagy torzult lehet; bizonytalan helyzetben (átszervezés, leépítés híre) felerősödik, és könnyen rémhír lesz belőle.\n- Kulcsszereplői a véleményvezetők és az informális vezetők, akiken keresztül a hírek a legtöbb emberhez eljutnak.\n\nHatása kettős. Előnye, hogy gyorsan terjeszti az információt, erősíti az összetartozást, pótolja a hivatalos csatornák hiányait, és a vezetőnek visszajelzés a hangulatról. Hátránya a pletyka, a félretájékoztatás, és hogy felerősítheti a változással szembeni ellenállást.\n\nA vezető feladata nem a tiltás (az informális kommunikáció nem szüntethető meg), hanem a kezelése: időben, nyíltan és hitelesen tájékoztasson a formális csatornákon, hogy ne a pletyka töltse ki az információs űrt; figyeljen rá, mert jelzi a hangulatot; és nyerje meg az informális vezetőket. A felismerés a humán reláció iskolához (Hawthorne-kísérletek, informális csoportok) kötődik.\n\nPélda: ha a vezetés hetekig hallgat egy tervezett átszervezésről, a folyosón leépítésről szóló hírek terjednek, és a jó szakemberek állást kezdenek keresni. Egy korai, őszinte tájékoztató értekezlet ezt megelőzi."
+        },
+        {
+          "type": "concept",
+          "title": "A konfliktusok a szervezetben",
+          "body": "A konfliktus két vagy több fél (személy, csoport, szervezeti egység) közötti olyan helyzet, amelyben a céljaik, érdekeik, értékeik vagy nézeteik összeegyeztethetetlennek tűnnek, és mindegyik úgy érzi, hogy a másik akadályozza.\n\nSzintjei:\n- egyénen belüli, pl. szerepkonfliktus: két felettes egymásnak ellentmondó elvárásai (a mátrix szervezetben gyakori);\n- személyek közötti;\n- csoportok, szervezeti egységek közötti (pl. a termelés és az értékesítés vitája);\n- szervezetek közötti (pl. a cég és a beszállítója).\n\nGyakori forrásai a szervezetben:\n- a szűkös erőforrások (költségkeret, létszám, eszközök) elosztása;\n- eltérő egységcélok: a funkcionális szervezet rekeszelő hatása, a divízió-egoizmus;\n- tisztázatlan hatáskörök és felelősség, kettős alárendeltség (mátrix);\n- kommunikációs zavarok, hiányzó információ;\n- személyiségbeli és értékrendbeli különbségek;\n- változás, átszervezés.\n\nA konfliktus nem feltétlenül káros. A régebbi felfogás minden konfliktust kerülendőnek tartott; a modern felfogás szerint a mérsékelt, a feladatról szóló konfliktus funkcionális (építő): új ötleteket hoz, javítja a döntéseket, segíti az innovációt. A túl erős vagy személyeskedő konfliktus diszfunkcionális (romboló): rontja a légkört és a teljesítményt.\n\nKezelési módok Thomas és Kilmann modellje szerint, két szempont alapján: mennyire érvényesíti valaki a saját érdekét, és mennyire együttműködő a másikkal.\n- Versengés: a saját érdek érvényesítése a másik rovására (gyors döntésnél, válságban).\n- Alkalmazkodás: engedés a másiknak (ha a kapcsolat fontosabb a kérdésnél).\n- Elkerülés: halogatás, kitérés (apró ügyeknél, a kedélyek lecsillapításához).\n- Kompromisszum: mindkét fél enged valamennyit, középút.\n- Együttműködés (problémamegoldás): közös megoldás, amely mindkét fél érdekét teljesen kielégíti; ez igényli a legtöbb időt, de ez a legtartósabb.\n\nKapcsolat az autonóm munkavégzéssel: a nagyobb önállóság csökkenti az utasításokból fakadó súrlódást, de világos célokat és hatásköröket kíván; ahol ezek hiányoznak, az önálló egységek és emberek között nőhet a konfliktus."
+        },
+        {
+          "type": "concept",
+          "title": "Alkalmazkodás vagy interakció: ki alakít kit?",
+          "body": "A szervezet és a környezet viszonyát kétféleképpen lehet nézni; a vizsgán ezt a két szemléletet kell megkülönböztetni.\n\nAlkalmazkodás (adaptáció): a környezet adott és erősebb, a szervezet hozzá igazodik. A hatás iránya: környezet → szervezet.\n- Kontingenciaelmélet: a hatékony struktúra a környezettől, a technológiától és a mérettől függ, és a szervezet ehhez igazítja magát (stabil környezet → mechanikus, dinamikus → organikus szervezet).\n- Intézményi irányzat: a szervezet a legitimitásért átveszi a környezetében elvárt formákat és szabályokat (izomorfizmus).\n- Szervezeti ökológia: a legszélsőségesebb változat; a szervezet alig tud változni, a környezet választja ki a túlélőket.\n\nInterakció: a szervezet nemcsak elszenvedi a környezetét, hanem aktívan hat rá, és megpróbálja a saját képére formálni. A hatás kétirányú: környezet ↔ szervezet.\n- Stratégiai választás (Child): a vezetőknek van mozgásterük; ők döntik el, milyen piacon, milyen termékkel és struktúrával működnek, sőt a környezetüket is megválaszthatják.\n- Politikai gazdaságtan: a szervezet hatalmi és gazdasági alkukkal, szövetségekkel alakítja a környezetét; az erős szervezet (centrum) a gyengébbeket (periféria) a saját igényeihez igazítja.\n\nA környezet alakításának eszközei: lobbizás és részvétel a szabályozás alakításában, szövetségek és közös vállalatok, felvásárlás és vertikális integráció, hosszú távú szerződések a beszállítókkal, reklám és márkaépítés (a kereslet alakítása), szabványok kijelölése, és az innováció, amely új piacot teremt.\n\nAz órán az interakciós megközelítéseket számozva sorolták fel (1. stratégiai …); a teljes listát a diákon ellenőrizd. A lényeg: alkalmazkodásnál a szervezet változik a környezethez, interakciónál a szervezet a környezetét is változtatja."
+        },
+        {
+          "type": "concept",
+          "title": "Az innováció",
+          "body": "Az innováció egy új ötlet, termék, eljárás vagy módszer sikeres gyakorlati, piaci bevezetése. Nem azonos a találmánnyal (invencióval): a találmány az új ötlet vagy megoldás megszületése, innováció akkor lesz belőle, ha a gyakorlatban is alkalmazzák, és értéket teremt (eladható, olcsóbbá vagy jobbá teszi a működést).\n\nJoseph Schumpeter az innovációt „új kombinációnak” nevezte, és öt típusát különböztette meg:\n- új termék vagy egy termék új minősége;\n- új termelési eljárás (technológia);\n- új piac megnyitása;\n- új nyersanyag- vagy beszerzési forrás;\n- új szervezet (pl. egy monopólium létrehozása vagy megtörése).\n\nAz OECD Oslo kézikönyve (2005) szerint az innováció lehet termék-, eljárás-, szervezeti és marketinginnováció. A változás mértéke szerint:\n- fokozatos (inkrementális) innováció: a meglévő termék vagy folyamat kis lépésekben történő javítása (pl. minden évben jobb kamera a telefonban);\n- radikális (ugrásszerű) innováció: alapvetően új megoldás, amely új piacot teremthet vagy régieket szoríthat ki (pl. az okostelefon, a zenei streaming).\n\nAz innováció folyamata: ötlet → kutatás-fejlesztés → prototípus, tesztelés → piaci bevezetés → elterjedés (diffúzió). Az elterjedésben Rogers szerint az újítók és a korai alkalmazók járnak elöl, őket követi a korai, majd a késői többség, végül a lemaradók.\n\nAz innováció és a szervezeti forma:\n- Organikus, decentralizált, nagy autonómiát adó szervezetben jobban születik innováció, mint mechanikus, bürokratikus szervezetben (Burns és Stalker).\n- A funkcionális szervezet rekeszelő hatása fékezi, mert egy új termékhez a fejlesztés, a termelés és az értékesítés együttműködése kell.\n- A divizionális szervezet piacközeli, gyorsan reagál a vevőkre, de a rövid távú nyereségkényszer (profit center) visszafoghatja a kockázatos fejlesztéseket.\n- A mátrix és a projektszervezet a különböző szakterületek embereit egy csapatba hozza, ezért kedvez az innovációnak.\n- A duális szervezet külön stratégiai, innovációs struktúrát működtet a napi működés mellett, hogy a hatékonyság és a megújulás egyszerre érvényesüljön.\n\nKultúra és vezetés is kell hozzá: a hibák tolerálása, kísérletezési szabadság, a jó ötletek elismerése és erőforrás a fejlesztésre. Az innováció egyben az interakció eszköze is: új termékkel a cég a piacát, a környezetét is alakítja."
+        },
+        {
+          "type": "task",
+          "title": "1. esetfeladat: hatékonyságjavítás erősödő versenyben",
+          "body": "Önt megkérte a cég vezetősége, hogy javítsa a vállalat működését, mert egy új versenytárs olcsóbban kínálja ugyanazt a terméket, és a cég veszít a piacából. Magyarázza el, mi a különbség a hatékonyság és az eredményesség között, mi kényszeríti ki a hatékonyságot, és milyen lépéseket javasol!",
+          "solution": "Fogalmak. A menedzsment a szervezet céljainak elérése az erőforrások tervezésével, szervezésével, irányításával, vezetésével és ellenőrzésével. A siker két feltétele:\n- eredményesség (effectiveness): eléri-e a cég a céljait, vagyis a helyes dolgokat csinálja-e;\n- hatékonyság (efficiency): milyen ráfordítással éri el (output / input), vagyis jól csinálja-e a dolgokat.\nA cég most még eredményes lehet (gyárt és elad), de kevésbé hatékony, mint a versenytárs, ezért drágább.\n\nA hatékonyságot kikényszerítő tényezők közül itt a verseny hat a legerősebben, mellette az erőforrások szűkössége és ára, a tulajdonosi elvárások (megtérülés), a vevők elvárásai és a technológiai fejlődés.\n\nJavasolt lépések:\n- A költségek és a folyamatok elemzése: hol a legnagyobb a ráfordítás, mi nem teremt értéket (pazarlás, felesleges lépések).\n- A technika és a technológia korszerűsítése (automatizálás, jobb eljárás), mert ez növeli az egységnyi inputra jutó outputot.\n- Az erőforrások jobb kihasználása: kisebb készletek, jobb kapacitáskihasználás, a nem alaptevékenységek kiszervezése.\n- A humán erőforrás fejlesztése: képzés, kompetenciák, motiváló (akár teljesítményhez kötött) bérezés.\n- A szervezet egyszerűsítése: kevesebb szint, gyorsabb döntés.\n- Közben az eredményességet sem szabad feladni: a minőség és a vevői igények kielégítése maradjon a cél, mert az olcsó, de rossz termék nem siker.\n\nÖsszegzés: a siker az eredményesség és a hatékonyság együtt, tartósan, a változó környezetben."
+        },
+        {
+          "type": "task",
+          "title": "2. esetfeladat: a klasszikus menedzsment modelljének bevezetése",
+          "body": "Önt megkérte a cég vezetősége, hogy egy most induló, tömegtermelő összeszerelő üzemben (egyféle termék, nagy darabszám, betanított munkások) a klasszikus menedzsment modellje szerint szervezze meg a munkát. Mit vezetne be, és mire figyelne?",
+          "solution": "Miért a klasszikus modell? A környezet stabil, a feladat rutinszerű és ismétlődő, a cél a nagy mennyiség kiszámíthatóan, alacsony költséggel. Ilyen helyzetben a racionális, szabályozott (mechanikus) szervezet hatékony.\n\nTaylor tudományos vezetése alapján:\n- Racionális munkamegosztás: a folyamatot egyszerű, ismétlődő műveletekre bontom, minden munkás egy műveletre szakosodik (futószalag, Ford).\n- Idő- és mozdulatelemzés, a legjobb módszer kiválasztása, szabványosítás: egységes munkamódszer, eszköz, anyag és teljesítménynorma.\n- Tudományos kiválasztás és betanítás: mindenki a rá legalkalmasabb munkakörbe kerül.\n- Teljesítménybér: a norma túlteljesítése többet hoz.\n- A tervezés és a végrehajtás szétválasztása: a mérnökök terveznek, a munkások végrehajtanak.\n\nFayol alapján: világos hierarchia, egyvonalas szervezet a parancsegység elvével (mindenkinek egy főnöke van), a vezetés öt funkciója (előrelátás, szervezés, utasítás, koordinálás, ellenőrzés).\n\nWeber bürokráciája alapján: írásban rögzített szabályok, munkaköri leírások és utasítások, személytelen, mindenkire egyformán érvényes eljárás, kiválasztás és előléptetés igazolt tudás alapján.\n\nGyengeségek, amelyekre figyelni kell: a rendszer merev, és lassan alkalmazkodik, ha a környezet változik; a monoton munka és a „gazdasági ember” emberkép miatt alacsony lehet a motiváció és magas a fluktuáció; az informális csoportok a teljesítményt vissza is tarthatják. Ezért érdemes emberközpontú elemekkel (megbecsülés, csapatok, visszajelzés) kiegészíteni."
+        },
+        {
+          "type": "task",
+          "title": "3. esetfeladat: emberközpontú menedzsment egy fejlesztőcsapatban",
+          "body": "Önt megkérte a cég vezetősége, hogy egy szoftverfejlesztő részlegnél, ahol romlik a hangulat, sok a vita és sokan felmondanak, javítsa a légkört és a teljesítményt. Melyik menedzsmentszemléletet alkalmazná, és milyen eszközökkel?",
+          "solution": "Az emberközpontú (humán reláció) menedzsmentet, mert a probléma nem technikai, hanem emberi: motiváció, kapcsolatok, konfliktusok. A Hawthorne-kísérletek óta tudjuk, hogy a teljesítményt a figyelem, a megbecsülés, a csoport és a légkör is befolyásolja, nem csak a pénz.\n\nEszközök:\n- Az emberek megismerése: a személyiség, a jellem, az attitűdök és a kompetenciák (tudás, készség, hozzáállás) felmérése; a feladatok ehhez igazítása, fejlesztési terv, kompetenciaalapú kiválasztás az új belépőknél.\n- Y elméleti vezetés: bizalom és felelősség; részvétel (participáció): a csapat bevonása a döntésekbe, a célok és a határidők közös kitűzése.\n- Autonóm munkavégzés: a fejlesztők maguk döntsenek a munkájuk módjáról és sorrendjéről; az eredményt kérjük számon, ne minden lépést.\n- Informális csoportok: nem tiltani, hanem építeni rájuk; az informális vezetők megnyerése a változásokhoz.\n- Az informális kommunikáció kezelése: rendszeres, nyílt tájékoztatás, hogy ne a pletyka töltse ki az információs űrt; figyelni a hangulatra.\n- Konfliktuskezelés: a konfliktus forrásának feltárása (erőforrás, tisztázatlan hatáskör, személyes ellentét); a feladatról szóló viták megtartása, a személyeskedés megszüntetése; ahol lehet, együttműködő (problémamegoldó) kezelés.\n- Megbecsülés és visszajelzés: elismerés, fejlődési lehetőség, nem csak bér.\n\nVárható eredmény: nagyobb elkötelezettség, kevesebb felmondás, több ötlet. Kockázat: a döntések több időt igényelnek, és a nagy önállóság csak megfelelő kompetencia és világos célok mellett működik."
+        },
+        {
+          "type": "task",
+          "title": "4. esetfeladat: alkalmazkodás vagy interakció a változó környezetben",
+          "body": "Önt megkérte a cég vezetősége, hogy készítse fel a vállalatot egy gyorsan változó piacra: új technológiák jelennek meg, új versenytársak lépnek be, és az állami szabályozás is szigorodik. Hogyan alkalmazkodjon a cég, és tud-e maga is hatni a környezetére?",
+          "solution": "Panta rei: a környezet folyamatosan változik, a szervezetnek követnie kell.\n\n1. Alkalmazkodás (adaptáció). A kontingenciaelmélet szerint nincs egyetlen legjobb szervezet; a struktúrának illeszkednie kell a helyzethez. Dinamikus, bizonytalan környezetben (Burns és Stalker) organikus szervezet kell: decentralizált döntések, kevés szint, rugalmas szerepek, csapatok, sok oldalirányú kommunikáció. Az alkalmazkodás három fázisa:\n- érzékelés: piackutatás, a versenytársak és a jogszabályok figyelése;\n- döntés: a válasz kiválasztása (stratégia, termék, struktúra, technológia);\n- végrehajtás és megszilárdítás: Lewin modellje szerint kiolvasztás → változtatás → újrafagyasztás.\nAz intézményi irányzat szerint a szigorodó szabályozásnak és a társadalmi elvárásoknak (pl. környezetvédelmi tanúsítvány) a legitimitás miatt is meg kell felelni.\n\n2. Interakció. A cég nemcsak elszenvedi a környezetét, hanem alakíthatja is (stratégiai választás, politikai gazdaságtan): új piacot vagy szegmenst választ, innovációval új igényt teremt, szövetséget köt beszállítókkal vagy versenytársakkal, érdekképviseleten keresztül részt vesz a szabályozás alakításában, márkaépítéssel formálja a keresletet.\n\nJavaslat: proaktív stratégia. A cég figyelje és kövesse a változásokat (adaptáció), de ahol tud, előzze meg és alakítsa is őket (interakció), mert így nemcsak reagál, hanem részben ő szabja a játékszabályokat."
+        },
+        {
+          "type": "task",
+          "title": "5. esetfeladat: divizionális vagy mátrix szervezet?",
+          "body": "Egy növekvő gyártó cég eddig funkcionális szervezetben működött (termelés, értékesítés, pénzügy, fejlesztés), de már három, egymástól eltérő termékcsoportja van, más-más vevőkkel; a döntések lassúak, és az osztályok egymásra mutogatnak. Önt megkérte a vezetőség, hogy javasoljon új szervezeti formát. Divizionális vagy mátrix szervezetet ajánlana?",
+          "solution": "A gond oka a funkcionális szervezet rekeszelő hatása (az osztályok csak a saját szempontjukat nézik), és az, hogy a sokféle termék összehangolása a felső vezetésre hárul, ezért lassú a döntés.\n\nDivizionális szervezet (egydimenziós, egyvonalas, tárgyi elv):\n- Minden termékcsoport önálló divízió saját fejlesztéssel, termeléssel és értékesítéssel; a divízió felel az eredményéért (cost, profit vagy investment center).\n- Előnye: piacközeli, gyors döntés, mérhető teljesítmény, tehermentesül a felső vezetés.\n- Hátránya: megkettőződnek a funkciók (drágább), divízió-egoizmus, elmaradó szinergiák.\n- Akkor jó, ha a termékcsoportok és a vevőik valóban eltérnek, és mindegyik elég nagy ahhoz, hogy önállóan működjön.\n\nMátrix szervezet (kétdimenziós, kétvonalas: funkció × termék):\n- A funkcionális osztályok megmaradnak, mellettük termékvezetők vannak; a munkatársak két vezetőnek felelnek (a szakmai vezető dönt a „hogyan”-ról, a termékvezető a „mit és mikor”-ról).\n- Előnye: egyszerre érvényesül a szakmai színvonal és a termékszempont, jó az erőforrás-kihasználás, kedvez az innovációnak.\n- Hátránya: sérül a parancsegység, kettős alárendeltség, konfliktusok, sok egyeztetés, magas koordinációs költség.\n- Akkor jó, ha a szakmai mélység és a termékszempont egyaránt fontos, a környezet dinamikus, és a cég vállalja a több egyeztetést.\n\nJavaslat: mivel a termékcsoportok vevői eltérnek, és a fő probléma a lassú döntés, a divizionális szervezet a jobb választás, profit center divíziókkal. A közös funkciókat (pl. pénzügy, informatika) érdemes központi szolgáltató egységben hagyni; így vegyes forma jön létre, és kevesebb funkció kettőződik meg. Ha a termékek sok közös szakmai tudást igényelnek, és a gyors innováció a legfontosabb, a mátrix lehet a jobb."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy cég minden kitűzött célját eléri, de ugyanarra a termékre kétszer annyi anyagot és munkaórát használ fel, mint a versenytársai. Hogyan jellemezné a működését?",
+          "options": [
+            {
+              "text": "Hatékony, de nem eredményes.",
+              "correct": false
+            },
+            {
+              "text": "Eredményes, de nem hatékony.",
+              "correct": true
+            },
+            {
+              "text": "Hatékony és eredményes, tehát sikeres.",
+              "correct": false
+            },
+            {
+              "text": "Sem nem hatékony, sem nem eredményes.",
+              "correct": false
+            }
+          ],
+          "explanation": "Eredményes, mert eléri a céljait; nem hatékony, mert az output/input aránya rosszabb a versenytársakénál. A sikerhez mindkettő kell, ezért a verseny előbb-utóbb kikényszeríti a hatékonyság javítását."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik a hatékonyságot kikényszerítő legerősebb tényező?",
+          "options": [
+            {
+              "text": "A monopolhelyzet",
+              "correct": false
+            },
+            {
+              "text": "A puha költségvetési korlát",
+              "correct": false
+            },
+            {
+              "text": "A piaci verseny",
+              "correct": true
+            },
+            {
+              "text": "A szervezeti hierarchia",
+              "correct": false
+            }
+          ],
+          "explanation": "A versenyben a vevő máshoz mehet, ezért a pazarló cég kiszorul. A monopólium és a puha költségvetési korlát (Kornai János) épp gyengíti a hatékonysági kényszert."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik NEM a menedzsment tevékenysége?",
+          "options": [
+            {
+              "text": "Tervezés",
+              "correct": false
+            },
+            {
+              "text": "Szervezés",
+              "correct": false
+            },
+            {
+              "text": "Ellenőrzés",
+              "correct": false
+            },
+            {
+              "text": "A termék fizikai összeszerelése a gyártósoron",
+              "correct": true
+            }
+          ],
+          "explanation": "A menedzsment tevékenységei: tervezés, szervezés, irányítás, vezetés, ellenőrzés. Az összeszerelés végrehajtó (operatív) munka, amelyet a menedzsment megszervez és irányít, de nem része a menedzsmentnek."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a különbség az irányítás és a vezetés között?",
+          "options": [
+            {
+              "text": "Az irányítás a szervezet (rendszer) működésének céltudatos befolyásolása; a vezetés az emberek tevékenységének befolyásolása a szervezeti célok érdekében.",
+              "correct": true
+            },
+            {
+              "text": "A vezetés a gépekre, az irányítás az emberekre vonatkozik.",
+              "correct": false
+            },
+            {
+              "text": "A kettő ugyanazt jelenti, az irányítás csak régiesebb szó.",
+              "correct": false
+            },
+            {
+              "text": "A vezetés csak a felső vezetés, az irányítás csak a középvezetők feladata.",
+              "correct": false
+            }
+          ],
+          "explanation": "Irányítás: cél kitűzése, a működés figyelése és beavatkozás, ha eltér a céltól. Vezetés: az emberek befolyásolása formális hatalommal és személyes hatással, hogy a célok felé dolgozzanak."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik a kompetencia három összetevője?",
+          "options": [
+            {
+              "text": "Adottság, szokás, vonás",
+              "correct": false
+            },
+            {
+              "text": "Tudás, képesség (készség), attitűd",
+              "correct": true
+            },
+            {
+              "text": "Bér, beosztás, hatáskör",
+              "correct": false
+            },
+            {
+              "text": "Végzettség, életkor, szolgálati idő",
+              "correct": false
+            }
+          ],
+          "explanation": "A kompetencia a tudás (mit tud), a képesség, készség (mit tud megcsinálni) és az attitűd (hogyan viszonyul a feladathoz és másokhoz) együttese. Tágabb, mint az igazolt tudás."
+        },
+        {
+          "type": "quiz",
+          "question": "Önt megkérte a cég vezetősége, hogy egy egyféle terméket nagy tételben gyártó üzemben a lehető legkiszámíthatóbb és legolcsóbb működést alakítsa ki, szabványosított munkával és szigorú szabályokkal. Melyik menedzsmentmodell illik ehhez?",
+          "options": [
+            {
+              "text": "A humán reláció iskola",
+              "correct": false
+            },
+            {
+              "text": "A klasszikus menedzsment",
+              "correct": true
+            },
+            {
+              "text": "A szervezeti ökológia",
+              "correct": false
+            },
+            {
+              "text": "A mátrix szervezet",
+              "correct": false
+            }
+          ],
+          "explanation": "Stabil környezet, rutinszerű tömegtermelés: itt a klasszikus modell (Taylor, Fayol, Weber) racionális munkamegosztása, szabványosítása és bürokratikus szabályozása hatékony."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a klasszikus menedzsment emberképe?",
+          "options": [
+            {
+              "text": "Társas lény, akit a csoport és a megbecsülés motivál",
+              "correct": false
+            },
+            {
+              "text": "Önmegvalósító ember, aki magától is felelősséget vállal",
+              "correct": false
+            },
+            {
+              "text": "Gazdasági ember (homo oeconomicus), akit főleg a pénz motivál",
+              "correct": true
+            },
+            {
+              "text": "Politikai szereplő, aki hatalomért harcol",
+              "correct": false
+            }
+          ],
+          "explanation": "A klasszikus iskola a dolgozót pénzzel motiválható „gazdasági embernek” tekinti, ezért épít a teljesítménybérre. A társas lény emberkép a humán reláció iskoláé, az önmegvalósító ember McGregor Y elméletéé."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit jelent a racionális munkamegosztás a klasszikus iskolában?",
+          "options": [
+            {
+              "text": "A dolgozók maguk osztják fel egymás között a munkát.",
+              "correct": false
+            },
+            {
+              "text": "A munkát a dolgozók egymás iránti rokonszenve alapján osztják el.",
+              "correct": false
+            },
+            {
+              "text": "Minden dolgozó minden feladatot elvégez, hogy változatos legyen a munkája.",
+              "correct": false
+            },
+            {
+              "text": "A munkafolyamatot egyszerű, ismétlődő részműveletekre bontják, ezeket arra szakosodott dolgozók végzik, a tervezés pedig elválik a végrehajtástól.",
+              "correct": true
+            }
+          ],
+          "explanation": "Taylor a munkát elemi műveletekre bontotta, mindegyikhez kidolgozta a legjobb módszert, a tervezést a mérnökökre, a végrehajtást a munkásokra bízta. Ez a futószalagos tömegtermelés alapja."
+        },
+        {
+          "type": "quiz",
+          "question": "Weber bürokráciamodelljében mi a hivatalnokok kiválasztásának és előléptetésének alapja?",
+          "options": [
+            {
+              "text": "A vezetővel való személyes jó viszony",
+              "correct": false
+            },
+            {
+              "text": "A származás és a rang",
+              "correct": false
+            },
+            {
+              "text": "Az igazolt tudás (oklevél, vizsga)",
+              "correct": true
+            },
+            {
+              "text": "Egyedül a szolgálati idő hossza",
+              "correct": false
+            }
+          ],
+          "explanation": "A bürokráciában a kiválasztás és az előléptetés szakképzettség, igazolt tudás alapján történik, személytelenül. Ez a legális-racionális uralom egyik ismérve."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a bürokratikus, mereven szabályozott rendszer legfőbb gyengesége?",
+          "options": [
+            {
+              "text": "Kiszámíthatatlan és következetlen.",
+              "correct": false
+            },
+            {
+              "text": "Lassan alkalmazkodik a változó környezethez, és a szabálykövetés öncélúvá válhat.",
+              "correct": true
+            },
+            {
+              "text": "Túl nagy önállóságot ad a dolgozóknak.",
+              "correct": false
+            },
+            {
+              "text": "Nincs benne hierarchia.",
+              "correct": false
+            }
+          ],
+          "explanation": "A bürokrácia erőssége a pontosság és a kiszámíthatóság, ezért stabil környezetben működik jól (mechanikus rendszer). Változó környezetben a merevség és a lassú alkalmazkodás a fő hátránya (Merton kritikája)."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit mond ki Fayol parancsegység elve?",
+          "options": [
+            {
+              "text": "Minden döntést közösen hoz a csoport.",
+              "correct": false
+            },
+            {
+              "text": "A beosztottnak szakterületenként más-más felettese van.",
+              "correct": false
+            },
+            {
+              "text": "Egy beosztottnak csak egy közvetlen felettese lehet, és csak tőle kap utasítást.",
+              "correct": true
+            },
+            {
+              "text": "A parancsokat mindig írásban kell kiadni.",
+              "correct": false
+            }
+          ],
+          "explanation": "A parancsegység az egyvonalas (lineáris) szervezet alapja. A szakterületenkénti több felettes a többvonalas szervezet jellemzője, az írásbeliség pedig Weber bürokráciájának ismérve."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik fogalom a személyiség erkölcsi-akarati oldala?",
+          "options": [
+            {
+              "text": "Az adottság",
+              "correct": false
+            },
+            {
+              "text": "A képesség",
+              "correct": false
+            },
+            {
+              "text": "A szokás",
+              "correct": false
+            },
+            {
+              "text": "A jellem",
+              "correct": true
+            }
+          ],
+          "explanation": "A jellem az egyén értékrendjének, meggyőződéseinek, akaratának és cselekvési elveinek viszonylag állandó rendszere. Az adottság öröklött biológiai alap, a képesség a tevékenység sikeres végzésének feltétele."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy tapasztalt munkatárs negatívan viszonyul az új vállalatirányítási rendszerhez, ezért ahol tudja, kerüli a használatát. Melyik fogalom írja le ezt a legjobban?",
+          "options": [
+            {
+              "text": "Attitűd",
+              "correct": true
+            },
+            {
+              "text": "Adottság",
+              "correct": false
+            },
+            {
+              "text": "Kompetencia",
+              "correct": false
+            },
+            {
+              "text": "Igazolt tudás",
+              "correct": false
+            }
+          ],
+          "explanation": "Az attitűd egy tárgyhoz, személyhez vagy helyzethez való tartós, értékelő viszonyulás, amely egy viselkedésre hajlamosít (itt: elkerülés). A vezető feladata az attitűd formálása: tájékoztatás, képzés, bevonás."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi jellemző az informális csoportokra? (Több helyes válasz is lehet.)",
+          "options": [
+            {
+              "text": "Spontán, személyes kapcsolatok alapján jönnek létre.",
+              "correct": true
+            },
+            {
+              "text": "Saját normáik és informális vezetőjük lehet.",
+              "correct": true
+            },
+            {
+              "text": "A szervezeti séma írja elő őket.",
+              "correct": false
+            },
+            {
+              "text": "A vezetőnek mindig fel kell számolnia őket.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az informális csoportokat barátság, közös érdeklődés vagy érdek tartja össze, nem a szervezeti ábra. A jó vezető nem tiltja őket, hanem a szervezeti célok felé fordítja, pl. megnyeri az informális vezetőt."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi jellemző az informális kommunikációra (szóbeszédre)?",
+          "options": [
+            {
+              "text": "Csak felülről lefelé, a szolgálati úton halad.",
+              "correct": false
+            },
+            {
+              "text": "Mindig hamis információt terjeszt.",
+              "correct": false
+            },
+            {
+              "text": "Gyors, spontán, a hivatalos csatornákon kívül, minden irányba terjed, de torzulhat.",
+              "correct": true
+            },
+            {
+              "text": "A vezetés írja elő és ellenőrzi.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az informális kommunikáció személyes kapcsolatokon terjed, átlépi a hierarchiát. Az információ gyakran igaz, de hiányos vagy torz lehet, különösen bizonytalan helyzetben."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy átszervezés előtt rémhírek terjednek a cégben a leépítésről. Mi a vezetés legjobb válasza?",
+          "options": [
+            {
+              "text": "Megtiltja a dolgozóknak, hogy munkaidőben beszélgessenek.",
+              "correct": false
+            },
+            {
+              "text": "Nem reagál, mert a pletyka magától elhal.",
+              "correct": false
+            },
+            {
+              "text": "Megkeresi és megbünteti a pletyka terjesztőit.",
+              "correct": false
+            },
+            {
+              "text": "Időben, nyíltan és hitelesen tájékoztat a hivatalos csatornákon, és bevonja az informális vezetőket.",
+              "correct": true
+            }
+          ],
+          "explanation": "Az informális kommunikációt nem lehet megszüntetni. A pletyka ott terjed, ahol hiányzik a hiteles információ, ezért a nyílt, korai tájékoztatás a leghatékonyabb ellenszer."
+        },
+        {
+          "type": "quiz",
+          "question": "A Thomas–Kilmann-modellben melyik konfliktuskezelési mód keres olyan közös megoldást, amely mindkét fél érdekét teljesen kielégíti?",
+          "options": [
+            {
+              "text": "Kompromisszum",
+              "correct": false
+            },
+            {
+              "text": "Együttműködés (problémamegoldás)",
+              "correct": true
+            },
+            {
+              "text": "Elkerülés",
+              "correct": false
+            },
+            {
+              "text": "Alkalmazkodás",
+              "correct": false
+            }
+          ],
+          "explanation": "Az együttműködés mindkét fél érdekét teljesen kielégítő megoldást keres; időigényes, de a legtartósabb. A kompromisszumban mindkét fél enged valamennyit, így csak részben kapja meg, amit akar."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítás igaz a szervezeti konfliktusokra a modern felfogás szerint?",
+          "options": [
+            {
+              "text": "Minden konfliktus káros, ezért el kell kerülni.",
+              "correct": false
+            },
+            {
+              "text": "A mérsékelt, a feladatról szóló konfliktus építő lehet: új ötleteket hoz, és javítja a döntéseket.",
+              "correct": true
+            },
+            {
+              "text": "Konfliktus csak a mátrix szervezetben fordul elő.",
+              "correct": false
+            },
+            {
+              "text": "A konfliktusokat mindig versengéssel kell kezelni.",
+              "correct": false
+            }
+          ],
+          "explanation": "A modern felfogás megkülönbözteti a funkcionális (építő) és a diszfunkcionális (romboló) konfliktust. A kezelés módját a helyzethez kell választani."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit jelent a munkavégzés autonómiája?",
+          "options": [
+            {
+              "text": "Hogy a dolgozónak nincs felettese, és senkinek sem tartozik beszámolással.",
+              "correct": false
+            },
+            {
+              "text": "A munka teljes szabványosítását.",
+              "correct": false
+            },
+            {
+              "text": "A dolgozó önállóságát abban, hogyan, milyen sorrendben, ütemben és módszerrel végzi a munkáját.",
+              "correct": true
+            },
+            {
+              "text": "A dolgozó jogát arra, hogy a bérét maga határozza meg.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az autonómia Hackman és Oldham modelljének egyik munkajellemzője; növeli a felelősségérzetet és a belső motivációt. Feltétele a megfelelő kompetencia és a bizalom, az eredményt pedig továbbra is számon kérik."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik mondat a kontingenciaelmélet alaptétele?",
+          "options": [
+            {
+              "text": "Létezik egyetlen, minden helyzetben legjobb szervezeti forma.",
+              "correct": false
+            },
+            {
+              "text": "A vezetők a szervezetet a környezettől teljesen függetlenül alakítják.",
+              "correct": false
+            },
+            {
+              "text": "A környezet választja ki a túlélő szervezeteket.",
+              "correct": false
+            },
+            {
+              "text": "A hatékony szervezeti megoldás a helyzeti tényezőktől (környezet, technológia, méret) függ.",
+              "correct": true
+            }
+          ],
+          "explanation": "„It depends”: nincs egyetlen legjobb megoldás. A második állítás a stratégiai választás túlzása, a harmadik a szervezeti ökológiáé."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik NEM a kontingenciaelmélet klasszikus helyzeti tényezője?",
+          "options": [
+            {
+              "text": "A környezet",
+              "correct": false
+            },
+            {
+              "text": "A technológia",
+              "correct": false
+            },
+            {
+              "text": "A parancsegység elve",
+              "correct": true
+            },
+            {
+              "text": "A szervezet mérete",
+              "correct": false
+            }
+          ],
+          "explanation": "A helyzeti (kontingencia-) tényezők a környezet, a technológia és a méret; ezekhez kell illeszkednie a struktúrának. A parancsegység Fayol klasszikus elve."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a szervezeti alkalmazkodás három fázisának helyes sorrendje?",
+          "options": [
+            {
+              "text": "Döntés → érzékelés → végrehajtás",
+              "correct": false
+            },
+            {
+              "text": "Érzékelés → döntés → végrehajtás és megszilárdítás",
+              "correct": true
+            },
+            {
+              "text": "Kiolvasztás → érzékelés → kimerülés",
+              "correct": false
+            },
+            {
+              "text": "Vészreakció → ellenállás → kimerülés",
+              "correct": false
+            }
+          ],
+          "explanation": "Először a környezeti változást kell észlelni, aztán kiválasztani a választ, végül bevezetni és rögzíteni (Lewin: kiolvasztás → változtatás → újrafagyasztás). A vészreakció → ellenállás → kimerülés Selye János stressz-modellje, az egyénre vonatkozik."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy cég minőségügyi tanúsítványt szerez és etikai kódexet ír, mert a partnerei és a társadalom ezt várják el, bár a napi működésén alig változtat. Melyik irányzat magyarázza ezt?",
+          "options": [
+            {
+              "text": "A tranzakciós költségelmélet",
+              "correct": false
+            },
+            {
+              "text": "A klasszikus menedzsment",
+              "correct": false
+            },
+            {
+              "text": "Az intézményi (institucionalista) irányzat",
+              "correct": true
+            },
+            {
+              "text": "A humán reláció iskola",
+              "correct": false
+            }
+          ],
+          "explanation": "Az intézményi irányzat szerint a szervezet a legitimitásért is átveszi az elvárt formákat. Meyer és Rowan szerint ezek gyakran szertartásszerűek, és alig hatnak a napi működésre (szétcsatolás)."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a különbség az alkalmazkodás (adaptáció) és az interakció szemlélete között?",
+          "options": [
+            {
+              "text": "Alkalmazkodásnál a szervezet igazodik a környezethez; interakciónál a környezetét is alakítja, a saját képére próbálja formálni.",
+              "correct": true
+            },
+            {
+              "text": "Alkalmazkodásnál a szervezet alakítja a környezetét, interakciónál a környezet a szervezetet.",
+              "correct": false
+            },
+            {
+              "text": "A kettő ugyanazt jelenti.",
+              "correct": false
+            },
+            {
+              "text": "Az interakció csak a szervezeten belüli kommunikációt jelenti.",
+              "correct": false
+            }
+          ],
+          "explanation": "Adaptáció: környezet → szervezet (kontingencia, intézményi irányzat, szervezeti ökológia). Interakció: környezet ↔ szervezet (stratégiai választás, politikai gazdaságtan)."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy nagyvállalat lobbizik egy számára kedvező szabályozásért, hosszú távú szerződésekkel magához köti a beszállítóit, és reklámmal formálja a vevők igényeit. Melyik szemléletet követi?",
+          "options": [
+            {
+              "text": "Tiszta alkalmazkodást: csak követi a környezet változásait",
+              "correct": false
+            },
+            {
+              "text": "A szervezeti ökológiát: a környezet szelektálja",
+              "correct": false
+            },
+            {
+              "text": "A klasszikus menedzsmentet",
+              "correct": false
+            },
+            {
+              "text": "Az interakciót: aktívan alakítja a környezetét",
+              "correct": true
+            }
+          ],
+          "explanation": "A lobbizás, a beszállítók magához kötése és a kereslet alakítása mind a környezet formálásának eszköze. Ez a stratégiai választás és a politikai gazdaságtan szemlélete."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy vállalat három, egymástól nagyon eltérő termékcsoportot gyárt, mindegyiknek más a vevőköre, és a cég gyorsabb, piacközelibb döntéseket szeretne. Melyik szervezeti forma illik leginkább?",
+          "options": [
+            {
+              "text": "Funkcionális szervezet",
+              "correct": false
+            },
+            {
+              "text": "Duális szervezet",
+              "correct": false
+            },
+            {
+              "text": "Divizionális szervezet termék szerinti divíziókkal",
+              "correct": true
+            },
+            {
+              "text": "Tenzor szervezet",
+              "correct": false
+            }
+          ],
+          "explanation": "Sokféle, eltérő piacú termék esetén a tárgyi elvű divizionális szervezet a jó választás: minden divízió a saját piacára koncentrál, és felel az eredményéért."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyek a divizionális szervezet jellemző hátrányai? (Több helyes válasz is lehet.)",
+          "options": [
+            {
+              "text": "A funkciók megkettőződése, ami költséges",
+              "correct": true
+            },
+            {
+              "text": "A kettős alárendeltség miatti konfliktusok",
+              "correct": false
+            },
+            {
+              "text": "A divízió-egoizmus",
+              "correct": true
+            },
+            {
+              "text": "A rekeszelő hatás mint fő jellemző hiba",
+              "correct": false
+            }
+          ],
+          "explanation": "A divíziók saját funkciókat tartanak fenn (költséges), és a saját eredményüket maximalizálhatják a vállalat kárára (divízió-egoizmus). A kettős alárendeltség a mátrix, a rekeszelő hatás a funkcionális szervezet hibája."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik divíziótípus felel a bevételeiért és a költségeiért, vagyis a nyereségért, de a nagy beruházásokról nem önállóan dönt?",
+          "options": [
+            {
+              "text": "Cost center",
+              "correct": false
+            },
+            {
+              "text": "Investment center",
+              "correct": false
+            },
+            {
+              "text": "Szolgáltató központ",
+              "correct": false
+            },
+            {
+              "text": "Profit center",
+              "correct": true
+            }
+          ],
+          "explanation": "A cost center csak a költségeiért, a profit center a nyereségért, az investment center emellett a befektetett tőke megtérüléséért is felel, és önállóan dönt a beruházásairól."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy mérnöki cégnél minden projektcsapatban a tervezési, a beszerzési és a pénzügyi osztály munkatársai dolgoznak együtt; mindegyikük a projektvezetőnek és a saját osztályvezetőjének is felel. Melyik szervezeti forma ez?",
+          "options": [
+            {
+              "text": "Divizionális",
+              "correct": false
+            },
+            {
+              "text": "Mátrix",
+              "correct": true
+            },
+            {
+              "text": "Funkcionális",
+              "correct": false
+            },
+            {
+              "text": "Lineáris",
+              "correct": false
+            }
+          ],
+          "explanation": "Két dimenzió (funkció × projekt) egyszerre érvényesül, és a munkatársaknak két felettesük van: ez a kétdimenziós, kétvonalas mátrix szervezet."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a mátrix szervezet legjellemzőbb problémája?",
+          "options": [
+            {
+              "text": "A parancsegység sérülése: kettős alárendeltség, hatásköri viták, konfliktusok",
+              "correct": true
+            },
+            {
+              "text": "A funkciók megkettőződése a divíziókban",
+              "correct": false
+            },
+            {
+              "text": "Hogy csak egy munkamegosztási szempont érvényesül",
+              "correct": false
+            },
+            {
+              "text": "Hogy a felső vezetés minden apró döntést maga hoz meg",
+              "correct": false
+            }
+          ],
+          "explanation": "A két felettes miatt sok az egyeztetés, lassú lehet a döntés, és magas a koordinációs költség. Kezelése: világos hatáskörmegosztás és jó konfliktuskezelés."
+        },
+        {
+          "type": "quiz",
+          "question": "Mikor indokolt leginkább a mátrix szervezet?",
+          "options": [
+            {
+              "text": "Kis cégnél, egyetlen termékkel, stabil környezetben",
+              "correct": false
+            },
+            {
+              "text": "Ha a cél a teljes szabványosítás és a parancsegység",
+              "correct": false
+            },
+            {
+              "text": "Ha a szakmai (funkcionális) mélység és a termék- vagy projektszempont egyszerre fontos, összetett, dinamikus környezetben",
+              "correct": true
+            },
+            {
+              "text": "Ha a cég minden tevékenységét kiszervezi",
+              "correct": false
+            }
+          ],
+          "explanation": "A mátrix akkor éri meg a magasabb koordinációs költséget, ha mindkét szempont egyenrangúan fontos, pl. repülőgépipar, tanácsadás, szoftverfejlesztés."
+        },
+        {
+          "type": "quiz",
+          "question": "A mátrix szervezetben a szokásos hatáskörmegosztás szerint ki dönt a „mit és mikor” kérdéseiről (célok, határidő, költségkeret)?",
+          "options": [
+            {
+              "text": "A funkcionális (szakmai) vezető",
+              "correct": false
+            },
+            {
+              "text": "A termék- vagy projektvezető",
+              "correct": true
+            },
+            {
+              "text": "A dolgozó egyedül",
+              "correct": false
+            },
+            {
+              "text": "A tulajdonosok közgyűlése",
+              "correct": false
+            }
+          ],
+          "explanation": "A termék- vagy projektvezető felel a „mit és mikor”-ért, a funkcionális vezető a „hogyan”-ért: a szakmai módszerért, az emberekért és az erőforrásokért."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a különbség a találmány (invenció) és az innováció között?",
+          "options": [
+            {
+              "text": "Nincs különbség, a kettő ugyanaz.",
+              "correct": false
+            },
+            {
+              "text": "Az innováció mindig szabadalom, a találmány soha.",
+              "correct": false
+            },
+            {
+              "text": "A találmány az új ötlet vagy megoldás; innováció akkor lesz belőle, ha sikeresen bevezetik a gyakorlatba, a piacra.",
+              "correct": true
+            },
+            {
+              "text": "A találmány szervezeti, az innováció műszaki újítás.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az innováció a sikeres gyakorlati bevezetés: az új megoldás értéket teremt, eladható, olcsóbbá vagy jobbá teszi a működést. Sok találmányból sosem lesz innováció."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik NEM tartozik Schumpeter öt innovációtípusa közé?",
+          "options": [
+            {
+              "text": "Új termék",
+              "correct": false
+            },
+            {
+              "text": "Új termelési eljárás",
+              "correct": false
+            },
+            {
+              "text": "Egy meglévő termék árának megemelése",
+              "correct": true
+            },
+            {
+              "text": "Új piac megnyitása",
+              "correct": false
+            }
+          ],
+          "explanation": "Schumpeter öt típusa: új termék, új eljárás, új piac, új nyersanyag- vagy beszerzési forrás, új szervezet. Az áremelés nem új kombináció, így nem innováció."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy telefongyártó minden évben kicsit jobb kamerát és akkumulátort tesz ugyanabba a termékcsaládba. Milyen innovációról van szó?",
+          "options": [
+            {
+              "text": "Radikális (ugrásszerű) innovációról",
+              "correct": false
+            },
+            {
+              "text": "Fokozatos (inkrementális) innovációról",
+              "correct": true
+            },
+            {
+              "text": "Szervezeti innovációról",
+              "correct": false
+            },
+            {
+              "text": "Ez invenció, nem innováció",
+              "correct": false
+            }
+          ],
+          "explanation": "A meglévő termék kis lépésekben történő javítása fokozatos innováció. A radikális innováció alapvetően új megoldás, amely új piacot teremthet (pl. maga az okostelefon)."
+        },
+        {
+          "type": "quiz",
+          "question": "Milyen szervezet kedvez leginkább az innovációnak?",
+          "options": [
+            {
+              "text": "Mechanikus, erősen centralizált bürokrácia",
+              "correct": false
+            },
+            {
+              "text": "Szigorúan funkcionális szervezet erős rekeszelő hatással",
+              "correct": false
+            },
+            {
+              "text": "Taylori, teljesen szabványosított munkaszervezet",
+              "correct": false
+            },
+            {
+              "text": "Organikus, decentralizált, nagy autonómiát adó szervezet projekt- vagy mátrixcsapatokkal",
+              "correct": true
+            }
+          ],
+          "explanation": "Burns és Stalker szerint dinamikus környezetben és innovációhoz az organikus szervezet a sikeres. A mátrix- és projektcsapatok a különböző szakterületek tudását kapcsolják össze."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy vállalat a napi termelést hatékony funkcionális szervezetben végzi, mellette egy külön csapat kizárólag új termékeken és a jövő stratégiáján dolgozik. Melyik szervezeti forma ez?",
+          "options": [
+            {
+              "text": "Tenzor szervezet",
+              "correct": false
+            },
+            {
+              "text": "Divizionális szervezet",
+              "correct": false
+            },
+            {
+              "text": "Duális szervezet",
+              "correct": true
+            },
+            {
+              "text": "Lineáris szervezet",
+              "correct": false
+            }
+          ],
+          "explanation": "A duális szervezetben az operatív alapszervezet mellett egy stratégiai vagy innovációs struktúra működik, így a hatékonyság és a megújulás egyszerre érvényesül."
         }
       ]
     }
