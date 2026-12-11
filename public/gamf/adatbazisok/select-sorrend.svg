@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="298" viewBox="0 0 480 298">
+<defs><marker id="ah-o" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#c2410c"/></marker><marker id="ah-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#24212f"/></marker></defs>
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<text x="97" y="18" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">leírási sorrend</text>
+<text x="383" y="18" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">logikai végrehajtási sorrend</text>
+<rect x="12" y="34" width="170" height="28" rx="3" fill="#c2410c" fill-opacity="0.12" stroke="#c2410c" stroke-width="2"/>
+<text x="24" y="53" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#c2410c" textLength="57.2" lengthAdjust="spacingAndGlyphs">SELECT …</text>
+<rect x="12" y="72" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<text x="24" y="91" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="114.4" lengthAdjust="spacingAndGlyphs">FROM … JOIN … ON</text>
+<rect x="12" y="110" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<text x="24" y="129" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="35.8" lengthAdjust="spacingAndGlyphs">WHERE</text>
+<rect x="12" y="148" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<text x="24" y="167" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">GROUP BY</text>
+<rect x="12" y="186" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<text x="24" y="205" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="42.9" lengthAdjust="spacingAndGlyphs">HAVING</text>
+<rect x="12" y="224" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<text x="24" y="243" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">ORDER BY</text>
+<rect x="298" y="34" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<circle cx="313" cy="48" r="9" fill="none" stroke="#24212f" stroke-width="1.3"/>
+<text x="313" y="52.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">1</text>
+<text x="330" y="53" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="114.4" lengthAdjust="spacingAndGlyphs">FROM … JOIN … ON</text>
+<rect x="298" y="72" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<circle cx="313" cy="86" r="9" fill="none" stroke="#24212f" stroke-width="1.3"/>
+<text x="313" y="90.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">2</text>
+<text x="330" y="91" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="35.8" lengthAdjust="spacingAndGlyphs">WHERE</text>
+<rect x="298" y="110" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<circle cx="313" cy="124" r="9" fill="none" stroke="#24212f" stroke-width="1.3"/>
+<text x="313" y="128.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">3</text>
+<text x="330" y="129" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">GROUP BY</text>
+<rect x="298" y="148" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<circle cx="313" cy="162" r="9" fill="none" stroke="#24212f" stroke-width="1.3"/>
+<text x="313" y="166.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">4</text>
+<text x="330" y="167" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="42.9" lengthAdjust="spacingAndGlyphs">HAVING</text>
+<rect x="298" y="186" width="170" height="28" rx="3" fill="#c2410c" fill-opacity="0.12" stroke="#c2410c" stroke-width="2"/>
+<circle cx="313" cy="200" r="9" fill="none" stroke="#c2410c" stroke-width="1.3"/>
+<text x="313" y="204.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#c2410c" text-anchor="middle">5</text>
+<text x="330" y="205" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#c2410c" textLength="57.2" lengthAdjust="spacingAndGlyphs">SELECT …</text>
+<rect x="298" y="224" width="170" height="28" rx="3" fill="#24212f" fill-opacity="0.05" stroke="#24212f" stroke-width="1.5"/>
+<circle cx="313" cy="238" r="9" fill="none" stroke="#24212f" stroke-width="1.3"/>
+<text x="313" y="242.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">6</text>
+<text x="330" y="243" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">ORDER BY</text>
+<path d="M186,48 C242,48 238,200 291,200" fill="none" stroke="#c2410c" stroke-width="1.9" opacity="1" marker-end="url(#ah-o)"/>
+<path d="M186,86 C242,86 238,48 291,48" fill="none" stroke="#24212f" stroke-width="1.3" opacity="0.7" marker-end="url(#ah-ink)"/>
+<path d="M186,124 C242,124 238,86 291,86" fill="none" stroke="#24212f" stroke-width="1.3" opacity="0.7" marker-end="url(#ah-ink)"/>
+<path d="M186,162 C242,162 238,124 291,124" fill="none" stroke="#24212f" stroke-width="1.3" opacity="0.7" marker-end="url(#ah-ink)"/>
+<path d="M186,200 C242,200 238,162 291,162" fill="none" stroke="#24212f" stroke-width="1.3" opacity="0.7" marker-end="url(#ah-ink)"/>
+<path d="M186,238 C242,238 238,238 291,238" fill="none" stroke="#24212f" stroke-width="1.3" opacity="0.7" marker-end="url(#ah-ink)"/>
+<text x="12" y="272" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-family="Consolas, 'Courier New', monospace" font-weight="bold" x="12" textLength="35.8" lengthAdjust="spacingAndGlyphs">WHERE</tspan><tspan x="47.8">: még nincsenek csoportok, ezért nem állhat benne aggregátum.</tspan></text>
+<text x="12" y="290" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-family="Consolas, 'Courier New', monospace" font-weight="bold" x="12" textLength="42.9" lengthAdjust="spacingAndGlyphs">SELECT</tspan><tspan x="54.9">-álnév: az </tspan><tspan font-family="Consolas, 'Courier New', monospace" font-weight="bold" x="114.9" textLength="57.2" lengthAdjust="spacingAndGlyphs">ORDER BY</tspan><tspan x="172.1"> már látja, a </tspan><tspan font-family="Consolas, 'Courier New', monospace" font-weight="bold" x="243.6" textLength="35.8" lengthAdjust="spacingAndGlyphs">WHERE</tspan><tspan x="279.3"> még nem.</tspan></text>
+</g>
+</svg>

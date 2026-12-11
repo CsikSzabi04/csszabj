@@ -1,0 +1,513 @@
+{
+  "slug": "progparadigma",
+  "title": "Programozási paradigmák – a TanulmányiTervező projekt magyarázva",
+  "subjectIds": [
+    "programozasi-paradigmak-es-technikak-pr"
+  ],
+  "intro": "Ez az oldal a Programozási paradigmák és technikák beadandódat, a Tanulmányi tervező WPF-alkalmazást magyarázza el a csapat repója, a bemutató és a bemutató-útmutató alapján. Először az áttekintést és az architektúrát olvasd el, utána a saját fájljaid (modellek, adatréteg, App, főablak) kódbejárását, mert ezekről fognak a legtöbbet kérdezni; a csapattársak részét elég alapszinten értened. A paradigmás rész megmutatja, hol van a kódban OOP, eseményvezérelt, deklaratív és funkcionális elem. A végén a védési kérdésekre felelj hangosan, mielőtt megnyitod a megoldást, és a kvízzel ellenőrizd magad.",
+  "sources": [
+    {
+      "label": "GitHub: CsikSzabi04/Prog_Paradigma",
+      "href": "https://github.com/CsikSzabi04/Prog_Paradigma"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Áttekintés: mit csinál a program, ki mit készített",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Mit csinál a Tanulmányi tervező?",
+          "body": "A Tanulmányi tervező egy asztali (WPF) program, amelyben hallgatók félévenként vezetik a tanulmányaikat: a felvett tárgyakat és krediteket, a számonkéréseket (ZH, beadandó, vizsga, elméleti teszt, szorgalmi, egyéb) határidővel és pontokkal, valamint az érdemjegyeket. A program ezekből kiszámolja, hol tart a hallgató – a csapat szerint ugyanazokkal a szabályokkal, mint a Neptun.\n\nMit tud:\n- négy adattípus (hallgató, félév, tantárgy, számonkérés) felvitele, módosítása és törlése (CRUD), mindegyikhez külön Új és külön Módosítás ablakkal\n- a félév oldalán a pont („? / max” mező) és a jegy közvetlenül a táblázatba írható; Enterre ment, és minden azonnal újraszámolódik\n- az előadás és a gyakorlat pontjai külön, 50%-os határral; vizsgás tárgynál az évközi pontok csak az aláírást adják\n- számított értékek: teljesített kredit, súlyozott átlag, kreditindex (KI), korrigált kreditindex (KKI), tárgyállapot, határidő-állapot (Megírva, Hátravan, Közeleg, Lejárt)\n- keresés mind a négy adattípusra, és egy „Összes adat” táblázat, amely mindent egyben mutat\n\nTechnológia: C#, WPF, .NET 10 (`net10.0-windows`), Entity Framework Core 10 (Code First, `EnsureCreated`), SQL Server Express LocalDB. A kapcsolati sztring az `appsettings.json`-ban van, az adatbázisfájl (`TanulmanyiTervezo.mdf`) a projekttel együtt utazik.\n\nMéret: kb. 1200 sor C# és a hozzá tartozó XAML: 1 főablak, 4 oldal (`Page`), 12 párbeszédablak (`Window`), 6 modellfájl és 2 adatelérési osztály."
+        },
+        {
+          "type": "concept",
+          "title": "Ki mit csinált – a te részed és a bemutató",
+          "body": "A munkát három részre osztottátok; a forráskód mappái is eszerint vannak szétosztva, és minden fájl első sorában ott a készítője.\n- Te (Csík Szabolcs Alex): adatréteg és számítások – a `Data` mappa (`DbKezelo`, `TervezoDbContext`), a `Models` mappa (`Hallgato`, `Felev`, `Tantargy`, `Szamonkeres`, `Enums`, `OsszesitoSor`), valamint az `App.xaml(.cs)` és a `MainWindow.xaml(.cs)`: indítás, leállítás, menü, navigáció.\n- Az egyik csapattárs: a négy oldal (Hallgatók, Hallgató, Félév, Összes adat) a pont- és jegybeírással, az `IFrissitheto` interfész és a közös `Seged` osztály.\n- A másik csapattárs: a képernyők megtervezése és a 12 ablak (4 Új, 4 Módosítás, 4 Keresés) a mentés előtti ellenőrzésekkel.\n\nA bemutatón (összesen kb. 5–6 perc) te nyitsz: a szerepkiosztás szerint az 1–9. diát mondod, kb. 3,5 percben (címdia, miről szól a program, ki mit csinált, adatmodell, adatbázis, két adatbázis-képernyőkép, hogyan számol, osztálydiagram). A végén átadod a szót: „Ez volt az adatréteg. [csapattárs] most megmutatja, hogyan néz ki mindez a programban.”\n\nHa olyat kérdeznek, ami nem a te részed, ne találgass: mondd, hogy azt a csapattársad készítette, és add át neki a szót. Ezen az oldalon azért a csapattársak kódja is el van magyarázva, hogy alapszinten arra is tudj felelni.\n\nBemutató előtt (az útmutató ellenőrzőlistájából):\n- fut a LocalDB (`sqllocaldb info MSSQLLocalDB`), és a program elindul a Visual Studióból (F5)\n- a legfrissebb adatbázis van a `bin\\Debug\\net10.0-windows` mappában\n- a demóban felvett teszt tárgyat a végén töröljétek\n\nA beadott `TanulmanyiTervezo_beadando.zip` kódja megegyezik a repóval. A különbség: a ZIP-ben a te fájljaidban (App, MainWindow, Data, Models) részletes magyar magyarázó kommentek vannak, és benne van a `Dokumentacio.docx` és a `Bemutato.pdf` is. A csapattársak fájljai a sorvégjelektől eltekintve azonosak, az `.mdf`/`.ldf` adatbázisfájl pedig más adatállapotot tartalmaz."
+        }
+      ]
+    },
+    {
+      "title": "Architektúra: rétegek, adatmodell, navigáció, adattárolás",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Három réteg: modell, adatelérés, felület",
+          "body": "A program három rétegre bontható (az osztálydiagram is így mutatja):\n- Modell (`Models`): `Hallgato`, `Felev`, `Tantargy`, `Szamonkeres`, a felsorolások (`FelevTipus`, `Resz`, `SzamonkeresTipus`) és az `OsszesitoSor`. Ezek egyszerű C# osztályok, és bennük vannak a számítási szabályok is, csak getteres (számított) tulajdonságként.\n- Adatelérés (`Data`): a `TervezoDbContext` (EF Core kontextus: a négy tábla és a szabályaik) és a statikus `DbKezelo` (kapcsolati sztring, adatbázis létrehozása, kontextus gyártása, lecsatolás).\n- Felület: `App`, `MainWindow`, 4 oldal (`Pages`), 12 ablak (`Windows`) és a `Seged` segédosztály. Minden felületi elem a `DbKezelo.Megnyit()`-tal kér kontextust, lekérdez vagy ment, és a modellek számított tulajdonságait jeleníti meg.\n\nMiért jó ez? A számolás egy helyen van. Ha például a KI képlete változna, csak a `Felev` osztályt kellene átírni, és minden oldal (Hallgató, Félév) automatikusan az új értéket mutatná. A felület nem számol, csak megjelenít.\n\nLégy őszinte, ha rákérdeznek: ez nem MVVM. Nincs külön ViewModel, nincs `INotifyPropertyChanged` és nincs `ICommand`; a felületi logika a XAML mögötti code-behind fájlokban (`.xaml.cs`), eseménykezelőkben van. Egy ekkora programnál ez egyszerűbb és átláthatóbb, a friss adatot pedig az oldal újratöltése (`Betolt()`) biztosítja.",
+          "figure": {
+            "src": "/gamf/progparadigma/retegek.svg",
+            "alt": "Három sáv. Felület: App, MainWindow, 4 Page, 12 Window, Seged; a DbKezelo.Megnyit()-tal az Adatelérést használja, és a Modell számított értékeit jeleníti meg. Adatelérés: TervezoDbContext és a statikus DbKezelo; a négy entitás tábláit kezeli, és SQL-lel a LocalDB .mdf adatbázissal kommunikál. Modell: Hallgato, Felev, Tantargy, Szamonkeres, FelevTipus, Resz, SzamonkeresTipus, OsszesitoSor.",
+            "width": 480,
+            "height": 288,
+            "caption": "A program három rétege és a függőségek iránya"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Az adatmodell: négy entitás, három 1:N kapcsolat",
+          "body": "Hallgató 1:N Félév, Félév 1:N Tantárgy, Tantárgy 1:N Számonkérés. Minden „N” oldali osztályban van egy idegen kulcs (`HallgatoId`, `FelevId`, `TantargyId`) és egy navigációs tulajdonság a szülőre (`Hallgato`, `Felev`, `Tantargy`), a szülőben pedig egy lista a gyerekekről (`Felevek`, `Tantargyak`, `Szamonkeresek`). Az EF Core ezekből a nevekből magától felismeri a kapcsolatot (konvenció), külön konfigurálni nem kellett.\n\nTárolt mezők:\n- `Hallgato`: `Id`, `Nev` (max. 100 karakter), `NeptunKod` (max. 6 karakter, egyedi)\n- `Felev`: `Id`, `HallgatoId`, `KezdoEv` (pl. 2025 → 2025/26), `Tipus` (`FelevTipus`: Oszi = 1, Tavaszi = 2)\n- `Tantargy`: `Id`, `FelevId`, `Nev`, `Kurzuskod`, `Kredit` (0–30), `Erdemjegy` (`int?`, 1–5, null, amíg nincs jegy), `Vizsgas`\n- `Szamonkeres`: `Id`, `TantargyId`, `Megnevezes`, `Resz` (Eloadas/Gyakorlat), `Tipus` (ZH, Beadando, Vizsga, ElmeletiTeszt, Szorgalmi, Egyeb), `Hatarido` (date), `MaxPont` (decimal(6,2), > 0), `ElertPont` (`decimal?`, 0 és MaxPont között, null = még nincs pont)\n\nNem tárolt, hanem számított: a félév megnevezése (pl. 2026/27/1), a kreditösszegek, az átlag, a KI, a KKI és minden állapot. Az enumok az adatbázisban egész számként tárolódnak; az értékeik kézzel, 1-től vannak számozva, így a félév típusa pont a Neptun-féle „/1” és „/2” végződést adja.\n\nAz adatbázis is őrzi a szabályokat: egyedi indexek (Neptun-kód; hallgató + kezdő év + típus; félév + kurzuskód), CHECK feltételek (kredit, jegy, pontok) és kaszkád törlés. Mivel az idegen kulcsok nem nullázható `int`-ek, a kapcsolat kötelező, és erre az EF Core alapértelmezésként ON DELETE CASCADE kényszert hoz létre.",
+          "figure": {
+            "src": "/gamf/progparadigma/adatmodell.svg",
+            "alt": "A Hallgato, Felev, Tantargy és Szamonkeres osztály tárolt mezői típusokkal. Az idegen kulcsok (Felev.HallgatoId, Tantargy.FelevId, Szamonkeres.TantargyId) nyíllal a szülő Id mezőjére mutatnak, mindhárom kapcsolat 1:N.",
+            "width": 480,
+            "height": 294,
+            "caption": "A négy entitás tárolt mezői és az idegen kulcsok"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Ablakok, oldalak és navigáció",
+          "body": "A főablak (`MainWindow`) egy `DockPanel`: felül a menü (Fájl, Új, Módosítás, Keresés, Nézet), alatta a ← → gomb, a maradék helyet egy `Frame` (`frTartalom`) tölti ki. A `Frame`-be oldalak (`Page`) töltődnek, mint a böngészőbe a weblapok; a ← → gombok a `Frame` előzményeiben lépkednek (`GoBack`/`GoForward`).\n\nAz oldalak:\n- `HallgatokPage` – induláskor ez jelenik meg: a hallgatók listája, gépelés közbeni szűréssel\n- `HallgatoPage(hallgatoId)` – egy hallgató félévei kreditekkel, átlaggal, KI-vel, KKI-vel\n- `FelevPage(felevId)` – fent a félév tárgyai, lent a kijelölt tárgy számonkérései; itt írható a pont és a jegy\n- `OsszesitoPage` – Nézet → Összes adat: minden egy táblázatban\n\nA 12 párbeszédablak (`Window`) modálisan nyílik (`ShowDialog`): 4 Új…, 4 …Modositas és 4 …Kereses ablak. Mindegyiket a `MainWindow.Dialog(ablak)` nyitja meg; ha a felhasználó mentett (`DialogResult = true`), az éppen látható oldal újratölti magát az `IFrissitheto.Betolt()` hívással. A kereső ablakok a találatra duplán kattintva a `MainWindow.Navigal(...)`-lal megnyitják a hallgató vagy a félév oldalát, és bezáródnak.\n\nFontos tervezési döntés: az oldalak a konstruktorban csak azonosítót kapnak (`new FelevPage(f.Id)`), nem objektumot. Az oldal a `Loaded` eseményben maga tölti be az adatait, saját, friss kontextussal. Így nincs elavult vagy már lezárt kontextushoz kötött objektum, és mivel a `Loaded` akkor is lefut, amikor egy oldal újra megjelenik (pl. a ← gombbal visszalépve), az oldal ilyenkor is friss adatot mutat.",
+          "figure": {
+            "src": "/gamf/progparadigma/navigacio.svg",
+            "alt": "A MainWindow vázlata: menü (Fájl, Új, Módosítás, Keresés, Nézet), ← → gombok (GoBack, GoForward) és a frTartalom Frame a HallgatokPage kezdőoldallal. Jobbra a 12 párbeszédablak (4 Új, 4 Módosítás, 4 Keresés), amelyeket a Dialog modálisan nyit meg, mentés után az oldal Betolt()-ja fut; alattuk a négy oldal, amelyeket a Navigal tölt be a Frame-be.",
+            "width": 480,
+            "height": 276,
+            "caption": "Főablak, oldalak és párbeszédablakok"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Adattárolás: LocalDB, EF Core és az .mdf fájl",
+          "body": "Az adatelérés négy rétegen megy át, felülről lefelé:\n- a saját kódotok: pl. `cn.Hallgatok.Add(...)`, `cn.Hallgatok.Where(...).ToList()`, `cn.SaveChanges()`\n- EF Core (`TervezoDbContext`): ORM, amely a LINQ-ból és a változáskövetésből SQL-t (SELECT, INSERT, UPDATE, DELETE) készít\n- SQL Server Express LocalDB: „mini SQL Server”, külön szervertelepítés nélkül; kapcsolódáskor magától elindul\n- `TanulmanyiTervezo.mdf` és `TanulmanyiTervezo_log.ldf`: maga az adat, fájlban\n\nA kapcsolati sztring (`csTervezo`) az `appsettings.json`-ban van: `Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=TanulmanyiTervezo.mdf;Integrated Security=True;Connect Timeout=30`. A kódban sehol nincs beégetve. A `.csproj` `CopyToOutputDirectory=PreserveNewest` beállítása miatt az `appsettings.json` és az `.mdf`/`.ldf` fordításkor a `bin\\Debug\\net10.0-windows` mappába másolódik (csak ha a projektmappás példány az újabb), és a program azt a másolatot használja. Ami futás közben változik, az tehát a `bin`-beli fájlban változik – beadás előtt ezért kellett visszamásolni a projektmappába.\n\nCode First: előbb a C# osztályok készültek, a táblákat az `EnsureCreated()` hozza létre belőlük, ha még nincsenek. Kilépéskor a program lecsatolja (detach) az adatbázist, hogy az `.mdf` ne maradjon a LocalDB fogságában, és másolható, zippelhető legyen. A csapat anyagai szerint ez a tanári mintát (Cn-EFC-MF-dbproba) követi."
+        }
+      ]
+    },
+    {
+      "title": "Kódbejárás: a te fájljaid (modellek, adatréteg, App, főablak)",
+      "items": [
+        {
+          "type": "code",
+          "title": "Hallgato és Felev: entitás + számított tulajdonságok",
+          "body": "Mit csinál: ez a két osztály egyszerre adatbázis-entitás (az EF Core táblát csinál belőlük) és üzleti logika (a számított tulajdonságok összesítik a krediteket és az átlagot).\n\nHogyan működik, lépésenként:\n- Az `{ get; set; }` auto-tulajdonságok (`Id`, `Nev`, `NeptunKod`, `HallgatoId`, `KezdoEv`, `Tipus`) a tárolt oszlopok. Az `Id` konvenció szerint elsődleges kulcs, az értékét az adatbázis osztja ki (identity).\n- A `List<Felev> Felevek` és a `Felev.Hallgato` navigációs tulajdonságok: az 1:N kapcsolat két vége. A `= new()` miatt a lista sosem null; a `= null!` azt mondja a fordítónak (a nullable referenciatípusok be vannak kapcsolva), hogy ezt az EF Core tölti majd ki, ne figyelmeztessen.\n- A csak getteres, `=>`-es tulajdonságokat (`Megjelenites`, `FelvettKredit`, `Atlag`, `Kreditindex`…) az EF Core nem képezi le oszlopra, mert nincs setterük: minden olvasáskor újraszámolódnak.\n- `Felev.Megnevezes`: `$\"{KezdoEv}/{(KezdoEv + 1) % 100:00}/{(int)Tipus}\"` – 2026-ból és őszi típusból „2026/27/1” lesz. A `% 100` a következő év utolsó két jegyét adja, a `:00` két számjegyre egészít ki, az `(int)Tipus` az enum számértéke.\n- `TeljesitettKredit`: csak a `Teljesitett` (legalább 2-es) tárgyak kreditje. `Kreditindex`: Σ(kredit × jegy) / 30.0 – a `30.0` miatt lebegőpontos az osztás. `KorrigaltKreditindex`: KI × teljesített / felvett, nulla felvett kreditnél 0 (így nincs nullával osztás).\n- Az `Atlag` nem saját képlet: a `Tantargy.Atlag` statikus metódust hívja. A hallgatónál a `SelectMany` „kilapítja” az összes félév összes tárgyát egyetlen sorozattá. Így az átlagszámítás egyetlen helyen van.\n- `Allapot`: „Lezárt”, ha van tárgy, és mindnek van jegye, különben „Folyamatban”.\n\nFontos: ezek a tulajdonságok csak akkor adnak jó eredményt, ha a navigációs listák be vannak töltve. Ha nincsenek, a lista üres, és minden 0 lenne – ezért töltik be az oldalak a teljes fát `Include(...).ThenInclude(...)`-dal.",
+          "language": "csharp",
+          "code": "// Hallgato.cs\npublic class Hallgato\n{\n    public int Id { get; set; }\n    public string Nev { get; set; } = \"\";\n    public string NeptunKod { get; set; } = \"\";\n    public List<Felev> Felevek { get; set; } = new();\n\n    public string Megjelenites => $\"{Nev} ({NeptunKod})\";\n    public int FelvettKredit => Felevek.Sum(f => f.FelvettKredit);\n    public int TeljesitettKredit => Felevek.Sum(f => f.TeljesitettKredit);\n    public double? Atlag => Tantargy.Atlag(Felevek.SelectMany(f => f.Tantargyak));\n}\n\n// Felev.cs\npublic class Felev\n{\n    public int Id { get; set; }\n    public int HallgatoId { get; set; }\n    public int KezdoEv { get; set; }\n    public FelevTipus Tipus { get; set; }\n    public Hallgato Hallgato { get; set; } = null!;\n    public List<Tantargy> Tantargyak { get; set; } = new();\n\n    public string Megnevezes => $\"{KezdoEv}/{(KezdoEv + 1) % 100:00}/{(int)Tipus}\";\n    public string Megjelenites => $\"{Hallgato?.Nev} - {Megnevezes}\";\n\n    public int FelvettKredit => Tantargyak.Sum(t => t.Kredit);\n    public int TeljesitettKredit => Tantargyak.Where(t => t.Teljesitett).Sum(t => t.Kredit);\n    public double? Atlag => Tantargy.Atlag(Tantargyak);\n    public double Kreditindex => Tantargyak.Where(t => t.Teljesitett).Sum(t => t.Kredit * t.Erdemjegy!.Value) / 30.0;\n    public double KorrigaltKreditindex => FelvettKredit == 0 ? 0 : Kreditindex * TeljesitettKredit / FelvettKredit;\n    public string Allapot => Tantargyak.Count > 0 && Tantargyak.All(t => t.Erdemjegy.HasValue) ? \"Lezárt\" : \"Folyamatban\";\n}",
+          "notes": [
+            "Tárolt adat = auto-tulajdonság; számított adat = csak getteres => tulajdonság",
+            "Az átlag képlete egy helyen van (Tantargy.Atlag), a Felev és a Hallgato újrahasznosítja",
+            "Számított értéket nem tárolunk, így nem lehet ellentmondás az adatbázisban"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Tantargy: a teljesítés és az állapot szabályai",
+          "body": "Mit csinál: ez a program „agya”. Kiszámolja egy tárgy előadás- és gyakorlati részeredményét, azt, hogy mennyi kell még az 50%-hoz, a tárgy állapotát, és a statikus `Atlag` metódussal a súlyozott átlagot.\n\nLépésenként:\n- `Evkozi`: azok a számonkérések, amelyek az évközi teljesítésbe számítanak. Vizsgás tárgynál a Vizsga típusú számonkérés kimarad, mert ott az évközi pontok csak az aláírást adják.\n- `VanResz(r)`: van-e az adott részhez (előadás/gyakorlat) számonkérés.\n- `Elert(r)`: az elért pontok összege; a `?? 0` miatt a még be nem írt pont 0-nak számít. A szorgalmi pontja ide beleszámít.\n- `Max(r)`: a maximális pontok összege, de a Szorgalmi típus nélkül – így a szorgalmi plusz pontot ad, de nem emeli a követelményt.\n- `Megvan(r)`: megvan-e a maximum fele; ha az adott részhez nincs számonkérés, az rendben van (`!VanResz(r) || ...`).\n- `Teljesitett => Erdemjegy >= 2`: az `int?` miatt null jegynél az összehasonlítás eredménye `false`.\n- `Allapot` sorrendben: legalább 2-es jegy → „Teljesítve”; 1-es → „Nem teljesített”. Vizsgás tárgynál: megvan a fele → „Aláírás megvan, vizsga hátra”; minden megírva, de nincs meg → „Aláírás nincs meg”; egyébként „Folyamatban”. Nem vizsgás tárgynál: megvan, és van évközi számonkérés → „Pontok megvannak”; minden megírva, de nincs meg → „Nem teljesített”; különben „Folyamatban”.\n- `ReszSzoveg`: ezt mutatja az Előadás és a Gyakorlat oszlop: „-”, ha nincs ilyen rész; „elért/max ✓”, ha megvan; különben „elért/max (még X)”. A `0.##` formátum legfeljebb két tizedest ír, felesleges nullák nélkül.\n- `Atlag` (static): a teljesített tárgyakból Σ(kredit × jegy) / Σ kredit; ha nincs teljesített kredit, `null` (nincs mit átlagolni). Azért statikus, mert nem egy tárgyhoz tartozik, hanem tárgyak tetszőleges halmazán működik (`IEnumerable<Tantargy>`): a `Felev` a félév tárgyaival, a `Hallgato` az összes tárgyával hívja.\n\nEgységbezárás: a segédtagok (`Evkozi`, `VanResz`, `Elert`, `Max`, `Megvan`, `ReszSzoveg`) hozzáférés-módosító nélkül vannak megadva, ami C#-ban `private`-ot jelent. Kívülről csak az eredmény látszik (`Allapot`, `Eloadas`, `Gyakorlat`, `Teljesitett`, `Atlag`), a szabály részletei rejtve maradnak.",
+          "language": "csharp",
+          "code": "public class Tantargy\n{\n    public int Id { get; set; }\n    public int FelevId { get; set; }\n    public string Nev { get; set; } = \"\";\n    public string Kurzuskod { get; set; } = \"\";\n    public int Kredit { get; set; }\n    public int? Erdemjegy { get; set; }\n    public bool Vizsgas { get; set; }\n    public Felev Felev { get; set; } = null!;\n    public List<Szamonkeres> Szamonkeresek { get; set; } = new();\n\n    public string Megjelenites => $\"{Felev?.Megjelenites} - {Nev}\";\n\n    List<Szamonkeres> Evkozi => Szamonkeresek.Where(s => !(Vizsgas && s.Tipus == SzamonkeresTipus.Vizsga)).ToList();\n\n    bool VanResz(Resz r) => Evkozi.Any(s => s.Resz == r);\n    decimal Elert(Resz r) => Evkozi.Where(s => s.Resz == r).Sum(s => s.ElertPont ?? 0);\n    decimal Max(Resz r) => Evkozi.Where(s => s.Resz == r && s.Tipus != SzamonkeresTipus.Szorgalmi).Sum(s => s.MaxPont);\n    bool Megvan(Resz r) => !VanResz(r) || Elert(r) >= Max(r) / 2;\n\n    public bool Teljesitett => Erdemjegy >= 2;\n\n    public string Allapot\n    {\n        get\n        {\n            if (Teljesitett) return \"Teljesítve\";\n            if (Erdemjegy == 1) return \"Nem teljesített\";\n            bool megvan = Megvan(Resz.Eloadas) && Megvan(Resz.Gyakorlat);\n            bool mindMegirva = Evkozi.Count > 0 && Evkozi.All(s => s.Megirva);\n            if (Vizsgas)\n                return megvan ? \"Aláírás megvan, vizsga hátra\" : mindMegirva ? \"Aláírás nincs meg\" : \"Folyamatban\";\n            if (megvan && Evkozi.Count > 0) return \"Pontok megvannak\";\n            return mindMegirva ? \"Nem teljesített\" : \"Folyamatban\";\n        }\n    }\n\n    public string Eloadas => ReszSzoveg(Resz.Eloadas);\n    public string Gyakorlat => ReszSzoveg(Resz.Gyakorlat);\n\n    string ReszSzoveg(Resz r)\n    {\n        if (!VanResz(r)) return \"-\";\n        decimal elert = Elert(r), max = Max(r);\n        return elert >= max / 2 ? $\"{elert:0.##}/{max:0.##} ✓\" : $\"{elert:0.##}/{max:0.##} (még {max / 2 - elert:0.##})\";\n    }\n\n    public static double? Atlag(IEnumerable<Tantargy> targyak)\n    {\n        var jegyes = targyak.Where(t => t.Teljesitett).ToList();\n        int kredit = jegyes.Sum(t => t.Kredit);\n        if (kredit == 0) return null;\n        return (double)jegyes.Sum(t => t.Kredit * t.Erdemjegy!.Value) / kredit;\n    }\n}",
+          "notes": [
+            "A szorgalmi pont beleszámít az elértbe, de nem a maximumba",
+            "Vizsgás tárgynál a Vizsga típus kimarad az évközi pontokból",
+            "A privát segédtagok elrejtik a szabály részleteit (egységbezárás)"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Szamonkeres és az enumok: határidő-állapot, típusnév",
+          "body": "Mit csinál: egy számonkérés (ZH, beadandó, vizsga…) adatai, és két számított szöveg, amelyet a táblázatok mutatnak: a típus magyar neve és a határidő szerinti állapot.\n\nLépésenként:\n- Az enumok (`FelevTipus`, `Resz`, `SzamonkeresTipus`) névvel ellátott egész konstansok; a kód olvashatóbb (`Resz.Eloadas` a „1” helyett), és a fordító ellenőrzi a típust.\n- `TipusNevek`: `static readonly` tömb – minden példány közösen használja, és nem cserélhető le. A `TipusNev => TipusNevek[(int)Tipus - 1]` azért von le 1-et, mert az enum 1-től, a tömb 0-tól számoz. Ugyanezt a tömböt kapják a ComboBoxok `ItemsSource`-ként, és a kiválasztott index + 1 visszaalakítható enummá: `(SzamonkeresTipus)(cbTipus.SelectedIndex + 1)`.\n- `Megirva`: igaz, ha van pozitív pont, vagy van pont (akár 0), és a határidő ma van vagy már elmúlt. A jövőbeli határidejű 0 pont tehát még nem számít megírtnak. Az `ElertPont > 0` null esetén hamis.\n- `Allapot` sorrendje: megírva → „✓ Megírva”; van pont, de nem megírva (0 pont a határidő előtt) → „Folyamatban”; nincs pont → kiszámolja, hány nap van hátra (`(Hatarido.Date - DateTime.Today).Days`): negatív → „✕ Lejárt”, legfeljebb 3 → „Közeleg (n nap)”, különben „Hátravan”.\n- `Megjelenites` a ComboBoxokhoz: „hallgató – félév – tárgy – számonkérés” lánc, a `Tantargy` és a `Felev` `Megjelenites`-ére építve; a `?.` miatt nem száll el, ha a szülő nincs betöltve.\n\nAz állapot a mai dátumtól függ, ezért is jó, hogy nem tárolt adat: holnap magától lehet „Közeleg”-ből „Lejárt”.",
+          "language": "csharp",
+          "code": "// Enums.cs\npublic enum FelevTipus { Oszi = 1, Tavaszi = 2 }\n\npublic enum Resz { Eloadas = 1, Gyakorlat = 2 }\n\npublic enum SzamonkeresTipus { ZH = 1, Beadando = 2, Vizsga = 3, ElmeletiTeszt = 4, Szorgalmi = 5, Egyeb = 6 }\n\n// Szamonkeres.cs\npublic class Szamonkeres\n{\n    public static readonly string[] TipusNevek = { \"ZH\", \"Beadandó\", \"Vizsga\", \"Elméleti teszt\", \"Szorgalmi\", \"Egyéb\" };\n\n    public int Id { get; set; }\n    public int TantargyId { get; set; }\n    public string Megnevezes { get; set; } = \"\";\n    public Resz Resz { get; set; }\n    public SzamonkeresTipus Tipus { get; set; }\n    public DateTime Hatarido { get; set; }\n    public decimal MaxPont { get; set; }\n    public decimal? ElertPont { get; set; }\n    public Tantargy Tantargy { get; set; } = null!;\n\n    public string Megjelenites => $\"{Tantargy?.Megjelenites} - {Megnevezes}\";\n    public string ReszNev => Resz == Resz.Eloadas ? \"Előadás\" : \"Gyakorlat\";\n    public string TipusNev => TipusNevek[(int)Tipus - 1];\n\n    public bool Megirva => ElertPont > 0 || (ElertPont.HasValue && Hatarido.Date <= DateTime.Today);\n\n    public string Allapot\n    {\n        get\n        {\n            if (Megirva) return \"✓ Megírva\";\n            if (ElertPont.HasValue) return \"Folyamatban\";\n            int nap = (Hatarido.Date - DateTime.Today).Days;\n            if (nap < 0) return \"✕ Lejárt\";\n            return nap <= 3 ? $\"Közeleg ({nap} nap)\" : \"Hátravan\";\n        }\n    }\n}",
+          "notes": [
+            "static readonly: egyetlen közös, le nem cserélhető tömb",
+            "Az enum 1-től, a tömb 0-tól indexel – ezért a - 1",
+            "Az állapot a mai naptól függ, ezért számított és nem tárolt"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "TervezoDbContext: a négy tábla és a szabályaik",
+          "body": "Mit csinál: ez az EF Core „térképe”: megmondja, milyen táblák vannak, és milyen szabályok vonatkoznak rájuk. Minden lekérdezés és mentés egy ilyen kontextuson keresztül megy.\n\nLépésenként:\n- `class TervezoDbContext : DbContext` – öröklés: a kapcsolatkezelést, a változáskövetést és az SQL-generálást a `DbContext` ősosztály adja, ti csak a saját táblákat és szabályokat tettétek hozzá.\n- A konstruktor a beállításokat (`DbContextOptions`: SQL Server + kapcsolati sztring) továbbadja az ősnek (`: base(options)`). Ezt a `DbKezelo.Megnyit()` állítja össze.\n- A négy `DbSet<T>` a négy tábla. A `=> Set<Hallgato>()` kifejezéstörzsű tulajdonság, amely az ős `Set<T>()` metódusát hívja.\n- `protected override void OnModelCreating(ModelBuilder mb)` – felüldefiniálás: az EF Core a modell felépítésekor ezt a virtuális metódust hívja, és a ti változatotok fut le. Itt a Fluent API-val (láncolt metódushívásokkal) állítjátok be, amit az osztályokból nem lehet kitalálni.\n- `ToTable(...)`: táblanév; `HasMaxLength(n)`: a szöveges oszlop hossza (`nvarchar(n)`).\n- `HasIndex(...).IsUnique()`: egyedi index. Az összetett indexet névtelen típus adja meg: `new { f.HallgatoId, f.KezdoEv, f.Tipus }` és `new { t.FelevId, t.Kurzuskod }`.\n- `HasCheckConstraint(...)`: SQL CHECK feltétel – kredit 0–30, jegy 1–5, max. pont > 0, elért pont 0 és max. között.\n- `HasPrecision(6, 2)`: `decimal(6,2)`; `HasColumnType(\"date\")`: csak dátum, időpont nélkül.\n\nA kapcsolatokat (1:N, idegen kulcs, kaszkád törlés) itt nem kellett megadni, mert az EF Core a `HallgatoId` + `Hallgato` + `Felevek` névkonvencióból felismeri őket.\n\nFinomság: az `Erdemjegy` és az `ElertPont` CHECK-je nem akad be a NULL értéken, mert SQL-ben a NULL-lal való összehasonlítás eredménye nem hamis, hanem ismeretlen, a CHECK pedig csak a hamis eredményt utasítja el. Így lehet jegy nélküli tárgy és pont nélküli számonkérés.",
+          "language": "csharp",
+          "code": "public class TervezoDbContext : DbContext\n{\n    public TervezoDbContext(DbContextOptions<TervezoDbContext> options) : base(options) { }\n\n    public DbSet<Hallgato> Hallgatok => Set<Hallgato>();\n    public DbSet<Felev> Felevek => Set<Felev>();\n    public DbSet<Tantargy> Tantargyak => Set<Tantargy>();\n    public DbSet<Szamonkeres> Szamonkeresek => Set<Szamonkeres>();\n\n    protected override void OnModelCreating(ModelBuilder mb)\n    {\n        mb.Entity<Hallgato>(e =>\n        {\n            e.ToTable(\"Hallgatok\");\n            e.Property(h => h.Nev).HasMaxLength(100);\n            e.Property(h => h.NeptunKod).HasMaxLength(6);\n            e.HasIndex(h => h.NeptunKod).IsUnique();\n        });\n\n        mb.Entity<Felev>(e =>\n        {\n            e.ToTable(\"Felevek\");\n            e.HasIndex(f => new { f.HallgatoId, f.KezdoEv, f.Tipus }).IsUnique();\n        });\n\n        mb.Entity<Tantargy>(e =>\n        {\n            e.ToTable(\"Tantargyak\", t =>\n            {\n                t.HasCheckConstraint(\"CK_Tantargy_Kredit\", \"[Kredit] BETWEEN 0 AND 30\");\n                t.HasCheckConstraint(\"CK_Tantargy_Erdemjegy\", \"[Erdemjegy] BETWEEN 1 AND 5\");\n            });\n            e.Property(t => t.Nev).HasMaxLength(150);\n            e.Property(t => t.Kurzuskod).HasMaxLength(30);\n            e.HasIndex(t => new { t.FelevId, t.Kurzuskod }).IsUnique();\n        });\n\n        mb.Entity<Szamonkeres>(e =>\n        {\n            e.ToTable(\"Szamonkeresek\", t =>\n            {\n                t.HasCheckConstraint(\"CK_Szamonkeres_MaxPont\", \"[MaxPont] > 0\");\n                t.HasCheckConstraint(\"CK_Szamonkeres_ElertPont\", \"[ElertPont] >= 0 AND [ElertPont] <= [MaxPont]\");\n            });\n            e.Property(s => s.Megnevezes).HasMaxLength(100);\n            e.Property(s => s.MaxPont).HasPrecision(6, 2);\n            e.Property(s => s.ElertPont).HasPrecision(6, 2);\n            e.Property(s => s.Hatarido).HasColumnType(\"date\");\n        });\n    }\n}",
+          "notes": [
+            "Öröklés: : DbContext; felüldefiniálás: override OnModelCreating",
+            "Fluent API = a szabályok kódban, láncolt metódushívásokkal",
+            "Kapcsolatok konvencióból, egyedi index és CHECK a Fluent API-ból"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "DbKezelo: kapcsolati sztring, létrehozás, lecsatolás",
+          "body": "Mit csinál: egy `static` osztály három metódussal; ezen keresztül éri el a program minden része az adatbázist. Azért statikus, mert a kapcsolati sztringen kívül nincs saját állapota, és bárhonnan, példány nélkül hívható (`DbKezelo.Megnyit()`).\n\n`Elokeszit()` – induláskor hívja az `App`:\n- a `ConfigurationBuilder` beolvassa az `appsettings.json`-t az exe mappájából (`AppContext.BaseDirectory`), a `GetConnectionString(\"csTervezo\")` kiveszi belőle a sztringet\n- a `SqlConnectionStringBuilder` részekre bontja a sztringet; az `AttachDBFilename` csak egy fájlnév (`TanulmanyiTervezo.mdf`), a LocalDB viszont teljes útvonalat vár, ezért ha az útvonal nem abszolút, elé teszi az exe mappáját (`Path.Combine`)\n- a kész sztringet a privát statikus `cnSztring` mezőbe teszi (egységbezárás: kívülről nem látszik, csak a metódusokon keresztül használható)\n- `cn.Database.EnsureCreated()`: ha nincs adatbázis vagy táblák, létrehozza őket a modell alapján; ha már van, nem csinál semmit\n\n`Megnyit()`: egy új `TervezoDbContext`-et ad, SQL Server-beállítással. Ez gyártó (factory) metódus: a hívónak nem kell tudnia, hogyan kell a kontextust konfigurálni. Mindenhol így használják: `using var cn = DbKezelo.Megnyit();` – a `using` a blokk végén meghívja a `Dispose()`-t, így a kapcsolat felszabadul.\n\n`Lecsatol()` – kilépéskor:\n- ha nincs `AttachDBFilename` (pl. egy rendes SQL Serverre mutat a sztring), nincs mit lecsatolni, ezért visszatér\n- megnyit egy kapcsolatot, hogy megtudja, milyen néven csatolta fel a LocalDB az adatbázist (`cn.Database`)\n- `SqlConnection.ClearAllPools()`: lezárja a háttérben nyitva tartott (pool-ban lévő) kapcsolatokat, különben az adatbázis foglalt maradna\n- a `master` adatbázishoz kapcsolódik, és lefuttatja az `sp_detach_db` beépített eljárást; az adatbázis nevét paraméterként (`@db`) adja át, nem szövegösszefűzéssel – ez biztonságosabb, és a névben lévő fájlútvonal különleges karakterei sem okoznak gondot",
+          "language": "csharp",
+          "code": "using Microsoft.Data.SqlClient;\nusing Microsoft.Extensions.Configuration;\n\npublic static class DbKezelo\n{\n    static string cnSztring = \"\";\n\n    public static void Elokeszit()\n    {\n        IConfiguration beallitasok = new ConfigurationBuilder()\n            .SetBasePath(AppContext.BaseDirectory)\n            .AddJsonFile(\"appsettings.json\")\n            .Build();\n\n        var sb = new SqlConnectionStringBuilder(beallitasok.GetConnectionString(\"csTervezo\"));\n        if (sb.AttachDBFilename != \"\" && !Path.IsPathRooted(sb.AttachDBFilename))\n            sb.AttachDBFilename = Path.Combine(AppContext.BaseDirectory, sb.AttachDBFilename);\n        cnSztring = sb.ConnectionString;\n\n        using var cn = Megnyit();\n        cn.Database.EnsureCreated();\n    }\n\n    public static TervezoDbContext Megnyit()\n    {\n        var opciok = new DbContextOptionsBuilder<TervezoDbContext>()\n            .UseSqlServer(cnSztring)\n            .Options;\n        return new TervezoDbContext(opciok);\n    }\n\n    public static void Lecsatol()\n    {\n        var sb = new SqlConnectionStringBuilder(cnSztring);\n        if (sb.AttachDBFilename == \"\") return;\n\n        string dbNev;\n        using (var cn = new SqlConnection(cnSztring))\n        {\n            cn.Open();\n            dbNev = cn.Database;\n        }\n        SqlConnection.ClearAllPools();\n\n        sb.AttachDBFilename = \"\";\n        sb.InitialCatalog = \"master\";\n        using var master = new SqlConnection(sb.ConnectionString);\n        master.Open();\n        using var parancs = master.CreateCommand();\n        parancs.CommandText = \"EXEC sp_detach_db @db\";\n        parancs.Parameters.AddWithValue(\"@db\", dbNev);\n        parancs.ExecuteNonQuery();\n    }\n}",
+          "notes": [
+            "static class: nem példányosítható, bárhonnan elérhető",
+            "Megnyit() = kontextusgyártó; mindig using-gal használjuk",
+            "Lecsatolás nélkül a LocalDB fogva tartaná az .mdf fájlt"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "App.xaml.cs: indítás, hibakezelés, leállítás",
+          "body": "Mit csinál: WPF-ben az `App` osztály (`: Application`) a program belépési pontja. Beállítja a magyar nyelvet, induláskor előkészíti az adatbázist, és csak siker esetén nyitja meg a főablakot; kilépéskor lecsatolja az adatbázist.\n\nLépésenként:\n- `static App()`: statikus konstruktor, egyszer fut le, mielőtt az osztályt bárki használná. A `FrameworkElement.LanguageProperty.OverrideMetadata(...)` minden vezérlő alapértelmezett nyelvét hu-HU-ra állítja, így az adatkötések formázása (dátum, tizedesvessző) magyar lesz.\n- `protected override void OnStartup(...)`: felüldefiniált életciklus-metódus; a WPF hívja meg indításkor, nem ti. Először `base.OnStartup(e)` – az ős viselkedése maradjon meg –, aztán ha az `Indithato()` hamisat ad, `Shutdown()`, különben `new MainWindow().Show()`.\n- `Indithato()`: `try`-blokkban hívja a `DbKezelo.Elokeszit()`-et. Bármilyen kivételnél (nincs LocalDB, hibás kapcsolati sztring, hiányzó fájl) a `catch` ág hibaüzenetet mutat („Nem érhető el az adatbázis.”), és `false`-t ad. Így a felhasználó érthető üzenetet kap összeomlás helyett.\n- `OnExit`: `try { DbKezelo.Lecsatol(); } catch { }` – a lecsatolás hibáját szándékosan elnyeli, mert a program úgyis kilép, egy kilépéskori hibaüzenet csak zavarna.\n\nAz `App.xaml`-ben nincs `StartupUri`, ezért kell a főablakot kódból megnyitni – így lehet előtte ellenőrizni az adatbázist. Ugyanitt két implicit stílus van (`Style TargetType=\"Button\"` és `TargetType=\"DataGrid\"`, kulcs nélkül): ezek a program összes gombjára és táblázatára érvényesek (a táblázatoknál `AutoGenerateColumns=False`, `IsReadOnly=True`, `SelectionMode=Single`). Ez deklaratív, ismétlésmentes beállítás.",
+          "language": "csharp",
+          "code": "public partial class App : Application\n{\n    static App()\n    {\n        var magyar = XmlLanguage.GetLanguage(\"hu-HU\");\n        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(magyar));\n    }\n\n    protected override void OnStartup(StartupEventArgs e)\n    {\n        base.OnStartup(e);\n        if (!Indithato())\n        {\n            Shutdown();\n            return;\n        }\n        new MainWindow().Show();\n    }\n\n    bool Indithato()\n    {\n        try\n        {\n            DbKezelo.Elokeszit();\n            return true;\n        }\n        catch\n        {\n            MessageBox.Show(\"Nem érhető el az adatbázis.\", \"Hiba\", MessageBoxButton.OK, MessageBoxImage.Error);\n            return false;\n        }\n    }\n\n    protected override void OnExit(ExitEventArgs e)\n    {\n        try { DbKezelo.Lecsatol(); } catch { }\n        base.OnExit(e);\n    }\n}",
+          "notes": [
+            "Életciklus-metódusok felüldefiniálása: OnStartup, OnExit (+ base. hívás)",
+            "A kivételkezelés itt van: induláskor üzenet, kilépéskor elnyelés",
+            "Nincs StartupUri: a főablakot a kód nyitja meg, ellenőrzés után"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "MainWindow.xaml: menü, nyilak, Frame",
+          "body": "Mit csinál: deklaratívan leírja a főablak felépítését – mi van benne és hol –, nem azt, hogyan kell kirajzolni.\n\nLépésenként:\n- `DockPanel`: a `DockPanel.Dock=\"Top\"` elemek (menü, gombsor) felülre kerülnek, az utolsó gyerek (`Frame`) kitölti a maradék helyet.\n- A 12 ablaknyitó menüpontnak ugyanaz a kezelője (`Click=\"miAblak_Click\"`), csak a `Tag` különbözik (`UjH`, `ModF`, `KerT`…). A `Tag` egy tetszőleges (`object` típusú) adat, amelyet a vezérlőhöz csatolhatunk; a kezelő ebből dönti el, melyik ablak nyíljon.\n- `btVissza` és `btElore`: `IsEnabled=\"False\"`-szal indulnak, mert induláskor nincs hova lépni.\n- `Frame x:Name=\"frTartalom\"`: ide töltődnek az oldalak. A `NavigationUIVisibility=\"Hidden\"` elrejti a Frame saját navigációs sávját, helyette a saját ← → gombok vannak. A `Navigated` eseményre a kód frissíti a nyilak állapotát.\n- Az `x:Name` miatt a vezérlő a code-behindban mezőként érhető el (`frTartalom`, `btVissza`): ezt a XAML-fordító generálja a `partial class` másik felébe.",
+          "language": "xml",
+          "code": "<Window x:Class=\"TanulmanyiTervezo.MainWindow\"\n        xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"\n        xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\"\n        Title=\"Tanulmányi tervező\" Height=\"650\" Width=\"1150\" WindowStartupLocation=\"CenterScreen\">\n    <DockPanel>\n        <Menu DockPanel.Dock=\"Top\">\n            <MenuItem Header=\"Fájl\">\n                <MenuItem Header=\"Kilépés\" Click=\"miKilepes_Click\"/>\n            </MenuItem>\n            <MenuItem Header=\"Új\">\n                <MenuItem Header=\"Hallgató...\" Tag=\"UjH\" Click=\"miAblak_Click\"/>\n                <MenuItem Header=\"Félév...\" Tag=\"UjF\" Click=\"miAblak_Click\"/>\n                <MenuItem Header=\"Tantárgy...\" Tag=\"UjT\" Click=\"miAblak_Click\"/>\n                <MenuItem Header=\"Számonkérés...\" Tag=\"UjS\" Click=\"miAblak_Click\"/>\n            </MenuItem>\n            <!-- a Módosítás és a Keresés menü ugyanígy: Tag = ModH, ModF, ModT, ModS, KerH, KerF, KerT, KerS -->\n            <MenuItem Header=\"Nézet\">\n                <MenuItem Header=\"Hallgatók\" Click=\"miHallgatok_Click\"/>\n                <MenuItem Header=\"Összes adat\" Click=\"miOsszesAdat_Click\"/>\n            </MenuItem>\n        </Menu>\n        <StackPanel DockPanel.Dock=\"Top\" Orientation=\"Horizontal\" Margin=\"10,8,10,0\">\n            <Button x:Name=\"btVissza\" Content=\"←\" ToolTip=\"Vissza\" IsEnabled=\"False\" Click=\"btVissza_Click\"/>\n            <Button x:Name=\"btElore\" Content=\"→\" ToolTip=\"Előre\" IsEnabled=\"False\" Click=\"btElore_Click\"/>\n        </StackPanel>\n        <Frame x:Name=\"frTartalom\" NavigationUIVisibility=\"Hidden\" Navigated=\"frTartalom_Navigated\"/>\n    </DockPanel>\n</Window>",
+          "notes": [
+            "Egy kezelő, sok menüpont: a Tag különbözteti meg őket",
+            "x:Name → mező a code-behindban (partial class)",
+            "Frame + Page = böngészőszerű navigáció előzményekkel"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "MainWindow.xaml.cs: Navigal, Dialog és a menü",
+          "body": "Mit csinál: a főablak viselkedése – oldalváltás, ablaknyitás, előre-hátra lépés.\n\nLépésenként:\n- A konstruktor az `InitializeComponent()` után a `Frame`-be tölti a `HallgatokPage`-et: ez a kezdőoldal.\n- `static MainWindow Fo => (MainWindow)Application.Current.MainWindow;` – privát statikus tulajdonság, amely bárhonnan visszaadja a főablakot. A típuskényszerítés azért kell, mert az `Application.MainWindow` típusa csak `Window`.\n- `Navigal(Page oldal)`: statikus, így egy kereső ablak is meg tud nyitni egy oldalt a főablakban: `MainWindow.Navigal(new FelevPage(id))`. A paraméter típusa az ősosztály (`Page`), tehát bármelyik oldal átadható.\n- `Dialog(Window ablak)`: beállítja a tulajdonost (az ablakok `CenterOwner` beállítással a főablak közepén nyílnak), majd `ShowDialog()` – modális: amíg nyitva van, a főablak nem kattintható. A visszatérési érték `bool?`, ezért `== true` az összehasonlítás. Ha mentettek, a `Frame` aktuális tartalmát `as IFrissitheto`-val megpróbálja interfészként kezelni; ha sikerül, a `?.Betolt()` újratölti. A `Dialog` nem tudja, melyik konkrét oldal van épp a keretben – nem is kell tudnia: ez interfészen keresztüli polimorfizmus.\n- `miAblak_Click`: a `sender` az a menüpont, amelyre kattintottak; a `Tag`-jére egy `switch` kifejezés választ. Minden ág egy másik `Window`-leszármazottat példányosít, az eredmény mégis egyetlen `Window` típusú változóba kerül. A `_` ág minden mást (itt a „KerS”-t) jelent.\n- `frTartalom_Navigated`: minden oldalváltás után a `CanGoBack`/`CanGoForward` alapján engedélyezi vagy tiltja a nyilakat; a gombok `GoBack()`-et, illetve `GoForward()`-ot hívnak.",
+          "language": "csharp",
+          "code": "public partial class MainWindow : Window\n{\n    public MainWindow()\n    {\n        InitializeComponent();\n        frTartalom.Navigate(new HallgatokPage());\n    }\n\n    static MainWindow Fo => (MainWindow)Application.Current.MainWindow;\n\n    public static void Navigal(Page oldal) => Fo.frTartalom.Navigate(oldal);\n\n    public static void Dialog(Window ablak)\n    {\n        ablak.Owner = Fo;\n        if (ablak.ShowDialog() == true)\n            (Fo.frTartalom.Content as IFrissitheto)?.Betolt();\n    }\n\n    private void miAblak_Click(object sender, RoutedEventArgs e)\n    {\n        Window ablak = ((MenuItem)sender).Tag switch\n        {\n            \"UjH\" => new UjHallgatoWindow(),\n            \"UjF\" => new UjFelevWindow(),\n            \"UjT\" => new UjTantargyWindow(),\n            \"UjS\" => new UjSzamonkeresWindow(),\n            \"ModH\" => new HallgatoModositasWindow(),\n            \"ModF\" => new FelevModositasWindow(),\n            \"ModT\" => new TantargyModositasWindow(),\n            \"ModS\" => new SzamonkeresModositasWindow(),\n            \"KerH\" => new HallgatoKeresesWindow(),\n            \"KerF\" => new FelevKeresesWindow(),\n            \"KerT\" => new TantargyKeresesWindow(),\n            _ => new SzamonkeresKeresesWindow()\n        };\n        Dialog(ablak);\n    }\n\n    private void btVissza_Click(object sender, RoutedEventArgs e) => frTartalom.GoBack();\n\n    private void btElore_Click(object sender, RoutedEventArgs e) => frTartalom.GoForward();\n\n    private void frTartalom_Navigated(object sender, NavigationEventArgs e)\n    {\n        btVissza.IsEnabled = frTartalom.CanGoBack;\n        btElore.IsEnabled = frTartalom.CanGoForward;\n    }\n\n    private void miHallgatok_Click(object sender, RoutedEventArgs e) => Navigal(new HallgatokPage());\n\n    private void miOsszesAdat_Click(object sender, RoutedEventArgs e) => Navigal(new OsszesitoPage());\n\n    private void miKilepes_Click(object sender, RoutedEventArgs e) => Close();\n}",
+          "notes": [
+            "Dialog + IFrissitheto = mentés után automatikus újratöltés",
+            "Ősosztály típusú paraméter (Page, Window) → bármelyik leszármazott átadható",
+            "switch kifejezés a Tag alapján: 12 menüpont, egy kezelő"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Kódbejárás: a csapattársak részei röviden",
+      "items": [
+        {
+          "type": "code",
+          "title": "FelevPage.xaml: táblázatok adatkötéssel",
+          "body": "Mit csinál: a félév oldala két táblázatból áll: fent a tárgyak, lent a kijelölt tárgy számonkérései. A pont és a jegy közvetlenül a táblázatba írható. (Ez a csapattársad része, de az adatkötés miatt a te modelljeidre épül.)\n\nLépésenként:\n- `Loaded=\"Page_Loaded\"`: amikor az oldal megjelenik, betölti az adatokat.\n- A `DataGridTextColumn`-ok `Binding`-gal kötődnek a sor objektumának tulajdonságaihoz. A kód `dgTargyak.ItemsSource = targyak` hívással egy `List<Tantargy>`-t ad, így minden sor `DataContext`-je egy `Tantargy`, és a `{Binding Allapot}` annak a számított `Allapot` tulajdonságát mutatja.\n- A jegy oszlop `DataGridTemplateColumn`: a cellában egy saját `TextBox` van. `Mode=OneWay`: a kötés csak a modellből a felületre visz, visszafelé nem (a `TextBox.Text` alapból kétirányú lenne); a mentést kézzel, ellenőrzés után végzi az eseménykezelő. `TargetNullValue=-` (a pontnál `?`): ha az érték null (nincs jegy vagy pont), ezt írja ki.\n- `StringFormat`: formázás magában a kötésben (`yyyy.MM.dd`, `0.##`, `'/ {0:0.##}'`).\n- `LostKeyboardFocus` és `KeyDown`: amikor a mező elveszti a fókuszt (vagy Entert nyomnak), a kód elment.\n- Bár az `App.xaml` stílusa minden `DataGrid`-et csak olvashatóvá tesz (`IsReadOnly=True`), a sablonoszlop `TextBox`-a attól még szerkeszthető, mert az nem a DataGrid szerkesztő módja, hanem egy önálló vezérlő a cellában.",
+          "language": "xml",
+          "code": "<Page x:Class=\"TanulmanyiTervezo.Pages.FelevPage\"\n      xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"\n      xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\"\n      Title=\"Félév\" Loaded=\"Page_Loaded\">\n    <!-- ... cím, összesítő sor és gombsor ... -->\n        <DataGrid x:Name=\"dgTargyak\" DockPanel.Dock=\"Top\" Height=\"200\" SelectionChanged=\"dgTargyak_SelectionChanged\">\n            <DataGrid.Columns>\n                <DataGridTextColumn Header=\"Tárgy\" Binding=\"{Binding Nev}\" Width=\"*\"/>\n                <DataGridTextColumn Header=\"Kurzuskód\" Binding=\"{Binding Kurzuskod}\"/>\n                <DataGridTextColumn Header=\"Kredit\" Binding=\"{Binding Kredit}\"/>\n                <DataGridCheckBoxColumn Header=\"Vizsgás\" Binding=\"{Binding Vizsgas}\"/>\n                <DataGridTextColumn Header=\"Előadás\" Binding=\"{Binding Eloadas}\"/>\n                <DataGridTextColumn Header=\"Gyakorlat\" Binding=\"{Binding Gyakorlat}\"/>\n                <DataGridTemplateColumn Header=\"Jegy\">\n                    <DataGridTemplateColumn.CellTemplate>\n                        <DataTemplate>\n                            <TextBox Width=\"30\" TextAlignment=\"Center\"\n                                     Text=\"{Binding Erdemjegy, Mode=OneWay, TargetNullValue=-}\"\n                                     LostKeyboardFocus=\"tbJegy_LostKeyboardFocus\" KeyDown=\"tb_KeyDown\"/>\n                        </DataTemplate>\n                    </DataGridTemplateColumn.CellTemplate>\n                </DataGridTemplateColumn>\n                <DataGridTextColumn Header=\"Állapot\" Binding=\"{Binding Allapot}\"/>\n            </DataGrid.Columns>\n        </DataGrid>\n        <!-- ... a számonkérések gombsora ... -->\n        <DataGrid x:Name=\"dgSzamonkeresek\">\n            <DataGrid.Columns>\n                <DataGridTextColumn Header=\"Megnevezés\" Binding=\"{Binding Megnevezes}\" Width=\"*\"/>\n                <DataGridTextColumn Header=\"Rész\" Binding=\"{Binding ReszNev}\"/>\n                <DataGridTextColumn Header=\"Típus\" Binding=\"{Binding TipusNev}\"/>\n                <DataGridTextColumn Header=\"Határidő\" Binding=\"{Binding Hatarido, StringFormat=yyyy.MM.dd}\"/>\n                <DataGridTemplateColumn Header=\"Pont\">\n                    <DataGridTemplateColumn.CellTemplate>\n                        <DataTemplate>\n                            <StackPanel Orientation=\"Horizontal\">\n                                <TextBox Width=\"45\" TextAlignment=\"Right\"\n                                         Text=\"{Binding ElertPont, Mode=OneWay, StringFormat=0.##, TargetNullValue=?}\"\n                                         LostKeyboardFocus=\"tbPont_LostKeyboardFocus\" KeyDown=\"tb_KeyDown\"/>\n                                <TextBlock Text=\"{Binding MaxPont, StringFormat='/ {0:0.##}'}\" Margin=\"4,0\" VerticalAlignment=\"Center\"/>\n                            </StackPanel>\n                        </DataTemplate>\n                    </DataGridTemplateColumn.CellTemplate>\n                </DataGridTemplateColumn>\n                <DataGridTextColumn Header=\"Állapot\" Binding=\"{Binding Allapot}\"/>\n            </DataGrid.Columns>\n        </DataGrid>",
+          "notes": [
+            "Deklaratív felület: a XAML megmondja, mit mutat, a kötés pedig, honnan veszi",
+            "Mode=OneWay + kézi mentés: előbb ellenőrzés, aztán adatbázis",
+            "TargetNullValue: a null érték megjelenítése"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "FelevPage.xaml.cs: betöltés és pontbeírás",
+          "body": "Mit csinál: a `Betolt()` (az `IFrissitheto` interfész metódusa) friss kontextussal betölti a félévet a teljes fával, a `tbPont_LostKeyboardFocus` pedig ellenőrzi és elmenti a beírt pontot.\n\nA `Betolt()` lépésenként:\n- `using var cn = DbKezelo.Megnyit();` – új kontextus, a metódus végén felszabadul.\n- `Include(x => x.Hallgato)` és `Include(x => x.Tantargyak).ThenInclude(t => t.Szamonkeresek)`: mohó betöltés (eager loading) – a félévvel együtt jön a hallgatója, a tárgyai és azok számonkérései is. Enélkül a listák üresek maradnának (lusta betöltés nincs bekapcsolva), és minden számított érték 0 lenne.\n- Ha a félév közben törlődött (`f == null`), visszanavigál a hallgatók listájára.\n- Kiírja a címet és az összesítőt (felvett és teljesített kredit, átlag, KI, KKI) a modell számított tulajdonságaiból.\n- Megjegyzi a kijelölt tárgy `Id`-ját, beállítja az új listát, és azonosító alapján visszajelöli ugyanazt a tárgyat (vagy az elsőt). Azonosító kell, mert az újratöltés után már új objektumok vannak a listában. Így mentés után nem ugrik el a kijelölés.\n\nA pontbeírás lépésenként:\n- Enter → `Keyboard.ClearFocus()` → a mező elveszti a fókuszt → lefut a `LostKeyboardFocus` kezelő.\n- A `sender` a `TextBox`, a `DataContext`-je a sor objektuma; az `is not Szamonkeres sz` minta egyszerre ellenőriz és változót köt.\n- Üres szöveg vagy „?” → `null` (a pont törlése). Különben a `Seged.Szam` beolvassa (vesszővel és ponttal is), és ha nem szám, vagy nincs 0 és `MaxPont` között: piros keret, tooltip, `return` – nincs mentés.\n- Ha az érték nem változott, nem csinál semmit. Különben új kontextusban `Find(sz.Id)` (elsődleges kulcs szerint), átírja az `ElertPont`-ot, `SaveChanges()` → UPDATE.\n- `Dispatcher.InvokeAsync(Betolt)`: az újratöltést nem azonnal, hanem az aktuális esemény feldolgozása után ütemezi a UI-szálon. Bizonytalan, mert a kódban nincs kommentálva, de a valószínű ok: a fókuszváltás közben a DataGrid sorait azonnal lecserélni hibás viselkedést okozhatna.\n- A jegy (`tbJegy_LostKeyboardFocus`, itt nem látszik) ugyanígy működik, `int.TryParse`-szal és 1–5 határral.",
+          "language": "csharp",
+          "code": "private void Page_Loaded(object sender, RoutedEventArgs e) => Betolt();\n\npublic void Betolt()\n{\n    using var cn = DbKezelo.Megnyit();\n    var f = cn.Felevek\n        .Include(x => x.Hallgato)\n        .Include(x => x.Tantargyak).ThenInclude(t => t.Szamonkeresek)\n        .FirstOrDefault(x => x.Id == felevId);\n    if (f == null)\n    {\n        NavigationService.Navigate(new HallgatokPage());\n        return;\n    }\n    tblCim.Text = $\"{f.Hallgato.Megjelenites} - {f.Megnevezes}\";\n    tblOsszesito.Text = $\"Felvett: {f.FelvettKredit} kredit     Teljesített: {f.TeljesitettKredit} kredit     \" +\n                        $\"Átlag: {f.Atlag:N2}     KI: {f.Kreditindex:N2}     KKI: {f.KorrigaltKreditindex:N2}\";\n\n    int? kijelolt = (dgTargyak.SelectedItem as Tantargy)?.Id;\n    var targyak = f.Tantargyak.OrderBy(t => t.Nev).ToList();\n    dgTargyak.ItemsSource = targyak;\n    dgTargyak.SelectedItem = targyak.FirstOrDefault(t => t.Id == kijelolt) ?? targyak.FirstOrDefault();\n    SzamonkeresekMutat();\n}\n\nvoid SzamonkeresekMutat() =>\n    dgSzamonkeresek.ItemsSource = (dgTargyak.SelectedItem as Tantargy)?.Szamonkeresek.OrderBy(s => s.Hatarido).ToList();\n\nprivate void dgTargyak_SelectionChanged(object sender, SelectionChangedEventArgs e) => SzamonkeresekMutat();\n\nprivate void tb_KeyDown(object sender, KeyEventArgs e)\n{\n    if (e.Key == Key.Enter) Keyboard.ClearFocus();\n}\n\nprivate void tbPont_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)\n{\n    var tb = (TextBox)sender;\n    if (tb.DataContext is not Szamonkeres sz) return;\n\n    string s = tb.Text.Trim();\n    decimal? uj = null;\n    if (s != \"\" && s != \"?\")\n    {\n        uj = Seged.Szam(s);\n        if (uj == null || uj < 0 || uj > sz.MaxPont)\n        {\n            tb.BorderBrush = Brushes.Red;\n            tb.ToolTip = $\"0 és {sz.MaxPont:0.##} között\";\n            return;\n        }\n    }\n    if (uj == sz.ElertPont) return;\n\n    using (var cn = DbKezelo.Megnyit())\n    {\n        cn.Szamonkeresek.Find(sz.Id)!.ElertPont = uj;\n        cn.SaveChanges();\n    }\n    Dispatcher.InvokeAsync(Betolt);\n}",
+          "notes": [
+            "Include/ThenInclude nélkül a számított tulajdonságok üres listán számolnának",
+            "Ellenőrzés → mentés → újratöltés: a felület mindig az adatbázist tükrözi",
+            "Dispatcher.InvokeAsync: halasztott végrehajtás a UI-szálon"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "OsszesitoPage: minden adat egy táblázatban (LINQ lekérdezés-szintaxis)",
+          "body": "Mit csinál: minden hallgató minden számonkérését egyetlen lapos táblázatba teszi; azok a hallgatók, félévek és tárgyak is kapnak egy sort, amelyekhez még nincs gyerekelem.\n\nLépésenként:\n- Betölti az összes hallgatót a teljes fával. Az `AsNoTracking()` kikapcsolja a változáskövetést: itt csak olvasunk, így gyorsabb, és kevesebb memóriát használ.\n- A `ToList()` után a lekérdezés már memóriában fut (LINQ to Objects), nem SQL-ben.\n- A lekérdezés-szintaxisban (query syntax) több `from` egymás után beágyazott bejárást jelent (a háttérben `SelectMany`). A `DefaultIfEmpty()` üres lista helyett egyetlen `null` elemet ad, így a szülő akkor is bekerül egy sorral, ha nincs gyereke – ez a bal oldali külső illesztés (LEFT JOIN) megfelelője.\n- Mivel `f`, `t` és `s` lehet `null`, a `?.` és a `??` operátor véd: `f?.Tantargyak ?? []` – ha nincs félév, üres gyűjtemény (C# 12 gyűjteménykifejezés).\n- `orderby` több kulccsal: név, kezdő év csökkenő, típus csökkenő, tárgynév, határidő.\n- `select new OsszesitoSor { ... }`: minden sorból szöveges mezőkből álló objektum lesz. Ezért minden mező `string` az `OsszesitoSor`-ban (ez a te osztályod): így az üres cella egyszerűen üres szöveg.\n- A sorok számát az oldal alján kiírja.",
+          "language": "csharp",
+          "code": "public void Betolt()\n{\n    using var cn = DbKezelo.Megnyit();\n    var hallgatok = cn.Hallgatok\n        .Include(h => h.Felevek).ThenInclude(f => f.Tantargyak).ThenInclude(t => t.Szamonkeresek)\n        .AsNoTracking()\n        .ToList();\n\n    var sorok = from h in hallgatok\n                from f in h.Felevek.DefaultIfEmpty()\n                from t in (f?.Tantargyak ?? []).DefaultIfEmpty()\n                from s in (t?.Szamonkeresek ?? []).DefaultIfEmpty()\n                orderby h.Nev, f?.KezdoEv descending, f?.Tipus descending, t?.Nev, s?.Hatarido\n                select new OsszesitoSor\n                {\n                    Hallgato = h.Nev,\n                    Neptun = h.NeptunKod,\n                    Felev = f?.Megnevezes ?? \"\",\n                    Tantargy = t?.Nev ?? \"\",\n                    Kurzuskod = t?.Kurzuskod ?? \"\",\n                    Kredit = t?.Kredit.ToString() ?? \"\",\n                    Jegy = t?.Erdemjegy?.ToString() ?? \"\",\n                    Szamonkeres = s?.Megnevezes ?? \"\",\n                    Resz = s?.ReszNev ?? \"\",\n                    Tipus = s?.TipusNev ?? \"\",\n                    Hatarido = s?.Hatarido.ToString(\"yyyy.MM.dd\") ?? \"\",\n                    Pont = s == null ? \"\" : $\"{s.ElertPont?.ToString(\"0.##\") ?? \"?\"} / {s.MaxPont:0.##}\",\n                    Allapot = s?.Allapot ?? \"\"\n                };\n\n    var lista = sorok.ToList();\n    dgOsszes.ItemsSource = lista;\n    tblDarab.Text = $\"{lista.Count} sor\";\n}",
+          "notes": [
+            "Deklaratív lekérdezés: azt írjuk le, mit kérünk, nem a ciklusokat",
+            "DefaultIfEmpty = LEFT JOIN-szerű viselkedés",
+            "AsNoTracking: csak olvasó lekérdezésnél gyorsabb"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Seged, Új és Módosítás ablakok: generikus segédek és változáskövetés",
+          "body": "Mit csinál: a `Seged` statikus osztály közös segédfüggvényei (hibaüzenet, kérdés, kijelölt sor, tanévlista, számbeolvasás, törlés megerősítéssel), valamint az Új és a Módosítás ablakok mentési mintája.\n\nGenerikus metódusok:\n- `Kivalasztott<T>(DataGrid dg) where T : class`: visszaadja a táblázat kijelölt elemét `T`-ként, vagy hibaüzenet után `null`-t. Hívása: `Seged.Kivalasztott<Felev>(dgFelevek) is Felev f`. Egyetlen metódus mind a négy típusra (paraméteres polimorfizmus).\n- `Torol<T>(int id) where T : class`: megerősítés után `cn.Find<T>(id)`, `cn.Remove(...)`, `SaveChanges()`. A `where T : class` megszorítás azért kell, mert az EF Core `Find<T>`-je csak referenciatípusra (osztályra) működik. A gyerekelemeket az adatbázis kaszkád törlése törli.\n- `Szam`: a vesszőt pontra cseréli, és `InvariantCulture`-rel olvas be, így a „12,5” és a „12.5” is jó; hibás szövegnél `null`-t ad, nem dob kivételt.\n\nÚj ablak (pl. `UjHallgatoWindow`):\n- beolvas és `Trim()`-el; ellenőriz: üres név, a Neptun-kód hossza 6 és csak betű/szám (`All(char.IsLetterOrDigit)`), duplikáció `Any(...)`-val\n- hiba esetén `Seged.Hiba(...)` és `return`; ha minden jó: `Add(new Hallgato { ... })` (objektuminicializáló), `SaveChanges()` → INSERT, majd `DialogResult = true` – ez bezárja az ablakot, és a `ShowDialog()` `true`-t ad vissza\n- több Új ablak opcionális paramétert kap (pl. `UjFelevWindow(int? hallgatoId = null)`): oldalról nyitva a szülő előre ki van választva, menüből nyitva nincs\n\nMódosítás ablak (pl. `HallgatoModositasWindow`):\n- a kontextus itt mező (`readonly TervezoDbContext cn = DbKezelo.Megnyit();`), és az ablak teljes élettartama alatt él, mert a ComboBoxban lévő objektumokat ez a kontextus követi\n- mentéskor csak átírja a tulajdonságokat (`h.Nev = nev;`), a `SaveChanges()` pedig a változáskövetés (change tracking) alapján magától UPDATE-et generál\n- a kontextust a felüldefiniált `OnClosed` szabadítja fel (`cn.Dispose()`)\n- a „Mégse” gomb `IsCancel=\"True\"`, ezért Esc-re is bezár mentés nélkül; a „Mentés” `IsDefault=\"True\"`, ezért Enterre ment",
+          "language": "csharp",
+          "code": "// Seged.cs (közös segédfüggvények)\npublic static class Seged\n{\n    public const int ElsoTanev = 2020;\n\n    public static void Hiba(string szoveg) =>\n        MessageBox.Show(szoveg, \"Hiba\", MessageBoxButton.OK, MessageBoxImage.Warning);\n\n    public static bool Kerdes(string szoveg) =>\n        MessageBox.Show(szoveg, \"Kérdés\", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;\n\n    public static T? Kivalasztott<T>(DataGrid dg) where T : class\n    {\n        if (dg.SelectedItem is T elem) return elem;\n        Hiba(\"Nincs kijelölve semmi.\");\n        return null;\n    }\n\n    public static List<string> Tanevek() =>\n        Enumerable.Range(ElsoTanev, 11).Select(ev => $\"{ev}/{(ev + 1) % 100:00}\").ToList();\n\n    public static int AktualisTanevIndex() =>\n        (DateTime.Today.Month >= 8 ? DateTime.Today.Year : DateTime.Today.Year - 1) - ElsoTanev;\n\n    public static decimal? Szam(string s) =>\n        decimal.TryParse(s.Replace(',', '.'), CultureInfo.InvariantCulture, out decimal d) ? d : null;\n\n    public static bool Torol<T>(int id) where T : class\n    {\n        if (!Kerdes(\"Biztos törlöd? Ami hozzá tartozik, az is törlődik.\")) return false;\n        using var cn = DbKezelo.Megnyit();\n        cn.Remove(cn.Find<T>(id)!);\n        cn.SaveChanges();\n        return true;\n    }\n}\n\n// UjHallgatoWindow.xaml.cs – mentés\nprivate void btMentes_Click(object sender, RoutedEventArgs e)\n{\n    string nev = tbNev.Text.Trim();\n    string neptun = tbNeptun.Text.Trim();\n    if (nev == \"\") { Seged.Hiba(\"Nincs megadva név.\"); return; }\n    if (neptun.Length != 6 || !neptun.All(char.IsLetterOrDigit)) { Seged.Hiba(\"Rossz a Neptun-kód.\"); return; }\n\n    using var cn = DbKezelo.Megnyit();\n    if (cn.Hallgatok.Any(h => h.NeptunKod == neptun)) { Seged.Hiba(\"Ilyen Neptun-kód már van.\"); return; }\n    cn.Hallgatok.Add(new Hallgato { Nev = nev, NeptunKod = neptun });\n    cn.SaveChanges();\n    DialogResult = true;\n}\n\n// HallgatoModositasWindow.xaml.cs (részlet)\nreadonly TervezoDbContext cn = DbKezelo.Megnyit();\n\npublic HallgatoModositasWindow(int? id = null)\n{\n    InitializeComponent();\n    cbValaszt.ItemsSource = cn.Hallgatok.OrderBy(h => h.Nev).ToList();\n    cbValaszt.SelectedValue = id;\n}\n\nprotected override void OnClosed(EventArgs e)\n{\n    cn.Dispose();\n    base.OnClosed(e);\n}\n// ...\nprivate void btMentes_Click(object sender, RoutedEventArgs e)\n{\n    if (cbValaszt.SelectedItem is not Hallgato h) { Seged.Hiba(\"Válassz hallgatót!\"); return; }\n    string nev = tbNev.Text.Trim();\n    string neptun = tbNeptun.Text.Trim();\n    if (nev == \"\") { Seged.Hiba(\"Nincs megadva név.\"); return; }\n    if (neptun.Length != 6 || !neptun.All(char.IsLetterOrDigit)) { Seged.Hiba(\"Rossz a Neptun-kód.\"); return; }\n    if (cn.Hallgatok.Any(x => x.NeptunKod == neptun && x.Id != h.Id)) { Seged.Hiba(\"Ilyen Neptun-kód már van.\"); return; }\n\n    h.Nev = nev;\n    h.NeptunKod = neptun;\n    cn.SaveChanges();\n    DialogResult = true;\n}",
+          "notes": [
+            "Generikus metódus + where T : class megszorítás",
+            "Új: Add + SaveChanges = INSERT; Módosítás: változáskövetés + SaveChanges = UPDATE",
+            "Az ablak élettartamához kötött kontextus, OnClosed-ban felszabadítva"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Keresés: mikor fut le az SQL?",
+          "body": "Mit csinál: mind a négy adattípushoz van kereső ablak; a találatra duplán kattintva megnyílik a megfelelő oldal a főablakban. A három példa három különböző LINQ-viselkedést mutat.\n\n- Hallgató keresése: a `cn.Hallgatok.Where(h => h.Nev.Contains(mit))` egy `IQueryable`, amely még nem futott le. A lambdából kifejezésfa lesz, amelyet az EF Core SQL-re fordít (a `Contains`-ből szövegkereső feltétel; a pontos SQL-alak, pl. LIKE, EF-verziófüggő). Csak a `ToList()` hívásnál megy el a lekérdezés az adatbázisba, és csak a találatok jönnek vissza.\n- Félév keresése: itt előbb `ToList()`, utána `Where(f => f.Megnevezes.Contains(mit))`. Azért, mert a `Megnevezes` számított C# tulajdonság, nincs ilyen oszlop, így az EF Core nem tudná SQL-re fordítani. Ezért az összes félév betöltődik, és a szűrés memóriában történik (LINQ to Objects).\n- Számonkérés keresése: a lekérdezés lépésenként épül: `var lekerdezes = ...Where(típus)`, majd feltételesen `lekerdezes = lekerdezes.Where(s => s.ElertPont == null)`. Ez a késleltetett végrehajtás (deferred execution): a feltételek összefűződnek, és a végén egyetlen SQL-lekérdezés fut le.\n- Dupla kattintás: `MainWindow.Navigal(new FelevPage(...))`, majd `Close()`. Mivel nincs `DialogResult = true`, a `ShowDialog()` `false`-t ad, így a `Dialog` nem tölti újra a régi oldalt – nincs is rá szükség, mert az új oldal betölti magát.",
+          "language": "csharp",
+          "code": "// HallgatoKeresesWindow.xaml.cs\nprivate void btKereses_Click(object sender, RoutedEventArgs e)\n{\n    string mit = tbMit.Text.Trim();\n    using var cn = DbKezelo.Megnyit();\n    var lekerdezes = rbNev.IsChecked == true\n        ? cn.Hallgatok.Where(h => h.Nev.Contains(mit))\n        : cn.Hallgatok.Where(h => h.NeptunKod.Contains(mit));\n    dgTalalat.ItemsSource = lekerdezes.OrderBy(h => h.Nev).ToList();\n}\n\n// FelevKeresesWindow.xaml.cs\nprivate void btKereses_Click(object sender, RoutedEventArgs e)\n{\n    string mit = tbMit.Text.Trim();\n    using var cn = DbKezelo.Megnyit();\n    dgTalalat.ItemsSource = cn.Felevek.Include(f => f.Hallgato).ToList()\n        .Where(f => f.Megnevezes.Contains(mit))\n        .OrderBy(f => f.Hallgato.Nev).ThenByDescending(f => f.Megnevezes)\n        .ToList();\n}\n\nprivate void dgTalalat_MouseDoubleClick(object sender, RoutedEventArgs e)\n{\n    if (dgTalalat.SelectedItem is not Felev f) return;\n    MainWindow.Navigal(new FelevPage(f.Id));\n    Close();\n}\n\n// SzamonkeresKeresesWindow.xaml.cs\nprivate void btKereses_Click(object sender, RoutedEventArgs e)\n{\n    var tipus = (SzamonkeresTipus)(cbTipus.SelectedIndex + 1);\n    using var cn = DbKezelo.Megnyit();\n    var lekerdezes = cn.Szamonkeresek.Where(s => s.Tipus == tipus);\n    if (chbPontNelkul.IsChecked == true)\n        lekerdezes = lekerdezes.Where(s => s.ElertPont == null);\n    dgTalalat.ItemsSource = lekerdezes\n        .Include(s => s.Tantargy).ThenInclude(t => t.Felev).ThenInclude(f => f.Hallgato)\n        .OrderBy(s => s.Hatarido).ToList();\n}",
+          "notes": [
+            "IQueryable + ToList(): a szűrés SQL-ben, az adatbázisban fut",
+            "Számított tulajdonságra csak ToList() után, memóriában lehet szűrni",
+            "Késleltetett végrehajtás: a lekérdezés feltételesen bővíthető"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Paradigmák és technikák a kódban",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Objektumorientáltság 1: osztályok, objektumok, egységbezárás",
+          "body": "Az objektumorientált programozásban az adat és a rajta dolgozó műveletek egy egységbe, osztályba kerülnek. A projektben:\n\n- Osztály = adat + viselkedés: a `Tantargy` nemcsak a kreditet és a jegyet tárolja, hanem tudja magáról, hogy teljesített-e (`Teljesitett`), mi az állapota (`Allapot`), és mennyi pont kell még (`Eloadas`, `Gyakorlat`). A felület nem számol, csak „megkérdezi” az objektumot.\n- Adatrejtés: a `Tantargy` segédtagjai (`Evkozi`, `VanResz`, `Elert`, `Max`, `Megvan`, `ReszSzoveg`) privátok (C#-ban a módosító nélküli osztálytag privát). A `DbKezelo` kapcsolati sztringje (`cnSztring`) privát statikus mező: kívülről nem lehet elrontani, csak az `Elokeszit` tölti ki.\n- Csak olvasható felület: a számított tulajdonságoknak (`=>`) nincs setterük, kívülről nem lehet „hamis” átlagot beállítani.\n- `readonly` mezők: az oldalak `felevId`/`hallgatoId` mezője és a módosító ablakok kontextusa a konstruktor után nem cserélhető le.\n- Objektumok kapcsolata (kompozíció): `Hallgato` → `List<Felev>` → `List<Tantargy>` → `List<Szamonkeres>`. A `Hallgato.FelvettKredit` a féléveitől kérdezi meg az ő kreditjüket (`Felevek.Sum(f => f.FelvettKredit)`) – a felelősség lefelé delegálódik.\n- Statikus tagok: ami nem egy példányhoz tartozik, az statikus – `Tantargy.Atlag(...)`, `Szamonkeres.TipusNevek`, `Seged.ElsoTanev` (`const`), és a teljes `DbKezelo` és `Seged` osztály.\n\nŐszintén: az entitások tárolt mezői publikus `{ get; set; }` tulajdonságok, mert az EF Core-nak írnia kell őket. Az adatok érvényességét ezért nem a setterek, hanem az ablakok ellenőrzései és az adatbázis CHECK feltételei biztosítják."
+        },
+        {
+          "type": "concept",
+          "title": "Objektumorientáltság 2: öröklés és polimorfizmus",
+          "body": "Öröklés a projektben – mind keretrendszeri ősosztályból:\n- `TervezoDbContext : DbContext` – a teljes adatbázis-kezelést örökli, csak a táblákat és a szabályokat adja hozzá\n- `App : Application`, `MainWindow : Window`, a 12 ablak `: Window`, a 4 oldal `: Page`\n- `partial class`: minden XAML-es osztály két részből áll: a XAML-ből generált részből (`InitializeComponent`, `x:Name` mezők) és a kézzel írt code-behindból\nSaját öröklési hierarchia (saját ősosztály) nincs a projektben – ezt nyugodtan mondd ki, ha kérdezik.\n\nPolimorfizmus négy formában:\n- Felüldefiniálás (`override`, futásidejű kötés): `OnModelCreating` a `TervezoDbContext`-ben, `OnStartup` és `OnExit` az `App`-ban, `OnClosed` a módosító ablakokban. A keretrendszer az ősosztály virtuális metódusát hívja, és a ti változatotok fut le; a `base.OnStartup(e)` hívással az ős viselkedése is megmarad.\n- Interfész: `IFrissitheto { void Betolt(); }` – mind a négy oldal megvalósítja. A `MainWindow.Dialog` csak annyit tud, hogy a keretben lévő oldal `IFrissitheto`: `(Fo.frTartalom.Content as IFrissitheto)?.Betolt()`, és mindig a megfelelő oldal saját `Betolt`-ja fut le.\n- Altípus-polimorfizmus (helyettesíthetőség): `Window ablak = ... switch { \"UjH\" => new UjHallgatoWindow(), ... }` – az ős típusú változóba bármelyik leszármazott kerülhet; a `Navigal(Page oldal)` bármelyik oldalt elfogadja.\n- Paraméteres polimorfizmus (generikusok): `Seged.Kivalasztott<T>`, `Seged.Torol<T>`, valamint a keretrendszer `List<T>`, `DbSet<T>`, `IEnumerable<T>` típusai."
+        },
+        {
+          "type": "concept",
+          "title": "Eseményvezérelt programozás",
+          "body": "Egy grafikus program nem felülről lefelé fut le, hanem vár, és a felhasználó (vagy a rendszer) eseményeire reagál. A vezérlés a WPF-nél van (a UI-szál üzenetfeldolgozó ciklusa), és ő hívja meg a ti kezelőiteket – ezt nevezik a vezérlés megfordításának (inversion of control).\n\nEsemények a projektben:\n- `Click` (gombok, menüpontok), `MouseDoubleClick` (dupla kattintás egy táblázatsoron), `SelectionChanged` (a kijelölt tárgy vagy a ComboBox-elem váltása), `TextChanged` (szűrés gépelés közben a hallgatók oldalán), `LostKeyboardFocus` és `KeyDown` (pont- és jegybeírás), `Loaded` (egy oldal megjelenése), `Navigated` (oldalváltás a Frame-ben)\n- életciklus-események felüldefiniált metódusként: `OnStartup`, `OnExit`, `OnClosed`\n\nTechnikák:\n- A kezelőket a XAML köti be (`Click=\"btMentes_Click\"`); a kezelő aláírása `(object sender, RoutedEventArgs e)` vagy egy speciálisabb eseményargumentum (`KeyEventArgs`, `KeyboardFocusChangedEventArgs`…).\n- A `sender` megmondja, ki váltotta ki az eseményt: a `miAblak_Click` a menüpont `Tag`-jéből, a `tbPont_LostKeyboardFocus` a `TextBox` `DataContext`-jéből tudja, mit kell tennie. Így egy kezelő több vezérlőt is kiszolgálhat (12 menüpont → egy kezelő; a `btMegnyit_Click` a gombra és a dupla kattintásra is).\n- Modális párbeszédablak: a `ShowDialog()` addig nem tér vissza, amíg az ablak be nem zárul; a `DialogResult` viszi vissza az eredményt a hívónak.\n- `Dispatcher.InvokeAsync`: egy művelet beütemezése a UI-szál várólistájára, az aktuális esemény után."
+        },
+        {
+          "type": "concept",
+          "title": "Deklaratív felület: XAML és adatkötés",
+          "body": "Deklaratív programozásnál azt írjuk le, mit szeretnénk, nem lépésről lépésre azt, hogyan. A XAML ilyen: leírja a vezérlők fáját (DockPanel, Menu, DataGrid, oszlopok), a WPF pedig felépíti és kirajzolja.\n\nA projektben:\n- Elrendezés: `DockPanel`, `StackPanel`, `DockPanel.Dock`, margók – nincs kódból pixelre pozicionálás.\n- Adatkötés: `{Binding Nev}`, `{Binding Atlag, StringFormat=N2}`, `{Binding Felevek.Count}`, beágyazott útvonal: `{Binding Tantargy.Felev.Hallgato.Nev}`. A kód csak az `ItemsSource`-ot állítja be egy listára, a sorok `DataContext`-je az adott objektum, és a kötések onnan olvasnak.\n- ComboBoxok: `DisplayMemberPath=\"Megjelenites\"` (ezt mutatja) és `SelectedValuePath=\"Id\"` (a `SelectedValue` ezt adja vissza) – így a kód közvetlenül az azonosítót kapja.\n- Kötési beállítások: `Mode=OneWay`, `TargetNullValue`, `StringFormat`.\n- Stílusok: implicit stílusok az `App.xaml`-ben minden gombra és táblázatra.\n- Billentyűzet deklaratívan: `IsDefault=\"True\"` (Enter) és `IsCancel=\"True\"` (Esc) a gombokon.\n\nKorlát, amit érdemes tudni: a modellek nem valósítják meg az `INotifyPropertyChanged` interfészt, ezért a felület nem frissül magától, ha egy objektum tulajdonsága megváltozik. A projekt ezt úgy oldja meg, hogy minden mentés után az oldal újra lekérdezi az adatbázist, és új `ItemsSource`-ot ad (`Betolt()`). Ez egyszerű és mindig konzisztens, cserébe minden módosítás után újra betölti a teljes adatfát."
+        },
+        {
+          "type": "concept",
+          "title": "Funkcionális elemek: LINQ, lambdák, számított tulajdonságok",
+          "body": "A C# több paradigmát támogat; a projektben sok funkcionális stílusú elem van:\n\n- Lambdakifejezések és magasabb rendű függvények: a LINQ metódusai (`Where`, `Sum`, `Any`, `All`, `SelectMany`, `OrderBy`, `ThenByDescending`, `FirstOrDefault`, `Select`) függvényt kapnak paraméterként, pl. `Tantargyak.Where(t => t.Teljesitett).Sum(t => t.Kredit)`. A `Dispatcher.InvokeAsync(Betolt)` egy metódust ad át delegáltként.\n- Mellékhatás nélküli számítás: a számított tulajdonságok (`Kreditindex`, `Allapot`, `Atlag`…) csak a bemeneti adatokból számolnak, semmit sem módosítanak – ugyanarra az adatra mindig ugyanazt adják (kivétel a határidő-állapot, mert az a mai dátumtól is függ).\n- Kifejezéstörzsű tagok (`=>`): `public bool Teljesitett => Erdemjegy >= 2;`\n- Deklaratív lekérdezés: a LINQ lekérdezés-szintaxis az `OsszesitoPage`-ben (`from … select new …`), és a LINQ to Entities, amelyből SQL lesz.\n- Késleltetett végrehajtás: egy `IQueryable`/`IEnumerable` lekérdezés csak a bejáráskor (pl. `ToList()`) fut le; a számonkérés-keresés így fűz össze feltételeket.\n- A változtathatatlanság nyomai: `readonly` mezők, `static readonly` tömb, `const`.\n\nAz SQL maga is deklaratív nyelv: a táblaszabályokat (egyedi index, CHECK) nem eljárásként írtátok meg, hanem kijelentettétek, és az adatbázis-kezelő érvényesíti őket.\n\nAz eseménykezelők belseje viszont klasszikus imperatív kód (utasítások egymás után, `if`, `return`). A program tehát több paradigmát kever, mindegyiket ott, ahol a legtermészetesebb."
+        },
+        {
+          "type": "concept",
+          "title": "Hibakezelés, erőforrás-kezelés, null-biztonság",
+          "body": "Kivételkezelés (`try`/`catch`) csak az `App` osztályban van:\n- induláskor: a `DbKezelo.Elokeszit()` bármilyen hibájánál üzenet („Nem érhető el az adatbázis.”) és szabályos kilépés (`Shutdown()`)\n- kilépéskor: a `Lecsatol()` hibáját szándékosan elnyeli (`catch { }`)\n\nMáshol a program megelőzéssel, kivételek nélkül kezeli a hibákat:\n- `int.TryParse`, `decimal.TryParse` (a `Seged.Szam`-ban): hibás szövegre nem dob kivételt, hanem `false`-t ad\n- mentés előtti ellenőrzések: kötelező mezők, a Neptun-kód formátuma, kredit 0–30, pont 0 és max. között, duplikáció `Any(...)`-val; hibánál üzenet (`Seged.Hiba`) vagy piros keret, és nincs mentés\n- utolsó védvonal az adatbázis: egyedi indexek és CHECK feltételek – ha valami mégis átcsúszna, az adatbázis nem fogadja el\n\nGyenge pont (őszintén): a `SaveChanges()` hívások körül nincs `try`/`catch`, és globális kezelő (`DispatcherUnhandledException`) sincs. Ha futás közben megszűnne az adatbázis-kapcsolat, vagy az adatbázis elutasítana egy mentést, a kivétel kezeletlen maradna, és a program valószínűleg leállna. Javítás: `try`/`catch (DbUpdateException)` a mentéseknél, vagy egy globális kezelő az `App`-ban.\n\nErőforrás-kezelés:\n- `using var cn = DbKezelo.Megnyit();` – a `DbContext` `IDisposable`; a `using` garantálja a `Dispose()`-t a blokk végén, kivétel esetén is\n- a módosító ablakok kontextusa az ablak élettartamához kötött, és az `OnClosed`-ban szabadul fel\n- kilépéskor `ClearAllPools()` és `sp_detach_db`: a kapcsolatkészlet ürítése és az adatbázisfájl elengedése\n\nNull-biztonság: a projektben be van kapcsolva a `<Nullable>enable</Nullable>`. A hiányzó érték `int?`/`decimal?` (null = nincs jegy vagy pont), a `?.` és a `??` operátor véd a null ellen, a `= null!` pedig jelzi, hogy a navigációs tulajdonságot az EF Core tölti ki."
+        }
+      ]
+    },
+    {
+      "title": "Várható védési kérdések",
+      "items": [
+        {
+          "type": "task",
+          "title": "Miért nem tároljátok az átlagot, a krediteket és az állapotot az adatbázisban?",
+          "body": "Várható kérdés a te részedről (adatmodell, számítások). Indokold a tervezési döntést, és mondd el az árát is.",
+          "solution": "Mert ezek a tárolt adatokból (kredit, jegy, pontok, határidő) mindig kiszámolhatók. Ha tárolnánk őket, minden jegy- vagy pontváltozáskor frissíteni kellene, és ha ez egyszer elmarad, ellentmondás lenne az adatbázisban (redundancia → inkonzisztencia). Így viszont csak getteres, `=>`-es tulajdonságok a modellben, az EF Core nem is képezi le őket oszlopra, és minden betöltéskor friss értéket adnak.\n\nA határidő-állapotnál ez különösen fontos, mert a mai dátumtól függ: ugyanaz a ZH holnap „Közeleg” helyett „Lejárt” lehet; tárolt adatnál ezt valakinek át kellene írnia.\n\nAz ára: minden megjelenítéskor újraszámol, és ehhez be kell tölteni a teljes fát (`Include`). Ekkora adatmennyiségnél (néhány száz sor) ez nem számít."
+        },
+        {
+          "type": "task",
+          "title": "Mi az Entity Framework Core, a DbContext és a DbSet? Miért Code First és EnsureCreated, és nem migráció?",
+          "body": "Szinte biztos kérdés, mert az adatréteg a te részed. Mondd el röviden a fogalmakat, és indokold a választást.",
+          "solution": "Az EF Core egy ORM (objektum-relációs leképező): a C# osztályokat táblákra, a tulajdonságokat oszlopokra képezi le, a LINQ-lekérdezésekből SQL-t készít, a `SaveChanges()` pedig a változáskövetés alapján INSERT/UPDATE/DELETE utasításokat futtat. Ezért nem kellett kézzel SQL-t írni.\n\nA `DbContext` (nálunk `TervezoDbContext`) egy munkamenet az adatbázissal: nyilvántartja a betöltött objektumokat és a változásaikat. A `DbSet<T>` egy tábla (pl. `Hallgatok`), amelyen lekérdezni lehet, és amelyhez hozzá lehet adni. Minden művelethez új kontextust kérünk a `DbKezelo.Megnyit()`-tal, `using`-gal.\n\nCode First: előbb a C# osztályok készültek, az adatbázis ezekből jön létre az `EnsureCreated()`-del. Ez a tanári mintát követi, és egyszerű: az első indításkor létrehozza a táblákat, utána nem csinál semmit. Hátránya: ha később változik egy osztály, a meglévő adatbázist nem frissíti – ahhoz migráció kellene, amely verziózottan, adatvesztés nélkül módosítja a sémát. Egy beadandónál, ahol a séma már nem változik, ez elfogadható kompromisszum."
+        },
+        {
+          "type": "task",
+          "title": "Hol van polimorfizmus a programotokban? Mutass konkrét példát!",
+          "body": "Paradigmás tárgyról van szó, ezért ez a legvalószínűbb elméleti kérdés. Legyen egy kidolgozott fő példád, és tudj még hármat felsorolni.",
+          "solution": "A legjobb példa az `IFrissitheto` interfész. Mind a négy oldal (`HallgatokPage`, `HallgatoPage`, `FelevPage`, `OsszesitoPage`) megvalósítja a `Betolt()` metódust, mindegyik a maga módján (más adatot tölt be). A főablak `Dialog` metódusa mentés után ezt hívja: `(Fo.frTartalom.Content as IFrissitheto)?.Betolt();` – nem tudja, és nem is kell tudnia, melyik oldal van épp a keretben; futásidőben mindig a megfelelő oldal `Betolt`-ja hívódik meg. Ha egy ötödik oldalt írnánk, a `Dialog`-hoz hozzá sem kellene nyúlni.\n\nTovábbi példák:\n- `override`: `OnModelCreating` (`TervezoDbContext`), `OnStartup`/`OnExit` (`App`), `OnClosed` (módosító ablakok) – a keretrendszer az ős metódusát hívja, a mienk fut le\n- altípus: a `miAblak_Click`-ben a `switch` 12 különböző ablakosztályt példányosíthat, az eredmény mégis egy `Window` típusú változó, és a `Dialog(Window ablak)` mindegyiket ugyanúgy kezeli\n- generikus: a `Seged.Torol<T>(int id)` egyetlen metódus mind a négy entitás törlésére",
+          "code": "// IFrissitheto.cs\npublic interface IFrissitheto\n{\n    void Betolt();\n}\n\n// mind a négy oldal megvalósítja (rövidítve):\npublic partial class HallgatokPage : Page, IFrissitheto { public void Betolt() { /* hallgatók */ } }\npublic partial class HallgatoPage  : Page, IFrissitheto { public void Betolt() { /* félévek */ } }\npublic partial class FelevPage     : Page, IFrissitheto { public void Betolt() { /* tárgyak */ } }\npublic partial class OsszesitoPage : Page, IFrissitheto { public void Betolt() { /* minden */ } }\n\n// MainWindow.xaml.cs\npublic static void Dialog(Window ablak)\n{\n    ablak.Owner = Fo;\n    if (ablak.ShowDialog() == true)\n        (Fo.frTartalom.Content as IFrissitheto)?.Betolt();\n}",
+          "language": "csharp",
+          "figure": {
+            "src": "/gamf/progparadigma/ifrissitheto-uml.svg",
+            "alt": "UML-osztálydiagram. A HallgatokPage, a HallgatoPage, a FelevPage és az OsszesitoPage a WPF Page osztályból származik, és megvalósítja az IFrissitheto interfészt (Betolt()). A MainWindow Dialog metódusa csak az interfészen keresztül hívja a Betolt()-ot: (Fo.frTartalom.Content as IFrissitheto)?.Betolt();",
+            "width": 480,
+            "height": 290,
+            "caption": "Polimorfizmus interfészen keresztül: IFrissitheto"
+          }
+        },
+        {
+          "type": "task",
+          "title": "Mi történik, ha törlök egy hallgatót? És ha egy oldal közben olyan félévet mutatna, amely már nincs meg?",
+          "body": "Az adatbázis-szabályok (kaszkád törlés) a te részed, a törlés gombja a csapattársaké – a teljes folyamatot tudnod kell.",
+          "solution": "A törlés a közös `Seged.Torol<T>` metódussal megy: előbb megerősítést kér („Biztos törlöd? Ami hozzá tartozik, az is törlődik.”), utána `Find<T>(id)` → `Remove` → `SaveChanges()`, ami egy DELETE utasítást küld a hallgatóra.\n\nA félévek, tárgyak és számonkérések törlését az adatbázis végzi kaszkád törléssel. Az idegen kulcsok (`HallgatoId`, `FelevId`, `TantargyId`) nem nullázható `int`-ek, így a kapcsolat kötelező, és az EF Core erre alapértelmezésként ON DELETE CASCADE kényszert hozott létre az `EnsureCreated`-kor. Gyerek nélküli szülő lehet, szülő nélküli gyerek nem.\n\nHa egy oldal (pl. a ← gombbal visszalépve) olyan félévet töltene be, amely már nincs meg, a `Betolt()` ezt észreveszi (`f == null`), és visszanavigál a hallgatók listájára – így a program nem omlik össze."
+        },
+        {
+          "type": "task",
+          "title": "Miért kell az Include és a ThenInclude? Mi lenne nélküle?",
+          "body": "Gyakori EF Core-kérdés, és a te modelljeid számított tulajdonságai múlnak rajta.",
+          "solution": "Az EF Core alapból csak azt a táblát kérdezi le, amelyet kérünk; a navigációs tulajdonságokat (pl. `Felev.Tantargyak`) nem tölti be, és a projektben lusta betöltés (lazy loading) sincs bekapcsolva. Az `Include(x => x.Tantargyak).ThenInclude(t => t.Szamonkeresek)` mohó betöltést (eager loading) kér: a félévvel együtt jönnek a tárgyai, és azok számonkérései is.\n\nNélküle a listák üresek maradnának (a `= new()` miatt nem null, csak üres), így a számított tulajdonságok csendben rossz eredményt adnának: 0 felvett kredit, `null` átlag, „Folyamatban” állapot. Kivétel nem keletkezne, csak hibás szám – ezért fontos tudni róla.\n\nA `Megjelenites` tulajdonságokban lévő `?.` (pl. `Hallgato?.Nev`) azt védi ki, hogy egy be nem töltött szülő miatt `NullReferenceException` keletkezzen.",
+          "figure": {
+            "src": "/gamf/progparadigma/include-theninclude.svg",
+            "alt": "Bal oldalon Include és ThenInclude után a Felev objektumhoz betöltődnek a Tantargy objektumok, azokhoz a Szamonkeres objektumok, így a számított értékek helyesek. Jobb oldalon Include nélkül a Tantargyak lista üres (nem null), ezért FelvettKredit = 0, Atlag = null, Allapot = \"Folyamatban\", kivétel nélkül.",
+            "width": 480,
+            "height": 266,
+            "caption": "Mohó betöltés Include-dal és nélküle"
+          }
+        },
+        {
+          "type": "task",
+          "title": "Hogy lehet a kreditindex nagyobb, mint az átlag? Számold ki egy példán!",
+          "body": "A bemutatón elhangzik, hogy a számok egyeznek a Neptunnal – erre jön a kérdés. A saját első félévedben 37 kreditet vettél fel, 31-et teljesítettél, az átlag 3,90.",
+          "solution": "Az átlag Σ(kredit × jegy) / teljesített kredit, a KI ugyanez az összeg, de mindig 30-cal osztva. Ha egy félévben 30-nál több kredit lett meg, a KI nagyobb lesz az átlagnál.\n\nA 2025/26/1-es félév számai:\n- Σ(kredit × jegy) ≈ 3,90 × 31 ≈ 121\n- KI = 121 / 30 ≈ 4,03 – nagyobb, mint 3,90, mert 31 > 30\n- KKI = KI × teljesített / felvett = 4,03 × 31 / 37 ≈ 3,38\n\nKódban (`Felev`): a `Kreditindex` a teljesített tárgyak `Kredit * Erdemjegy` összegét osztja `30.0`-val, a `KorrigaltKreditindex` pedig `FelvettKredit == 0 ? 0 : Kreditindex * TeljesitettKredit / FelvettKredit`. A `30.0` miatt lebegőpontos az osztás (`30`-cal egész osztás lenne, és elveszne a tört rész).\n\nA két lezárt félév együttes átlaga 3,62, ez egyezik a Neptunnal. A program összesítője 3,66, mert az idei félév egy már lezárt tárgyát (2 kredit, 5-ös) is beszámolja.",
+          "code": "// Felev.cs\npublic int FelvettKredit => Tantargyak.Sum(t => t.Kredit);\npublic int TeljesitettKredit => Tantargyak.Where(t => t.Teljesitett).Sum(t => t.Kredit);\npublic double? Atlag => Tantargy.Atlag(Tantargyak);\npublic double Kreditindex => Tantargyak.Where(t => t.Teljesitett).Sum(t => t.Kredit * t.Erdemjegy!.Value) / 30.0;\npublic double KorrigaltKreditindex => FelvettKredit == 0 ? 0 : Kreditindex * TeljesitettKredit / FelvettKredit;",
+          "language": "csharp"
+        },
+        {
+          "type": "task",
+          "title": "Mi a program gyenge pontja, mit fejlesztenétek tovább?",
+          "body": "Gyakori záró kérdés. Az önkritikus, de magabiztos válasz jobb benyomást kelt, mint a „nincs gyenge pontja”.",
+          "solution": "- Nincs MVVM és `INotifyPropertyChanged`: a felület frissítése újratöltéssel történik. Nagyobb programnál ViewModelekkel és parancsokkal (`ICommand`) jobban tesztelhető és jobban szétválasztott lenne.\n- Kivételkezelés: a mentések körül nincs `try`/`catch`, és nincs globális kezelő; egy futás közbeni adatbázishiba leállíthatja a programot.\n- `EnsureCreated`, nem migráció: sémaváltozásnál a meglévő adatbázis nem frissül.\n- Minden oldal a teljes adatfát tölti be (`Include` … `ThenInclude`), a félévkeresés pedig memóriában szűr – néhány száz sornál nem gond, nagy adatnál lassú lenne.\n- Szöveges „mágikus” értékek: a menü `Tag`-jei („UjH”, „KerS”…), és a `TipusNevek` tömb sorrendje az enum értékeihez van kötve (`(int)Tipus - 1`) – ha valaki átszámozná az enumot, a nevek elcsúsznának.\n- A tanévlista 2020-tól 11 tanévet tartalmaz (`Seged.ElsoTanev`, `Enumerable.Range(..., 11)`), ezen túl bővíteni kellene.\n\nEzek tudatos egyszerűsítések voltak a beadandó méretéhez. A lényegi rész (adatmodell, szabályok, számítások) jól elkülönül a felülettől, ezért a továbbfejlesztés nem igényelne újraírást."
+        }
+      ]
+    },
+    {
+      "title": "Ellenőrizd magad – kvíz",
+      "items": [
+        {
+          "type": "quiz",
+          "question": "Melyik sorok példák a felüldefiniálásra (override) a projektben? (több jó válasz is lehet)",
+          "options": [
+            {
+              "text": "protected override void OnModelCreating(ModelBuilder mb) a TervezoDbContext-ben",
+              "correct": true
+            },
+            {
+              "text": "public interface IFrissitheto { void Betolt(); }",
+              "correct": false
+            },
+            {
+              "text": "protected override void OnStartup(StartupEventArgs e) az App-ban",
+              "correct": true
+            },
+            {
+              "text": "public static T? Kivalasztott<T>(DataGrid dg) where T : class",
+              "correct": false
+            }
+          ],
+          "explanation": "Felüldefiniálásnál egy ősosztálybeli virtuális metódusnak adunk új változatot (override), és a keretrendszer az ős hívásán keresztül a mienket futtatja: ilyen az OnModelCreating (ős: DbContext) és az OnStartup (ős: Application). Az IFrissitheto interfész deklaráció – a megvalósítása is polimorfizmus, de nem override. A Kivalasztott<T> generikus metódus: paraméteres polimorfizmus."
+        },
+        {
+          "type": "quiz",
+          "question": "Miért szűr a félévkereső ablak csak a ToList() után, memóriában?",
+          "options": [
+            {
+              "text": "Mert a Megnevezes számított C# tulajdonság, nincs ilyen oszlop, ezért az EF Core nem tudja SQL-re fordítani",
+              "correct": true
+            },
+            {
+              "text": "Mert a Contains-nek nincs SQL-megfelelője",
+              "correct": false
+            },
+            {
+              "text": "Mert a LocalDB nem támogatja a WHERE feltételt",
+              "correct": false
+            },
+            {
+              "text": "Mert nagy adatmennyiségnél így gyorsabb",
+              "correct": false
+            }
+          ],
+          "explanation": "A Megnevezes (pl. „2026/27/1”) a KezdoEv-ből és a Tipus-ból számolt, csak getteres tulajdonság, az adatbázisban nincs ilyen oszlop. Az EF Core csak olyan kifejezést tud SQL-re fordítani, amely oszlopokra vezethető vissza, ezért előbb betölti a féléveket (ToList()), és utána memóriában szűr. A hallgatókeresésnél a Nev.Contains(...) viszont SQL-ben fut, mert a Nev oszlop. Nagy adatnál a memóriabeli szűrés éppen lassabb."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy nem vizsgás tárgy előadásrészén két számonkérés van: egy ZH (max. 20, elért 8) és egy Szorgalmi (max. 5, elért 3). Mit mutat az Előadás oszlop?",
+          "options": [
+            {
+              "text": "„11/20 ✓”",
+              "correct": true
+            },
+            {
+              "text": "„8/20 (még 2)”",
+              "correct": false
+            },
+            {
+              "text": "„11/25 (még 1,5)”",
+              "correct": false
+            },
+            {
+              "text": "„-”",
+              "correct": false
+            }
+          ],
+          "explanation": "A Tantargy.Elert minden elért pontot összead, a szorgalmit is: 8 + 3 = 11. A Max viszont kihagyja a Szorgalmi típust, így a maximum 20, a fele 10. Mivel 11 ≥ 10, a ReszSzoveg „11/20 ✓”-t ír. A „8/20 (még 2)” akkor lenne igaz, ha a szorgalmi egyáltalán nem számítana, a „11/25…” pedig akkor, ha a szorgalmi maximuma is emelné a követelményt."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyek az eseményvezérelt programozás elemei a projektben? (több jó válasz is lehet)",
+          "options": [
+            {
+              "text": "Click=\"miAblak_Click\" a menüpontokon",
+              "correct": true
+            },
+            {
+              "text": "TextChanged=\"tbSzuro_TextChanged\" a hallgatók szűrőmezőjén",
+              "correct": true
+            },
+            {
+              "text": "HasCheckConstraint(\"CK_Tantargy_Kredit\", \"[Kredit] BETWEEN 0 AND 30\")",
+              "correct": false
+            },
+            {
+              "text": "LostKeyboardFocus=\"tbPont_LostKeyboardFocus\" a pontmezőn",
+              "correct": true
+            },
+            {
+              "text": "public static double? Atlag(IEnumerable<Tantargy> targyak)",
+              "correct": false
+            }
+          ],
+          "explanation": "Az eseményvezérelt programban a kód akkor fut, amikor valami történik (kattintás, gépelés, fókuszvesztés), és a keretrendszer hívja meg a kezelőt. A Click, a TextChanged és a LostKeyboardFocus ilyen. A HasCheckConstraint deklaratív adatbázis-szabály, az Atlag pedig egy mellékhatás nélküli számító (funkcionális stílusú) statikus metódus."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit jelent a Mode=OneWay a jegymező kötésében (Text=\"{Binding Erdemjegy, Mode=OneWay, TargetNullValue=-}\")?",
+          "options": [
+            {
+              "text": "Az érték csak a modellből a felületre áramlik; a beírt szöveget az eseménykezelő ellenőrzi és menti",
+              "correct": true
+            },
+            {
+              "text": "A mező csak egyszer, betöltéskor frissül, utána soha",
+              "correct": false
+            },
+            {
+              "text": "A beírt szöveg azonnal bekerül a modellbe és az adatbázisba",
+              "correct": false
+            },
+            {
+              "text": "A mező nem szerkeszthető",
+              "correct": false
+            }
+          ],
+          "explanation": "A TextBox.Text kötése alapból kétirányú lenne (a beírt szöveg visszaíródna a modellbe). A OneWay ezt kikapcsolja: a mező mutatja az Erdemjegy-et, de a beírást a tbJegy_LostKeyboardFocus kezelő dolgozza fel – ellenőrzi (1–5), és csak jó értéket ment az adatbázisba. A „csak egyszer frissül” a OneTime mód lenne. A mező szerkeszthető, a TargetNullValue=- pedig a null (nincs jegy) megjelenítését adja meg."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a where T : class megszorítás szerepe a Seged.Torol<T>(int id) metódusban?",
+          "options": [
+            {
+              "text": "A T csak referenciatípus (osztály) lehet, mert az EF Core Find<T> metódusa ezt követeli meg",
+              "correct": true
+            },
+            {
+              "text": "A T csak maga a Seged osztály lehet",
+              "correct": false
+            },
+            {
+              "text": "A metódus csak osztályon belülről hívható",
+              "correct": false
+            },
+            {
+              "text": "A T-nek meg kell valósítania az IFrissitheto interfészt",
+              "correct": false
+            }
+          ],
+          "explanation": "A generikus típusparaméterre tett megszorítás azt korlátozza, milyen típussal hívható a metódus. Az EF Core DbContext.Find<TEntity> metódusa csak referenciatípusra működik, ezért a Torol<T>-nek is ezt kell kikötnie. Így egyetlen metódus törli a Hallgato, Felev, Tantargy és Szamonkeres objektumokat (paraméteres polimorfizmus). A Kivalasztott<T>-nél a megszorítás a T? null visszatérési érték miatt is kell."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítás igaz a projekt öröklési szerkezetére?",
+          "options": [
+            {
+              "text": "Minden öröklés keretrendszeri ősosztályból történik (DbContext, Application, Window, Page), saját ősosztály nincs",
+              "correct": true
+            },
+            {
+              "text": "A négy oldal egy közös saját AlapOldal ősosztályból származik",
+              "correct": false
+            },
+            {
+              "text": "A Tantargy a Felev osztályból öröklődik, mert a félévhez tartozik",
+              "correct": false
+            },
+            {
+              "text": "A DbKezelo a DbContext leszármazottja",
+              "correct": false
+            }
+          ],
+          "explanation": "A projektben a TervezoDbContext : DbContext, App : Application, MainWindow és a 12 ablak : Window, a 4 oldal : Page – saját ősosztály nincs; a közös viselkedést az IFrissitheto interfész és a statikus Seged segédosztály adja. A Tantargy és a Felev között „van egy” (kompozíciós) kapcsolat van, nem „egyfajta” (öröklési): a félévnek tárgyai vannak. A DbKezelo statikus osztály, amely TervezoDbContext példányokat gyárt, de maga nem örököl."
+        }
+      ]
+    }
+  ]
+}

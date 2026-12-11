@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="285" viewBox="0 0 480 285" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+<defs>
+<marker id="as-ink" viewBox="0 0 12 10" refX="9" refY="5" markerWidth="9" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.8 L12 5 L0 9.2 Z" fill="#24212f"/></marker>
+</defs>
+<line x1="60" y1="250" x2="459.75" y2="250" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#as-ink)"/>
+<line x1="60" y1="250" x2="60" y2="18.25" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#as-ink)"/>
+<text x="462" y="242" font-size="14" text-anchor="end" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">Q</tspan> [kJ]</text>
+<text x="68" y="22" font-size="14" text-anchor="start" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">T</tspan> [°C]</text>
+<line x1="60" y1="250" x2="60" y2="255" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="269" font-size="13" text-anchor="middle" fill="#24212f">0</text>
+<line x1="118.96" y1="250" x2="118.96" y2="255" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118.96" y="269" font-size="13" text-anchor="middle" fill="#24212f">20</text>
+<line x1="177.92" y1="250" x2="177.92" y2="255" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="177.92" y="269" font-size="13" text-anchor="middle" fill="#24212f">40</text>
+<line x1="236.88" y1="250" x2="236.88" y2="255" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="236.88" y="269" font-size="13" text-anchor="middle" fill="#24212f">60</text>
+<line x1="295.84" y1="250" x2="295.84" y2="255" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="295.84" y="269" font-size="13" text-anchor="middle" fill="#24212f">80</text>
+<line x1="354.8" y1="250" x2="354.8" y2="255" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="354.8" y="269" font-size="13" text-anchor="middle" fill="#24212f">100</text>
+<line x1="413.76" y1="250" x2="413.76" y2="255" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="413.76" y="269" font-size="13" text-anchor="middle" fill="#24212f">120</text>
+<line x1="55" y1="215" x2="60" y2="215" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="219.5" font-size="13" text-anchor="end" fill="#24212f">−10</text>
+<line x1="55" y1="200" x2="60" y2="200" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="204.5" font-size="13" text-anchor="end" fill="#24212f">0</text>
+<line x1="55" y1="50" x2="60" y2="50" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="54.5" font-size="13" text-anchor="end" fill="#24212f">100</text>
+<line x1="55" y1="35" x2="60" y2="35" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="39.5" font-size="13" text-anchor="end" fill="#24212f">110</text>
+<line x1="60" y1="200" x2="62.46" y2="200" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="60" y1="50" x2="151.09" y2="50" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M60 215 L62.46 200 L101.73 200 L151.09 50 L417.59 50 L419.96 35" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="73.18" cy="213.5" r="9" fill="none" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73.18" y="218" font-size="13" text-anchor="middle" fill="#24212f">1</text>
+<circle cx="82.1" cy="186" r="9" fill="none" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82.1" y="190.5" font-size="13" text-anchor="middle" fill="#24212f">2</text>
+<circle cx="142.33" cy="127" r="9" fill="none" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="142.33" y="131.5" font-size="13" text-anchor="middle" fill="#24212f">3</text>
+<circle cx="284.34" cy="36" r="9" fill="none" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="284.34" y="40.5" font-size="13" text-anchor="middle" fill="#24212f">4</text>
+<circle cx="434.77" cy="46.5" r="9" fill="none" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="434.77" y="51" font-size="13" text-anchor="middle" fill="#24212f">5</text>
+<text x="196" y="96" font-size="14" text-anchor="end" fill="#24212f">1.</text>
+<text x="202" y="96" font-size="14" text-anchor="start" fill="#24212f">jég −10 → 0 °C</text>
+<text x="432" y="96" font-size="14" text-anchor="end" fill="#24212f">836 J</text>
+<text x="196" y="116" font-size="14" text-anchor="end" fill="#24212f">2.</text>
+<text x="202" y="116" font-size="14" text-anchor="start" fill="#24212f">olvadás (0 °C)</text>
+<text x="432" y="116" font-size="14" text-anchor="end" fill="#24212f">13 320 J</text>
+<text x="196" y="136" font-size="14" text-anchor="end" fill="#24212f">3.</text>
+<text x="202" y="136" font-size="14" text-anchor="start" fill="#24212f">víz 0 → 100 °C</text>
+<text x="432" y="136" font-size="14" text-anchor="end" fill="#24212f">16 744 J</text>
+<text x="196" y="156" font-size="14" text-anchor="end" fill="#24212f">4.</text>
+<text x="202" y="156" font-size="14" text-anchor="start" fill="#24212f">forrás (100 °C)</text>
+<text x="432" y="156" font-size="14" text-anchor="end" fill="#24212f">90 400 J</text>
+<text x="196" y="176" font-size="14" text-anchor="end" fill="#24212f">5.</text>
+<text x="202" y="176" font-size="14" text-anchor="start" fill="#24212f">gőz 100 → 110 °C</text>
+<text x="432" y="176" font-size="14" text-anchor="end" fill="#24212f">804 J</text>
+<line x1="202" y1="184" x2="432" y2="184" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="202" y="202" font-size="14" text-anchor="start" fill="#24212f" font-weight="600">összesen</text>
+<text x="432" y="202" font-size="14" text-anchor="end" fill="#24212f" font-weight="600">122 104 J</text>
+</svg>

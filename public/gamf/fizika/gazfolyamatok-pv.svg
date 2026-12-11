@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="280" viewBox="0 0 480 280" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+<defs>
+<marker id="as-ink" viewBox="0 0 12 10" refX="9" refY="5" markerWidth="9" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.8 L12 5 L0 9.2 Z" fill="#24212f"/></marker>
+<marker id="as-pur" viewBox="0 0 12 10" refX="9" refY="5" markerWidth="9" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.8 L12 5 L0 9.2 Z" fill="#7c3aed"/></marker>
+<marker id="ass-pur" viewBox="0 0 12 10" refX="3" refY="5" markerWidth="9" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M12 0.8 L0 5 L12 9.2 Z" fill="#7c3aed"/></marker>
+<marker id="a-pur" viewBox="0 0 12 10" refX="9" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.8 L12 5 L0 9.2 Z" fill="#7c3aed"/></marker>
+<marker id="a-red" viewBox="0 0 12 10" refX="9" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.8 L12 5 L0 9.2 Z" fill="#b91c1c"/></marker>
+<marker id="a-teal" viewBox="0 0 12 10" refX="9" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.8 L12 5 L0 9.2 Z" fill="#0f766e"/></marker>
+</defs>
+<path d="M150 120 H380 V245 H150 Z" fill="#7c3aed" fill-opacity="0.1"/>
+<text x="305" y="160" font-size="14" text-anchor="middle" fill="#7c3aed">|<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">W</tspan>| = <tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">p</tspan>·Δ<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">V</tspan></text>
+<line x1="60" y1="245" x2="457.75" y2="245" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#as-ink)"/>
+<line x1="60" y1="245" x2="60" y2="20.25" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#as-ink)"/>
+<text x="52" y="26" font-size="16" text-anchor="end" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="17">p</tspan></text>
+<text x="460" y="265" font-size="16" text-anchor="end" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="17">V</tspan></text>
+<line x1="60" y1="120" x2="150" y2="120" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="150" y1="120" x2="150" y2="245" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="380" y1="120" x2="380" y2="245" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="52" y="125" font-size="15" text-anchor="end" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="16">p</tspan><tspan dy="5" font-size="13">1</tspan></text>
+<text x="150" y="265" font-size="15" text-anchor="middle" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="16">V</tspan><tspan dy="5" font-size="13">1</tspan></text>
+<line x1="154.25" y1="233" x2="375.75" y2="233" stroke="#7c3aed" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#ass-pur)" marker-end="url(#as-pur)"/>
+<text x="265" y="227" font-size="14" text-anchor="middle" fill="#7c3aed">Δ<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">V</tspan></text>
+<line x1="150" y1="120" x2="380" y2="120" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="120" x2="267" y2="120" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-pur)"/>
+<text x="378" y="111" font-size="14" text-anchor="end" fill="#7c3aed">izobár: <tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">V</tspan>/<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">T</tspan> = áll.</text>
+<line x1="150" y1="120" x2="150" y2="40" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="120" x2="150" y2="77" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<text x="159" y="46" font-size="14" text-anchor="start" fill="#b91c1c">izochor: <tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">p</tspan>/<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">T</tspan> = áll.</text>
+<path d="M150 120 L154 125.32 L158 130.2 L162 134.71 L166 138.87 L170 142.73 L174 146.32 L178 149.66 L182 152.79 L186 155.71 L190 158.46 L194 161.04 L198 163.48 L202 165.77 L206 167.95 L210 170 L214 171.95 L218 173.8 L222 175.56 L226 177.23 L230 178.82 L234 180.34 L238 181.8 L242 183.19 L246 184.52 L250 185.79 L254 187.01 L258 188.18 L262 189.31 L266 190.39 L270 191.43 L274 192.43 L278 193.39 L282 194.32 L286 195.22 L290 196.09 L294 196.92 L298 197.73 L302 198.51 L306 199.27 L310 200 L314 200.71 L318 201.4 L322 202.06 L326 202.71 L330 203.33 L334 203.94 L338 204.53 L342 205.11 L346 205.66 L350 206.21 L354 206.73 L358 207.25 L362 207.75 L366 208.24 L370 208.71 L374 209.17 L378 209.62" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="262" y1="189.31" x2="267.1" y2="190.66" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="386" y="187.84" font-size="14" text-anchor="start" fill="#0f766e">izoterm:</text>
+<text x="386" y="205.84" font-size="14" text-anchor="start" fill="#0f766e"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">p</tspan>·<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">V</tspan> = áll.</text>
+<circle cx="150" cy="120" r="3.5" fill="#24212f"/>
+<text x="142" y="112" font-size="15" text-anchor="end" fill="#24212f" font-weight="600">1</text>
+</svg>

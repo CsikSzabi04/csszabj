@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="290" viewBox="0 0 480 290">
+<defs><marker id="tri" viewBox="-1 -1 16 16" refX="0" refY="7" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L13,7 L0,13.5 Z" fill="none" stroke="#24212f" stroke-width="1.5" stroke-linejoin="round"/></marker><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5" fill="none" stroke="#24212f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<rect x="184" y="8" width="112" height="28" fill="#24212f" fill-opacity="0.06" stroke="#24212f" stroke-width="1.6"/>
+<text x="240" y="27" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">Page</text>
+<text x="304" y="27" xml:space="preserve" font-size="13" font-style="italic" fill="#24212f" opacity="0.8">WPF ősosztály</text>
+<rect x="6" y="92" width="112" height="24" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="6" y="92" width="112" height="46" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="6" y1="116" x2="118" y2="116" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="62" y="109" xml:space="preserve" font-size="14" font-weight="bold" fill="#0f766e" text-anchor="middle">HallgatokPage</text>
+<text x="14" y="130" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">+ Betolt()</text>
+<rect x="124" y="92" width="112" height="24" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="124" y="92" width="112" height="46" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="124" y1="116" x2="236" y2="116" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="180" y="109" xml:space="preserve" font-size="14" font-weight="bold" fill="#0f766e" text-anchor="middle">HallgatoPage</text>
+<text x="132" y="130" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">+ Betolt()</text>
+<rect x="242" y="92" width="112" height="24" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="242" y="92" width="112" height="46" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="242" y1="116" x2="354" y2="116" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="298" y="109" xml:space="preserve" font-size="14" font-weight="bold" fill="#0f766e" text-anchor="middle">FelevPage</text>
+<text x="250" y="130" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">+ Betolt()</text>
+<rect x="360" y="92" width="112" height="24" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="360" y="92" width="112" height="46" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="360" y1="116" x2="472" y2="116" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="416" y="109" xml:space="preserve" font-size="14" font-weight="bold" fill="#0f766e" text-anchor="middle">OsszesitoPage</text>
+<text x="368" y="130" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">+ Betolt()</text>
+<line x1="62" y1="92" x2="62" y2="66" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<line x1="62" y1="138" x2="62" y2="166" fill="none" stroke="#24212f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="180" y1="92" x2="180" y2="66" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<line x1="180" y1="138" x2="180" y2="166" fill="none" stroke="#24212f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="298" y1="92" x2="298" y2="66" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<line x1="298" y1="138" x2="298" y2="166" fill="none" stroke="#24212f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="416" y1="92" x2="416" y2="66" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<line x1="416" y1="138" x2="416" y2="166" fill="none" stroke="#24212f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="62" y1="66" x2="416" y2="66" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<polyline points="240,66 240,49" fill="none" stroke="#24212f" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="62" y1="166" x2="416" y2="166" fill="none" stroke="#24212f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="290" y="196" width="180" height="38" fill="#7c3aed" fill-opacity="0.12" stroke="none"/>
+<rect x="290" y="196" width="180" height="60" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="290" y1="234" x2="470" y2="234" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="380" y="211" xml:space="preserve" font-size="13" fill="#24212f" text-anchor="middle">«interface»</text>
+<text x="380" y="228" xml:space="preserve" font-size="14" font-weight="bold" fill="#7c3aed" text-anchor="middle">IFrissitheto</text>
+<text x="298" y="248" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="114.4" lengthAdjust="spacingAndGlyphs">+ Betolt(): void</text>
+<polyline points="380,166 380,183" fill="none" stroke="#24212f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#tri)"/>
+<rect x="8" y="202" width="186" height="24" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="8" y="202" width="186" height="46" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="8" y1="226" x2="194" y2="226" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="101" y="219" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">MainWindow</text>
+<text x="16" y="240" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="164.5" lengthAdjust="spacingAndGlyphs">+ Dialog(ablak: Window)</text>
+<polyline points="194,232 290,232" fill="none" stroke="#24212f" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#open)"/>
+<text x="242" y="225" xml:space="preserve" font-size="13" fill="#24212f" text-anchor="middle">hívja</text>
+<text x="61.2" y="282" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="357.5" lengthAdjust="spacingAndGlyphs">(Fo.frTartalom.Content as IFrissitheto)?.Betolt();</text>
+</g>
+</svg>

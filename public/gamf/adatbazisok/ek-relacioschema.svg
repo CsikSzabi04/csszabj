@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="296" viewBox="0 0 480 296">
+<defs><marker id="ah-p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#7c3aed"/></marker><marker id="ah-t" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#0f766e"/></marker></defs>
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<rect x="10" y="30" width="100" height="24" fill="#24212f" fill-opacity="0.12" stroke="none"/>
+<rect x="10" y="30" width="100" height="100" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="10" y1="54" x2="110" y2="54" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="60" y="47" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">ÜGYFÉL</text>
+<text x="20" y="68" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="28.6" lengthAdjust="spacingAndGlyphs">ü_az</text>
+<line x1="20" y1="70.6" x2="48.6" y2="70.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<text x="20" y="87" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="21.5" lengthAdjust="spacingAndGlyphs">név</text>
+<text x="20" y="106" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="28.6" lengthAdjust="spacingAndGlyphs">szig</text>
+<text x="20" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="50.1" lengthAdjust="spacingAndGlyphs">szülidő</text>
+<rect x="170" y="30" width="110" height="24" fill="#7c3aed" fill-opacity="0.12" stroke="none"/>
+<rect x="170" y="30" width="110" height="62" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="170" y1="54" x2="280" y2="54" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="225" y="47" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">TULAJDONOS</text>
+<text x="180" y="68" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#7c3aed" textLength="28.6" lengthAdjust="spacingAndGlyphs">ü_az</text>
+<line x1="180" y1="70.6" x2="208.6" y2="70.6" fill="none" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="180" y="87" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#7c3aed" textLength="57.2" lengthAdjust="spacingAndGlyphs">szlaszám</text>
+<line x1="180" y1="89.6" x2="237.2" y2="89.6" fill="none" stroke="#7c3aed" stroke-width="1.1"/>
+<rect x="334" y="30" width="116" height="24" fill="#24212f" fill-opacity="0.12" stroke="none"/>
+<rect x="334" y="30" width="116" height="100" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="334" y1="54" x2="450" y2="54" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="392" y="47" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">FOLYÓSZÁMLA</text>
+<text x="344" y="68" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">szlaszám</text>
+<line x1="344" y1="70.6" x2="401.2" y2="70.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<text x="344" y="87" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="64.4" lengthAdjust="spacingAndGlyphs">nyitdátum</text>
+<text x="344" y="106" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="35.8" lengthAdjust="spacingAndGlyphs">típus</text>
+<text x="344" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">egyenleg</text>
+<rect x="334" y="178" width="116" height="24" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="334" y="178" width="116" height="100" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="334" y1="202" x2="450" y2="202" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="392" y="195" xml:space="preserve" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">KÁRTYA</text>
+<text x="344" y="216" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">kártyaszám</text>
+<line x1="344" y1="218.6" x2="415.5" y2="218.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<text x="344" y="235" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="35.8" lengthAdjust="spacingAndGlyphs">típus</text>
+<text x="344" y="254" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">ráírtnév</text>
+<text x="344" y="273" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#0f766e" textLength="57.2" lengthAdjust="spacingAndGlyphs">szlaszám</text>
+<line x1="344" y1="275.6" x2="401.2" y2="275.6" fill="none" stroke="#0f766e" stroke-width="1.1" stroke-dasharray="1.2 2.2"/>
+<line x1="170" y1="63.5" x2="113" y2="63.5" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#ah-p)"/>
+<polyline points="280,82.5 306,82.5 306,63.5 331,63.5" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#ah-p)"/>
+<polyline points="450,268.5 472,268.5 472,63.5 453,63.5" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#ah-t)"/>
+<text x="118" y="57.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">1</text>
+<text x="161" y="57.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">N</text>
+<text x="292" y="76.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">N</text>
+<text x="324" y="57.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">1</text>
+<text x="460" y="262.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">N</text>
+<text x="460" y="57.5" xml:space="preserve" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">1</text>
+<text x="225" y="116" xml:space="preserve" font-size="13" fill="#7c3aed" text-anchor="middle">N:M kapcsolat →</text>
+<text x="225" y="133" xml:space="preserve" font-size="13" fill="#7c3aed" text-anchor="middle">külön kapcsolótábla,</text>
+<text x="225" y="150" xml:space="preserve" font-size="13" fill="#7c3aed" text-anchor="middle">kulcs: {ü_az, szlaszám}</text>
+<text x="322" y="210" xml:space="preserve" font-size="13" fill="#0f766e" text-anchor="end">1:N kapcsolat →</text>
+<text x="322" y="227" xml:space="preserve" font-size="13" fill="#0f766e" text-anchor="end">idegen kulcs a „több”</text>
+<text x="322" y="244" xml:space="preserve" font-size="13" fill="#0f766e" text-anchor="end">oldali táblában</text>
+<text x="10" y="270" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">aláhúzva</tspan>: kulcs,  <tspan font-weight="bold">pontozva</tspan>: idegen kulcs</text>
+<text x="10" y="288" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">nyíl</tspan>: idegen kulcs → a hivatkozott kulcs</text>
+</g>
+</svg>

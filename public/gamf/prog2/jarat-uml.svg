@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="298" viewBox="0 0 480 298">
+<defs><marker id="tri" viewBox="-1 -1 16 16" refX="0" refY="7" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L13,7 L0,13.5 Z" fill="none" stroke="#24212f" stroke-width="1.5" stroke-linejoin="round"/></marker></defs>
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<rect x="10" y="14" width="150" height="38" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="10" y="14" width="150" height="90" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="10" y1="52" x2="160" y2="52" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="85" y="29" xml:space="preserve" font-size="13" fill="#24212f" text-anchor="middle">«enum»</text>
+<text x="85" y="46" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">JaratTipus</text>
+<text x="18" y="66" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="100.1" lengthAdjust="spacingAndGlyphs">Menetrendi = 0</text>
+<text x="18" y="81" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">Seta = 1</text>
+<text x="18" y="96" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">Komp = 2</text>
+<rect x="252" y="6" width="222" height="38" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="252" y="6" width="222" height="172" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="252" y1="44" x2="474" y2="44" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<line x1="252" y1="111" x2="474" y2="111" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="363" y="21" xml:space="preserve" font-size="13" fill="#24212f" text-anchor="middle">«abstract»</text>
+<text x="363" y="38" xml:space="preserve" font-size="14" font-weight="bold" font-style="italic" fill="#24212f" text-anchor="middle">Jarat</text>
+<text x="260" y="58" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="128.7" lengthAdjust="spacingAndGlyphs">+ HajoNeve: string</text>
+<text x="260" y="73" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="128.7" lengthAdjust="spacingAndGlyphs">+ Menetido: string</text>
+<text x="260" y="88" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="100.1" lengthAdjust="spacingAndGlyphs">+ Fordald: int</text>
+<text x="260" y="103" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="7.2" lengthAdjust="spacingAndGlyphs">…</text>
+<text x="260" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="135.9" lengthAdjust="spacingAndGlyphs">+ Utvonal(): string</text>
+<text x="260" y="140" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="171.6" lengthAdjust="spacingAndGlyphs">+ MenetidoPercben(): int</text>
+<text x="260" y="155" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-style="italic" fill="#24212f" textLength="121.6" lengthAdjust="spacingAndGlyphs">+ Terheles(): int</text>
+<text x="260" y="170" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="143" lengthAdjust="spacingAndGlyphs">+ ToString(): string</text>
+<rect x="6" y="209" width="150" height="24" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="6" y="209" width="150" height="68" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="6" y1="233" x2="156" y2="233" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<line x1="6" y1="255" x2="156" y2="255" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="81" y="226" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">MenetrendiJarat</text>
+<text x="14" y="247" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="135.9" lengthAdjust="spacingAndGlyphs">+ Tipus: JaratTipus</text>
+<text x="14" y="269" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="121.6" lengthAdjust="spacingAndGlyphs">+ Terheles(): int</text>
+<text x="26.2" y="294" xml:space="preserve" font-size="13" fill="#c2410c">terhelés = perc <tspan font-weight="bold">× 1</tspan></text>
+<rect x="165" y="209" width="150" height="24" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="165" y="209" width="150" height="68" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="165" y1="233" x2="315" y2="233" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<line x1="165" y1="255" x2="315" y2="255" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="240" y="226" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">SetaJarat</text>
+<text x="173" y="247" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="135.9" lengthAdjust="spacingAndGlyphs">+ Tipus: JaratTipus</text>
+<text x="173" y="269" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="121.6" lengthAdjust="spacingAndGlyphs">+ Terheles(): int</text>
+<text x="185.2" y="294" xml:space="preserve" font-size="13" fill="#c2410c">terhelés = perc <tspan font-weight="bold">× 2</tspan></text>
+<rect x="324" y="209" width="150" height="24" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="324" y="209" width="150" height="68" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="324" y1="233" x2="474" y2="233" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<line x1="324" y1="255" x2="474" y2="255" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="399" y="226" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">KompJarat</text>
+<text x="332" y="247" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="135.9" lengthAdjust="spacingAndGlyphs">+ Tipus: JaratTipus</text>
+<text x="332" y="269" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="121.6" lengthAdjust="spacingAndGlyphs">+ Terheles(): int</text>
+<text x="344.2" y="294" xml:space="preserve" font-size="13" fill="#c2410c">terhelés = perc <tspan font-weight="bold">× 3</tspan></text>
+<line x1="81" y1="209" x2="81" y2="195" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<line x1="240" y1="209" x2="240" y2="195" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<line x1="399" y1="209" x2="399" y2="195" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<line x1="81" y1="195" x2="399" y2="195" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<polyline points="363,195 363,191" fill="none" stroke="#24212f" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M12,114 H216 L226,124 V176 H12 Z M216,114 V124 H226" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="21" y="133" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-family="Consolas, 'Courier New', monospace" x="21" textLength="35.8" lengthAdjust="spacingAndGlyphs">Tipus</tspan><tspan x="56.8">: három külön mező,</tspan></text>
+<text x="21" y="150" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-family="Consolas, 'Courier New', monospace" x="21" textLength="35.8" lengthAdjust="spacingAndGlyphs">Jarat</tspan><tspan x="56.8"> típusú változón át</tspan></text>
+<text x="21" y="167" xml:space="preserve" font-size="13" fill="#24212f">nem érhető el (nem polimorf)</text>
+<line x1="40" y1="176" x2="40" y2="209" fill="none" stroke="#24212f" stroke-width="1.1" stroke-dasharray="5 4"/>
+</g>
+</svg>

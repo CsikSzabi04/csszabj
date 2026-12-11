@@ -1,0 +1,786 @@
+{
+  "slug": "szarch",
+  "title": "Számítógép-architektúrák I. – gyakorlatok és kód",
+  "subjectIds": [
+    "szamitogep-architekturak-i"
+  ],
+  "intro": "Itt a Számítógép-architektúrák I. gyakorlati anyaga van egy helyen: számábrázolás és architektúra-elmélet, az x86 regiszterek és az MSVC beágyazott assembly, az x87 FPU, a nyolc beadandó FPU-feladat lépésenként magyarázva, és a mintazh kidolgozott megoldása. ZH előtt haladj sorban: először az alapokat és a kvízeket nézd át, utána kövesd végig a beadandó-kódokat a verem állapotával együtt, végül a mintazh feladatait próbáld meg előbb magad megoldani, és csak utána nyisd meg a megoldást.",
+  "sources": [
+    {
+      "label": "GitHub: CsikSzabi04/SZAR",
+      "href": "https://github.com/CsikSzabi04/SZAR"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Számábrázolás és adatábrázolás",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Számrendszerek: bináris, oktális, hexadecimális",
+          "body": "A gép mindent bitekben tárol; a hexadecimális (16-os) és az oktális (8-as) alak csak rövidebb írásmód. Mivel 16 = 2⁴ és 8 = 2³, egy hexa jegy pontosan 4 bitet, egy oktális jegy pontosan 3 bitet fed le – ezért az átváltás csoportosítással megy, osztás nélkül.\n\n- n bit leírásához ⌈n/4⌉ hexa jegy és ⌈n/3⌉ oktális jegy kell.\n- 12 bit → 3 hexa vagy 4 oktális jegy; 32 bit → 8 hexa jegy; 64 bit → 16 hexa jegy.\n\nHexa → bináris → decimális: 0xBE = 1011 1110₂ = 11·16 + 14 = 190. 0xAD = 1010 1101₂ = 10·16 + 13 = 173.\n\nDecimális → bináris ismételt 2-vel osztással, a maradékokat alulról felfelé olvasva: 135 : 2 = 67 m1, 67 : 2 = 33 m1, 33 : 2 = 16 m1, 16 : 2 = 8 m0, 8 : 2 = 4 m0, 4 : 2 = 2 m0, 2 : 2 = 1 m0, 1 : 2 = 0 m1 → 1000 0111₂ = 0x87. Ellenőrzés: 128 + 4 + 2 + 1 = 135. Ugyanígy 120 = 64 + 32 + 16 + 8 = 0111 1000₂ = 0x78.\n\nBináris → oktális: jobbról hármas csoportok. 1010 1100 0111₂ (= 0xAC7) → 101 011 000 111 → 5307₈. Ellenőrzés: 5·512 + 3·64 + 0·8 + 7 = 2759, és 10·256 + 12·16 + 7 = 2759.\n\nMiért fontos? A ZH-n gyakori kérdés, hogy hány jegy kell egy regiszter vagy memóriarekesz tartalmához – ezt a 4-es és 3-as csoportosításból azonnal megkapod."
+        },
+        {
+          "type": "concept",
+          "title": "Előjel nélküli és kettes komplemens egészek, átvitel (CF) és túlcsordulás (OF)",
+          "body": "Ugyanaz a bitminta kétféleképpen értelmezhető. n biten előjel nélkül 0 … 2ⁿ − 1, kettes komplemensben −2ⁿ⁻¹ … 2ⁿ⁻¹ − 1 a tartomány.\n\n- 8 bit: 0 … 255, illetve −128 … 127\n- 32 bit (`unsigned int`, `int`): 0 … 4 294 967 295, illetve −2 147 483 648 … 2 147 483 647\n\nNegálás kettes komplemensben: bitenként invertálunk, majd hozzáadunk 1-et. Példa: 121 = 0111 1001₂ → invertálva 1000 0110₂ → +1 → 1000 0111₂ = 0x87. Tehát a 0x87 előjel nélkül 135, előjelesen −121. A legfelső bit (MSB) az előjelbit: a 0x80 = 1000 0000₂ előjelbitje 1, értéke −128.\n\nA processzor mindkét értelmezéshez állít jelzőbitet, mert nem tudja, melyiket szántad:\n- CF (carry, átvitel): előjel nélküli túlcsordulás. Összeadásnál kilép egy 1-es a legfelső bitből, kivonásnál kölcsön kell (borrow).\n- OF (overflow, túlcsordulás): előjeles túlcsordulás. Két azonos előjelű szám összege ellenkező előjelűnek jön ki.\n\nKidolgozott példák (8 bit):\n- 0xBE + 0xAD = 190 + 173 = 363 = 0x16B → a regiszterben 0x6B marad, CF = 1. Előjelesen −66 + (−83) = −149 < −128, és az eredmény (0x6B = +107) pozitív → OF = 1 is.\n- 0x7A + 0x45 = 122 + 69 = 191 = 0xBF → CF = 0 (belefér 8 bitbe), de két pozitív számból „negatív” (MSB = 1) lett → OF = 1.\n- 0x1A − 0xA5 előjel nélkül: 26 − 165 < 0, ezért kölcsön kell → CF = 1, a maradó bitminta 26 − 165 + 256 = 117 = 0x75.\n- 255 + 1 előjel nélkül 8 biten: 0 marad, CF = 1, ZF = 1.\n\nElőjelkiterjesztés: ha egy előjeles számot szélesebb helyre teszünk, az MSB-t másoljuk a felső bitekre (x86: `movsx`, `cbw`, `cwde`, `cdq`). A 0x80CC szó MSB-je 1 (0x8 = 1000₂), így duplaszóvá kiterjesztve 0xFFFF80CC. Nullás (előjel nélküli) kiterjesztéssel (`movzx`) 0x000080CC lenne.",
+          "figure": {
+            "src": "/gamf/szarch/kettes-komplemens-0x87.svg",
+            "alt": "A 0x87 = 1000 0111 bitminta helyiértékei. Előjel nélkül a súlyok 128, 64, …, 1, így az érték 128 + 4 + 2 + 1 = 135. Kettes komplemensben a legfelső bit (az előjelbit) súlya −128, így az érték −128 + 4 + 2 + 1 = −121.",
+            "width": 480,
+            "height": 206,
+            "caption": "Ugyanaz a bitminta: 135 előjel nélkül, −121 kettes komplemensben"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "BCD és IEEE-754 lebegőpontos ábrázolás",
+          "body": "BCD (binárisan kódolt decimális): minden decimális jegy külön 4 biten (tetrádon). Az 59 BCD-ben 0101 1001, binárisan viszont 0011 1011. Egy tetrád 16 kombinációjából csak 0000 … 1001 (0–9) érvényes; az 1010 … 1111 (10–15) kombinációk a pszeudo-tetrádok – például 1011.\n\nIEEE-754 egyszeres pontosság (C-ben `float`, 32 bit): 1 előjelbit, 8 bit eltolt kitevő (eltolás 127), 23 bit mantissza rejtett 1-essel. Érték = (−1)ˢ · 1,m · 2ᵉ⁻¹²⁷. A `double` 64 bites: 1 + 11 + 52 bit, eltolás 1023.\n\nPélda 1 – visszafejtés: 0xBE800000 = 1 | 0111 1101 | 000…0. Előjel 1 (negatív), kitevő 0111 1101₂ = 125 → 2¹²⁵⁻¹²⁷ = 2⁻², mantissza 1,0 → érték −0,25. A szám (−1)-szerese csak az előjelbit átfordítása: 0x3E800000 = +0,25 (a 0xB = 1011₂ első bitje 0-ra vált → 0011₂ = 0x3). Lebegőpontos számnál tehát nincs kettes komplemens.\n\nPélda 2 – kódolás: 5,75 = 101,11₂ = 1,0111₂ · 2². Előjel 0, kitevő 2 + 127 = 129 = 1000 0001₂, mantissza 0111 000…0. Összerakva: 0 10000001 0111000…0 → 0100 0000 1011 1000 0000 … → 0x40B80000.\n\nPontosság: a `float` 24 bites mantisszája kb. 7 értékes decimális jegyet tud (2²⁴ ≈ 1,68 · 10⁷). Az FPU belül 80 bites kiterjesztett pontossággal számol, és csak tároláskor kerekít a változó méretére.\n\nApróság a gyakorlatokból: a +0,0f bitmintája csupa 0, ezért egy `float` változó egy 32 bites nulla beírásával (`mov dword ptr valtozo, 0`) is nullázható.",
+          "figure": {
+            "src": "/gamf/szarch/ieee754-5-75.svg",
+            "alt": "Az 5,75 egyszeres pontosságú IEEE-754 alakja, 0x40B80000. A 31. bit az előjel (0, pozitív), a 30…23. bit a kitevő (1000 0001 = 129, 129 − 127 = 2), a 22…0. bit a mantissza (0111 0…0, a rejtett 1-essel 1,0111₂). Érték: +1,0111₂ · 2² = 101,11₂ = 5,75. A négybites csoportok hexa jegyei: 4, 0, B, 8, 0, 0, 0, 0.",
+            "width": 480,
+            "height": 216,
+            "caption": "Az 5,75 float bitjei: előjel, eltolt kitevő, mantissza"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Paritás, Hamming-távolság, Hamming-kód",
+          "body": "Paritásbit: egyetlen védőbit, amellyel az 1-esek száma páros (páros paritás) vagy páratlan (páratlan paritás) lesz. Példa: 0x9D = 1001 1101₂ → öt darab 1-es. Páratlan paritásnál a védőbit 0 (már páratlan), páros paritásnál 1. Egy paritásbit minden páratlan számú bithibát jelez, de javítani nem tud.\n\nHamming-távolság: két azonos hosszú kódszó eltérő bitjeinek száma. Kiszámítás: XOR, majd az 1-esek megszámolása. 00101100 ⊕ 10101111 = 10000011 → távolság 3. (Csapda: a 10000011 maga az XOR, nem a távolság.) Hamming-súly: egy szó 1-eseinek száma (1011 → 3).\n\nHa egy kód minimális távolsága d, akkor d − 1 bithibát jelez és ⌊(d − 1)/2⌋ hibát javít. A Hamming(7,4) kód d = 3, tehát 1 hibát javít.\n\nHamming(7,4) a szokásos pozíciós konvencióval: pozíciók 1 … 7, paritásbit az 1., 2., 4. helyen, adat a 3., 5., 6., 7. helyen. p₁ az 1, 3, 5, 7, p₂ a 2, 3, 6, 7, p₄ a 4, 5, 6, 7 pozíciók paritását teszi párossá.\n- Adat 1011 (0xB), az MSB a 7. pozícióra: d₇ = 1, d₆ = 0, d₅ = 1, d₃ = 1.\n- p₁ = d₃ ⊕ d₅ ⊕ d₇ = 1 ⊕ 1 ⊕ 1 = 1; p₂ = d₃ ⊕ d₆ ⊕ d₇ = 1 ⊕ 0 ⊕ 1 = 0; p₄ = d₅ ⊕ d₆ ⊕ d₇ = 1 ⊕ 0 ⊕ 1 = 0.\n- Kódszó a 7. pozíciótól az 1.-ig: 1 0 1 0 1 0 1.\n- Hibajavítás: ha a 6. bit átfordul (1110101), a szindróma s₄s₂s₁ = 110₂ = 6 → a 6. bitet kell visszafordítani.\n\nbizonytalan: a saját jegyzetben ehhez az adathoz „P2=1, P1=0, P0=1, védett szó 1010111” szerepel, ami ezzel a konvencióval nem egyezik (és önmagában sem következetes). Lehet, hogy az órán más bitsorrendet használtatok – a ZH előtt nézd meg az előadásanyagban, melyik pozícióra kerülnek a paritásbitek.",
+          "figure": {
+            "src": "/gamf/szarch/hamming-7-4.svg",
+            "alt": "Hamming(7,4) kód az 1011 adatra. Az 1., 2. és 4. pozíció a p₁, p₂, p₄ paritásbit, a 3., 5., 6. és 7. pozíció az adat. A kódszó a 7. pozíciótól az 1.-ig 1010101. p₁ az 1, 3, 5, 7, p₂ a 2, 3, 6, 7, p₄ a 4, 5, 6, 7 pozíciót ellenőrzi (azokat, amelyek bináris sorszámában az adott bit 1); mindhárom csoportban páros számú 1-es van (4, 2, 2).",
+            "width": 480,
+            "height": 236,
+            "caption": "Hamming(7,4): melyik paritásbit melyik pozíciókat védi"
+          }
+        },
+        {
+          "type": "quiz",
+          "question": "Egy számítógép memóriarekesze 12 bites. Hány jegyű oktális számmal adható meg a rekesz tartalma?",
+          "options": [
+            {
+              "text": "6",
+              "correct": false
+            },
+            {
+              "text": "18",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": true
+            },
+            {
+              "text": "egyik válasz sem helyes",
+              "correct": false
+            }
+          ],
+          "explanation": "Egy oktális jegy 3 bitet fed le (8 = 2³), így 12 / 3 = 4 jegy. Hexában 12 / 4 = 3 jegy lenne."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy 8 bites regiszterben összeadjuk a 0xBE és a 0xAD értéket. Mely állítások igazak?",
+          "options": [
+            {
+              "text": "CF = 1",
+              "correct": true
+            },
+            {
+              "text": "A regiszterben 0x6B marad",
+              "correct": true
+            },
+            {
+              "text": "OF = 1 (előjelesen értelmezve is túlcsordulás van)",
+              "correct": true
+            },
+            {
+              "text": "A regiszterben 0x16B lesz",
+              "correct": false
+            }
+          ],
+          "explanation": "190 + 173 = 363 = 0x16B, ami nem fér el 8 biten: a kilépő bit a CF-be kerül, a regiszterben 0x6B marad. Előjelesen −66 + (−83) = −149, ez kisebb −128-nál, és két negatív számból pozitív (0x6B) lett → OF = 1."
+        },
+        {
+          "type": "quiz",
+          "question": "A 0x80CC szót előjelkiterjesztéssel duplaszó méretűre alakítjuk. Mi az eredmény?",
+          "options": [
+            {
+              "text": "0xFFFF80CC",
+              "correct": true
+            },
+            {
+              "text": "0x000080CC",
+              "correct": false
+            },
+            {
+              "text": "0x800080CC",
+              "correct": false
+            },
+            {
+              "text": "0x80CC0000",
+              "correct": false
+            }
+          ],
+          "explanation": "Az MSB 1 (0x8 = 1000₂), ezért a felső 16 bitet 1-esekkel töltjük fel: 0xFFFF80CC. A 0x000080CC a nullás (előjel nélküli) kiterjesztés eredménye lenne."
+        },
+        {
+          "type": "quiz",
+          "question": "A 0xBE800000 egy IEEE-754 szerinti 32 bites szám (a jegyzetben rövidítve 0xBE8000). Mely állítások igazak?",
+          "options": [
+            {
+              "text": "Az értéke −0,25",
+              "correct": true
+            },
+            {
+              "text": "A (−1)-szeresének hexa alakja 0x3E800000",
+              "correct": true
+            },
+            {
+              "text": "A (−1)-szeresének hexa alakja 0xBE800001",
+              "correct": false
+            },
+            {
+              "text": "A (−1)-szeresét a kettes komplemens képzésével kapjuk",
+              "correct": false
+            }
+          ],
+          "explanation": "Lebegőpontos számnál az előjel külön bit: negáláshoz csak az MSB-t kell átfordítani (0xB = 1011₂ → 0011₂ = 0x3). Kitevő 0111 1101₂ = 125 → 2⁻², mantissza 1,0 → −0,25. A kettes komplemens egészekre vonatkozik."
+        },
+        {
+          "type": "quiz",
+          "question": "A 0x9D bájtot páratlan paritásbittel védjük. Mi a védőbit értéke?",
+          "options": [
+            {
+              "text": "0",
+              "correct": true
+            },
+            {
+              "text": "1",
+              "correct": false
+            }
+          ],
+          "explanation": "0x9D = 1001 1101₂, ebben öt 1-es van. Mivel ez már páratlan, a védőbit 0, így az összes 1-es száma páratlan marad. Páros paritásnál 1 lenne."
+        },
+        {
+          "type": "quiz",
+          "question": "Mennyi az A = 00101100 és B = 10101111 kódszavak Hamming-távolsága?",
+          "options": [
+            {
+              "text": "3",
+              "correct": true
+            },
+            {
+              "text": "5",
+              "correct": false
+            },
+            {
+              "text": "10000011",
+              "correct": false
+            },
+            {
+              "text": "egyik válasz sem helyes",
+              "correct": false
+            }
+          ],
+          "explanation": "A ⊕ B = 10000011, ebben három 1-es van → a távolság 3. A 10000011 maga az XOR-eredmény, nem a távolság."
+        }
+      ]
+    },
+    {
+      "title": "Architektúra-alapok (elméleti kérdések)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Neumann-elvek, memóriakapacitás, pipeline, teljesítmény",
+          "body": "Neumann-elvek (a ZH-n felsorolást vagy felismerést kérnek):\n- teljesen elektronikus működés;\n- kettes számrendszer használata (nem BCD vagy decimális aritmetika);\n- tárolt program: az utasítások a belső memóriában vannak;\n- a program és az adat ugyanabban a tárban, azonos módon tárolódik;\n- soros (egymás utáni) utasítás-végrehajtás;\n- univerzális gép: központi egység, memória, be- és kimeneti egységek.\n\nAz IAS-gépet (Princeton) Neumann János csapata tervezte ezek szerint; az ENIAC-ot eredetileg huzalozással programozták, a COLOSSUS speciális kódfejtő gép volt.\n\nMemóriakapacitás = 2ᵏ · rekeszméret, ahol k a címbitek száma. Példa: 32 bites címsín, 32 bites (4 bájtos) rekesz → 2³² · 4 B = 2³⁴ B = 17 179 869 184 B = 16 GiB. Csapda: a 16 777 216 = 2²⁴ csak 24 bites címsínhez és bájtos rekeszhez tartozna.\n\nUtasítás-végrehajtás:\n- CPI (cycles per instruction): egy utasításra jutó órajelek száma; IPC = 1/CPI.\n- Átlapolás nélkül, 4 fázisú utasításoknál CPI = 4 – ez nem pipeline, mert a pipeline lényege az időbeli átlapolás.\n- Ideális 4 fokozatú pipeline-ban minden órajelben befejeződik egy utasítás, így IPC = 1 akkor is, ha egy utasítás 4 ciklusig tart.\n- n utasítás k fokozaton: átlapolás nélkül n · k, pipeline-nal k + n − 1 ciklus. 100 utasítás, 4 fokozat: 400 helyett 103.\n\nTeljesítmény és mértékegységek:\n- CMOS dinamikus disszipáció: P ≈ C · U² · f, tehát változatlan feszültségnél az órajel felezése a teljesítményt is felezi.\n- Előtagok: kilo 10³, mega 10⁶, giga 10⁹, tera 10¹², peta 10¹⁵ → 5 PFlops = 5 · 10⁶ GFlops = 5 000 000 GFlops.\n- Akkumulátor energiája E = Q · U: 7080 mAh · 7,6 V = 7,08 Ah · 7,6 V = 53,8 Wh ≈ 54 Wh. A mértékegység Wh (energia), nem W (teljesítmény).",
+          "figure": {
+            "src": "/gamf/szarch/pipeline-4-fokozat.svg",
+            "alt": "Négy utasítás (U1…U4) négy fázisa (F1…F4) ciklusonként. Átlapolás nélkül minden utasítás az előző befejezése után kezd, így 4 · 4 = 16 ciklus kell (CPI = 4). Négyfokozatú pipeline-ban minden utasítás egy ciklussal az előző után indul, így 4 + 4 − 1 = 7 ciklus elég, és a 4. ciklustól minden ciklusban befejeződik egy utasítás (IPC = 1).",
+            "width": 480,
+            "height": 262,
+            "caption": "4 utasítás 4 fokozaton: 16 ciklus átlapolás nélkül, 7 pipeline-nal"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Memóriák, A/D átalakítás, adatátvitel",
+          "body": "- DRAM: egy bitet egy kondenzátor töltése tárol (egy hozzáférő tranzisztorral). A töltés szivárog, ezért periodikus frissítés kell.\n- SRAM: flip-flop (tipikusan 6 tranzisztor), nem kell frissíteni, gyorsabb, de drágább és nagyobb helyigényű – ebből készül a cache.\n- A/D átalakító: n bites felbontásnál 2ⁿ kvantálási szint. 12 bit → 2¹² = 4096 szint; 5 V-os tartománynál egy lépcső ≈ 5 V / 4096 ≈ 1,22 mV.\n- Modemek: ASK az amplitúdót, FSK a frekvenciát, PSK a fázist változtatja (FSK = Frequency Shift Keying).\n- Baud = jelváltás (szimbólum) másodpercenként. Bitsebesség = baud · log₂M, ahol M az elemi jelek száma: 9600 baud és 4 elemi jel → 9600 · 2 = 19 200 bit/s.\n- Soros aszinkron átvitel: nincs külön órajelvezeték; minden karaktert start bit vezet be és stop bit zár, a vevő ehhez szinkronizál."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi jellemző a Neumann-elvű számítógépre?",
+          "options": [
+            {
+              "text": "Tárolt program",
+              "correct": true
+            },
+            {
+              "text": "A program és az adat ugyanabban a tárban van",
+              "correct": true
+            },
+            {
+              "text": "Kettes számrendszer használata",
+              "correct": true
+            },
+            {
+              "text": "BCD aritmetika",
+              "correct": false
+            }
+          ],
+          "explanation": "A Neumann-elvek szerint a gép binárisan számol, a programot a belső memóriában tárolja, és nem tesz különbséget program- és adatmemória között. A BCD aritmetika nem Neumann-elv."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy mikroprocesszor címsínje 32 bites, a memóriarekesz 32 bites. Hány bájt a memóriakapacitás?",
+          "options": [
+            {
+              "text": "16 777 216",
+              "correct": false
+            },
+            {
+              "text": "33 554 432",
+              "correct": false
+            },
+            {
+              "text": "65 536",
+              "correct": false
+            },
+            {
+              "text": "egyik válasz sem helyes",
+              "correct": true
+            }
+          ],
+          "explanation": "2³² rekesz · 4 bájt = 2³⁴ B = 17 179 869 184 B (16 GiB). A felsorolt számok 2²⁴, 2²⁵ és 2¹⁶ – egyik sem jó."
+        },
+        {
+          "type": "quiz",
+          "question": "Mennyi az adatátviteli sebesség 9600 baud és 4 elemi jel esetén?",
+          "options": [
+            {
+              "text": "9600 bit/s",
+              "correct": false
+            },
+            {
+              "text": "4800 bit/s",
+              "correct": false
+            },
+            {
+              "text": "19 200 bit/s",
+              "correct": true
+            },
+            {
+              "text": "egyik válasz sem helyes",
+              "correct": false
+            }
+          ],
+          "explanation": "4 elemi jellel log₂4 = 2 bit vihető át szimbólumonként, így 9600 · 2 = 19 200 bit/s."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy processzorban minden utasítás 4 fázisból (4 órajelből) áll. Mely állítások igazak?",
+          "options": [
+            {
+              "text": "Átlapolás nélkül CPI = 4",
+              "correct": true
+            },
+            {
+              "text": "Átlapolás nélkül is pipeline-szervezésű a végrehajtás",
+              "correct": false
+            },
+            {
+              "text": "Ideális pipeline-nal elérhető az IPC = 1",
+              "correct": true
+            },
+            {
+              "text": "IPC = 1 elérhetetlen, mert ellentmond a 4 órajelnek",
+              "correct": false
+            }
+          ],
+          "explanation": "Átlapolás nélkül egymás után jönnek az utasítások, mindegyik 4 órajel → CPI = 4; ez nem pipeline. Pipeline-nal a fázisok átlapolódnak, és a feltöltődés után minden órajelben befejeződik egy utasítás → IPC = 1."
+        }
+      ]
+    },
+    {
+      "title": "x86 regiszterek és beágyazott assembly",
+      "items": [
+        {
+          "type": "concept",
+          "title": "x86 regiszterek és a beágyazott assembly (MSVC __asm) szabályai",
+          "body": "32 bites általános regiszterek: EAX, EBX, ECX, EDX, ESI, EDI, valamint ESP (veremmutató) és EBP (keretmutató). Az alsó 16 bitjük AX, BX, CX, DX …, ezen belül AX = AH:AL (felső és alsó bájt). Ha AL-be 120-at (0x78), AH-ba 135-öt (0x87) írsz, AX = 0x8778.\n\nSzerepek, amelyeket a gyakorlatok kihasználnak:\n- ECX: a `loop` számlálója (`loop CIMKE` = ECX csökkentése, és ugrás, ha ECX ≠ 0 → a ciklusmag pontosan ECX-szer fut).\n- EDX:EAX: a `div`/`idiv` 64 bites osztandója; utána EAX a hányados, EDX a maradék.\n- EAX: a C függvények (pl. `rand`) egész visszatérési értéke.\n- ESI/EDI: tömbindex vagy a mentett ESP.\n\nJelzőbitek (EFLAGS): CF (átvitel), ZF (nulla eredmény), SF (előjel = MSB), OF (előjeles túlcsordulás), PF (paritás). A `cmp a, b` kivonást végez eredmény nélkül, csak a flageket állítja; utána jön a feltételes ugrás. Előjeles összehasonlításhoz `jl`, `jle`, `jg`, `jge`, előjel nélkülihez `jb`, `jbe`, `ja`, `jae`.\n\nMSVC `__asm` blokk szabályai:\n- Csak 32 bites (Win32/x86) projektben működik; x64 alatt az MSVC nem támogat inline assemblyt – ezért a projektet x86-ra kell állítani.\n- A C/C++ változók név szerint használhatók (`mov eax, max`, `fld osszeg`).\n- EAX, EBX, ECX, EDX, ESI, EDI szabadon használható; az ESP-t és EBP-t a blokk végére vissza kell állítani.\n- Tömbelem: a `t[edi]` alak bájt-eltolást jelent, nem C-s indexet. `int`/`float` tömbnél ezért vagy `t[edi*4]`, vagy 4-esével léptetett EDI kell. A gyakorlatok `lea eax, t1` + `dword ptr[eax + esi*4]` formája ugyanezt csinálja.\n- Méretmegadás: `dword ptr` (4 bájt: int, float), `qword ptr` (8 bájt: double).\n- A sorvégi `;` az asm blokkban megjegyzést kezd, ezért a hallgatói kódban álló `mov ecx, 100;` is helyes.",
+          "figure": {
+            "src": "/gamf/szarch/eax-ax-ah-al.svg",
+            "alt": "Az EAX 32 bites regiszter négy bájtja. Az alsó 16 bit (15…0) az AX, ennek felső bájtja (15…8) az AH, alsó bájtja (7…0) az AL. Példa: AL = 0x78 = 120, AH = 0x87 = 135, ekkor AX = 0x8778, és ha a felső 16 bit 0, EAX = 0x00008778.",
+            "width": 480,
+            "height": 210,
+            "caption": "EAX → AX → AH:AL (AL = 120, AH = 135 után)"
+          }
+        },
+        {
+          "type": "code",
+          "title": "Bájtregiszterek összeadása (a „3” gyakorló projekt)",
+          "body": "Feladat: egy rövid `__asm` blokkban két 8 bites értéket (AL = 120, AH = 135) adunk össze, és a debuggerben (Debug → Windows → Registers) figyeljük a regisztereket és a jelzőbiteket. A program nem ír ki semmit.\n\nLépésenként:\n- `mov eax, 0` – az egész EAX nullázása, így AH és AL is 0.\n- `mov al, 120` – AL = 120 = 0x78 = 0111 1000₂.\n- `mov ah, 135` – AH = 135 = 0x87 = 1000 0111₂; ekkor AX = 0x8778.\n- `add al, ah` – 120 + 135 = 255 = 0xFF, belefér 8 bitbe → CF = 0. Előjelesen +120 + (−121) = −1, ami szintén 0xFF; ellentétes előjelű számok összege nem csordulhat túl → OF = 0. SF = 1 (MSB = 1), ZF = 0. Most AX = 0x87FF.\n- `add ax, bx` – BX-nek a programban nincs értéke, ezért az eredmény futásonként más lehet (azt adja hozzá, ami épp EBX-ben van). Értelmes eredményhez előtte pl. `mov bx, 1` kell.\n\nA forrás kommentjeiben a típusméretek: `char` 1 B, `short` 2 B, `int` 4 B. A „long 8B” Windows/MSVC alatt nem igaz: ott a `long` is 4 bájtos, a 8 bájtos típus a `long long` (64 bites Linuxon viszont a `long` 8 bájt). Az `unsigned int` kommentjében a „4bit” elírás, helyesen 4 bájt = 32 bit.",
+          "language": "cpp",
+          "code": "#include <iostream>\n\nint main() {\n    /*\n    int a; // => 4B = 32bit, -2milliárd ... +2 milliárd\n    unsigned int a; //4bit=32bit, 0 ... 4milliárd\n    */\n    _asm {\n        mov eax, 0;\n        mov al, 120;\n        mov ah, 135;\n        add al, ah;\n        add ax, bx;\n    }\n\n    /*\n    char  1B :\n    short 2B :\n    int   4B :\n    long  8B :\n    */\n\n    return 0;\n}",
+          "notes": [
+            "AL és AH ugyanannak az EAX-nek két bájtja: AH írása nem rontja el AL-t.",
+            "0xFF előjel nélkül 255, előjelesen −1 – a bitminta azonos, csak az értelmezés más.",
+            "CF az előjel nélküli, OF az előjeles túlcsordulást jelzi.",
+            "Inicializálatlan regisztert (itt BX) ne használj számolásra."
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "C függvények hívása assemblyből: printf, scanf, rand (cdecl)",
+          "body": "A gyakorlatokban minden kiírás és bekérés C függvényhívással történik. A 32 bites MSVC C-függvényei cdecl hívási konvenciót használnak:\n- a paramétereket jobbról balra kell a verembe tenni (`push`): az utolsó paramétert először, a formátumsztringet utoljára;\n- `call fuggveny`;\n- a visszatérési érték egésznél EAX-ben, lebegőpontosnál ST(0)-ban jön;\n- a paramétereket a hívó takarítja le: `add esp, 4 · paraméterszám`, vagy a hívások előtt `mov esi, esp`, utánuk `mov esp, esi`.\n\nA hívott függvény szabadon felülírhatja az EAX, ECX, EDX regisztert (caller-saved), de megőrzi az EBX, ESI, EDI, EBP értékét. Ezért van a gyakorlatok ciklusaiban `push ecx` a `call rand` előtt és `pop ecx` utána: a `loop` az ECX-et használja, a `rand` viszont elronthatja.\n\nEgy C sor és az assembly megfelelője – a „gvkj” gyakorló projekt `printf(\"Az eredmény: %d\\n\", c)` sora gépi szinten:\n- `push c` – a második paraméter (az int érték);\n- `push fmt` – az első paraméter: a formátumsztring címe (egy `const char*` változó tartalma);\n- `call printf`;\n- `add esp, 8` – két 4 bájtos paraméter takarítása.\n\nBekérésnél a `scanf` a változó címét kéri: `lea eax, valtozo` → `push eax` → `push fmt` → `call scanf`. Formátumok: `%d` → int, `%f` → float, `%lf` → double.\n\nKiírásnál a `%f` mindig double-t (8 bájt) vár, mert a változó hosszúságú paraméterlistán a float double-lé léptetődik elő. Assemblyben ezt nekünk kell megcsinálni: `fld osszeg` → `sub esp, 8` → `fstp qword ptr[esp]` → `push fmt` → `call printf` → `add esp, 12` (8 bájt double + 4 bájt pointer). Ha `%f`-hez 4 bájtos floatot tolnánk a verembe, értelmetlen szám jelenne meg.",
+          "figure": {
+            "src": "/gamf/szarch/printf-double-verem.svg",
+            "alt": "A verem a printf meghívásakor, amikor egy float értéket %f-fel írunk ki (a magasabb címek felül). Legfelül a korábbi veremtartalom, alatta az osszeg double-ként (8 bájt: sub esp, 8 és fstp qword ptr[esp]), alatta a formátumsztring címe (push fmt), legalul a visszatérési cím (call printf). Az ESP a visszatérési címre, az ESP+4 az fmt-re, az ESP+8 a double-re mutat. Visszatérés után a ret leveszi a visszatérési címet, és az add esp, 12 takarítja a 8 + 4 bájtot.",
+            "width": 480,
+            "height": 246,
+            "caption": "printf(\"%f\") hívása: a verem a call után"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Véletlenszám adott tartományba: rand, div, skálázás",
+          "body": "Minden beadandó feladat ugyanazzal a mintával tölti fel a tömböt:\n- `call rand` → EAX = 0 … 32767 (az MSVC-ben RAND_MAX = 32767);\n- `xor edx, edx` → EDX = 0, mert a `div ebx` a 64 bites EDX:EAX értéket osztja. Ha EDX-ben szemét maradna, hibás lenne az eredmény, vagy a hányados nem férne el EAX-ben, és osztási kivétel (#DE) állítaná le a programot;\n- `mov ebx, m` → `div ebx` → EDX = rand() % m, azaz 0 … m − 1;\n- `push edx` → `fild dword ptr[esp]` → `pop edx`: a FILD csak memóriából tud egészet betölteni (regiszterből és konstansból nem), ezért a verem egy cellája a „híd”;\n- osztás 100-zal és eltolás → két tizedesjegyű valós szám a kívánt tartományban.\n\nKéplet: [a; b] tartományhoz 0,01-es lépésközzel m = 100 · (b − a) + 1, és x = (rand() % m) / 100 + a.\n\nA beadandókban használt értékek (mind kisebb 32768-nál, így minden érték előállhat):\n- 1. feladat: % 101, −50 → −50 … 50 (csak egész értékek)\n- 2. feladat: % 9901, /100, +1 → 1,00 … 100,00\n- 3. feladat: % 2001, /100, −10 → −10,00 … 10,00\n- 4. feladat: % 1801, /100, +2 → 2,00 … 20,00\n- 14. feladat: % 4001, /100, +200 → 200,00 … 240,00\n- 15. feladat: % 451, /100, +0,5 → 0,50 … 5,00\n- 18. feladat: % 8501, /100, +15 → 15,00 … 100,00\n\nEgész tartományhoz [min; max]: rand() % (max − min + 1) + min. Ellenőrzés a határokon: 0 maradék → min, max − min maradék → max.\n\nFinomság (modulo-torzítás): 32768 = 324 · 101 + 44, ezért % 101 esetén a 0 … 43 maradékok 325-ször, a 44 … 100 maradékok 324-szer fordulnak elő a rand() teljes tartományán – a gyakorlatban elhanyagolható.\n\nA `srand(time(NULL))` a program elején egyszer kell, különben minden futás ugyanazt a sorozatot adja."
+        },
+        {
+          "type": "code",
+          "title": "Min/max bekérése ellenőrzéssel, tömbfeltöltés és kiírás assemblyben (FileName.cpp)",
+          "body": "Feladat (a gyakorlati kód alapján): kérjünk be min és max értéket addig, amíg nem érvényesek (max > min, mindkettő 1 és 1000 között), töltsünk fel egy 10 elemű int tömböt véletlen számokkal [min; max]-ból, végül írjuk ki az elemeket – mindent `__asm` blokkban. A kommentek mutatják a megfelelő C kódot.\n\n1. blokk – hátultesztelő ciklus (do-while):\n- `mov esi, esp` elmenti a veremmutatót, mert a négy hívás paramétereit nem takarítjuk egyenként; a végén `mov esp, esi` egyszerre visszaállítja.\n- `push fmtMin` / `call printf` – a kérdés kiírása.\n- `lea eax, min` / `push eax` / `push fmtIntRead` / `call scanf` – a `scanf` a min címét kapja. Ugyanez max-ra.\n- Feltétel: `mov eax, max` / `cmp eax, min` / `jle CIKLUS_DO` – ha max ≤ min, újra. Utána `cmp min, 1` / `jl`, `cmp min, 1000` / `jg`, és ugyanez max-ra. Bármelyik hibás feltétel visszaugrik a ciklus elejére; ha egyik sem ugrik, továbbmegyünk.\n- A kommentben 10 szerepel alsó határként, a kód 1-et vizsgál – a ZH-n mindig a feladat szövegét kövesd.\n\n2. blokk – feltöltés:\n- `mov ecx, 10` a `loop` számlálója, EDI a bájt-eltolás (0, 4, 8 …).\n- `rdrand eax` – hardveres 32 bites véletlenszám. Ez utasítás, nem függvényhívás, ezért itt nem kell ECX-et menteni.\n- EBX = max − min + 1, `mov edx, 0`, `idiv ebx` → EDX = maradék, `add edx, min`.\n- `mov t[edi], edx`, `add edi, 4` – a `t[edi]` bájt-eltolás, ezért lépünk 4-esével.\n\nMiért működik az `idiv` a `mov edx, 0`-val? Az osztandó EDX:EAX = 0:EAX, ami 64 bites előjeles számként mindig nemnegatív (0 … 2³² − 1), így a maradék is nemnegatív. Mivel max > min, EBX ≥ 2, a hányados legfeljebb (2³² − 1)/2 < 2³¹, tehát belefér EAX-be – nincs osztási kivétel. Ha `cdq`-t írnánk (EAX előjelének kiterjesztése), egy negatívnak látszó rdrand-értéknél negatív maradék, vagyis min alatti szám jönne ki. Tisztább megoldás: `xor edx, edx` + előjel nélküli `div ebx`.\n\n3. blokk – kiírás:\n- `push ecx` a ciklusmag elején, mert a `printf` elronthatja ECX-et.\n- `mov esi, esp`, `push t[edi]`, `push fmtIntPrint`, `call printf`, `mov esp, esi` – a két paraméter takarítása a mentett ESP-vel.\n- `pop ecx`, `loop CIKLUS_PRINT`.",
+          "language": "cpp",
+          "code": "int main() {\n    srand(time(NULL));\n    int t[10];\n    int min, max;\n\n    const char* fmtMin = \"Adja meg a min erteket: \";\n    const char* fmtMax = \"Adja meg a max erteket: \";\n    const char* fmtIntRead = \"%d\";\n    _asm {\n        CIKLUS_DO:\n            mov esi, esp;\n\n            //printf(\"Adja meg a min erteket: \");\n            //scanf_s(\"%d\", &min);\n            push fmtMin;\n            call dword ptr printf;\n\n            lea eax, min;  //&min értékét tárolja az eax-ben\n            push eax;\n            push fmtIntRead;\n            call dword ptr scanf;\n\n            //printf(\"Adja meg a max erteket: \");\n            //scanf_s(\"%d\", &max);\n            push fmtMax;\n            call dword ptr printf;\n\n            lea eax, max;  //&max értékét tárolja az eax-ben\n            push eax;\n            push fmtIntRead;\n            call dword ptr scanf;\n\n            mov esp, esi;\n\n            //Do-nak While része //while(max <=min || min < 10 || min > 1000 || max < 10 || max > 1000);\n            mov eax, max;\n            cmp eax, min;\n            jle CIKLUS_DO;\n            cmp min, 1;\n            jl CIKLUS_DO;\n            cmp min, 1000;\n            jg CIKLUS_DO;\n            cmp max, 1;\n            jl CIKLUS_DO;\n            cmp max, 1000;\n            jg CIKLUS_DO;\n    }\n\n    //for (int i = 10; i > 0; i--) t[10-i] = rand() % (max - min + 1) + min;\n    _asm {\n        mov ecx, 10;       // int i = 10;\n        mov edi, 0;\n        CIKLUS_PUSH:\n            rdrand eax;    //random számot generál\n            mov ebx, max;  //ebx = max;\n            sub ebx, min;  // (max - min)\n            inc ebx;       // (max-min+1)\n            mov edx, 0;\n            idiv ebx;      // edx = %(max-min+1);\n            add edx, min;  // edx + min\n\n            mov t[edi], edx;\n            add edi, 4;\n\n        loop CIKLUS_PUSH;\n    }\n\n    //for (int i = 10; i > 0; i--) printf(\"%d\\t\", t[10 - i]);\n    const char* fmtIntPrint = \"%d\\t\";\n    _asm {\n        mov ecx, 10;       // int i = 10;\n        mov edi, 0;\n        CIKLUS_PRINT:\n            push ecx;\n            mov esi, esp;\n\n            push t[edi];\n            push fmtIntPrint;\n            call dword ptr printf;\n\n            add edi, 4;\n\n            mov esp, esi;\n            pop ecx;\n        loop CIKLUS_PRINT;\n    }\n\n    return 0;\n}",
+          "notes": [
+            "do-while assemblyben = címke a ciklus elején + feltételes visszaugrás a végén.",
+            "`jl`/`jg` előjeles összehasonlítás – int változókhoz ez kell.",
+            "Az `rdrand` sikerét a CF = 1 jelzi; a kód ezt nem ellenőrzi, és régebbi CPU-n az utasítás nem is létezik – a `rand()` hordozhatóbb.",
+            "Cikluson belüli függvényhívás előtt mentsd az ECX-et, ha a `loop` használja.",
+            "A kódban `call dword ptr printf` áll, a beadandókban `call printf` – a ZH-n azt a formát használd, amelyik az órai projektben fordult."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Mi igaz a mov eax, 0 / mov al, 120 / mov ah, 135 / add al, ah sorozat után?",
+          "options": [
+            {
+              "text": "AL = 0xFF",
+              "correct": true
+            },
+            {
+              "text": "CF = 0",
+              "correct": true
+            },
+            {
+              "text": "OF = 1",
+              "correct": false
+            },
+            {
+              "text": "AX = 0x87FF",
+              "correct": true
+            }
+          ],
+          "explanation": "120 + 135 = 255 = 0xFF, nem lép ki bit → CF = 0. Előjelesen +120 + (−121) = −1: ellentétes előjelű összeadandóknál nincs túlcsordulás → OF = 0. AH változatlanul 0x87, így AX = 0x87FF."
+        },
+        {
+          "type": "quiz",
+          "question": "Miért kell a feltöltő ciklusban push ecx a call rand előtt és pop ecx utána?",
+          "options": [
+            {
+              "text": "Mert a rand a hívási konvenció szerint felülírhatja az ECX-et, a loop pedig ECX-ből számol",
+              "correct": true
+            },
+            {
+              "text": "Mert a rand paraméterként az ECX-et várja a veremben",
+              "correct": false
+            },
+            {
+              "text": "Mert a call utasítás automatikusan nullázza az ECX-et",
+              "correct": false
+            },
+            {
+              "text": "Mert enélkül a fild nem tudna a veremből tölteni",
+              "correct": false
+            }
+          ],
+          "explanation": "Az EAX, ECX, EDX hívó által mentendő regiszterek: a C-függvény szabadon használhatja őket. A rand-nak nincs paramétere, a push itt csak mentés. Az ESI-t, EDI-t, EBX-et a függvény megőrzi, ezért a gyakorlatokban látható push esi / pop esi csak óvatosság."
+        }
+      ]
+    },
+    {
+      "title": "Az x87 lebegőpontos egység (FPU)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Az x87 FPU veremmodellje és utasításai",
+          "body": "Az FPU 8 darab 80 bites regisztere vermet alkot: ST(0) a verem teteje, alatta ST(1) … ST(7). Minden betöltés lefelé tolja a meglévő értékeket, minden „p” végű (pop) utasítás eltávolítja a tetejét.\n\nBetöltés:\n- `fld valtozo` – float (dword) vagy double (qword) memóriából;\n- `fild valtozo` – egész (int) memóriából, automatikusan valóssá alakítva;\n- konstansok: `fld1` (1,0), `fldz` (0,0), `fldpi` (π).\n\nTárolás:\n- `fst valtozo` – kiírja ST(0)-t, a verem marad;\n- `fstp valtozo` – kiírja és kiveszi (pop);\n- `fistp valtozo` – egészként tárolja (alapból a legközelebbi egészre kerekítve).\n\nAritmetika:\n- memóriaoperandussal: `fadd x`, `fsub x`, `fmul x`, `fdiv x` → ST(0) = ST(0) művelet x; egész változóval `fiadd`, `fisub`, `fimul`, `fidiv`;\n- két veremregiszterrel: `fmul st(0), st(0)` → négyzetre emelés;\n- operandus nélkül (MSVC/MASM): `fadd` = `faddp st(1), st(0)`, `fsub` = `fsubp st(1), st(0)`, `fdiv` = `fdivp st(1), st(0)` → az eredmény ST(1) művelet ST(0), utána pop. Tehát `fld a` / `fld b` / `fsub` → a − b, és `fld a` / `fld b` / `fdiv` → a / b: a korábban betöltött a bal oldali operandus;\n- egyoperandusú: `fsqrt` (gyök), `fabs` (abszolút érték), `fchs` (előjelváltás).\n\nVerem-egyensúly: minden ciklusiteráció végén ugyanannyi elem legyen a veremben, mint az elején. Ha egy ciklus körönként bent hagy egy értéket, 8 kör után a verem betelik, és a további betöltések érvénytelen eredményt (NaN, „indefinite”) adnak. A `finit` alapállapotba hozza az FPU-t.\n\nNyomkövetés az 1. feladat ciklusmagján (zárójelben a verem, tetejével kezdve):\n- `fld x_i` → (xᵢ)\n- `fild bekertint` → (R, xᵢ)\n- `fsub` → (xᵢ − R)\n- `fabs` → (|xᵢ − R|)\n- `fadd osszeg` → (osszeg + |xᵢ − R|)\n- `fstp osszeg` → () – üres, egyensúlyban vagyunk.",
+          "figure": {
+            "src": "/gamf/szarch/fpu-fsub-sorrend.svg",
+            "alt": "Az FPU-verem három lépésben. fld a után ST(0) = a. fld b után ST(0) = b és ST(1) = a, mert a betöltés lefelé tolja a korábbi értéket. Az operandus nélküli fsub (= fsubp st(1), st(0)) ST(1) − ST(0)-t számol, majd pop, így ST(0) = a − b: a korábban betöltött a a bal oldali operandus.",
+            "width": 480,
+            "height": 222,
+            "caption": "fld a / fld b / fsub → a − b"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Két összegzési minta: gyűjtés memóriában vagy az FPU-veremben",
+          "body": "A beadandó megoldások minden körben visszaírják a részösszeget egy float változóba (`fadd osszeg` / `fstp osszeg`). A mappában lévő dokumentáció-vázlat egy másik mintát mutat: a részösszeg végig a veremben marad.\n\n- `finit` / `fldz` → (0)\n- ciklusban: `fld dword ptr[esi]` → (xᵢ, Σ); feldolgozás, pl. `fmul st(0), st(0)`; `faddp st(1), st(0)` → (Σ + …); `add esi, 4` – itt ESI egy pointer, amelyet 4 bájttal léptetünk;\n- a ciklus után: `fild N` / `fdivp st(1), st(0)` → (Σ / N), végül `fstp eredmeny`.\n\nÖsszehasonlítás:\n- A veremben tartott összeg 80 bites pontosságú marad, a memóriás változat körönként 32 bites floatra kerekít – sok vagy nagy elemnél ez mérhető eltérés lehet.\n- Kevesebb memóriaművelet, gyorsabb kód.\n- A hívási konvenció szerint függvényhíváskor az FPU-veremnek üresnek kell lennie, ezért ha a ciklusban C függvényt (pl. `printf`) hívnánk, a részösszeget memóriában kell tartani. A beadandók számoló ciklusaiban nincs hívás, ott mindkét minta jó.\n- Konstans szorzó kiemelése: Σ Uᵢ²/R = (Σ Uᵢ²)/R és Σ ½·m·vᵢ² = ½·m·Σ vᵢ², így az osztás/szorzás egyszer, a ciklus után történik.\n\nFigyelem: a dokumentáció-vázlat 14. feladatánál `mov ecx, 100` áll egy 10 elemű tömbhöz – ez túlolvasna a tömb végén. A ciklusszám mindig a tömb mérete (vagy az elempárok száma) legyen."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit számol az fld a / fld b / fsub sorozat MSVC beágyazott assemblyben?",
+          "options": [
+            {
+              "text": "a − b-t, az eredmény ST(0)-ban, a verem egy elemű",
+              "correct": true
+            },
+            {
+              "text": "b − a-t",
+              "correct": false
+            },
+            {
+              "text": "a − b-t, de a verem két elemű marad",
+              "correct": false
+            },
+            {
+              "text": "Fordítási hibát ad, mert az fsub-nak kötelező operandus",
+              "correct": false
+            }
+          ],
+          "explanation": "Az operandus nélküli fsub az fsubp st(1), st(0) rövidítése: ST(1) = ST(1) − ST(0), majd pop. ST(1) a korábban betöltött a, ST(0) a b, így a − b marad egyedül a veremben."
+        },
+        {
+          "type": "quiz",
+          "question": "A float típusú osszeg változót %f formátummal akarjuk kiírni printf-fel assemblyből. Melyik sorozat helyes?",
+          "options": [
+            {
+              "text": "fld osszeg / sub esp, 8 / fstp qword ptr[esp] / push fmt / call printf / add esp, 12",
+              "correct": true
+            },
+            {
+              "text": "push osszeg / push fmt / call printf / add esp, 8",
+              "correct": false
+            },
+            {
+              "text": "fld osszeg / sub esp, 4 / fstp dword ptr[esp] / push fmt / call printf / add esp, 8",
+              "correct": false
+            }
+          ],
+          "explanation": "A %f double-t (8 bájt) vár, mert a változó hosszúságú paraméterlistán a float double-lé léptetődik elő. Az FPU fstp qword ptr-rel 64 bitesre alakítva teszi a verembe; a takarítás 8 + 4 = 12 bájt. A 4 bájtos változatok értelmetlen számot írnak ki."
+        }
+      ]
+    },
+    {
+      "title": "Beadandó gyakorlatok: FPU-feladatok lépésről lépésre",
+      "items": [
+        {
+          "type": "code",
+          "title": "1. feladat – Abszolút eltérések átlaga (a többi feladat sablonja)",
+          "body": "Feladat: 100 elemű float tömb véletlen értékekkel [−50,0; 50,0]-ból, a felhasználó megad egy R referenciapontot, és FPU-val számoljuk: D = (1/N) · Σ |xᵢ − R|, i = 0 … N − 1, N = 100.\n\nA megoldás négy részből áll – ez a váz minden beadandóban ugyanaz.\n\n1. Feltöltés (CIKLUS_DO): ECX = 100 a `loop` számlálója, ESI = 0 az index. `push ecx` / `push esi` mentés, `call rand`, `pop esi`. `xor edx, edx` / `mov ebx, 101` / `div ebx` → EDX = 0 … 100, `sub edx, 50` → −50 … 50. A `push edx` / `fild dword ptr[esp]` / `pop edx` hármas az egészet az FPU-ba tölti, a `lea eax, t1` + `fstp dword ptr[eax + esi*4]` beírja a tömb i-edik elemébe (float = 4 bájt, ezért `*4`). Végül `inc esi`, `pop ecx`, `loop`.\n\n2. Bekérés: `mov esi, esp` (ESP mentése), kiírás `printf`-fel, majd `scanf(\"%d\", &bekertint)` a `lea eax, bekertint` / `push eax` / `push fmtReadInt` / `call scanf` sorokkal, végül `mov esp, esi` takarít.\n\n3. Számolás (ABSZATL_DO): `fld x_i` → `fild bekertint` (R egészként) → `fsub` (xᵢ − R) → `fabs` → `fadd osszeg` → `fstp osszeg`. A ciklus után `fld osszeg` / `fidiv szaz` / `fstp osszeg` – `fidiv`, mert a `szaz` int.\n\n4. Kiírás: `fld osszeg`, `sub esp, 8`, `fstp qword ptr[esp]` (double-ként a verembe), `push fmt_atlag`, `call printf`, `add esp, 12`.\n\nEllenőrzés józan ésszel: a tömb egész értékei −50 … 50 között egyenletesek, így R = 0-nál az átlag kb. 2 · (1 + 2 + … + 50) / 101 = 2550 / 101 ≈ 25,2 körül lesz (véletlen ingadozással). R = 50-nél kb. 50, mert minden eltérés 50 − xᵢ, és xᵢ átlaga ≈ 0.",
+          "language": "cpp",
+          "code": "int main() {\n    srand(time(NULL));\n    float t1[100];\n    int bekertint = 0;\n    const char* bekeres = \"Adjon meg egy referenciapontot: \";\n    const char* fmtReadInt = \"%d\";\n    float osszeg = 0;\n    int szaz = 100;\n    const char* fmt_atlag = \"Abszolut elteresek atlaga: %.2f\\n\";\n\n    _asm {\n        // 1) feltöltés: t1[i] = rand() % 101 - 50\n        mov ecx, 100;\n        mov esi, 0;\n    CIKLUS_DO:\n        push ecx;\n        push esi;\n        call rand;                 // eax = 0 ... 32767\n        pop esi;\n        xor edx, edx;\n        mov ebx, 101;\n        div ebx;                   // edx = rand() % 101\n        sub edx, 50;               // -50 ... 50\n        push edx;\n        fild dword ptr[esp];       // (edx valósként)\n        pop edx;\n        lea eax, t1;\n        fstp dword ptr[eax + esi * 4];\n        inc esi;\n        pop ecx;\n        loop CIKLUS_DO;\n\n        // 2) bekérés: printf + scanf(\"%d\", &bekertint)\n        mov esi, esp;\n        push bekeres;\n        call printf;\n        add esp, 4;\n        lea eax, bekertint;\n        push eax;\n        push fmtReadInt;\n        call scanf;\n        mov esp, esi;\n\n        // 3) osszeg = szum |t1[i] - R|, majd / 100\n        mov ecx, 100;\n        mov esi, 0;\n    ABSZATL_DO:\n        push ecx;\n        lea eax, t1;\n        fld dword ptr[eax + esi * 4];   // (x_i)\n        fild bekertint;                 // (R, x_i)\n        fsub;                           // (x_i - R)\n        fabs;                           // (|x_i - R|)\n        fadd osszeg;\n        fstp osszeg;                    // ()\n        pop ecx;\n        inc esi;\n        loop ABSZATL_DO;\n\n        fld osszeg;\n        fidiv szaz;\n        fstp osszeg;\n\n        // 4) kiírás double-ként\n        mov esi, esp;\n        fld osszeg;\n        sub esp, 8;\n        fstp qword ptr[esp];\n        push fmt_atlag;\n        call printf;\n        add esp, 12;\n        mov esp, esi;\n    }\n    return 0;\n}",
+          "notes": [
+            "A FILD nem tud regiszterből vagy konstansból tölteni: a veremcella (`[esp]`) a híd.",
+            "R egész (`%d`), ezért `fild`; ha float lenne, `%f` és `fld` kellene.",
+            "A számoló ciklusban nincs függvényhívás, ott a `push ecx` / `pop ecx` nem szükséges (de nem is árt).",
+            "Az eredeti forrásban van egy fel nem használt `fmt` változó is – a kivonatból kimaradt."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "2. feladat – Súlyozott harmonikus közép (és egy indexelési hiba)",
+          "body": "Feladat: 50 elemű tömb véletlen pozitív valós számokkal [1,0; 100,0]-ból, a felhasználó megad egy S skálázó tényezőt, a súly „az elem sorszáma + S”. A feladatlap képlete: H = Σ(i + S) / Σ((i + S)/xᵢ), ahol i = 1 … N, N = 50.\n\nFeltöltés: rand() % 9901 → 0 … 9900; `fild` r, `fild` 100, `fdiv` → ST(1)/ST(0) = r/100 → 0 … 99,00; majd `fld1` / `fadd` → 1,00 … 100,00.\n\nSzámolás (HARMKOZEP_DO), két részösszeg egy ciklusban:\n- számláló: az index valósként (`push` / `fild dword ptr[esp]` / `pop`), `fadd S`, `fadd szamlalo` / `fstp szamlalo`;\n- nevező: ismét az index, `fadd S` → (i + S); `fdiv dword ptr[ebx + esi*4]` → (i + S)/xᵢ; `fadd nevezo` / `fstp nevezo`;\n- a ciklus után: `fld szamlalo` / `fdiv nevezo` / `fstp harmkozep`.\nMinden kör végén üres az FPU-verem, így a két összeg nem zavarja egymást.\n\nA hiba: a beadott kód az ESI-t (0 … 49) tölti be súlyként, tehát a súlyok 0 + S, 1 + S, …, 49 + S – a képlet viszont 1-től N-ig indexel (1 + S … 50 + S). Kis példa a különbségre: x = (1; 2), S = 0. Helyesen H = (1 + 2) / (1/1 + 2/2) = 3/2 = 1,5; a 0-tól indexelő változat (0 + 1) / (0/1 + 1/2) = 1 / 0,5 = 2-t adna.\n\nJavítás: betöltés előtt az indexhez 1-et adunk (a mappában lévő alternatív megoldás is így számol). Az alábbi kivonatban a `mov eax, esi` / `inc eax` / `push eax` sorok állnak az eredeti `push esi` helyén; a tömbelem címzése marad `esi*4`.\n\nMikor lehet nullával osztás? A javított súlyokkal S ≥ 0 esetén minden súly pozitív, így a nevező is pozitív. Negatív S-nél a súlyok előjele vegyes lehet, és a nevező 0 közelébe kerülhet – erre ellenőrzést lehet tenni.",
+          "language": "cpp",
+          "code": "    // --- feltöltés: 1,00 ... 100,00 ---\n    mov ecx, 50;\n    mov esi, 0;\nCIKLUS2_DO:\n    push ecx;\n    push esi;\n    call rand;\n    pop esi;\n    xor edx, edx;\n    mov ebx, 9901;\n    div ebx;                  // edx = 0 ... 9900\n    push edx;\n    fild dword ptr[esp];      // (r)\n    pop edx;\n    mov ebx, 100;\n    push ebx;\n    fild dword ptr[esp];      // (100, r)\n    pop ebx;\n    fdiv;                     // (r / 100)\n    fld1;\n    fadd;                     // (r / 100 + 1)\n    lea eax, t2;\n    fstp dword ptr[eax + esi * 4];\n    inc esi;\n    pop ecx;\n    loop CIKLUS2_DO;\n\n    // ... bekérés: scanf(\"%f\", &S) a megszokott módon ...\n\n    // --- számolás, a sorszámot 1-től számolva (javított) ---\n    mov ecx, 50;\n    mov esi, 0;\nHARMKOZEP_DO:\n    push ecx;\n    mov eax, esi;\n    inc eax;                  // JAVÍTÁS: sorszám = index + 1\n    push eax;\n    fild dword ptr[esp];      // (i)\n    pop eax;\n    fadd S;                   // (i + S)\n    fadd szamlalo;\n    fstp szamlalo;            // szamlalo += i + S\n\n    mov eax, esi;\n    inc eax;                  // JAVÍTÁS itt is\n    push eax;\n    fild dword ptr[esp];\n    pop eax;\n    fadd S;                   // (i + S)\n    lea ebx, t2;\n    fdiv dword ptr[ebx + esi * 4];   // ((i + S) / x_i) - a tömbindex esi marad\n    fadd nevezo;\n    fstp nevezo;              // nevezo += (i + S) / x_i\n\n    pop ecx;\n    inc esi;\n    loop HARMKOZEP_DO;\n\n    fld szamlalo;\n    fdiv nevezo;\n    fstp harmkozep;           // H = szamlalo / nevezo",
+          "notes": [
+            "A képletben i = 1 … N, a tömbindex 0 … N − 1: a súlyhoz index + 1 kell, a tömbelem címzéséhez az index marad.",
+            "Operandus nélküli `fdiv`: ST(1)/ST(0) – a korábban betöltött szám az osztandó.",
+            "Két részösszeg egy ciklusban is mehet, ha minden kör végén üres a verem.",
+            "A beadandó-lap változótáblájában `t2[100]` áll, a kód helyesen 50 elemű tömböt használ."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "3. feladat – Négyzetes közép (RMS)",
+          "body": "Feladat: 128 elemű tömb „zajos szenzoradatokkal” [−10,0; 10,0]-ból, és az effektív érték: RMS = √( (1/N) · Σ xᵢ² ), i = 0 … N − 1, N = 128. Itt nincs bekérés.\n\nFeltöltés: rand() % 2001 → 0 … 2000; `fild` r, `fild` 100, `fdiv` → r/100 (0 … 20,00); `fild` 10, `fsub` → ST(1) − ST(0) = r/100 − 10, vagyis −10,00 … 10,00. Fontos a sorrend: az operandus nélküli `fsub` a korábban betöltött értékből vonja ki a később betöltöttet.\n\nSzámolás (RMS_DO): `fld x_i` → `fmul st(0), st(0)` (négyzet a veremben, memória nélkül) → `fadd rms_osszeg` / `fstp rms_osszeg`. A ciklus után `fld rms_osszeg` / `fidiv szazhuszonnyolc` (osztás 128-cal) / `fsqrt` / `fstp rms`. Az `fsqrt` mindig ST(0)-ra hat, ezért közvetlenül az osztás után jön.\n\nEllenőrzés: [−a; a]-n egyenletes eloszlásnál x² átlaga a²/3, így RMS ≈ a/√3 = 10/√3 ≈ 5,77. Ha a program ettől nagyon eltérő értéket ad (pl. 0-t vagy 10 felettit), valahol hiba van.",
+          "language": "cpp",
+          "code": "    // feltöltés: t3[i] = (rand() % 2001) / 100 - 10\n    mov ecx, 128;\n    mov esi, 0;\nCIKLUS3_DO:\n    push ecx;\n    push esi;\n    call rand;\n    pop esi;\n    xor edx, edx;\n    mov ebx, 2001;\n    div ebx;                   // edx = 0 ... 2000\n    push edx;\n    fild dword ptr[esp];       // (r)\n    pop edx;\n    mov ebx, 100;\n    push ebx;\n    fild dword ptr[esp];       // (100, r)\n    pop ebx;\n    fdiv;                      // (r / 100)\n    mov ebx, 10;\n    push ebx;\n    fild dword ptr[esp];       // (10, r / 100)\n    pop ebx;\n    fsub;                      // (r / 100 - 10)\n    lea eax, t3;\n    fstp dword ptr[eax + esi * 4];\n    inc esi;\n    pop ecx;\n    loop CIKLUS3_DO;\n\n    // négyzetösszeg\n    mov ecx, 128;\n    mov esi, 0;\nRMS_DO:\n    push ecx;\n    lea eax, t3;\n    fld dword ptr[eax + esi * 4];   // (x_i)\n    fmul st(0), st(0);              // (x_i^2)\n    fadd rms_osszeg;\n    fstp rms_osszeg;\n    pop ecx;\n    inc esi;\n    loop RMS_DO;\n\n    fld rms_osszeg;\n    fidiv szazhuszonnyolc;          // / 128\n    fsqrt;\n    fstp rms;\n\n    // kiírás\n    mov esi, esp;\n    fld rms;\n    sub esp, 8;\n    fstp qword ptr[esp];\n    push fmt_rms;\n    call printf;\n    add esp, 12;\n    mov esp, esi;",
+          "notes": [
+            "`fmul st(0), st(0)` = négyzetre emelés egy utasítással.",
+            "A négyzetösszeg nem lehet negatív, ezért itt az `fsqrt` biztonságos.",
+            "Az RMS mindig legalább akkora, mint az abszolút értékek átlaga – jó gyors ellenőrzés."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "4. feladat – Szomszédos párok mértani közepeinek összege",
+          "body": "Feladat: 60 elemű tömb [2,0; 20,0]-ból, a felhasználó megad egy C additív konstanst, és G = C + Σ √(xᵢ · xᵢ₊₁), i = 0 … N − 2.\n\nFeltöltés: rand() % 1801 → 0 … 1800, /100 → 0 … 18,00, `fild` 2 + `fadd` → 2,00 … 20,00.\n\nSzámolás:\n- `fld C` / `fstp G` – G kezdőértéke maga a konstans, így a végén nem kell külön hozzáadni.\n- ECX = 59: 60 elemnek csak 59 szomszédos párja van (0–1, 1–2, …, 58–59). 60 körnél az utolsó kör a nem létező t4[60]-at olvasná – tömbön kívüli memória.\n- `fld dword ptr[eax + esi*4]` → xᵢ; `fld dword ptr[eax + esi*4 + 4]` → xᵢ₊₁ (a következő float 4 bájttal arrébb van).\n- `fmul` → xᵢ · xᵢ₊₁, `fsqrt` → a pár mértani közepe, `fadd G` / `fstp G`.\n\nEllenőrzés: két független, [2; 20]-on egyenletes szám mértani közepének várható értéke (E√x)², ahol E√x = (2/3) · (20·√20 − 2·√2) / 18 ≈ 3,21. Egy pár tehát átlagosan ≈ 10,3-at ad, 59 pár ≈ 607 – G nagyjából C + 600 körül lesz.\n\nA beadandó-lapon a változótábla az 1. feladatból maradt (100 elem, R …); a kód és az összefoglaló dokumentáció már helyes: C és G float.",
+          "language": "cpp",
+          "code": "    // feltöltés (a rand/div rész a megszokott, itt % 1801):\n    xor edx, edx;\n    mov ebx, 1801;\n    div ebx;                   // edx = 0 ... 1800\n    push edx;\n    fild dword ptr[esp];       // (r)\n    pop edx;\n    mov ebx, 100;\n    push ebx;\n    fild dword ptr[esp];       // (100, r)\n    pop ebx;\n    fdiv;                      // (r / 100)\n    mov ebx, 2;\n    push ebx;\n    fild dword ptr[esp];       // (2, r / 100)\n    pop ebx;\n    fadd;                      // (r / 100 + 2)\n    lea eax, t4;\n    fstp dword ptr[eax + esi * 4];\n    // ...\n\n    // számolás (a C bekérése után)\n    fld C;\n    fstp G;                    // G = C\n\n    mov ecx, 59;               // 60 elem -> 59 szomszédos pár\n    mov esi, 0;\nG_DO:\n    push ecx;\n    lea eax, t4;\n    fld dword ptr[eax + esi * 4];       // (x_i)\n    fld dword ptr[eax + esi * 4 + 4];   // (x_i+1, x_i)\n    fmul;                               // (x_i * x_i+1)\n    fsqrt;                              // (gyök)\n    fadd G;\n    fstp G;                             // G += gyök\n    pop ecx;\n    inc esi;\n    loop G_DO;",
+          "notes": [
+            "N elemhez N − 1 szomszédos pár: a ciklusszám 59, nem 60.",
+            "`[eax + esi*4 + 4]` = a következő elem, így nem kell második indexregiszter.",
+            "A kezdőérték-trükk (`G = C`) megspórol egy összeadást a végén."
+          ]
+        },
+        {
+          "type": "task",
+          "title": "11. feladat – Részecskerendszer kinetikus energiája",
+          "body": "200 elemű tömb részecskesebességekkel (vᵢ) [0,0; 300,0]-ból; a felhasználó megadja az egységes m tömeget; FPU-val számoljuk: Eₖ = Σ ½ · m · vᵢ², i = 0 … N − 1, és kiírjuk.\n\nMegjegyzés: a 11. feladat beadandó-lapjára tévedésből az 1. feladat kódja került (t1, abszolút eltérés). Az alábbi megoldás a többi beadandó stílusában készült, a dokumentáció-vázlat ötletével (½ · m kiemelése). bizonytalan: a kód nincs lefordítva, csak lépésenként végiggondolva – ZH előtt érdemes Visual Studióban kipróbálni.",
+          "solution": "Ötlet: Σ ½ · m · vᵢ² = ½ · m · Σ vᵢ². A ciklusban csak a négyzetösszeget gyűjtjük, a szorzás m-mel és az osztás 2-vel egyszer, a ciklus után történik.\n\nLépések:\n- Feltöltés a megszokott mintával: rand() % 30001 → 0 … 30000 (30001 < 32768, minden érték előállhat), /100 → 0,00 … 300,00.\n- Bekérés: `scanf(\"%f\", &m)` – `lea eax, m` / `push eax` / `push fmtReadFloat` / `call scanf`, ESP-mentéssel.\n- `fldz` → a részösszeg ST(0)-ban.\n- Ciklusmag: `fld v_i` → (vᵢ, Σ); `fmul st(0), st(0)` → (vᵢ², Σ); `faddp st(1), st(0)` → (Σ + vᵢ²). A verem minden kör végén egy elemű.\n- A ciklus után `fmul m` → m · Σv²; `fidiv ketto` → /2; `fstp ek`.\n- Kiírás double-ként (`sub esp, 8` / `fstp qword ptr[esp]`).\n\nMiért jó a kiemelés? 200 szorzás és 200 osztás helyett 1-1, és a négyzetösszeg végig 80 bites pontosságú a veremben. Σv² elérheti a 200 · 300² = 1,8 · 10⁷-t; 10⁶–10⁷ nagyságrendnél a float lépésköze már 0,5–2, így a körönkénti float-kerekítés pontatlanabb lenne.\n\nEllenőrzés: [0; 300]-on egyenletes v-re v² átlaga 300²/3 = 30 000, tehát Σv² ≈ 200 · 30 000 = 6 · 10⁶, és Eₖ ≈ 3 · 10⁶ · m (m = 1 esetén kb. 3 000 000, véletlen ingadozással).\n\nA 0,5 más úton is előállítható: `fld1` / `fidiv ketto` (a 15. feladat is így csinálja), vagy egy `float fel = 0.5f;` változó és `fmul fel`.",
+          "code": "float t11[200];\nfloat m = 0, ek = 0;\nint ketto = 2;\nconst char* bekeres11 = \"Adja meg a reszecskek tomeget (m): \";\nconst char* fmtReadFloat = \"%f\";\nconst char* fmt_ek = \"Osszes kinetikus energia: %.2f\\n\";\n_asm {\n    // feltöltés: 0,00 ... 300,00\n    mov ecx, 200\n    mov esi, 0\nCIKLUS11_DO:\n    push ecx\n    push esi\n    call rand\n    pop esi\n    xor edx, edx\n    mov ebx, 30001\n    div ebx                     // edx = 0 ... 30000\n    push edx\n    fild dword ptr[esp]         // (r)\n    pop edx\n    mov ebx, 100\n    push ebx\n    fild dword ptr[esp]         // (100, r)\n    pop ebx\n    fdiv                        // (r / 100)\n    lea eax, t11\n    fstp dword ptr[eax + esi * 4]\n    inc esi\n    pop ecx\n    loop CIKLUS11_DO\n\n    // bekérés: scanf(\"%f\", &m)\n    mov esi, esp\n    push bekeres11\n    call printf\n    lea eax, m\n    push eax\n    push fmtReadFloat\n    call scanf\n    mov esp, esi\n\n    // szum v^2 a veremben\n    fldz                        // (0)\n    mov ecx, 200\n    mov esi, 0\nEK_DO:\n    lea eax, t11\n    fld dword ptr[eax + esi * 4]    // (v_i, szum)\n    fmul st(0), st(0)               // (v_i^2, szum)\n    faddp st(1), st(0)              // (szum + v_i^2)\n    inc esi\n    loop EK_DO\n    fmul m                      // (m * szum)\n    fidiv ketto                 // (m * szum / 2)\n    fstp ek\n\n    // kiírás\n    mov esi, esp\n    fld ek\n    sub esp, 8\n    fstp qword ptr[esp]\n    push fmt_ek\n    call printf\n    mov esp, esi\n}",
+          "language": "cpp"
+        },
+        {
+          "type": "code",
+          "title": "14. feladat – Disszipált teljesítmény",
+          "body": "Feladat: 10 feszültségérték [200,0; 240,0] V-ból, a felhasználó megadja a közös R ellenállást, és `P_total` = Σ Uᵢ² / R.\n\nFeltöltés: rand() % 4001 → 0 … 4000, /100 → 0 … 40,00, +200 (`fild` 200, `fadd`) → 200,00 … 240,00.\n\nSzámolás (PTOTAL_DO): `fld U_i` → `fmul st(0), st(0)` → Uᵢ² → `fdiv R` → Uᵢ²/R → `fadd P_total` / `fstp P_total`. A kiírás `%.4f`-fel történik.\n\nEllenőrzés: U² átlaga [200; 240]-en = 220² + 40²/12 ≈ 48 400 + 133 = 48 533, így R = 100 Ω-nál P ≈ 10 · 485 ≈ 4850 W.\n\nJavítási ötletek:\n- R = 0 esetén az `fdiv` végtelent ad (alapbeállításban az FPU nem áll le, hanem inf-et ír ki) – érdemes bekérés után ellenőrizni.\n- Az osztás kiemelhető: P = (Σ Uᵢ²)/R – egy osztás tíz helyett.",
+          "language": "cpp",
+          "code": "    // feltöltés: (rand() % 4001) / 100 + 200\n    xor edx, edx;\n    mov ebx, 4001;\n    div ebx;                   // edx = 0 ... 4000\n    push edx;\n    fild dword ptr[esp];       // (r)\n    pop edx;\n    mov ebx, 100;\n    push ebx;\n    fild dword ptr[esp];       // (100, r)\n    pop ebx;\n    fdiv;                      // (r / 100)\n    mov ebx, 200;\n    push ebx;\n    fild dword ptr[esp];       // (200, r / 100)\n    pop ebx;\n    fadd;                      // (r / 100 + 200)\n    lea eax, t14;\n    fstp dword ptr[eax + esi * 4];\n    // ...\n\n    // számolás (R bekérése után)\n    mov ecx, 10;\n    mov esi, 0;\nPTOTAL_DO:\n    push ecx;\n    lea eax, t14;\n    fld dword ptr[eax + esi * 4];   // (U_i)\n    fmul st(0), st(0);              // (U_i^2)\n    fdiv R;                         // (U_i^2 / R)\n    fadd P_total;\n    fstp P_total;                   // P_total += U_i^2 / R\n    pop ecx;\n    inc esi;\n    loop PTOTAL_DO;",
+          "notes": [
+            "Memóriaoperandusos `fdiv R`: ST(0) = ST(0) / R – itt nincs sorrend-csapda.",
+            "Fizikai józan ész: ~220 V és 100 Ω → ~480 W ellenállásonként.",
+            "Nullával osztás az FPU-n alapból nem állítja le a programot, csak inf/NaN lesz az eredmény."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "15. feladat – Ingák periódusidejének összege",
+          "body": "Feladat: 75 inga kötélhossza lᵢ ∈ [0,5; 5,0] m, a felhasználó megadja g-t, és `Tsum` = Σ √(lᵢ / g). A feladatlap képlete a 2π szorzót nem tartalmazza; a fizikai periódusidő T = 2π · √(l/g) lenne.\n\nFeltöltés: rand() % 451 → 0 … 450, /100 → 0 … 4,50; a 0,5-et `fld1` / `fidiv felketto` állítja elő (1 / 2), majd `fadd` → 0,50 … 5,00. A feladat „konstans betöltéseket” említ – ezt az `fld1` teljesíti.\n\nA verem lépésenként: `fild r` → (r); `fild 100` → (100, r); `fdiv` → (r/100); `fld1` → (1, r/100); `fidiv felketto` → (0,5, r/100); `fadd` → (r/100 + 0,5); `fstp` → ().\n\nSzámolás (TSUM_DO): `fld l_i` → `fdiv g` → `fsqrt` → `fadd Tsum` / `fstp Tsum`.\n\nEllenőrzés: √l átlaga [0,5; 5]-ön ≈ 1,60, és √9,81 ≈ 3,13, így g = 9,81-nél √(l/g) átlaga ≈ 0,51, és `Tsum` ≈ 75 · 0,51 ≈ 38.\n\nAlternatívák:\n- 0,5 nélkül: (rand() % 451 + 50) / 100 → szintén 0,50 … 5,00.\n- Ha a teljes periódusidő kellene, a ciklus után: `fld Tsum` / `fldpi` / `fadd st(0), st(0)` (2π) / `fmul` / `fstp Tsum`. A ZH-n mindig a megadott képletet kövesd.",
+          "language": "cpp",
+          "code": "    // feltöltés: (rand() % 451) / 100 + 0.5\n    xor edx, edx;\n    mov ebx, 451;\n    div ebx;                   // edx = 0 ... 450\n    push edx;\n    fild dword ptr[esp];       // (r)\n    pop edx;\n    mov ebx, 100;\n    push ebx;\n    fild dword ptr[esp];       // (100, r)\n    pop ebx;\n    fdiv;                      // (r / 100)\n    fld1;                      // (1, r / 100)\n    fidiv felketto;            // (0.5, r / 100)\n    fadd;                      // (r / 100 + 0.5)\n    lea eax, t15;\n    fstp dword ptr[eax + esi * 4];\n    // ...\n\n    // számolás (g bekérése után)\n    mov ecx, 75;\n    mov esi, 0;\nTSUM_DO:\n    push ecx;\n    lea eax, t15;\n    fld dword ptr[eax + esi * 4];   // (l_i)\n    fdiv g;                         // (l_i / g)\n    fsqrt;                          // (gyök(l_i / g))\n    fadd Tsum;\n    fstp Tsum;\n    pop ecx;\n    inc esi;\n    loop TSUM_DO;",
+          "notes": [
+            "`fld1` + `fidiv` egész változóval: így állít elő az FPU törtkonstanst külön float változó nélkül.",
+            "Az `fsqrt` előtt a hányados pozitív (l > 0, g > 0), így nincs NaN.",
+            "Mindig a feladatlap képletét kövesd (itt 2π nélkül)."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "18. feladat – Lencsetörvény: reciprokok összege",
+          "body": "Feladat: 20 képtávolság kᵢ ∈ [15,0; 100,0], a felhasználó megadja a t tárgytávolságot, és a lencsetörvény (1/f = 1/t + 1/k) alapján `Dsum` = Σ (1/t + 1/kᵢ).\n\nFeltöltés: rand() % 8501 → 0 … 8500, /100 → 0 … 85,00, +15 → 15,00 … 100,00.\n\nSzámolás (DSUM_DO), verem zárójelben:\n- `fld1` → (1); `fdiv t_tavolsag` → (1/t)\n- `fld1` → (1, 1/t); `fdiv dword ptr[eax + esi*4]` → (1/kᵢ, 1/t)\n- `fadd` → (1/t + 1/kᵢ)\n- `fadd Dsum` / `fstp Dsum` → ()\nA verem legfeljebb 2 mély, és minden kör végén üres.\n\nEllenőrzés: 1/k átlaga [15; 100]-on ln(100/15)/85 ≈ 0,0223, így Σ 1/kᵢ ≈ 0,45; t = 50 esetén 20/50 = 0,4, együtt ≈ 0,85.\n\nMegjegyzések:\n- Az 1/t mind a 20 körben ugyanaz: `Dsum` = N/t + Σ 1/kᵢ, tehát a ciklus előtt egyszer is kiszámolható.\n- Dioptria = 1/méter. Ha t és k centiméterben értendő, az eredmény 1/cm-ben van; dioptriához 100-zal kell szorozni.\n- t = 0 esetén nullával osztás (inf).",
+          "language": "cpp",
+          "code": "    // feltöltés: (rand() % 8501) / 100 + 15\n    xor edx, edx;\n    mov ebx, 8501;\n    div ebx;                   // edx = 0 ... 8500\n    push edx;\n    fild dword ptr[esp];\n    pop edx;\n    mov ebx, 100;\n    push ebx;\n    fild dword ptr[esp];\n    pop ebx;\n    fdiv;                      // (r / 100)\n    mov ebx, 15;\n    push ebx;\n    fild dword ptr[esp];\n    pop ebx;\n    fadd;                      // (r / 100 + 15)\n    lea eax, t18;\n    fstp dword ptr[eax + esi * 4];\n    // ...\n\n    // számolás (t bekérése után)\n    mov ecx, 20;\n    mov esi, 0;\nDSUM_DO:\n    push ecx;\n    fld1;\n    fdiv t_tavolsag;                // (1/t)\n    fld1;\n    lea eax, t18;\n    fdiv dword ptr[eax + esi * 4];  // (1/k_i, 1/t)\n    fadd;                           // (1/t + 1/k_i)\n    fadd Dsum;\n    fstp Dsum;\n    pop ecx;\n    inc esi;\n    loop DSUM_DO;",
+          "notes": [
+            "Reciprok az FPU-n: `fld1` + `fdiv x`.",
+            "A cikluson belül állandó értéket (1/t) elég egyszer kiszámolni.",
+            "Mértékegység: dioptria = 1/m."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "A 4. feladatban a 60 elemű tömb szomszédos párjain megy végig a ciklus. Miért mov ecx, 59?",
+          "options": [
+            {
+              "text": "Mert 60 elemnek 59 szomszédos párja van, és egy 60. kör a tömbön kívüli t4[60]-at olvasná",
+              "correct": true
+            },
+            {
+              "text": "Mert a loop utasítás eggyel többször fut le, mint az ECX kezdőértéke",
+              "correct": false
+            },
+            {
+              "text": "Mert az FPU-verem legfeljebb 59 elemet tud tárolni",
+              "correct": false
+            },
+            {
+              "text": "Mert az első elemet a C konstans helyettesíti",
+              "correct": false
+            }
+          ],
+          "explanation": "A loop csökkenti ECX-et, és ugrik, ha nem nulla – a mag pontosan ECX-szer fut. Az i-edik kör az xᵢ és xᵢ₊₁ elemeket olvassa, i = 0 … 58; i = 59-nél az xᵢ₊₁ már a tömb után lenne. Az FPU-veremnek 8 regisztere van, de itt körönként legfeljebb 2 elem van benne."
+        }
+      ]
+    },
+    {
+      "title": "Mintazh – kidolgozott megoldások",
+      "items": [
+        {
+          "type": "concept",
+          "title": "A mintazh feladatai és a vázlat tipikus hibái",
+          "body": "A mintazh hét rövid (1–2 pontos) és egy nagy feladatból áll:\n- 1. Cseréljen fel két változót a verem segítségével.\n- 2. Adjon össze két számot az FPU segítségével.\n- 3. Számolja ki egy másodfokú függvény diszkriminánsát (a lapon „determináns” szerepel, de b² − 4ac a cél). (2p)\n- 4. Írjon ki a képernyőre egy char értéket. (2p)\n- 5. Kérjen be a képernyőről egy int értéket. (2p)\n- 6. Adjon össze egy double és egy int értéket.\n- 7. Képezze az EAX gyökét.\n- 8. Kérjen be N-t (N ∈ [1; 100]), majd min-t és max-ot (min < max, mindkettő [50; 1000]-ben), töltsön fel egy N elemű tömböt véletlen számokkal min és max között, és adja meg a számsor szórását.\n\nA repóban lévő vázlat jól mutatja, mire kell figyelni – több ponton nem fordulna le, vagy rosszul működne:\n- elgépelt nevek: `aa3` a deklaráció, `a3` a használat; `resutls` vs. `results`; `fmt_char` vs. `fmt_chat` → fordítási hiba;\n- a 3. feladat a végén `fsqrt`-et hív, pedig a diszkrimináns b² − 4ac (gyök nélkül), és negatív D-re az `fsqrt` NaN-t adna;\n- `push a4` egy 1 bájtos char-ra: a `push` csak 16/32 bites operandust fogad; a végén a `pop a4` takarítás helyett a változót írná felül;\n- `push eax, a5` érvénytelen utasítás; `mov esp, esi` úgy, hogy előtte nem volt `mov esi, esp` → a veremmutató elromlik;\n- 2., 6., 7.: az eredmény bent marad ST(0)-ban, nincs `fstp` egy változóba – a pontot az eredmény eltárolása (és lehetőleg kiírása) hozza;\n- inicializálatlan változókkal számol – adj nekik értéket, hogy a debuggerben ellenőrizhető legyen;\n- 8.: a nagy feladat jórészt C-ben készült, N tartományát nem ellenőrzi, `srand` és `<cmath>` hiányzik, és a `var` nevű változó valójában szórás (gyököt von).\n\nA következő elemek ezek javított, végiggondolt megoldásai. bizonytalan: a megoldásokat nem fordítottam le, lépésenként ellenőriztem – a ZH előtt érdemes őket Visual Studióban (Win32 konfigurációban) kipróbálni."
+        },
+        {
+          "type": "task",
+          "title": "Mintazh 1. – Két változó cseréje a veremmel",
+          "body": "Cseréljen fel két (int) változót a verem segítségével.",
+          "solution": "A verem LIFO (last in, first out): amit utoljára tettünk be, az jön ki először. Ha a-t, majd b-t tesszük be, és először a-ba, aztán b-be veszünk ki, akkor a-ba a b régi értéke, b-be az a régi értéke kerül.\n\nNyomkövetés a = 5, b = 9 értékkel (a verem teteje jobbra):\n- `push a1` → verem: 5\n- `push b1` → verem: 5, 9\n- `pop a1` → a1 = 9, verem: 5\n- `pop b1` → b1 = 5, verem üres\n\nA vázlat négy sora tehát helyes; a teljes pontszámhoz adj kezdőértéket, és írd ki az eredményt (vagy mutasd meg a debuggerben). A `push`/`pop` 32 bites változóval megy (int), char-ral nem. A verem a végén ugyanott áll, ahol az elején, ezért nincs szükség ESP-javításra.\n\nAlternatíva, ha nem kötelező a verem: `mov eax, a1` / `xchg eax, b1` / `mov a1, eax`.",
+          "code": "int a1 = 5, b1 = 9;\n_asm {\n    push a1      // verem: 5\n    push b1      // verem: 5, 9\n    pop a1       // a1 = 9\n    pop b1       // b1 = 5\n}\nprintf(\"a1 = %d, b1 = %d\\n\", a1, b1);   // a1 = 9, b1 = 5",
+          "language": "cpp"
+        },
+        {
+          "type": "task",
+          "title": "Mintazh 2., 6. és 7. – Rövid FPU-feladatok",
+          "body": "2. Adjon össze két számot az FPU segítségével.\n\n6. Adjon össze egy double és egy int értéket.\n\n7. Képezze az EAX gyökét.",
+          "solution": "Közös szabály: az FPU-ba memóriából töltünk (`fld` valóshoz, `fild` egészhez), a művelet után az eredményt `fstp`-vel egy változóba tesszük – így a verem üres marad, és az eredmény kiírható.\n\n2. feladat: `fld a2` → (a2); `fld b2` → (b2, a2); `fadd` → (a2 + b2); `fstp c2` → (). A vázlatból a tárolás hiányzott.\n\n6. feladat: a különbség csak a betöltésben van: az int-et `fild` tölti be (valóssá alakítva), a double-t `fld`. A vázlat `fild a6` / `fld b6` / `fadd` sora jó, csak a `fstp c6` hiányzik. Rövidebben: `fld b6` / `fiadd a6` / `fstp c6`.\n\n7. feladat: EAX-ből közvetlenül nem lehet az FPU-ba tölteni, csak memóriából, ezért előbb egy int változóba írjuk: `mov a7, eax` / `fild a7` / `fsqrt` / `fstp gyok7`. Hogy legyen mit ellenőrizni, adjunk EAX-nek értéket (`mov eax, 49` → gyok7 = 7,0). Előjelesen negatív EAX-re az eredmény NaN lenne.\n\nKiírás bármelyikhez a megszokott módon: `fld c2` / `sub esp, 8` / `fstp qword ptr[esp]` / `push fmt` / `call printf`, végül a verem takarítása.\n\nVárt eredmények a kódbeli értékekkel: c2 = 2,5 + 4,25 = 6,75; c6 = 0,5 + 3 = 3,5; gyok7 = √49 = 7.",
+          "code": "double a2 = 2.5, b2 = 4.25, c2;\nint a6 = 3;  double b6 = 0.5, c6;\nint a7;      double gyok7;\nconst char* fmt = \"%.2f\\n\";\n_asm {\n    // 2. két szám összege\n    fld a2              // (2.5)\n    fld b2              // (4.25, 2.5)\n    fadd                // (6.75)\n    fstp c2             // c2 = 6.75, verem üres\n\n    // 6. double + int\n    fld b6              // (0.5)\n    fiadd a6            // (3.5)\n    fstp c6\n\n    // 7. eax gyöke\n    mov eax, 49\n    mov a7, eax         // az FPU csak memóriából tölt\n    fild a7             // (49.0)\n    fsqrt               // (7.0)\n    fstp gyok7\n\n    // kiírás: c2\n    mov esi, esp\n    fld c2\n    sub esp, 8\n    fstp qword ptr[esp]\n    push fmt\n    call printf         // 6.75\n    mov esp, esi\n}",
+          "language": "cpp"
+        },
+        {
+          "type": "task",
+          "title": "Mintazh 3. – Másodfokú függvény diszkriminánsa",
+          "body": "Számolja ki az a·x² + b·x + c függvény diszkriminánsát (D = b² − 4ac) az FPU segítségével. (2p)",
+          "solution": "Az a, b, c egész (int) változók, ezért `fild`-del töltünk, és `fimul`-lal szorzunk egésszel. A verem tetejével kezdve:\n- `fild b3` → (b)\n- `fmul st(0), st(0)` → (b²)\n- `fild a3` → (a, b²)\n- `fimul c3` → (a·c, b²)\n- `fimul negy` → (4ac, b²) – a 4-et egy `int negy = 4;` változó adja, mert az FPU-utasításoknak nincs konstans operandusa\n- `fsub` → (b² − 4ac) – operandus nélküli fsub: ST(1) − ST(0), tehát a sorrend jó\n- `fstp D` → ()\n\nSzámpélda: a = 1, b = 5, c = 6 → D = 25 − 24 = 1 (két valós gyök: −2 és −3). a = 1, b = 2, c = 5 → D = 4 − 20 = −16 (nincs valós gyök).\n\nA vázlat két hibája: a végén `fsqrt` állt – a diszkrimináns nem gyököt jelent, és a második példánál √(−16) érvénytelen (NaN) lenne; valamint az `aa3`/`a3` és `resutls`/`results` elírás. A vázlat sorrendje (b·b, majd 4·a·c, majd fsub) egyébként helyes volt.",
+          "code": "int a3 = 1, b3 = 5, c3 = 6;\nint negy = 4;\ndouble D;\nconst char* fmt_D = \"D = %.1f\\n\";\n_asm {\n    fild b3              // (b)\n    fmul st(0), st(0)    // (b^2)\n    fild a3              // (a, b^2)\n    fimul c3             // (a*c, b^2)\n    fimul negy           // (4ac, b^2)\n    fsub                 // (b^2 - 4ac)\n    fstp D               // D = 1.0\n\n    mov esi, esp\n    fld D\n    sub esp, 8\n    fstp qword ptr[esp]\n    push fmt_D\n    call printf          // D = 1.0\n    mov esp, esi\n}",
+          "language": "cpp"
+        },
+        {
+          "type": "task",
+          "title": "Mintazh 4. és 5. – char kiírása, int bekérése",
+          "body": "4. Írjon ki a képernyőre egy char értéket. (2p)\n\n5. Kérjen be a képernyőről egy int értéket. (2p)",
+          "solution": "4. char kiírása: a `printf` változó hosszúságú paraméterlistáján a char int-té léptetődik elő, tehát 4 bájtot kell a verembe tenni. A `push` 1 bájtos operandust nem fogad, ezért előbb kiterjesztjük: `movsx eax, a4` (előjeles) vagy `movzx eax, a4` (előjel nélküli) – ASCII karakternél mindegy. Utána `push eax` / `push fmt_char` / `call printf`, és a két paramétert takarítjuk (`add esp, 8` vagy mentett ESP). A vázlat `pop a4`-e hibás: a verem tetején a formátumsztring címe van, azt írná a változóba.\n\n5. int bekérése: a `scanf` a változó címét kéri, ezt `lea eax, a5` adja. A helyes sorrend: `mov esi, esp` (mentés) → `lea eax, a5` → `push eax` → `push fmt_int` → `call scanf` → `mov esp, esi`. A vázlatban hiányzott a `mov esi, esp`, így a `mov esp, esi` egy ismeretlen értéket töltött volna ESP-be; a `push eax, a5` sor pedig nem érvényes utasítás.\n\nFuttatáskor az első blokk kiírja: A, a második egy számra vár, és a beírt érték az a5 változóba kerül.",
+          "code": "char a4 = 'A';\nconst char* fmt_char = \"%c\\n\";\nint a5 = 0;\nconst char* fmt_int = \"%d\";\n_asm {\n    // 4. char kiírása\n    mov esi, esp\n    movsx eax, a4       // 1 bájt -> 4 bájt\n    push eax\n    push fmt_char\n    call printf         // kiírja: A\n    mov esp, esi\n\n    // 5. int bekérése\n    mov esi, esp\n    lea eax, a5         // &a5\n    push eax\n    push fmt_int\n    call scanf\n    mov esp, esi\n}",
+          "language": "cpp"
+        },
+        {
+          "type": "task",
+          "title": "Mintazh 8. – N elem, min/max ellenőrzés, feltöltés, szórás",
+          "body": "Kérjen be egy N értéket (N ∈ [1; 100]) – ez lesz az elemek darabszáma. Kérjen be további két értéket (min és max) úgy, hogy min < max, és mindkettő az [50; 1000] intervallumban legyen. Töltsön fel egy tömböt N darab véletlen számmal min és max között, majd adja meg a számsor szórását.",
+          "solution": "Terv: (1) bekérés ellenőrző ciklusokkal, (2) feltöltés rand()-dal, (3) átlag, (4) eltérés-négyzetek összege, (5) osztás, gyökvonás, kiírás. A teljes megoldás egyetlen `__asm` blokkban van, de a lépések egyenként is értékelhetők.\n\n1. Bekérés: a `BE_N` címkétől `printf` + `scanf`, majd `cmp N, 1` / `jl BE_N` és `cmp N, 100` / `jg BE_N` – ez a do-while. min és max ugyanígy a `BE_MINMAX` ciklusban; ott visszaugrunk, ha max ≤ min, min < 50, min > 1000, max < 50 vagy max > 1000. (A min > 1000 és max < 50 a többiből már következik, de a feladat szövegét így egy az egyben követjük.)\n\n2. Feltöltés: ECX = N, EDI = index. `push ecx` / `call rand` (a rand elronthatja ECX-et) → EBX = max − min + 1 → `xor edx, edx` / `div ebx` → EDX = 0 … max − min → `add edx, min` → `mov dword ptr t[edi*4], edx` → `pop ecx` / `loop`. A max − min + 1 legfeljebb 951, jóval 32768 alatt.\n\n3. Átlag: `fldz`, majd ciklusban `fiadd dword ptr t[edi*4]` – a tömbelemek egészek, ezért `fiadd`. A végén `fidiv N` / `fstp atlag`.\n\n4. Négyzetösszeg: `fldz`, ciklusban `fild t[i]` → `fsub atlag` → `fmul st(0), st(0)` → `faddp st(1), st(0)`. A verem végig 1–2 elemű.\n\n5. `fidiv N` → variancia, `fsqrt` → szórás, `fstp szoras`, kiírás double-ként.\n\nSzórás vagy korrigált szórás? A feladat „a számsor szórását” kéri, ezért N-nel osztunk: σ = √( Σ (xᵢ − x̄)² / N ). Ha a korrigált tapasztalati szórás kell, N − 1-gyel kell osztani (N = 1-nél ez nullával osztás lenne, azt külön kell kezelni). Mindkettőt érdemes ismerni.\n\nKézi ellenőrzés: x = (2; 4; 4; 4; 5; 5; 7; 9), N = 8. Átlag 40/8 = 5; az eltérések −3, −1, −1, −1, 0, 0, 2, 4, négyzeteik összege 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32; 32/8 = 4; σ = √4 = 2. Ha a debuggerben a tömböt ezekre az értékekre írod át, 2,0000-t kell kapnod.\n\nJózan ész: egyenletes eloszlásnál a szórás kb. (max − min)/√12 ≈ 0,29 · (max − min); min = 100, max = 400 esetén ≈ 87.",
+          "code": "#include <cstdio>\n#include <cstdlib>\n#include <ctime>\n\nint main() {\n    srand((unsigned)time(NULL));\n    int N = 0, min = 0, max = 0;\n    int t[100];\n    double atlag = 0, szoras = 0;\n    const char* fmtN   = \"N (1..100) = \";\n    const char* fmtMin = \"min = \";\n    const char* fmtMax = \"max = \";\n    const char* fmtInt = \"%d\";\n    const char* fmtKi  = \"Szoras: %.4f\\n\";\n\n    _asm {\n    BE_N:                          // do { N } while (N < 1 || N > 100)\n        mov esi, esp\n        push fmtN\n        call printf\n        lea eax, N\n        push eax\n        push fmtInt\n        call scanf\n        mov esp, esi\n        cmp N, 1\n        jl BE_N\n        cmp N, 100\n        jg BE_N\n\n    BE_MINMAX:                     // do { min, max } while (hibás)\n        mov esi, esp\n        push fmtMin\n        call printf\n        lea eax, min\n        push eax\n        push fmtInt\n        call scanf\n        push fmtMax\n        call printf\n        lea eax, max\n        push eax\n        push fmtInt\n        call scanf\n        mov esp, esi\n        mov eax, max\n        cmp eax, min\n        jle BE_MINMAX              // max <= min\n        cmp min, 50\n        jl BE_MINMAX\n        cmp min, 1000\n        jg BE_MINMAX\n        cmp max, 50\n        jl BE_MINMAX\n        cmp max, 1000\n        jg BE_MINMAX\n\n        // feltöltés: t[i] = rand() % (max - min + 1) + min\n        mov ecx, N\n        mov edi, 0\n    TOLT:\n        push ecx                   // a rand elronthatja ECX-et\n        call rand                  // eax = 0 ... 32767\n        mov ebx, max\n        sub ebx, min\n        inc ebx                    // ebx = max - min + 1\n        xor edx, edx\n        div ebx                    // edx = rand() % (max - min + 1)\n        add edx, min\n        mov dword ptr t[edi*4], edx\n        inc edi\n        pop ecx\n        loop TOLT\n\n        // átlag = szum t[i] / N\n        fldz\n        mov ecx, N\n        mov edi, 0\n    OSSZEG:\n        fiadd dword ptr t[edi*4]   // (részösszeg + t[i])\n        inc edi\n        loop OSSZEG\n        fidiv N\n        fstp atlag\n\n        // szum (t[i] - atlag)^2\n        fldz\n        mov ecx, N\n        mov edi, 0\n    NEGYZET:\n        fild dword ptr t[edi*4]    // (t[i], részösszeg)\n        fsub atlag                 // (t[i] - atlag, ...)\n        fmul st(0), st(0)          // ((t[i] - atlag)^2, ...)\n        faddp st(1), st(0)         // (részösszeg + ...)\n        inc edi\n        loop NEGYZET\n        fidiv N                    // variancia (N-nel osztva)\n        fsqrt                      // szórás\n        fstp szoras\n\n        // kiírás\n        mov esi, esp\n        fld szoras\n        sub esp, 8\n        fstp qword ptr[esp]\n        push fmtKi\n        call printf\n        mov esp, esi\n    }\n    return 0;\n}",
+          "language": "cpp"
+        },
+        {
+          "type": "task",
+          "title": "A mintazh újabb vázlata (rdrand-os változat): ami még hibás",
+          "language": "cpp",
+          "body": "Egy újabb hallgatói vázlat ugyanehhez a mintazh-hoz. A 8. feladatban az rdrand ad véletlen számot, az átlag és a szórás az FPU-veremben gyűlik, a kiírás a `sub esp, 8` / `fstp qword ptr [esp]` mintát követi.\n\nSok minden már jó benne: a csere a veremmel, a printf/scanf hívások ESP-mentéssel, a min/max ellenőrző do-while, a feltöltés `t[edi]`-vel és `add edi, 4`-gyel, valamint az átlag `fldz` + `fadd` ciklusa. Keresd meg, mi hiányzik még, mielőtt elolvasod a megoldást.",
+          "solution": "Fontossági sorrendben:\n\n- Végzetes hiba: a szórás ciklusából hiányzik az `add edi, 4`. Az EDI végig 0 marad, így mind az N kör a t[0]-t használja: Σ(t[0] − x̄)² / N = (t[0] − x̄)², vagyis a kiírt „szórás” valójában |t[0] − x̄|. A kód lefordul és fut, csak rossz számot ad, ezért veszélyes. A feltöltő és az átlagoló ciklusban megvan a léptetés, itt kimaradt.\n- Hiányzik az N ellenőrzése, pedig a feladat N ∈ [1; 100]-at kér. N = 0 esetén a `loop` először 0-ról FFFFFFFFh-ra csökkenti az ECX-et, és nagyjából 4 milliárd kört fut, közben túlírja a 100 elemű t tömböt. N > 100 esetén szintén túlírás történik. A min/max-hoz már van do-while; az N-hez ugyanígy kell (`cmp N, 1` / `jl` / `cmp N, 100` / `jg`).\n- 3. feladat: a végén ott maradt az `fsqrt`. A kód a = 2, b = 5, c = 2 értékkel √9 = 3-at ad, pedig a diszkrimináns D = b² − 4ac = 9. Negatív D-re NaN jönne ki. Az `fsub` sorrendje (ST(1) − ST(0) = b² − 4ac) helyes.\n- 4. feladat: a `push a4` 1 bájtos char-ra nem fordul le, mert a push csak 16 vagy 32 bites operandust fogad. Helyesen: `movsx eax, a4` / `push eax`. Ráadásul a `char a4 = 0` a NUL karakter, amely nem látszik a képernyőn; legyen például 'A'.\n- 2., 6. és 7. feladat: nincs `fstp`, az eredmény az FPU-veremben marad. A pont az eredmény eltárolásáért (és kiírásáért) jár. Emellett a három bent hagyott érték és a szórás ciklusának 4 szintje együtt 7 regisztert foglal a 8-ból: még egy bent hagyott érték, és veremtúlcsordulás miatt NaN jönne ki.\n- rdrand: modern processzoron működik, de ha CF = 0, nem adott érvényes számot, ezt `jnc`-vel illik ellenőrizni. Az EAX 32 bites, előjel nélküli értéket kap, ezért az osztás `div` legyen (`xor edx, edx` után); az `idiv` itt csak szerencsére nem száll el. Ha az órán `call rand` volt, maradj annál (push ecx / pop ecx a hívás körül, lásd a fenti megoldást).\n- A szórás kétszer íródik ki: a C-s `printf(\"Szoras: %lf\", var);` sor és utána az assembly-s kiírás is. A feladat az assembly-változatot kéri, a C-s sor törölhető vagy kommentbe tehető.\n- Apróság: a printf és a scanf a `<cstdio>` fejlécben van (az `<iostream>` MSVC-ben csak mellékesen hozza be). A scanf miatt a fájl elejére `#define _CRT_SECURE_NO_WARNINGS` kell, különben az SDL-ellenőrzés C4996 hibát ad.\n\nA lenti kód a javított 8. feladat részleteit mutatja ugyanebben a stílusban (`dword ptr printf`, rdrand).",
+          "code": "// N bekérése ellenőrzéssel: do { ... } while (N < 1 || N > 100)\n_asm {\nBE_N:\n    mov esi, esp\n    push fmt_N\n    call dword ptr printf\n    lea eax, N\n    push eax\n    push fmt_read_int\n    call dword ptr scanf\n    mov esp, esi\n    cmp N, 1\n    jl BE_N\n    cmp N, 100\n    jg BE_N\n}\n\n// feltöltés rdrand-dal\n_asm {\n    mov ecx, N\n    mov edi, 0\nCIKLUS_FELTOLT:\n    rdrand eax\n    jnc CIKLUS_FELTOLT        // CF = 0: nem volt kész véletlen szám, újra\n    mov ebx, max\n    sub ebx, min\n    inc ebx                   // ebx = max - min + 1\n    xor edx, edx\n    div ebx                   // előjel nélkül: edx = eax % ebx\n    add edx, min\n    mov t[edi], edx\n    add edi, 4\n    loop CIKLUS_FELTOLT\n}\n\n// szórás: sqrt( SUM (t[i] - atl)^2 / N )\n_asm {\n    fldz                      // (0)\n    mov ecx, N\n    mov edi, 0\nCIKLUS_SZORAS:\n    fild t[edi]               // (t[i], sum)\n    fsub atl                  // (t[i] - atl, sum)\n    fmul st(0), st(0)         // ((t[i] - atl)^2, sum)\n    fadd                      // (sum + ...)\n    add edi, 4                // <- ez hiányzott\n    loop CIKLUS_SZORAS\n    fild N\n    fdiv                      // (sum / N)\n    fsqrt\n    fstp var                  // a verem üres\n}"
+        }
+      ]
+    },
+    {
+      "title": "Inline assembly gyakorlatok (CSHARPGYAK)",
+      "items": [
+        {
+          "type": "code",
+          "title": "Project1/Project2 – a mintazh 1–7. feladata a hallgató megoldásában",
+          "body": "A CSHARPGYAK mappa Project1 és Project2 projektje a mappanév ellenére C++ program MSVC beágyazott assemblyvel: mindkettő a mintazh nyolc feladatát oldja meg egyetlen `main`-ben. Az 1–7. feladat a két projektben betűre azonos, a különbség csak a 8. feladat feltöltő ciklusában van (lásd a következő elemeket). A vázlat hibái (elgépelt nevek, érvénytelen `push`-ok, hiányzó `fstp`) itt már nincsenek meg: minden változónak van kezdőértéke, és minden FPU-blokk tárolással zárul.\n\n1. Csere veremmel (`push a1` / `push b1` / `pop a1` / `pop b1`): a1 = 10, b1 = 20 → a LIFO miatt a1 = 20, b1 = 10. A verem a végén kiegyensúlyozott.\n\n2. FPU-összeadás: `fld a2` → (3,5); `fld b2` → (1,5; 3,5); `fadd` → (5,0); `fstp result2` → üres verem, result2 = 5,0.\n\n3. Diszkrimináns a = 2, b = 5, c = 2 értékkel, a verem lépésenként: `fild b3` → (5); `fild b3` → (5; 5); `fmul` → (25); `fild negy` → (4; 25); `fild a3` → (2; 4; 25); `fmul` → (8; 25); `fild c3` → (2; 8; 25); `fmul` → (16; 25); `fsub` → (25 − 16 = 9); `fsqrt` → (3); `fstp result3` → result3 = 3,0. A verem legfeljebb 3 elemű.\n\nfigyelem: a diszkrimináns D = b² − 4ac = 9, a kód (és a kommentje: „D = sqrt(b^2 - 4ac)”) viszont √D-t számol. Negatív D-re (pl. a = 1, b = 2, c = 5 → D = −16) az `fsqrt` érvénytelen eredményt (NaN) adna. Javítás: az `fsqrt` sort törölni kell.\n\n4. char és int kiírása: `movsx eax, a4` a char-t 4 bájtra terjeszti ki (EAX = 65 = 'A'), mert a `push` 1 bájtot nem tud a verembe tenni; `push eax` / `push fmt_char` / `call printf` / `add esp, 8` → „char: A”. Az int közvetlenül tolható: `push b4` → „szam: 12”. Itt minden hívás után `add esp, 8` takarít (két 4 bájtos paraméter) – ez egyenértékű a `mov esi, esp` / `mov esp, esi` mintával.\n\n5. int bekérése: `lea eax, a5` (cím!) / `push eax` / `push fmt_readInt` / `call scanf` / `add esp, 8`. Helyes; apróság, hogy előtte nincs kiírt kérdés, így a program szó nélkül vár.\n\n6. double + int: `fild b6` → (3,0); `fld a6` → (2,5; 3,0); `fadd` → (5,5); `fstp result6`.\n\n7. figyelem: a feladat az EAX gyökét kéri, a kód viszont EAX-et nem használja – egy `int a7 = 144` változóból tölt (`fild a7` / `fsqrt` / `fstp result7` → 12,0). Mivel az FPU regiszterből nem tud tölteni, az EAX-es változat: `mov eax, 144` / `mov a7, eax` / `fild a7` / `fsqrt` / `fstp result7`.\n\nA 2., 3., 6. és 7. eredményt a program nem írja ki – ellenőrizni a debuggerben (Locals/Watch ablak) vagy egy `printf`-fel lehet.",
+          "language": "cpp",
+          "code": "    //1.) Két változó felcserélése veremmel\n    int a1 = 10, b1 = 20;\n    _asm {\n        push a1\n        push b1\n        pop a1\n        pop b1\n    }\n\n    //2.) Két szám összeadása FPU-val\n    double a2 = 3.5, b2 = 1.5;\n    double result2;\n    _asm {\n        fld a2\n        fld b2\n        fadd\n        fstp result2\n    }\n\n    //3.) Másodfokú diszkrimináns: D = sqrt(b^2 - 4ac)\n    int a3 = 2, b3 = 5, c3 = 2;\n    int negy = 4;\n    double result3;\n    _asm {\n        fild b3\n        fild b3\n        fmul\n        fild negy\n        fild a3\n        fmul\n        fild c3\n        fmul\n        fsub\n        fsqrt\n        fstp result3\n    }\n\n    //4.) char és int kiírása\n    char a4 = 'A';\n    int  b4 = 12;\n    const char* fmt_char = \"char: %c\\n\";\n    const char* fmt_int = \"szam: %d\\n\";\n    _asm {\n        movsx eax, a4\n        push eax\n        push fmt_char\n        call printf\n        add esp, 8\n\n        push b4\n        push fmt_int\n        call printf\n        add esp, 8\n    }\n\n    //5.) int bekérése\n    const char* fmt_readInt = \"%d\";\n    int a5 = 0;\n    _asm {\n        lea eax, a5\n        push eax\n        push fmt_readInt\n        call scanf\n        add esp, 8\n    }\n\n    //6.) double + int összeadása\n    double a6 = 2.5;\n    int    b6 = 3;\n    double result6;\n    _asm {\n        fild b6\n        fld  a6\n        fadd\n        fstp result6\n    }\n\n    //7.) eax gyöke\n    int a7 = 144;\n    double result7;\n    _asm {\n        fild a7\n        fsqrt\n        fstp result7\n    }",
+          "notes": [
+            "A char kiírásához `movsx` (vagy `movzx`) kell: a `push` csak 16/32 bites operandust fogad.",
+            "Diszkrimináns = b² − 4ac, gyökvonás nélkül.",
+            "Az FPU csak memóriából tölt: EAX értékét előbb egy változóba kell írni.",
+            "Minden FPU-blokk `fstp`-vel zárul, így a verem üres marad."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Project1 – 8. feladat: bekérés, feltöltés pointerrel, szórás C++-ban",
+          "body": "Feladat: N bekérése [1; 100]-ból, min és max bekérése (min < max, mindkettő [50; 1000]-ben), N elemű tömb feltöltése véletlen számokkal [min; max]-ból, végül a számsor szórása.\n\nBekérés (első `__asm` blokk):\n- `BEOLVAS_N`: `push fmt_N` / `call printf` / `add esp, 4` – egy paraméter takarítása; `lea eax, N` / `push eax` / `push fmt_rd` / `call scanf` / `add esp, 8`.\n- `cmp N, 1` / `jl BEOLVAS_N` és `cmp N, 100` / `jg BEOLVAS_N` – hátultesztelő ciklus: rossz N esetén újra kérdez.\n- `CIKLUS_DO`: minVal és maxVal ugyanígy, majd öt feltétel ugrik vissza: maxVal ≤ minVal (`mov eax, maxVal` / `cmp eax, minVal` / `jle`), minVal < 50, minVal > 1000, maxVal < 50, maxVal > 1000.\n- Itt nincs `mov esi, esp` mentés: minden hívás után pontosan annyi bájtot takarít (`add esp, 4` vagy `add esp, 8`), amennyit betett.\n\nFeltöltés (második `__asm` blokk) – index helyett pointerrel:\n- `mov ecx, N` – a számláló; `lea edi, t` – EDI = &t[0], a tömb kezdőcíme.\n- `call rand` → EAX = 0 … 32767.\n- `mov ebx, maxVal` / `sub ebx, minVal` / `inc ebx` → EBX = max − min + 1; `xor edx, edx` / `div ebx` → EDX = rand() % (max − min + 1); `add edx, minVal`.\n- `mov [edi], edx` – írás a pointer által mutatott helyre; `add edi, 4` – a következő int címe.\n- `dec ecx` / `jnz TOLTO` – ugyanazt teszi, mint a `loop`: csökkent, és ugrik, ha nem nulla. Pontosan N kör.\n- Az EDI és EBX értékét a `rand` megőrzi (callee-saved), ezért a pointer túléli a hívást; az EBX kiszámítása akár a ciklus elé is kerülhetne.\n\nfigyelem: a ciklus a `call rand` körül nem menti az ECX-et. Az ECX caller-saved regiszter, a `rand` a hívási konvenció szerint felülírhatja; ha ez megtörténik, a ciklus rossz számú kört fut, akár a tömb végén túl is írhat. Javítás: `push ecx` a `call rand` elé, `pop ecx` utána. bizonytalan: hogy az adott CRT-verzió `rand`-ja ténylegesen módosítja-e az ECX-et, futtatás nélkül nem tudom megmondani – a kód azonban erre nem építhet.\n\nSzórás C++-ban: `sum` = Σxᵢ, `sumSq` = Σxᵢ² (double-ra alakítva szoroz), `mean` = sum / N, majd σ = √(sumSq/N − mean²). Ez az egymenetes képlet: σ² = (Σxᵢ²)/N − x̄², ami algebrailag azonos a Σ(xᵢ − x̄)²/N alakkal, tehát N-nel osztott (populációs) szórást ad. Ellenőrzés a (2; 4; 4; 4; 5; 5; 7; 9) adatokon: Σxᵢ² = 232, 232/8 = 29, x̄² = 25, σ² = 4, σ = 2 – ugyanaz, mint a kétmenetes képlettel. Nagy, egymáshoz közeli értékeknél ez a képlet két közel azonos szám kivonása miatt pontatlanabb lehet; itt (egészek 1000-ig, double típus) ez nem számít. Ha a ZH a szórást is assemblyben kéri, a mintazh-szakasz 8. feladatánál van FPU-s változat.\n\nApróság: ha a felhasználó nem számot ír be, a `scanf` nem olvas semmit, a hibás bemenet a pufferben marad, és a bekérő ciklus végtelenül ismétlődhet (vagy N inicializálatlan értékkel megy tovább).",
+          "language": "cpp",
+          "code": "    //8.) Tömb feltöltése, szórás számítás\n    srand((unsigned)time(NULL));\n    int t[100];\n    int minVal, maxVal, N;\n\n    const char* fmt_N = \"N (1-100): \";\n    const char* fmt_min = \"Min (50-1000): \";\n    const char* fmt_max = \"Max (50-1000): \";\n    const char* fmt_rd = \"%d\";\n\n    _asm {\n    BEOLVAS_N:\n        push fmt_N\n        call printf\n        add esp, 4\n\n        lea eax, N\n        push eax\n        push fmt_rd\n        call scanf\n        add esp, 8\n\n        cmp N, 1\n        jl BEOLVAS_N\n        cmp N, 100\n        jg BEOLVAS_N\n\n    CIKLUS_DO:\n        push fmt_min\n        call printf\n        add esp, 4\n\n        lea eax, minVal\n        push eax\n        push fmt_rd\n        call scanf\n        add esp, 8\n\n        push fmt_max\n        call printf\n        add esp, 4\n\n        lea eax, maxVal\n        push eax\n        push fmt_rd\n        call scanf\n        add esp, 8\n\n        // max > min ellenőrzés\n        mov eax, maxVal\n        cmp eax, minVal\n        jle CIKLUS_DO\n\n        cmp minVal, 50\n        jl CIKLUS_DO\n        cmp minVal, 1000\n        jg CIKLUS_DO\n\n        cmp maxVal, 50\n        jl CIKLUS_DO\n        cmp maxVal, 1000\n        jg CIKLUS_DO\n    }\n\n    // Tömb feltöltése véletlenszámokkal [min, max]\n    _asm {\n        mov ecx, N\n        lea edi, t\n\n    TOLTO:\n        call rand\n        mov ebx, maxVal\n        sub ebx, minVal\n        inc ebx\n        xor edx, edx\n        div ebx\n        add edx, minVal\n        mov [edi], edx\n        add edi, 4\n        dec ecx\n        jnz TOLTO\n    }\n\n    // Szórás számítása C++-ban (FPU-val is lehetne, de ez egyértelmű)\n    double sum = 0.0, sumSq = 0.0;\n    for (int i = 0; i < N; i++) {\n        sum += t[i];\n        sumSq += (double)t[i] * t[i];\n    }\n    double mean = sum / N;\n    double szoras = sqrt(sumSq / N - mean * mean);\n    printf(\"Szoras: %.4f\\n\", szoras);",
+          "notes": [
+            "`lea edi, t` + `mov [edi], edx` + `add edi, 4`: pointeres bejárás – az index helyett maga a cím lép.",
+            "`dec ecx` + `jnz` = `loop`; a kettő közül csak az egyik kell.",
+            "Cikluson belüli `call` előtt az ECX-et menteni kell; EBX-et, ESI-t, EDI-t a C-függvény megőrzi.",
+            "σ² = (Σxᵢ²)/N − x̄² ugyanazt adja, mint Σ(xᵢ − x̄)²/N."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Project2 – ugyanaz a program, egy végzetes különbséggel (dec ecx + loop)",
+          "body": "Project2 forrása soronként megegyezik Project1-gyel (csak egy címke behúzása más), egyetlen érdemi eltéréssel: a feltöltő ciklus végén a `dec ecx` után `loop TOLTO` áll a `jnz TOLTO` helyett.\n\nfigyelem: a `loop` maga is csökkenti az ECX-et, így az körönként kétszer csökken. Nyomkövetés:\n- N = 4: az 1. kör t[0]-t írja, `dec` → 3, `loop` → 2 (ugrik); a 2. kör t[1]-et, `dec` → 1, `loop` → 0 (kilép). Csak 2 elem kap értéket, t[2] és t[3] inicializálatlan memóriaszemét marad, és a szórás ezekkel számol – az eredmény értelmetlen.\n- N = 3 (vagy bármely páratlan N): 1. kör `dec` → 2, `loop` → 1 (ugrik); 2. kör `dec` → 0, `loop` → 0 − 1 = 0xFFFFFFFF ≠ 0 (ugrik!). A ciklus kb. 2³²-szer futna, EDI pedig kifut a 100 elemű tömbből – a program hozzáférési hibával (access violation) leáll.\n- Páros N-nél tehát a tömb fele kitöltetlen marad, páratlan N-nél a program összeomlik.\n\nA Project1-nél leírt hiányzó ECX-mentés (`call rand` a ciklusban) itt is fennáll, ami a viselkedést még kiszámíthatatlanabbá teszi.\n\nJavítás: vagy `dec ecx` + `jnz TOLTO` (mint Project1-ben), vagy csak `loop TOLTO` – a kettőt soha együtt. A kódrészlet a hibás és a javított változatot mutatja egymás alatt.",
+          "language": "cpp",
+          "code": "// Project2 (hibás): ECX körönként kettővel csökken\n    mov ecx, N\n    lea edi, t\nTOLTO:\n    call rand\n    mov ebx, maxVal\n    sub ebx, minVal\n    inc ebx\n    xor edx, edx\n    div ebx\n    add edx, minVal\n    mov [edi], edx\n    add edi, 4\n    dec ecx              // ECX - 1\n    loop TOLTO           // még egyszer ECX - 1, és ugrás, ha ECX != 0\n\n// Javított változat: csak loop, és az ECX mentése a rand körül\n    mov ecx, N\n    lea edi, t\nTOLTO_JAV:\n    push ecx             // a rand felülírhatja az ECX-et\n    call rand\n    pop ecx\n    mov ebx, maxVal\n    sub ebx, minVal\n    inc ebx              // ebx = max - min + 1\n    xor edx, edx\n    div ebx              // edx = rand() % (max - min + 1)\n    add edx, minVal\n    mov [edi], edx\n    add edi, 4\n    loop TOLTO_JAV",
+          "notes": [
+            "A `loop` egyben `dec ecx` + `jnz`; elé még egy `dec ecx` dupla csökkentést jelent.",
+            "Páratlan kezdőértéknél a dupla csökkentés átugorja a nullát → kb. 2³² kör és túlírás.",
+            "Ciklushibánál nyomkövess kis N-nel (1, 2, 3, 4) – a ZH-n is ez a leggyorsabb ellenőrzés."
+          ],
+          "figure": {
+            "src": "/gamf/szarch/dec-ecx-loop-hiba.svg",
+            "alt": "Az ECX értéke körönként, ha a dec ecx után loop is áll: minden körben kétszer csökken. N = 4 esetén 4 → 3 → 2 (ugrik), majd 2 → 1 → 0, ekkor a loop kilép, így csak t[0] és t[1] kap értéket. N = 3 esetén 3 → 2 → 1 (ugrik), majd a dec 0-ra csökkenti, a loop pedig FFFFFFFFh-ra, ami nem 0, ezért tovább ugrik: kb. 2³² kör, és a ciklus kifut a tömbből.",
+            "width": 480,
+            "height": 266,
+            "caption": "dec ecx + loop: az ECX körönként kettővel csökken"
+          }
+        },
+        {
+          "type": "quiz",
+          "question": "Project2 feltöltő ciklusában minden kör végén dec ecx, majd loop TOLTO áll. Mi történik N = 4 esetén?",
+          "options": [
+            {
+              "text": "Csak 2 kör fut le, t[2] és t[3] értéke inicializálatlan marad",
+              "correct": true
+            },
+            {
+              "text": "4 kör fut le, mert a loop nem módosítja az ECX-et",
+              "correct": false
+            },
+            {
+              "text": "8 kör fut le",
+              "correct": false
+            },
+            {
+              "text": "A ciklus a tömb végén túl ír, és a program összeomlik",
+              "correct": false
+            }
+          ],
+          "explanation": "A loop maga is csökkenti az ECX-et, így az körönként 2-vel csökken: 4 → 2 → 0, vagyis 2 kör. Páratlan N-nél viszont (pl. 3 → 1 → −1 = 0xFFFFFFFF) átugorja a nullát, a ciklus kb. 2³²-szer futna, és túlírna a tömbön – az összeomlás ott következik be."
+        },
+        {
+          "type": "quiz",
+          "question": "A két projekt feltöltő ciklusa minden körben call rand-ot hív. Melyik regiszter mentése hiányzik a hívási konvenció szerint?",
+          "options": [
+            {
+              "text": "ECX – a rand felülírhatja, pedig a ciklus abból számol",
+              "correct": true
+            },
+            {
+              "text": "EDI – a rand felülírhatja, és elveszne a tömbpointer",
+              "correct": false
+            },
+            {
+              "text": "EBX – a rand mindig nullázza",
+              "correct": false
+            },
+            {
+              "text": "Egyiké sem, a rand semmilyen regisztert nem módosít",
+              "correct": false
+            }
+          ],
+          "explanation": "Az EAX, ECX, EDX caller-saved: a hívott függvény szabadon használhatja őket (a rand az EAX-ben adja vissza az eredményt). Az EBX, ESI, EDI, EBP callee-saved, ezeket a függvény megőrzi, ezért az EDI-ben tartott pointer biztonságban van. Javítás: push ecx / call rand / pop ecx."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik képlet adja ugyanazt a (N-nel osztott) szórásnégyzetet, mint Σ(xᵢ − x̄)²/N?",
+          "options": [
+            {
+              "text": "(Σxᵢ²)/N − x̄²",
+              "correct": true
+            },
+            {
+              "text": "(Σxᵢ)²/N − x̄²",
+              "correct": false
+            },
+            {
+              "text": "(Σxᵢ²)/N − x̄",
+              "correct": false
+            },
+            {
+              "text": "Σ(xᵢ − x̄)/N",
+              "correct": false
+            }
+          ],
+          "explanation": "Kifejtve Σ(xᵢ − x̄)² = Σxᵢ² − 2x̄·Σxᵢ + N·x̄² = Σxᵢ² − N·x̄², mert Σxᵢ = N·x̄. N-nel osztva (Σxᵢ²)/N − x̄² – ezt használja a projektek C++ része. Példa: (2; 4; 4; 4; 5; 5; 7; 9) → 232/8 − 5² = 29 − 25 = 4. A Σ(xᵢ − x̄) mindig 0, ezért az utolsó opció nem lehet jó."
+        }
+      ]
+    },
+    {
+      "title": "ZH-tippek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "ZH-tippek",
+          "body": "- A projektet Win32/x86-ra állítsd – x64 alatt az MSVC nem fordít `__asm` blokkot.\n- Minden függvényhívás-csoport előtt `mov esi, esp`, utána `mov esp, esi` (vagy `add esp, 4 · paraméterszám`). A paramétereket jobbról balra told be.\n- `scanf`-nek cím kell (`lea eax, x` → `push eax`), `printf`-nek érték; `%f` kiíráshoz double (8 bájt) kell a veremben.\n- Cikluson belüli `call` előtt mentsd az ECX-et (`push ecx` … `pop ecx`), mert a `loop` abból számol.\n- `div` előtt `xor edx, edx`; utána a maradék EDX-ben, a hányados EAX-ben van.\n- FPU: `fild` egészhez, `fld` valóshoz; konstanst csak memóriából (változóból, vagy `push` + `fild dword ptr[esp]` + `pop`) lehet betölteni.\n- Operandus nélküli `fsub`/`fdiv`: ST(1) művelet ST(0) – a korábban betöltött a bal oldali.\n- Minden kör végén ellenőrizd a verem mélységét: ahány betöltés, annyi `fstp` vagy „p” végű utasítás kell.\n- Tömbcímzés: `[eax + esi*4]` float/int tömbhöz, a szomszéd elem `+4`. N elemhez N − 1 szomszédos pár tartozik.\n- Ha a képlet 1-től indexel, a súlyhoz/sorszámhoz index + 1 kell.\n- Az eredményt mindig tárold el (`fstp`), és ha a feladat kéri, írd ki – a vázlatban ezen csúszott el a legtöbb rövid feladat.\n- Becsüld meg előre az eredmény nagyságrendjét (pl. RMS ≈ 10/√3 ≈ 5,77, szórás ≈ (max − min)/√12), és vesd össze a kiírt értékkel.\n- Elméleti kérdéseknél: jegyek száma (4 bit/hexa, 3 bit/oktális jegy), CF vs. OF, előjelkiterjesztés, IEEE-754 előjelbit, paritás, Hamming-távolság, memóriakapacitás = 2ᵏ · rekeszméret, bitsebesség = baud · log₂M."
+        }
+      ]
+    }
+  ]
+}

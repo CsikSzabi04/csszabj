@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="294" viewBox="0 0 480 294">
+<defs><marker id="dia" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,5 L8,1 L16,5 L8,9 Z" fill="#24212f"/></marker><marker id="tri" viewBox="-1 -1 16 16" refX="0" refY="7" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L13,7 L0,13.5 Z" fill="none" stroke="#24212f" stroke-width="1.5" stroke-linejoin="round"/></marker></defs>
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="6" width="258" height="38" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="8" y="6" width="258" height="187" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="8" y1="44" x2="266" y2="44" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<line x1="8" y1="111" x2="266" y2="111" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="137" y="21" xml:space="preserve" font-size="13" fill="#24212f" text-anchor="middle">«abstract»</text>
+<text x="137" y="38" xml:space="preserve" font-size="14" font-weight="bold" font-style="italic" fill="#24212f" text-anchor="middle">Figura</text>
+<text x="16" y="58" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="78.7" lengthAdjust="spacingAndGlyphs"># Név: char</text>
+<text x="16" y="73" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="164.5" lengthAdjust="spacingAndGlyphs"># JelenPozíció: Pozíció</text>
+<text x="16" y="88" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="171.6" lengthAdjust="spacingAndGlyphs"># Lépések: List&lt;Pozíció&gt;</text>
+<text x="16" y="103" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="93" lengthAdjust="spacingAndGlyphs"># rnd: Random</text>
+<text x="16" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="164.5" lengthAdjust="spacingAndGlyphs">+ Figura(Pozíció, char)</text>
+<text x="16" y="140" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="85.8" lengthAdjust="spacingAndGlyphs">+ Kirajzol()</text>
+<text x="16" y="155" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-style="italic" fill="#24212f" textLength="236" lengthAdjust="spacingAndGlyphs">+ LépésekListája(): List&lt;Pozíció&gt;</text>
+<text x="16" y="170" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="107.3" lengthAdjust="spacingAndGlyphs">+ VéletlenLép()</text>
+<text x="16" y="185" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="135.9" lengthAdjust="spacingAndGlyphs">+ LépéseketListáz()</text>
+<rect x="314" y="40" width="158" height="24" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="314" y="40" width="158" height="83" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="314" y1="64" x2="472" y2="64" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<line x1="314" y1="101" x2="472" y2="101" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="393" y="57" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">Pozíció</text>
+<text x="322" y="78" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">+ x: int</text>
+<text x="322" y="93" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">+ y: int</text>
+<text x="322" y="115" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="143" lengthAdjust="spacingAndGlyphs">+ ToString(): string</text>
+<line x1="266" y1="52" x2="314" y2="52" fill="none" stroke="#24212f" stroke-width="1.5" marker-start="url(#dia)"/>
+<rect x="16" y="228" width="160" height="24" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="16" y="228" width="160" height="61" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="16" y1="252" x2="176" y2="252" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="96" y="245" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">Király</text>
+<text x="24" y="266" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="121.6" lengthAdjust="spacingAndGlyphs">+ Király(Pozíció)</text>
+<text x="24" y="281" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="128.7" lengthAdjust="spacingAndGlyphs">+ LépésekListája()</text>
+<rect x="196" y="228" width="160" height="24" fill="#24212f" fill-opacity="0.06" stroke="none"/>
+<rect x="196" y="228" width="160" height="61" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="196" y1="252" x2="356" y2="252" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="276" y="245" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">Huszár</text>
+<text x="204" y="266" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="121.6" lengthAdjust="spacingAndGlyphs">+ Huszár(Pozíció)</text>
+<text x="204" y="281" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="128.7" lengthAdjust="spacingAndGlyphs">+ LépésekListája()</text>
+<line x1="96" y1="228" x2="96" y2="212" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<line x1="276" y1="228" x2="276" y2="212" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<line x1="96" y1="212" x2="276" y2="212" fill="none" stroke="#24212f" stroke-width="1.5"/>
+<polyline points="137,212 137,206" fill="none" stroke="#24212f" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M300,160 H462 L472,170 V222 H300 Z M462,160 V170 H472" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="309" y="179" xml:space="preserve" font-size="13" fill="#24212f">dőlt = absztrakt:</text>
+<text x="309" y="196" xml:space="preserve" font-size="13" fill="#24212f">a lépésszabályt a</text>
+<text x="309" y="213" xml:space="preserve" font-size="13" fill="#24212f">leszármazott adja meg</text>
+</g>
+</svg>

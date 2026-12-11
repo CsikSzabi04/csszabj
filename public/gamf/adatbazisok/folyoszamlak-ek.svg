@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="298" viewBox="0 0 480 298">
+
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<line x1="156" y1="78" x2="114" y2="78" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="129" y1="78" x2="114" y2="86" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="129" y1="78" x2="114" y2="78" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="129" y1="78" x2="114" y2="70" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="268" y1="78" x2="310" y2="78" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="295" y1="78" x2="310" y2="70" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="295" y1="78" x2="310" y2="78" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="295" y1="78" x2="310" y2="86" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="261.3" y1="137.9" x2="343.4" y2="95" fill="none" stroke="#24212f" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="224.2" y1="166.2" x2="184.5" y2="213" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="194.2" y1="201.6" x2="190.5" y2="218.2" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="194.2" y1="201.6" x2="184.5" y2="213" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="194.2" y1="201.6" x2="178.4" y2="207.8" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="376" y1="125" x2="376" y2="95" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="376" y1="179" x2="376" y2="213" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="376" y1="198" x2="384" y2="213" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="376" y1="198" x2="376" y2="213" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="376" y1="198" x2="368" y2="213" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<rect x="22" y="61" width="92" height="34" fill="#1d4ed8" fill-opacity="0.08" stroke="#24212f" stroke-width="1.8"/>
+<text x="68" y="83" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">ÜGYFÉL</text>
+<rect x="310" y="61" width="132" height="34" fill="#1d4ed8" fill-opacity="0.08" stroke="#24212f" stroke-width="1.8"/>
+<text x="376" y="83" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">FOLYÓSZÁMLA</text>
+<rect x="122" y="213" width="96" height="34" fill="#1d4ed8" fill-opacity="0.08" stroke="#24212f" stroke-width="1.8"/>
+<text x="170" y="235" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">KÁRTYA</text>
+<rect x="314" y="213" width="124" height="34" fill="#1d4ed8" fill-opacity="0.08" stroke="#24212f" stroke-width="1.8"/>
+<text x="376" y="235" xml:space="preserve" font-size="14" font-weight="bold" fill="#24212f" text-anchor="middle">PÉNZMOZGÁS</text>
+<polygon points="212,55 268,78 212,101 156,78" fill="#c2410c" fill-opacity="0.1" stroke="#24212f" stroke-width="1.6"/>
+<text x="212" y="83" xml:space="preserve" font-size="13" fill="#24212f" text-anchor="middle">tulajdonos</text>
+<polygon points="238,128 290,150 238,172 186,150" fill="#c2410c" fill-opacity="0.1" stroke="#24212f" stroke-width="1.6"/>
+<text x="238" y="155" xml:space="preserve" font-size="13" fill="#24212f" text-anchor="middle">számlája</text>
+<polygon points="376,125 430,152 376,179 322,152" fill="#c2410c" fill-opacity="0.1" stroke="#24212f" stroke-width="1.6"/>
+<text x="376" y="150" xml:space="preserve" font-size="13" fill="#24212f" text-anchor="middle">melyik</text>
+<text x="376" y="165" xml:space="preserve" font-size="13" fill="#24212f" text-anchor="middle">számla</text>
+<line x1="68" y1="38" x2="68" y2="61" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<ellipse cx="68" cy="24" rx="34" ry="14" fill="none" stroke="#24212f" stroke-width="1.3"/>
+<text x="53.7" y="28.5" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="28.6" lengthAdjust="spacingAndGlyphs">ü.az</text>
+<line x1="53.7" y1="31.1" x2="82.3" y2="31.1" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<line x1="376" y1="38" x2="376" y2="61" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<ellipse cx="376" cy="24" rx="44" ry="14" fill="none" stroke="#24212f" stroke-width="1.3"/>
+<text x="347.4" y="28.5" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">szlaszam</text>
+<line x1="347.4" y1="31.1" x2="404.6" y2="31.1" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<line x1="108" y1="230" x2="122" y2="230" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<ellipse cx="58" cy="230" rx="50" ry="14" fill="none" stroke="#24212f" stroke-width="1.3"/>
+<text x="22.3" y="234.5" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">kártyaszam</text>
+<line x1="22.3" y1="237.1" x2="93.8" y2="237.1" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<line x1="376" y1="265" x2="376" y2="247" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<ellipse cx="376" cy="279" rx="40" ry="14" fill="none" stroke="#24212f" stroke-width="1.3"/>
+<text x="347.4" y="283.5" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">tranz.id</text>
+<line x1="347.4" y1="286.1" x2="404.6" y2="286.1" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<text x="10" y="274" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">villa</tspan>: abból több is tartozhat a másikhoz</text>
+<text x="10" y="292" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">szaggatott</tspan>: opcionális részvétel</text>
+</g>
+</svg>

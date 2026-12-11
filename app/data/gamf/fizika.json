@@ -1,0 +1,466 @@
+{
+  "slug": "fizika",
+  "title": "Fizika – vizsgagyakorló",
+  "subjectIds": [
+    "fizika",
+    "fizika-informatikusoknak"
+  ],
+  "intro": "Fizika I. vizsgafelkészítő a GAMF-os feladatsorok, a képletgyűjtemény és a vizsga-összefoglaló alapján: témakörönként a képletek a jelek jelentésével és mértékegységével, a fogalmak magyarázata, majd lépésről lépésre kidolgozott tipikus feladatok. Először nézd át a képlet-összefoglalókat, utána próbáld meg önállóan megoldani a feladatokat, és a megoldást csak ellenőrzésre nyisd ki. A végén önellenőrző kérdések és vizsgatippek vannak; ahol a feladatlapon közölt végeredmény eltér a számolástól, azt külön jeleztem.",
+  "sources": [],
+  "sections": [
+    {
+      "title": "1. Alapok: mértékegységek, vektorok, decibel",
+      "items": [
+        {
+          "type": "concept",
+          "title": "SI-mértékegységrendszer és átváltások (elméleti tétel)",
+          "body": "Az SI (Système International d'Unités) a nemzetközi mértékegység-rendszer. 7 alapegységre épül, minden más egység (a származtatott egységek) ezekből szorzással és osztással áll elő. Gyakori elméleti kérdés: sorold fel az alapmennyiségeket és az egységüket!\n\n- hosszúság: méter, `m`\n- tömeg: kilogramm, `kg`\n- idő: másodperc, `s`\n- elektromos áramerősség: amper, `A`\n- termodinamikai hőmérséklet: kelvin, `K`\n- anyagmennyiség: mól, `mol`\n- fényerősség: kandela, `cd`\n\nFontos származtatott egységek: erő `1 N = 1 kg·m/s²`, munka és energia `1 J = 1 N·m`, teljesítmény `1 W = 1 J/s`, nyomás `1 Pa = 1 N/m²`, frekvencia `1 Hz = 1/s`.\n\nPrefixumok: p = 10⁻¹², n = 10⁻⁹, μ = 10⁻⁶, m = 10⁻³, c = 10⁻², d = 10⁻¹, k = 10³, M = 10⁶, G = 10⁹.\n\nÁtváltási csapdák:\n- Területnél és térfogatnál a prefixum is hatványozódik: `1 cm² = (10⁻² m)² = 10⁻⁴ m²`, `1 cm³ = 10⁻⁶ m³`, `1 dm³ = 1 ℓ = 10⁻³ m³`, `1 mℓ = 1 cm³`.\n- Sebesség: `1 m/s = 3,6 km/h`, tehát km/h-ból m/s-ba 3,6-tal osztunk (`108 km/h = 30 m/s`).\n- Idő: `2/5 óra = 24 perc`, `10/3 óra = 3 óra 20 perc`, `2,2 óra = 2 óra 12 perc` (a tört rész 60-szorosa adja a perceket, nem maga a tizedesjegy!).\n\nPéldák a feladatlapról (1. gyakorlat):\n- `58 mérföld/óra = 58·1609 m / 3600 s ≈ 25,9 m/s ≈ 26 m/s`\n- 1,7 cm sugarú gömb térfogata: `V = (4/3)·π·r³ = (4/3)·π·(0,017 m)³ ≈ 2,1·10⁻⁵ m³`\n- Mértékegység-elemzés: ha `v = a·t² + b·t³`, ahol v m/s-ban, t s-ban van, akkor minden tagnak m/s-nak kell lennie, így `[a] = m/s³` és `[b] = m/s⁴`."
+        },
+        {
+          "type": "concept",
+          "title": "Vektorok: komponensek, eredő, skaláris szorzat",
+          "body": "A vektormennyiségnek (elmozdulás, sebesség, gyorsulás, erő, lendület) nagysága és iránya is van, ezért a nagyságokat nem lehet egyszerűen összeadni. Síkban a vektort a komponenseivel (bx; by) vagy a polárkoordinátáival (r; φ) adjuk meg, ahol φ az x tengely pozitív irányával bezárt szög.\n\n- polárból komponensek: `x = r·cos φ`, `y = r·sin φ`\n- komponensekből nagyság és irány: `r = √(x² + y²)`, `tg φ = y/x`\n- összeadás: az x-komponensek és az y-komponensek külön-külön adódnak össze\n- két merőleges vektor eredője: `F = √(F₁² + F₂²)`, iránya `tg α = F₂/F₁`\n- skaláris szorzat (a munkához kell): `v·w = |v|·|w|·cos γ = vx·wx + vy·wy + vz·wz`, az eredmény szám, nem vektor\n\nMiért kell figyelni a szögre? A számológép az `arctg(y/x)`-re csak −90° és +90° közötti szöget ad. Ha x negatív, 180°-ot hozzá kell adni. Példa (2. gyak. III.): b(−20 m; 40 m) esetén `|b| = √(400 + 1600) ≈ 44,7 m`, `arctg(40/(−20)) = −63,4°`, de a vektor a II. síknegyedben van, ezért `φ = −63,4° + 180° ≈ 117°`.\n\nPélda (2. gyak. II.): 7,3 m/s² nagyságú, 310°-os irányszögű gyorsulás komponensei `ax = 7,3·cos 310° ≈ 4,7 m/s²`, `ay = 7,3·sin 310° ≈ −5,6 m/s²`.\n\nKidolgozott példa (2. gyak. V.): a hajó 120 km-re északra akart menni, de a vihar 100 km-re keletre sodorta. A még szükséges elmozdulás = cél − jelenlegi hely = (0; 120) − (100; 0) = (−100 km; 120 km). Nagysága `√(100² + 120²) ≈ 156 km`, iránya az északi iránytól `arctg(100/120) ≈ 39,8°`. A lapon „az északi iránytól keletre” szerepel, de a hajónak a keleti sodródás után nyugat felé kell visszatartania, tehát helyesen északtól 39,8°-kal nyugatra (valószínűleg elírás).",
+          "figure": {
+            "src": "/gamf/fizika/vektor-komponensek.svg",
+            "alt": "Koordináta-rendszer: a b = (−20 m; 40 m) vektor a II. síknegyedbe mutat. Komponensei bx = −20 m és by = 40 m, hossza kb. 44,7 m, az x tengely pozitív irányától mért irányszöge φ ≈ 117°. Szaggatott piros vonal jelzi az arctg által adott −63,4°-os irányt, amely éppen ellentétes a vektorral, ezért kell hozzá 180°-ot adni.",
+            "width": 480,
+            "height": 280,
+            "caption": "A b(−20 m; 40 m) vektor: az arctg −63,4°-ot ad, a valódi irányszög ennél 180°-kal több, kb. 117°."
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Szintérték, decibelskála",
+          "body": "Az emberi fül érzékelése (és sok műszeré) logaritmikus, ezért a hangintenzitást és az erősítést logaritmikus skálán, decibelben adjuk meg.\n\n- `L = 10·lg(I/I₀)` [dB], ahol I a hangintenzitás [W/m²], I₀ = 10⁻¹² W/m² a skála nullpontja (referencia-intenzitás)\n- visszafelé: `I = I₀·10^(L/10)` (a ^ jel hatványozást jelent)\n- erősítőkre (teljesítményre): `L = 10·lg(P_ki/P_be)`, ahol P_ki a kimenő, P_be a bemenő teljesítmény [W]\n- több zajforrás: az intenzitások adódnak össze, nem a decibelek! `L_össz = 10·lg(10^(L₁/10) + 10^(L₂/10) + …)`\n\nÖkölszabályok a gyors ellenőrzéshez:\n- +10 dB = 10-szeres intenzitás, +20 dB = 100-szoros, +3 dB ≈ kétszeres\n- n darab egyforma, L szintű forrás együtt: `L + 10·lg n`; például 4 db 65 dB-es gép: `65 + 10·lg 4 = 65 + 6,0 = 71,0 dB` (1. gyak. XIX.)\n- a 65 dB-es gép intenzitása a 0 dB-es szinthez képest `10^6,5 ≈ 3,16·10⁶`-szoros\n- egy 50 dB-es erősítő `10^(50/10) = 10⁵`-szeresére növeli a teljesítményt\n- 80 dB → 70 dB: az intenzitás (teljesítmény) 1/10-ére csökken; 80 dB → 60 dB: 1/100-ára\n- 72 dB-es gép mellé bekapcsolt második forrás miatt 75 dB lett a szint: `10^7,5 − 10^7,2 ≈ 1,58·10⁷`, ez kb. 72,0 dB – a második gép ugyanolyan hangos, hiszen +3 dB kétszeres intenzitás"
+        },
+        {
+          "type": "task",
+          "title": "Zajszintek összegzése (1. gyak. XIII. és XV.)",
+          "body": "(a) Egy 50 dB háttérzajú teremben működő 65 dB-es gép mellé hány dB-es gép telepíthető, ha a megengedett zajszint 75 dB?\n\n(b) Mekkora a zajszint, ha két 70 dB-es és három 75 dB-es gép üzemel egyszerre? (Mindkét esetben az intenzitások összeadódnak.)",
+          "solution": "Ötlet: decibelt nem szabad összeadni. Minden szintet átváltunk relatív intenzitásra (`I/I₀ = 10^(L/10)`), ezekkel számolunk, a végén visszaváltunk decibelbe.\n\n(a)\n- megengedett összesen: `10^7,5 ≈ 3,162·10⁷`\n- háttérzaj: `10^5 = 0,010·10⁷`\n- meglévő gép: `10^6,5 ≈ 0,316·10⁷`\n- az új gépre jutó rész: `3,162·10⁷ − 0,010·10⁷ − 0,316·10⁷ ≈ 2,836·10⁷`\n- vissza decibelbe: `L = 10·lg(2,836·10⁷) ≈ 74,5 dB`\n\nÉrdekes: az új gép majdnem 75 dB-es lehet, mert a többi forrás intenzitása eltörpül mellette.\n\n(b)\n- `I/I₀ = 2·10⁷ + 3·10^7,5 = 2·10⁷ + 9,487·10⁷ ≈ 1,149·10⁸`\n- `L = 10·lg(1,149·10⁸) ≈ 80,6 dB`\n\nEllenőrzés: az eredmény nagyobb a legnagyobb egyedi szintnél (75 dB), de messze kisebb a decibelek összegénél – így kell lennie."
+        }
+      ]
+    },
+    {
+      "title": "2. Kinematika: egyenes vonalú mozgás, hajítás, körmozgás, relatív mozgás",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Kinematikai képletek – jelölések és mértékegységek",
+          "body": "Jelölések: s megtett út [m], Δr elmozdulás (vektor) [m], Δt időtartam [s], v sebesség [m/s], a gyorsulás [m/s²], g ≈ 10 m/s² a nehézségi gyorsulás.\n\nÁtlagsebesség és átlagos sebességnagyság – nem ugyanaz:\n- `v_átl = Δr/Δt` (elmozdulás / idő): vektor\n- `v_átl = s/Δt` (megtett út / idő): skalár, a lap ezt hívja átlagos sebességnagyságnak\n- aki elmegy a boltig és visszajön, annak elmozdulása és átlagsebessége 0, az átlagos sebességnagysága viszont nem\n- az átlagos sebességnagyság nem a sebességek számtani közepe! Példa (2. gyak. X.): 30 km 140 km/h-val, 70 km 90 km/h-val: `t = 30/140 + 70/90 ≈ 0,214 h + 0,778 h = 0,992 h`, így `v = 100 km / 0,992 h ≈ 101 km/h` (a számtani közép, 115 km/h, rossz). Oda 4 km/h, vissza 5 km/h azonos úton: `2·4·5/(4 + 5) ≈ 4,44 km/h`.\n\nEgyenes vonalú egyenletesen változó mozgás (a = állandó, az előjelekre ügyelni kell):\n- `v(t) = v₀ + a·t`\n- `x(t) = x₀ + v₀·t + (a/2)·t²`\n- elmozdulás az átlagsebességgel: `d = ((v₀ + v)/2)·t`\n- időmentes alak (a fenti kettőből levezethető): `v² − v₀² = 2·a·d`\n\nPélda (3. gyak. I.): 54 km/h = 15 m/s-ról 90 km/h = 25 m/s-ra gyorsul a = 1,6 m/s²-tel: `t = (25 − 15)/1,6 = 6,25 s`, `d = ((15 + 25)/2)·6,25 = 125 m`.\n\nHajítás: a vízszintes és a függőleges mozgás független egymástól; vízszintesen egyenletes, függőlegesen g gyorsulású a mozgás.\n- `vx(t) = v₀·cos α`, `vy(t) = v₀·sin α − g·t`\n- `x(t) = x₀ + v₀·t·cos α`, `y(t) = y₀ + v₀·t·sin α − (g/2)·t²`\n- α a kezdősebesség vízszintessel bezárt szöge (lefelé hajításnál negatív), vízszintes hajításnál α = 0\n\nMegtett út vs. elmozdulás: ha a test megfordul (például feldobott kő), a megtett út nagyobb az elmozdulás nagyságánál. A v–t grafikonon az előjeles terület az elmozdulás, a területek abszolút értékének összege a megtett út."
+        },
+        {
+          "type": "concept",
+          "title": "Körmozgás és relatív mozgás",
+          "body": "Jelölések: r pályasugár [m], φ szögelfordulás [rad], T periódusidő [s], f frekvencia, n fordulatszám [1/s], ω szögsebesség [1/s = rad/s], β szöggyorsulás [1/s²].\n\n- `ω = Δφ/Δt = 2π·f = 2π/T`, `f = n = 1/T`\n- kerületi sebesség: `v = ω·r = 2π·r/T`\n- centripetális gyorsulás: `a_cp = v²/r = ω²·r`, mindig a kör középpontja felé mutat. Egyenletes körmozgásnál is van gyorsulás, mert a sebesség iránya folyamatosan változik!\n- érintőirányú gyorsulás: `a_t = β·r`\n- egyenletesen gyorsuló körmozgás: `ω(t) = ω₀ + β·t`, `φ(t) = φ₀ + ω₀·t + (β/2)·t²`\n\nPélda (3. gyak. XVI., óriáskerék, r = 15 m, 5 fordulat/perc): `T = 60 s / 5 = 12 s`, `ω = 2π/12 s ≈ 0,524 1/s`, `a_cp = ω²·r ≈ 0,274·15 ≈ 4,11 m/s²`. A legfelső ponton lefelé, a legalsón felfelé mutat (mindig a középpont felé).\n\nRelatív mozgás: a sebességek vektorosan adódnak össze:\n`v(test a parthoz) = v(test a vízhez) + v(víz a parthoz)`\n\n- Egy egyenes mentén előjelesen adunk össze: a folyón felfelé a vízhez képest 14 km/h-val haladó csónak (víz 9 km/h) a parthoz képest 5 km/h-val megy felfelé; a csónakban a tat felé 6 km/h-val sétáló utas a parthoz képest `5 − 6 = −1`, azaz 1 km/h-val lefelé halad (2. gyak. XIII.).\n- Merőleges sebességeknél Pitagorasz-tétel és tangens: a 8 m/s-mal függőlegesen hulló hó az 50 km/h ≈ 13,9 m/s-mal haladó autóból nézve `arctg(13,9/8) ≈ 60,1°`-os szöget zár be a függőlegessel (2. gyak. XVI.).\n- Ha a csónak merőlegesen akar átkelni, orrát a folyással szemben kell fordítania: `sin α = v_víz/v_csónak` (α a partra merőleges iránytól mért szög), az átkelési sebesség `√(v_csónak² − v_víz²)`. Például 2 m/s-os folyón 4 m/s-os csónakkal α = 30°, a sebesség `√12 ≈ 3,46 m/s`."
+        },
+        {
+          "type": "task",
+          "title": "Függőleges hajítás felfelé: elmozdulás és megtett út (3. gyak. V.)",
+          "body": "Egy testet 10 m/s sebességgel függőlegesen felfelé hajítunk. Mekkora lesz a sebessége 2,5 s múlva, és hol lesz akkor? Mekkora utat tett meg ezalatt? (g = 10 m/s²)",
+          "solution": "Koordináta: felfelé pozitív, a hajítás helye y = 0. Ekkor v₀ = +10 m/s, a = −g = −10 m/s².\n\n1. Sebesség: `v = v₀ − g·t = 10 − 10·2,5 = −15 m/s`, vagyis 15 m/s lefelé.\n\n2. Hely: `y = v₀·t − (g/2)·t² = 10·2,5 − 5·2,5² = 25 − 31,25 = −6,25 m`, tehát 6,25 m-rel a hajítás szintje alatt van. Ez az elmozdulás.\n\n3. Megtett út: a test közben megfordult, ezért szakaszokra bontunk.\n- emelkedési idő: `t₁ = v₀/g = 1 s`, emelkedési magasság: `h = v₀²/(2·g) = 100/20 = 5 m`\n- felfelé 5 m, onnan vissza a kiindulási szintig 5 m, majd még 6,25 m lejjebb\n- `s = 5 + 5 + 6,25 = 16,25 m ≈ 16,3 m`\n\nTanulság: az elmozdulás nagysága (6,25 m) és a megtett út (16,25 m) itt nagyon különbözik, mert a mozgás iránya megfordult."
+        },
+        {
+          "type": "task",
+          "title": "Vízszintes hajítás dombról (3. gyak. VIII.)",
+          "body": "Egy 45 m magas dombon álló ágyúból vízszintesen 250 m/s sebességgel kilőnek egy golyót. (a) Mennyi ideig van a levegőben? (b) Milyen vízszintes távolságban ér földet? (c) Mekkora és milyen irányú sebességgel ér földet? (g = 10 m/s², légellenállás nincs)",
+          "solution": "A vízszintes és a függőleges mozgás független: vízszintesen egyenletes mozgás 250 m/s-mal, függőlegesen szabadesés (a függőleges kezdősebesség 0).\n\n(a) Az esési idő a függőleges mozgásból: `h = (g/2)·t²` → `t = √(2·h/g) = √(2·45/10) = √9 = 3 s`. A vízszintes sebesség ezt nem befolyásolja.\n\n(b) Vízszintes távolság: `x = v₀·t = 250·3 = 750 m`.\n\n(c) Becsapódáskor:\n- `vx = 250 m/s` (nem változik)\n- `vy = g·t = 10·3 = 30 m/s` lefelé\n- nagysága `v = √(250² + 30²) ≈ 251,8 m/s ≈ 252 m/s`\n- iránya `tg α = vy/vx = 30/250 = 0,12` → `α ≈ 6,84°` a vízszintes alatt\n\nEllenőrzés energiával: `v² = v₀² + 2·g·h = 62 500 + 900 = 63 400` → `v ≈ 251,8 m/s`, egyezik.",
+          "figure": {
+            "src": "/gamf/fizika/vizszintes-hajitas.svg",
+            "alt": "A 45 m magas domb tetejéről vízszintesen, 250 m/s-mal kilőtt golyó parabolapályája. 1, 2 és 3 s után a golyó vízszintesen 250, 500 és 750 m-re jár, és 5, 20, illetve 45 m-rel van a kiindulási szint alatt; 3 s után, 750 m-re ér földet. A függőleges lépték kb. 7,4-szer nagyobb a vízszintesnél.",
+            "width": 480,
+            "height": 260,
+            "caption": "Vízszintesen egyenletes mozgás, függőlegesen szabadesés: azonos idők alatt azonos vízszintes út, egyre nagyobb esés."
+          }
+        },
+        {
+          "type": "task",
+          "title": "Átkelés a folyón ferdén felfelé (2. gyak. XIX.)",
+          "body": "Egy 200 m széles folyó 1,1 m/s sebességgel folyik kelet felé. A motorcsónak vízhez képesti sebessége 4 m/s. A déli parti tisztásról az északi parti tisztásra kell eljutni, amely 82 m-rel feljebb (a folyással szemben) van. (a) Milyen irányba kell kormányozni a csónakot, hogy egyenesen a cél felé haladjon? (b) Mennyi ideig tart az átkelés?",
+          "solution": "Ötlet: a parthoz viszonyított (eredő) sebességnek a cél felé kell mutatnia: `v_eredő = v_csónak(vízhez) + v_víz`.\n\n1. A cél iránya a parttal (a folyással szemben mérve): `tg θ = 200/82` → `θ ≈ 67,7°`.\n\n2. Koordináták: x a folyásirány (kelet), y észak. Ha a csónak orra a folyással szemben φ szöget zár be a parttal:\n- `vx = −4·cos φ + 1,1`\n- `vy = 4·sin φ`\n- feltétel: az eredő a cél felé mutat, azaz `vx/vy = −82/200`, ebből `800·cos φ − 328·sin φ = 220`\n\n3. Gyorsabb út a sebességháromszög és a szinusztétel: a víz sebessége és az eredő által bezárt szög `180° − 67,7° = 112,3°`, így a csónak iránya és az eredő közötti ε szögre `sin ε = 1,1·sin 112,3°/4 ≈ 0,254`, `ε ≈ 14,7°`. Tehát `φ = 67,7° − 14,7° ≈ 53,0°`: a csónakot a folyással szemben, a parttal kb. 53°-os szögben kell kormányozni (a partra merőleges iránytól 37°-kal felfelé).\n\n4. Idő: `vy = 4·sin 53,0° ≈ 3,19 m/s`, `t = 200 m / 3,19 m/s ≈ 62,6 s`.\n\nEllenőrzés: `vx = −4·cos 53,0° + 1,1 ≈ −1,31 m/s`, ez 62,6 s alatt `1,31·62,6 ≈ 82 m` felfelé – pont a cél.\n\nEltérés a laptól (bizonytalan): a feladatlapon és a vizsga-összefoglalóban 48,9° és 66,3 s szerepel. Ha 48,9°-os irányítással számolunk, a csónak 66,3 s alatt kb. 101 m-t jutna felfelé, nem 82-t, tehát a közölt eredmény nem teljesíti a feladat feltételét. A fenti levezetést tartom helyesnek; vizsga előtt érdemes rákérdezni, melyik értéket fogadják el.",
+          "figure": {
+            "src": "/gamf/fizika/folyo-atkeles.svg",
+            "alt": "Felülnézet a 200 m széles, kelet felé folyó folyóról. A cél az északi parton, 82 m-rel a folyással szemben van. Az indulási pontból a csónak vízhez viszonyított 4 m/s-os sebessége a parttal kb. 53°-os szöget zár be a folyással szemben; ehhez hozzáadva a víz 1,1 m/s-os sebességét az eredő sebesség pontosan a cél felé mutat.",
+            "width": 480,
+            "height": 270,
+            "caption": "Sebességháromszög: a csónak vízhez viszonyított sebességének és a víz sebességének összege a cél felé mutat."
+          }
+        },
+        {
+          "type": "task",
+          "title": "A TGV a kanyarban (3. gyak. XX.)",
+          "body": "A TGV 216 km/h sebességgel közlekedik. Az utasok kényelme miatt a gyorsulása nem lehet nagyobb 0,05g-nél. (a) Legalább mekkora lehet a kanyarok görbületi sugara? (b) Egy ideiglenes, 1 km sugarú szakaszon legfeljebb mekkora sebességgel haladhat?",
+          "solution": "Egyenletes sebességű kanyarodásnál a vonatnak csak centripetális gyorsulása van: `a_cp = v²/r`. A feltétel: `a_cp ≤ 0,05·g = 0,05·10 = 0,5 m/s²`.\n\n(a) `v = 216 km/h = 216/3,6 = 60 m/s`.\n`v²/r ≤ 0,5` → `r ≥ v²/0,5 = 3600/0,5 = 7200 m`. A pálya görbületi sugara legalább 7,2 km.\n\n(b) Most r = 1000 m adott, v-t keressük:\n`v ≤ √(0,05·g·r) = √(0,5·1000) = √500 ≈ 22,4 m/s ≈ 80,5 km/h`.\n\nMegjegyzés: a vizsga-összefoglaló a (b) részt súrlódási együtthatóval (μ = 0,05) magyarázza; a feladat szerint itt ugyanaz a 0,05g kényelmi korlát érvényes, a számolás és az eredmény ugyanaz. A súrlódásos változatnál (autó vízszintes kanyarban) a tapadás adja a centripetális erőt: `μ₀·m·g ≥ m·v²/r` → `v_max = √(μ₀·g·r)`. Például μ₀ = 0,2 és r = 300 m esetén `√600 ≈ 24,5 m/s ≈ 88,2 km/h` (5. gyak. XI.)."
+        }
+      ]
+    },
+    {
+      "title": "3. Dinamika: Newton-törvények, erőtörvények, súrlódás",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Newton törvényei (elméleti tétel) és az eredő erő",
+          "body": "- I. törvény (tehetetlenség): minden test megtartja nyugalmi állapotát vagy egyenes vonalú egyenletes mozgását, amíg egy másik test (erő) ezt meg nem változtatja. Következmény: ha egy test állandó sebességgel mozog, a rá ható erők eredője nulla. Az olyan vonatkoztatási rendszer, amelyben ez teljesül, az inerciarendszer.\n- II. törvény (a dinamika alapegyenlete): `∑F = ΔI/Δt = m·a`, ahol `I = m·v` a lendület [kg·m/s], ∑F az eredő erő [N], m a tömeg [kg], a a gyorsulás [m/s²]. A gyorsulás mindig az eredő erő irányába mutat.\n- III. törvény (hatás–ellenhatás): ha az A test F_AB erővel hat B-re, akkor B is hat A-ra ugyanakkora, ellentétes irányú erővel: `F_AB = −F_BA`. A két erő különböző testekre hat, ezért nem oltják ki egymást.\n- Általános tömegvonzás (néha IV. törvényként említik): `F = γ·m₁·m₂/r²`, ahol `γ = 6,67·10⁻¹¹ N·m²/kg²`, r a két test középpontjának távolsága [m].\n\nAz eredő erő a vektorok összege, komponensenként számoljuk. Merőleges erőknél `F = √(F₁² + F₂²)`; például egy északra 40 N-nal és keletre 25 N-nal húzott test esetén az eredő `√(1600 + 625) ≈ 47,2 N`, iránya északtól `arctg(25/40) ≈ 32°`-kal keletre.\n\nKidolgozott példák:\n- (4. gyak. II.) Egy 2 kg-os testre F₁(30 N; 16 N), F₂(−12 N; 8 N) és ismeretlen F₃ hat, gyorsulása a(−8; 6) m/s². Az eredő `m·a = (−16 N; 12 N)`, így `F₃ = m·a − F₁ − F₂ = (−16 − 30 + 12; 12 − 16 − 8) = (−34 N; −12 N)`.\n- (4. gyak. III.) Állandó sebességnél az eredő nulla, így `F₂ = −F₁`: ha F₁(2 N; −6 N), akkor F₂(−2 N; 6 N). A sebesség értéke itt lényegtelen!\n- (4. gyak. XI.) Görkorcsolyás diákok kötéllel: a kötél mindkettőre ugyanakkora erővel hat (III. törvény), így `m₁·a₁ = m₂·a₂` → `a₂ = 50·2/80 = 1,25 m/s²`."
+        },
+        {
+          "type": "concept",
+          "title": "Erőtörvények, súrlódás és a feladatmegoldás menete",
+          "body": "Erőtörvények (minden erő newtonban, N):\n- nehézségi erő: `G = m·g`, g ≈ 10 m/s²\n- rugóerő (Hooke-törvény): `F = −D·x`, D a rugóállandó [N/m], x a megnyúlás vagy összenyomás [m]; a mínusz jel azt jelenti, hogy a rugó mindig a kitéréssel ellentétesen hat\n- csúszási súrlódás: `S = μ·F_ny`, μ a csúszási súrlódási együttható (mértékegység nélküli), F_ny a felületeket összenyomó erő, ami egyenlő a tartóerővel (pálya-nyomóerővel)\n- tapadási súrlódás: `0 ≤ S_t ≤ μ₀·F_ny`; csak akkora, amekkora a nyugalomhoz kell, a μ₀·F_ny csak a felső határ\n- egyenletes körmozgás: az erők eredője a középpont felé mutat, `|∑F| = F_cp = m·v²/r`\n\nA feladatmegoldás lépései:\n- Rajzolj ábrát, és minden testre külön jelöld be a rá ható erőket (szabadtest-ábra).\n- Vegyél fel koordinátarendszert, lehetőleg a gyorsulás irányában (lejtőn a lejtővel párhuzamosan).\n- Írd fel `∑F = m·a`-t komponensenként, minden testre.\n- A tartóerőt a gyorsulásra merőleges irányból számold, nem mindig m·g! (lejtőn `m·g·cos α`, ferdén felfelé húzásnál `m·g − F·sin α`)\n- Súrlódásnál előbb döntsd el, megmozdul-e a test: ha a húzóerő ≤ μ₀·F_ny, tapadás van és a = 0.\n- Ideális (súlytalan) fonálban mindenhol ugyanakkora a feszítőerő, a fonállal összekötött testek gyorsulása azonos nagyságú.\n- Végül egységek és józan ész: a súrlódás nem gyorsíthat a húzás irányába, a fonálerő nem lehet negatív stb.\n\nLiftben (vagy emelésnél) a kötélerő: felfelé mutató gyorsulásnál `K = m·(g + a)`, lefelé mutatónál `K = m·(g − a)`. A gyorsulás akkor mutat felfelé, ha a lift felfelé gyorsít VAGY lefelé haladva fékez."
+        },
+        {
+          "type": "task",
+          "title": "Lámpa a fékező liftben (4. gyak. XII.)",
+          "body": "Egy lift mennyezetéről lámpa lóg egy kábelen. A lift lefelé halad, de 2,4 m/s² gyorsulással fékez. (a) Mekkora a lámpa tömege, ha a kábelerő 89 N? (b) Mekkora a kábelerő, ha a lift ugyanekkora gyorsulással lefelé gyorsít?",
+          "solution": "A lámpára két erő hat: felfelé a K kábelerő, lefelé az m·g nehézségi erő. Felfelé legyen a pozitív irány.\n\n(a) A lift lefelé halad és fékez, a lefelé mutató sebessége csökken, tehát a gyorsulás felfelé mutat: a = +2,4 m/s².\n`K − m·g = m·a` → `m = K/(g + a) = 89/(10 + 2,4) = 89/12,4 ≈ 7,18 kg`.\n\n(b) Lefelé gyorsításnál a gyorsulás lefelé mutat:\n`m·g − K = m·a` → `K = m·(g − a) = 7,18·(10 − 2,4) = 7,18·7,6 ≈ 54,5 N`.\n\nEllenőrzés: álló vagy egyenletesen mozgó liftben a kábelerő `7,18·10 ≈ 71,8 N` lenne; felfelé mutató gyorsulásnál ennél több (89 N), lefelé mutatónál kevesebb (54,5 N). A gyorsulás iránya számít, nem a mozgásé!"
+        },
+        {
+          "type": "task",
+          "title": "Asztalon mozgó és lelógó test fonállal (5. gyak. I.)",
+          "body": "Vízszintes, súrlódásmentes asztalon egy 8 kg-os test van, amelyet az asztal szélén lévő csigán átvetett fonál köt össze egy lelógó 2 kg-os testtel. A 8 kg-os testet Fx = 10 N vízszintes erővel húzzuk a csigától elfelé. (a) Hogyan gyorsulnak a testek? (b) Mekkora a fonálerő? (A csiga és a fonál ideális, g = 10 m/s².)",
+          "solution": "1. Merre indul el a rendszer? A lelógó test súlya `2·10 = 20 N`, ez a csiga felé húzza a rendszert, Fx = 10 N ellene. Mivel 20 N > 10 N, a 2 kg-os test lefelé, a 8 kg-os a csiga felé gyorsul. Legyen ez a pozitív irány, a fonálerő K.\n\n2. Egyenletek testenként:\n- 2 kg-os test (függőleges): `m₂·g − K = m₂·a` → `20 − K = 2·a`\n- 8 kg-os test (vízszintes): `K − Fx = m₁·a` → `K − 10 = 8·a`\n\n3. Összeadva K kiesik: `20 − 10 = (2 + 8)·a` → `a = 1 m/s²`. Szemléletesen: a 20 − 10 = 10 N eredő erő a teljes, 10 kg-os rendszert gyorsítja.\n\n4. Fonálerő: `K = 10 + 8·1 = 18 N` (ellenőrzés: `20 − 18 = 2·1` ✓).\n\nMindkét test 1 m/s² gyorsulással mozog (a 2 kg-os lefelé), a fonálerő 18 N – kisebb a lelógó test súlyánál, mert az lefelé gyorsul. A lejtős változat (5. gyak. II.: a 3 kg-os test a 30°-os súrlódásmentes lejtőn, a 2 kg-os lóg) ugyanígy jön ki: `a = (20 − 30·sin 30°)/5 = 1 m/s²`, `K = 2·(10 − 1) = 18 N`."
+        },
+        {
+          "type": "task",
+          "title": "Ferdén húzott kocka súrlódással (5. gyak. VII.)",
+          "body": "Egy 0,5 kg-os fakocka vízszintes asztalon nyugszik. 4 N nagyságú, a vízszintessel 60°-os szöget bezáró (ferdén felfelé mutató) erővel húzzuk. A csúszási súrlódási együttható 0,1. Mekkora a kocka gyorsulása?",
+          "solution": "A csapda: a ferde húzóerő függőleges komponense részben megemeli a kockát, ezért a tartóerő (és vele a súrlódás) kisebb, mint m·g.\n\n1. Az erő felbontása:\n- vízszintes komponens: `F·cos 60° = 4·0,5 = 2 N`\n- függőleges komponens: `F·sin 60° = 4·0,866 ≈ 3,46 N` (felfelé)\n\n2. Függőlegesen nincs gyorsulás: `N + F·sin 60° − m·g = 0` → `N = 5 − 3,46 ≈ 1,54 N`.\n\n3. Csúszási súrlódás: `S = μ·N = 0,1·1,54 ≈ 0,154 N`.\n\n4. Vízszintes mozgásegyenlet: `m·a = F·cos 60° − S` → `a = (2 − 0,154)/0,5 ≈ 3,69 m/s²`.\n\nÖsszevetés: vízszintes 4 N-os húzásnál μ = 0,3 mellett `a = (4 − 0,3·5)/0,5 = 5 m/s²` (5. gyak. VI.). Ferde húzásnál kisebb a vízszintes komponens, de kisebb a súrlódás is."
+        },
+        {
+          "type": "task",
+          "title": "Kicsúszik-e az autó a kanyarban? (5. gyak. XII.)",
+          "body": "Egy vízszintes, 100 m sugarú kanyarba 1000 kg-os autó érkezik 108 km/h sebességgel. A tapadási súrlódási együttható 0,8, a csúszási 0,5. Kicsúszik-e az autó? Milyen típusú és mekkora súrlódási erő lép fel?",
+          "solution": "Vízszintes úton a kanyarodáshoz szükséges centripetális erőt csak a tapadási súrlódás adhatja.\n\n1. `v = 108 km/h = 30 m/s`.\n\n2. A szükséges centripetális erő: `F_cp = m·v²/r = 1000·900/100 = 9000 N`.\n\n3. A tapadás legfeljebb `S_t,max = μ₀·m·g = 0,8·1000·10 = 8000 N`-t tud adni.\n\n4. Mivel 9000 N > 8000 N, a tapadás nem elég: az autó kicsúszik. Ettől kezdve csúszási súrlódás hat: `S = μ·m·g = 0,5·10 000 = 5000 N`.\n\nTanulság: a tapadás csak annyit ad, amennyi kell, de legfeljebb μ₀·N-et. Ha a szükséges erő ennél nagyobb, a test megcsúszik, és a súrlódási erő ráadásul le is csökken (μ < μ₀). A legnagyobb biztonságos sebesség itt `√(μ₀·g·r) = √800 ≈ 28,3 m/s ≈ 102 km/h` lett volna."
+        }
+      ]
+    },
+    {
+      "title": "4. Munka, energia, teljesítmény",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Munka, energia, munkatétel, teljesítmény",
+          "body": "Munka: az erő és az elmozdulás skaláris szorzata, `W = F·Δr·cos α` [J = N·m], ahol α az erő és az elmozdulás által bezárt szög.\n- α = 0°: a munka pozitív és maximális; α = 90°: nulla (a tartóerő és a centripetális erő nem végez munkát); α = 180°: negatív (a csúszási súrlódás munkája mindig `W_s = −S·d`)\n- emelési munka: `W = m·g·h`\n- gyorsítási munka: `W = ½·m·v₂² − ½·m·v₁²`\n- feszítési (rugó-) munka: `W = ½·D·x₂² − ½·D·x₁²`\n\nEnergiák [J]:\n- mozgási: `E_mozg = ½·m·v²`\n- helyzeti (a Föld felszínének közelében): `E_h = m·g·h`, h a választott nullszinthez mért magasság [m]\n- gravitációs (távoli testekre): `E = −γ·m₁·m₂/r`\n- rugalmas: `E_rug = ½·D·x²`\n\nMunkatétel: az összes erő munkájának összege a mozgási energia megváltozása, `∑W = ΔE_mozg`, vagyis `E_mozg,új = E_mozg,régi + ∑W`. Ha a gravitáció és a rugóerő munkáját helyzeti, illetve rugalmas energiaként vesszük figyelembe:\n`ΔE_mozg + ΔE_h + ΔE_rug = ∑W` (a jobb oldalon a gravitáció és a rugóerő kivételével az összes többi erő munkája áll). Ha ez nulla (nincs súrlódás, nincs húzóerő), a mechanikai energia megmarad.\n\nTeljesítmény: `P = W/Δt` [W = J/s]; állandó erőnél és sebességnél `P = F·v`.\n\nPélda (6. gyak. XIII.): a futó lépésenként testsúly-kilogrammonként 0,6 J-t használ, 60 kg-mal tehát lépésenként 36 J-t. 70 W mellett másodpercenként `70/36 ≈ 1,94` lépést tesz, egy lépés 1,5 m, így `v ≈ 1,94·1,5 ≈ 2,92 m/s`.\n\nPélda (6. gyak. VII.): a 7 m/s-mal csúszó 2 kg-os szánkó 49 J mozgási energiáját a súrlódás munkája emészti fel: `μ·m·g·s = 49 J` → `s = 49/(0,1·2·10) = 24,5 m`."
+        },
+        {
+          "type": "task",
+          "title": "Munkák és végsebesség vízszintes tolásnál (6. gyak. I.)",
+          "body": "Egy nyugvó, 40 kg-os dobozt vízszintes padlón 130 N-os állandó vízszintes erővel 3 m-rel odébb tolunk. A csúszási súrlódási együttható 0,2. Mennyi munkát végez (a) a tolóerő, (b) a súrlódási erő, (c) a tartóerő, (d) a nehézségi erő? (e) Mennyivel változik a mozgási energia? (f) Mekkora a végsebesség?",
+          "solution": "(a) A tolóerő párhuzamos az elmozdulással (α = 0°): `W_F = 130·3 = 390 J`.\n\n(b) A tartóerő vízszintes talajon `N = m·g = 400 N`, a súrlódás `S = μ·N = 0,2·400 = 80 N`, és ellentétes az elmozdulással (α = 180°): `W_s = −80·3 = −240 J`.\n\n(c), (d) A tartóerő és a nehézségi erő merőleges az elmozdulásra (α = 90°): a munkájuk 0.\n\n(e) Munkatétel: `ΔE_mozg = ∑W = 390 − 240 + 0 + 0 = 150 J`.\n\n(f) Nyugalomból indult, ezért `½·m·v² = 150 J` → `v = √(2·150/40) = √7,5 ≈ 2,74 m/s`.\n\nEllenőrzés dinamikával: `a = (130 − 80)/40 = 1,25 m/s²`, `v² = 2·a·d = 2·1,25·3 = 7,5`, ugyanaz."
+        },
+        {
+          "type": "task",
+          "title": "Láda a lejtőn vízszintes húzóerővel (6. gyak. IV.)",
+          "body": "Egy 10 kg-os ládát 5 m hosszú, 15°-os lejtőn húzunk fel. A kezdősebessége 1,5 m/s, a húzóerő 100 N és vízszintes irányú, a csúszási súrlódási együttható 0,4. Mennyi munkát végez (a) a húzóerő, (b) a nehézségi erő, (c) a súrlódási erő? (d) Mennyivel változik a mozgási energia? (e) Mekkora a sebesség az 5 m-es út végén?",
+          "solution": "Az elmozdulás a lejtővel párhuzamos (d = 5 m), a vízszintes húzóerő ezzel 15°-os szöget zár be.\n\n(a) `W_F = F·d·cos 15° = 100·5·0,966 ≈ 483 J`.\n\n(b) A láda `h = d·sin 15° = 5·0,259 ≈ 1,29 m`-t emelkedik: `W_G = −m·g·h ≈ −100·1,294 ≈ −129,4 J`.\n\n(c) A tartóerő most nem csak `m·g·cos 15°`: a vízszintes húzóerő lejtőre merőleges komponense (`F·sin 15°`) is a lejtőhöz nyomja a ládát.\n- `N = m·g·cos 15° + F·sin 15° = 96,6 + 25,9 ≈ 122,5 N`\n- `S = μ·N = 0,4·122,5 ≈ 49,0 N`, `W_s = −49,0·5 ≈ −245 J`\n\n(d) `ΔE_mozg = 483 − 129,4 − 245 ≈ 109 J` (a tartóerő munkája 0).\n\n(e) `E_kezdeti = ½·10·1,5² = 11,25 J`, `E_vég ≈ 11,25 + 108,6 ≈ 119,9 J`, `v = √(2·119,9/10) ≈ 4,90 m/s`.\n\nMegjegyzés a 6. gyak. III. feladathoz (ugyanez, de a 100 N-os erő a lejtővel párhuzamos): ott `W_F = 500 J`, `W_G ≈ −129 J`, `W_s = −0,4·96,6·5 ≈ −193 J`, `ΔE ≈ 177 J`, `v ≈ 6,14 m/s`. A lapon a (b) és (c) válasz sorrendje felcserélődött (−193 J a súrlódásé, −129 J a gravitációé), végsebességként pedig 6,08 m/s szerepel. Ezt nem tudtam reprodukálni (g = 9,81 m/s²-tel sem), bizonytalan; a számolásom szerint 6,14 m/s.",
+          "figure": {
+            "src": "/gamf/fizika/lejto-vizszintes-ero.svg",
+            "alt": "Láda a 15°-os lejtőn. Erők: függőlegesen lefelé m·g = 100 N, a lejtőre merőlegesen N ≈ 122,5 N tartóerő, a lejtővel párhuzamosan lefelé S ≈ 49 N csúszási súrlódás, vízszintesen F = 100 N húzóerő, amely a lejtővel 15°-os szöget zár be. A láda a lejtőn felfelé d = 5 m-t mozdul el.",
+            "width": 480,
+            "height": 270,
+            "caption": "Erők a lejtőn felhúzott ládán; a nyilak hossza arányos az erők nagyságával."
+          }
+        },
+        {
+          "type": "task",
+          "title": "Rugó kilövi a testet (6. gyak. XII.)",
+          "body": "Egy 1000 N/m rugóállandójú, függőleges, könnyű rugót 2 cm-rel összenyomunk, ráhelyezünk egy 0,1 kg-os testet, majd elengedjük. Milyen magasra repül fel a test? (Légellenállás nincs, g = 10 m/s².)",
+          "solution": "Energia-megmaradás: nincs súrlódás és külső húzóerő, így a rugalmas energia teljes egészében helyzeti energiává alakul.\n\n1. Rugalmas energia: `E_rug = ½·D·x² = ½·1000·(0,02 m)² = 0,2 J`.\n\n2. A legmagasabb pontban a test megáll: `m·g·H = 0,2 J` → `H = 0,2/(0,1·10) = 0,2 m`. Ez az összenyomott (indulási) helyzettől mért emelkedés.\n\n3. A test akkor válik el a rugótól, amikor a rugó visszanyeri nyújtatlan hosszát, ez 2 cm-rel feljebb van. Az e fölötti emelkedés: `0,2 − 0,02 = 0,18 m`.\n\nA lap a 0,18 m-t adja meg (a rugó nyújtatlan végétől mérve), a vizsga-összefoglaló a 20 cm-t (az indulási helytől). Mindkettő helyes, csak más a nullszint – vizsgán írd le, honnan méred!"
+        }
+      ]
+    },
+    {
+      "title": "5. Lendület, ütközések, tömegközéppont",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Lendület, impulzustétel, lendületmegmaradás (elméleti tétel)",
+          "body": "Lendület (impulzus): `I = m·v` [kg·m/s = N·s]; vektormennyiség, iránya a sebességé.\n\nImpulzustétel (a II. törvény eredeti alakja): `∑F·Δt = ΔI`, az erőlökés egyenlő a lendületváltozással. Példa (4. gyak. I.): az 50 g-os golyó 3 m/s-mal falnak ütközik, és 3 m/s-mal visszapattan. A sebességváltozás előjelesen `3 − (−3) = 6 m/s`, nem 0! `ΔI = 0,05·6 = 0,3 N·s`, így 15 N átlagerőnél `Δt = 0,3/15 = 0,02 s`.\n\nLendületmegmaradás: zárt rendszerben (ha a külső erők eredője nulla, vagy az ütközés olyan rövid, hogy a külső erők lökése elhanyagolható) a testek lendületének vektori összege állandó:\n`m₁·u₁ + m₂·u₂ = m₁·v₁ + m₂·v₂` (u: ütközés előtti, v: ütközés utáni sebesség)\n\nMiért igaz? Ütközéskor a III. törvény szerint `F₁₂ = −F₂₁`, és a két erő ugyanannyi ideig hat, ezért `ΔI₁ = −ΔI₂`: a lendületváltozások összege nulla.\n\nÜtközések típusai:\n- tökéletesen rugalmatlan: a testek összetapadnak, `v = (m₁·u₁ + m₂·u₂)/(m₁ + m₂)`; a lendület megmarad, a mozgási energia egy része hővé, deformációvá alakul: `ΔE = ½·m₁·u₁² + ½·m₂·u₂² − ½·(m₁ + m₂)·v²`\n- tökéletesen rugalmas: a lendület és a mozgási energia is megmarad; egyenes (centrális) ütközésnél, ha m₂ kezdetben áll: `v₁ = (m₁ − m₂)·u₁/(m₁ + m₂)`, `v₂ = 2·m₁·u₁/(m₁ + m₂)`; egyenlő tömegeknél a testek sebességet cserélnek\n- a lendületegyenlet vektoregyenlet (egy egyenes mentén előjelekkel), az energiaegyenlet skaláregyenlet\n\nTömegközéppont: `x_s = ∑(mᵢ·xᵢ)/∑mᵢ`, `y_s = ∑(mᵢ·yᵢ)/∑mᵢ`. A tömegközéppont úgy mozog, mintha a rendszer teljes tömege benne lenne, és minden külső erő rá hatna; zárt rendszerben a sebessége állandó. Példa (7. gyak. II.): a Föld–Hold rendszer tömegközéppontja a Föld középpontjától `7,36·10²²·384 000 km / (5,98·10²⁴ + 7,36·10²²) ≈ 4670 km`-re van, vagyis a Föld belsejében (R = 6370 km)."
+        },
+        {
+          "type": "task",
+          "title": "Összekapcsolódó vasúti kocsik (7. gyak. XIII.)",
+          "body": "Egy 25 t-s vasúti kocsi 4 m/s-mal utolér három másik, ugyanilyen, összekapcsolt kocsit, amelyek 2 m/s-mal haladnak. Ezután a négy kocsi együtt mozog tovább. (a) Mekkora a közös sebesség? (b) Mennyi mozgási energia „vész el”?",
+          "solution": "Tökéletesen rugalmatlan ütközés: a lendület megmarad, a kocsik közös sebességgel haladnak tovább. Minden sebesség azonos irányú, ezért előjelek nélkül számolhatunk.\n\n(a) Előtte: `I = 25 000·4 + 75 000·2 = 100 000 + 150 000 = 250 000 kg·m/s`.\nUtána: `(25 000 + 75 000)·v = 250 000` → `v = 2,5 m/s`.\n\n(b) Mozgási energia előtte: `½·25 000·4² + ½·75 000·2² = 200 000 + 150 000 = 350 000 J`.\nUtána: `½·100 000·2,5² = 312 500 J`.\nVeszteség: `350 000 − 312 500 = 37 500 J` (a kapcsolódáskor hővé, deformációvá alakul).\n\nEllenőrzés: a közös sebesség a két kezdősebesség (2 és 4 m/s) közé esik, és közelebb van a nehezebb rész sebességéhez – rendben."
+        },
+        {
+          "type": "task",
+          "title": "Rugalmas centrális ütközés (7. gyak. XVIII.)",
+          "body": "Egy 0,5 kg-os, 4 m/s sebességű golyó tökéletesen rugalmasan és centrálisan ütközik egy kétszer akkora tömegű, nyugvó testtel. Mekkora lesz a sebességük az ütközés után?",
+          "solution": "Adatok: m₁ = 0,5 kg, u₁ = 4 m/s, m₂ = 1 kg, u₂ = 0. Rugalmas ütközésnél a lendület és a mozgási energia is megmarad.\n\n1. Egyenletek:\n- lendület: `0,5·4 = 0,5·v₁ + 1·v₂`\n- energia: `½·0,5·4² = ½·0,5·v₁² + ½·1·v₂²`\n\n2. A két egyenletből (vagy a kész képletekkel, mert m₂ kezdetben áll):\n- `v₁ = (m₁ − m₂)·u₁/(m₁ + m₂) = (0,5 − 1)·4/1,5 ≈ −1,33 m/s`\n- `v₂ = 2·m₁·u₁/(m₁ + m₂) = 2·0,5·4/1,5 ≈ 2,67 m/s`\n\n3. Értelmezés: a könnyebb golyó 1,33 m/s-mal visszapattan (ezt jelenti a negatív előjel), a nehezebb test 2,67 m/s-mal előre indul.\n\nEllenőrzés: lendület `0,5·(−1,33) + 1·2,67 ≈ 2,0 kg·m/s` ✓; energia `0,44 + 3,56 = 4,0 J` ✓ (előtte is 4 J volt).",
+          "figure": {
+            "src": "/gamf/fizika/rugalmas-utkozes.svg",
+            "alt": "Ütközés előtt a 0,5 kg-os golyó 4 m/s-mal halad a nyugvó 1 kg-os test felé. Ütközés után a golyó kb. 1,33 m/s-mal visszapattan, a test kb. 2,67 m/s-mal halad előre. A lendület előtte és utána is 2 kg·m/s, a mozgási energia 4 J.",
+            "width": 480,
+            "height": 250,
+            "caption": "Rugalmas centrális ütközés előtt és után: a lendület és a mozgási energia is megmarad."
+          }
+        },
+        {
+          "type": "task",
+          "title": "Rugóval szétlökött kiskocsik (7. gyak. IX.)",
+          "body": "A kezdetben nyugvó 0,3 kg-os és 0,7 kg-os kiskocsit a köztük lévő összenyomott rugó ellentétes irányba löki szét. A 0,3 kg-os kocsi sebessége ezután 3,5 m/s. (a) Mekkora a másik kocsi sebessége? (b) Mekkora az egymáshoz viszonyított sebességük? (c) Hány cm-rel volt összenyomva az 1000 N/m rugóállandójú rugó?",
+          "solution": "(a) A rendszer kezdeti lendülete nulla, a rugóerő belső erő, tehát a szétlökés után is nulla:\n`0 = 0,3·3,5 − 0,7·v₂` → `v₂ = 1,05/0,7 = 1,5 m/s` (ellentétes irányban).\n\n(b) Ellentétes irányban mozognak, így a relatív sebesség a nagyságok összege: `3,5 + 1,5 = 5 m/s`.\n\n(c) A rugó energiája alakul át a kocsik mozgási energiájává (súrlódás nincs):\n- `E = ½·0,3·3,5² + ½·0,7·1,5² = 1,8375 + 0,7875 = 2,625 J`\n- `½·D·x² = 2,625 J` → `x = √(2·2,625/1000) ≈ 0,0725 m = 7,25 cm`\n\nTanulság: a lendületmegmaradás adja a sebességek arányát (a könnyebb kocsi a gyorsabb), az energia-megmaradás pedig a rugó összenyomását."
+        }
+      ]
+    },
+    {
+      "title": "6. Hidrosztatika és áramlás",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Nyomás, Pascal-törvény, Arkhimédész törvénye (elméleti tétel + bizonyítás)",
+          "body": "Nyomás: `p = F_nyomó/A_nyomott` [Pa = N/m²]. A légnyomás kb. 10⁵ Pa.\n\nHidrosztatikai nyomás (rétegnyomás): `p = ρ·g·h`, ahol ρ a folyadék sűrűsége [kg/m³], h a folyadékfelszín alatti mélység [m]. Csak a mélységtől függ, az edény alakjától nem. Ha a felszínen külső nyomás is van: `p = p₀ + ρ·g·h`. Az edény aljára ható erő `F = p·A`; például 0,5 m mély vízzel teli akvárium 0,4 m²-es alján `p = 1000·10·0,5 = 5000 Pa`, `F = 5000·0,4 = 2000 N`.\n\nPascal törvénye: a zárt folyadékra kifejtett külső nyomás minden irányban gyengítetlenül terjed. Hidraulikus sajtó: `F₁/A₁ = F₂/A₂`. Közlekedőedényekben (U-cső, emelő) azonos szinten azonos a nyomás.\n\nArkhimédész törvénye: a folyadékba (gázba) merülő testre akkora felhajtóerő hat, amekkora a test által kiszorított folyadék súlya:\n`F_fel = ρ_f·V_bemerülő·g`, ahol ρ_f a folyadék sűrűsége, V_bemerülő a test folyadékba merülő részének térfogata [m³].\n\nBizonyítás nyomáskülönbségből: vegyünk egy A alapterületű, h magas hasábot, amelynek felső lapja h₁, alsó lapja h₂ = h₁ + h mélységben van.\n- a felső lapra lefelé: `F₁ = ρ_f·g·h₁·A`\n- az alsó lapra felfelé: `F₂ = ρ_f·g·h₂·A`\n- az oldallapokra ható erők páronként kiegyenlítik egymást\n- az eredő felfelé mutat: `F₂ − F₁ = ρ_f·g·(h₂ − h₁)·A = ρ_f·g·h·A = ρ_f·g·V`, ami éppen a kiszorított folyadék súlya\n\nA felhajtóerő oka tehát az, hogy a test alja mélyebben van, mint a teteje, és ott nagyobb a nyomás.\n\nÚszás, lebegés, süllyedés (teljesen bemerített testre):\n- `ρ_test < ρ_f`: felemelkedik, majd úszik; úszáskor `ρ_test·V = ρ_f·V_bemerülő`, a bemerülő térfogathányad `ρ_test/ρ_f`\n- `ρ_test = ρ_f`: lebeg\n- `ρ_test > ρ_f`: lesüllyed\n\nGázokra is érvényes: a 400 m³ héliummal töltött ballon emelőereje `(ρ_levegő − ρ_He)·V·g = (1,293 − 0,1786)·400·10 ≈ 4458 N`, ez kb. 446 kg tömeg felemelésére elég (8. gyak. VI.).\n\nFolytonossági egyenlet (összenyomhatatlan folyadék áramlása): `A₁·v₁ = A₂·v₂`, mert minden keresztmetszeten ugyanannyi térfogat halad át időegység alatt. Kör keresztmetszetnél a sugarak arányának négyzetével nő a sebesség: 1,5 cm sugarú tömlő és 0,25 cm sugarú (0,5 cm átmérőjű) szórófej esetén `v₂ = 2·(1,5/0,25)² = 72 m/s` (8. gyak. XVII.).",
+          "figure": {
+            "src": "/gamf/fizika/arkhimedesz-bizonyitas.svg",
+            "alt": "Folyadékba merülő, A alapterületű, h magas hasáb; felső lapja h₁, alsó lapja h₂ mélységben van. A felső lapra lefelé F₁ = ρf·g·h₁·A, az alsó lapra felfelé a nagyobb F₂ = ρf·g·h₂·A erő hat, az oldallapokra ható erők páronként kiegyenlítik egymást. A felhajtóerő F₂ − F₁ = ρf·g·V.",
+            "width": 480,
+            "height": 285,
+            "caption": "Arkhimédész törvénye nyomáskülönbségből: az alsó lapra nagyobb nyomás hat, mint a felsőre."
+          }
+        },
+        {
+          "type": "task",
+          "title": "Hidraulikus emelő és a lék (8. gyak. III. és II.)",
+          "body": "(a) Egy hidraulikus emelő kis dugattyújának keresztmetszete 3 cm², a nagyé 200 cm². Mekkora erő kell a kis dugattyúra egy 15 kN súlyú teher emeléséhez? Mennyi munka kell a teher 10 cm-rel való megemeléséhez az emelővel, és mennyi emelő nélkül?\n\n(b) Legalább mekkora erővel kell a hajó oldalán, a vízfelszín alatt 4 m-re lévő 1,2 dm²-es lékre a deszkát szorítani?",
+          "solution": "(a) Pascal törvénye szerint a nyomás a két dugattyúnál azonos: `F₁/A₁ = F₂/A₂`.\n- `F₁ = F₂·A₁/A₂ = 15 000·3/200 = 225 N` (a cm²-t itt nem kell m²-be váltani, mert csak az arány számít)\n- munka emelővel: a nagy dugattyú 0,1 m-t emelkedik, ehhez a kis dugattyúnak `0,1·200/3 ≈ 6,67 m`-t kell elmozdulnia (a kiszorított folyadéktérfogat azonos), így `W = 225·6,67 ≈ 1500 J`\n- munka emelő nélkül: `W = G·h = 15 000·0,1 = 1500 J`\n\nTanulság: az emelő erőt takarít meg, munkát nem – amennyivel kisebb az erő, annyival hosszabb az út (energia-megmaradás).\n\n(b) A lék helyén a víz hidrosztatikai nyomása: `p = ρ·g·h = 1000·10·4 = 40 000 Pa`. A szükséges erő: `F = p·A = 40 000·0,012 = 480 N` (1,2 dm² = 0,012 m²). A külső légnyomás a hajó belsejében is hat, ezért csak a hidrosztatikai nyomás számít."
+        },
+        {
+          "type": "task",
+          "title": "Vízen úszó fakocka (8. gyak. XII.)",
+          "body": "Egy 650 kg/m³ sűrűségű fából készült, 20 cm oldalú kocka a vízen úszik. (a) Milyen magas része áll ki a vízből? (b) Mekkora súlyt kell ráhelyezni, hogy teljesen a víz alá merüljön?",
+          "solution": "(a) Úszáskor a felhajtóerő egyenlő a test súlyával: `ρ_víz·g·V_bemerülő = ρ_fa·g·V`.\n- a bemerülő hányad: `V_bemerülő/V = ρ_fa/ρ_víz = 650/1000 = 0,65`\n- kockánál ez a magasság 65%-a: `0,65·0,2 m = 0,13 m` merül be, kiáll `0,2 − 0,13 = 0,07 m = 7 cm`\n\n(b) Teljes bemerüléskor a felhajtóerő `ρ_víz·g·V = 1000·10·0,008 = 80 N` (`V = 0,2³ = 0,008 m³`). A kocka súlya `650·10·0,008 = 52 N`. A ráhelyezett súly a különbség: `80 − 52 = 28 N`.\n\nRövidebben: a hiányzó felhajtóerő a kiálló 7 cm-es rész térfogatához tartozik: `1000·10·(0,2·0,2·0,07) = 28 N`, ugyanaz."
+        },
+        {
+          "type": "task",
+          "title": "Rugóval a fenékhez rögzített parafagolyó (8. gyak. IX.)",
+          "body": "Egy 6 cm átmérőjű parafagolyót rugóval egy vízzel teli edény fenekéhez rögzítünk; a golyó teljesen a víz alatt van. Mekkora a rugó megnyúlása, ha D = 22,1 N/m? (ρ_parafa = 200 kg/m³, g = 10 m/s²)",
+          "solution": "A golyóra három erő hat: felfelé a felhajtóerő, lefelé a súlya és a rugóerő (a rugó lefelé húzza, mert a golyó fel akar emelkedni). Egyensúlyban: `F_fel = G + D·x`.\n\n1. Térfogat: r = 0,03 m, `V = (4/3)·π·r³ = (4/3)·π·0,03³ ≈ 1,131·10⁻⁴ m³`.\n\n2. Felhajtóerő: `F_fel = 1000·10·1,131·10⁻⁴ ≈ 1,131 N`.\n\n3. Súly: `G = 200·10·1,131·10⁻⁴ ≈ 0,226 N`.\n\n4. Rugóerő: `D·x = 1,131 − 0,226 = 0,905 N` → `x = 0,905/22,1 ≈ 0,0409 m ≈ 4,1 cm`.\n\nEz a feladat két vizsgatémát (Arkhimédész törvénye és a Hooke-törvény) köt össze: mindig írd fel az összes erőt és az egyensúly feltételét."
+        }
+      ]
+    },
+    {
+      "title": "7. Ideális gázok",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Gáztörvények, belső energia, első főtétel",
+          "body": "Állapotjelzők és mennyiségek:\n- p nyomás [Pa], V térfogat [m³], T abszolút hőmérséklet [K], `T = t(°C) + 273`\n- n anyagmennyiség [mol], N részecskeszám, `N = n·N_A`, ahol `N_A = 6·10²³ 1/mol` az Avogadro-szám\n- m tömeg [kg], M moláris tömeg [kg/mol], `n = m/M` (például O₂: 32 g/mol = 0,032 kg/mol)\n- R = 8,31 J/(mol·K) az egyetemes gázállandó, k = 1,38·10⁻²³ J/K a Boltzmann-állandó, `R = N_A·k`\n- f a szabadsági fokok száma: egyatomos gáz 3, kétatomos 5, többatomos általában 6 (lineáris molekulánál, pl. CO₂, 5)\n\nKépletek:\n- állapotegyenlet: `p·V = n·R·T = N·k·T = (m/M)·R·T`\n- egyesített gáztörvény (bezárt gáz, m állandó): `p₁·V₁/T₁ = p₂·V₂/T₂`; speciális esetek: izoterm (T áll.) `p·V = áll.`, izobár (p áll.) `V/T = áll.`, izochor (V áll.) `p/T = áll.`\n- egy szabadsági fokra jutó átlagos energia: `ε = ½·k·T`; egy részecske haladó mozgásának átlagos energiája `(3/2)·k·T`\n- belső energia: `E_b = (f/2)·N·k·T = (f/2)·n·R·T`\n- első főtétel: `ΔE_b = W + Q`, ahol W a gázon végzett munka, Q a gázzal közölt hő; izobár esetben `W = −p·ΔV` (táguláskor a gázon végzett munka negatív), izochor esetben W = 0, így `Q = ΔE_b`\n\nLeggyakoribb hibák: °C-ban behelyettesíteni (mindig kelvin!), literben vagy cm³-ben hagyni a térfogatot (`1 ℓ = 10⁻³ m³`), g/mol-lal számolni kg/mol helyett. 1 atm ≈ 1,013·10⁵ Pa; a feladatlap eredményei általában 1 atm ≈ 10⁵ Pa-lal jönnek ki.\n\nPélda (9. gyak. XII.): oxigénpalack 18 °C-on 12 MPa, legfeljebb 16 MPa-t bír. Merev palack, tehát izochor: `T₂ = T₁·p₂/p₁ = 291·16/12 = 388 K = 115 °C`.\n\nPélda (9. gyak. VIII.): a CO sűrűsége 27 °C-on és 10⁵ Pa-on: `ρ = m/V = p·M/(R·T) = 10⁵·0,028/(8,314·300) ≈ 1,12 kg/m³`.\n\nPélda (9. gyak. XI., búvár): 25 m mélyen `p₁ = 10⁵ + 1025·10·25 = 356 250 Pa` és 5 °C, a felszínen 10⁵ Pa és 20 °C: `V₂ = V₁·(p₁/p₂)·(T₂/T₁) = 1 cm³·3,5625·293/278 ≈ 3,75 cm³` (a lapon 3,76 cm³ – kerekítési eltérés).",
+          "figure": {
+            "src": "/gamf/fizika/gazfolyamatok-pv.svg",
+            "alt": "p–V diagram, három folyamat az 1 állapotból. Izochor (p/T = áll.): függőleges szakasz felfelé. Izobár (V/T = áll.): vízszintes szakasz jobbra; alatta a satírozott téglalap területe a munka nagysága, |W| = p·ΔV. Izoterm (p·V = áll.): lefelé hajló hiperbola.",
+            "width": 480,
+            "height": 280,
+            "caption": "A speciális gázfolyamatok a p–V síkon; az izobár tágulás munkája a szakasz alatti terület."
+          }
+        },
+        {
+          "type": "task",
+          "title": "Hány mól és hány molekula? (9. gyak. I.)",
+          "body": "Egy 5 literes edényben 20 °C-os, 9 atmoszféra nyomású gáz van. (a) Hány mól gáz és (b) hány gázmolekula van az edényben?",
+          "solution": "1. Átváltás SI-be:\n- `V = 5 ℓ = 5·10⁻³ m³`\n- `T = 20 + 273 = 293 K`\n- `p = 9 atm ≈ 9·10⁵ Pa` (1 atm ≈ 10⁵ Pa közelítéssel, ahogy a lap számol)\n\n2. Az állapotegyenletből: `n = p·V/(R·T) = 9·10⁵·5·10⁻³/(8,314·293) = 4500/2436 ≈ 1,85 mol`.\n\n3. Molekulaszám: `N = n·N_A = 1,85·6·10²³ ≈ 1,11·10²⁴`.\n\nMegjegyzés: a pontos 1 atm = 101 325 Pa értékkel `n ≈ 1,87 mol` és `N ≈ 1,12·10²⁴` jön ki – a vizsga-összefoglaló ezt használja. Mindkettő elfogadható, ha leírod, melyik átváltással számoltál. A gáz fajtája itt nem számít: az állapotegyenlet minden ideális gázra ugyanaz."
+        },
+        {
+          "type": "task",
+          "title": "Hidrogén melegítése merev tartályban (9. gyak. XIV.)",
+          "body": "Merev falú, 1 ℓ-es tartályban 27 °C-os, 100 kPa nyomású hidrogéngáz (H₂) van. (a) Hány mol gáz van benne? (b) Mekkora a belső energiája? (c) Melegítéssel a nyomást kétszeresére növeljük: mennyi a végső hőmérséklet °C-ban? (d) Mennyivel változik a belső energia, és mennyi hőt közöltünk?",
+          "solution": "Adatok SI-ben: `V = 10⁻³ m³`, `p = 10⁵ Pa`, `T = 300 K`; a H₂ kétatomos, tehát f = 5.\n\n(a) `n = p·V/(R·T) = 10⁵·10⁻³/(8,314·300) = 100/2494 ≈ 0,0401 mol`.\n\n(b) `E_b = (f/2)·n·R·T = (5/2)·p·V = 2,5·100 J = 250 J`. (Ügyes: `n·R·T = p·V`, ezért n-et ki sem kell számolni.)\n\n(c) Merev tartály, tehát izochor: `p/T = áll.`; kétszeres nyomás kétszeres abszolút hőmérsékletet jelent: `T₂ = 600 K = 327 °C`.\n\n(d) `E_b2 = (5/2)·n·R·T₂ = 500 J`, így `ΔE_b = 250 J`. A térfogat nem változik, a gázon végzett munka W = 0, ezért az első főtétel szerint a közölt hő `Q = ΔE_b = 250 J`.\n\nFigyelem: a lapon a végső hőmérsékletnél „327 K” áll, de a helyes érték 600 K = 327 °C (elírás). Gyakori hiba a °C-ot duplázni (27 °C → 54 °C): a nyomással a kelvinben mért hőmérséklet arányos."
+        }
+      ]
+    },
+    {
+      "title": "8. Hőtan: hőtágulás és kalorimetria",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Hőtágulás, fajhő, halmazállapot-változás",
+          "body": "Szilárd testek hőtágulása (α a lineáris hőtágulási együttható [1/°C = 1/K], ΔT a hőmérséklet-változás):\n- hossz: `l = l₀·(1 + α·ΔT)`, azaz `Δl = l₀·α·ΔT`\n- felület: `A = A₀·(1 + 2α·ΔT)`\n- térfogat: `V = V₀·(1 + 3α·ΔT) = V₀·(1 + β·ΔT)`, ahol `β = 3α` a térfogati hőtágulási együttható\n- folyadékok: `V = V₀·(1 + β·ΔT)` (folyadéknak csak β-ja van)\n- sűrűség: `ρ = ρ₀/(1 + β·ΔT)`; melegítéskor a tömeg marad, a térfogat nő, a sűrűség csökken\n\nPélda (10. gyak. I.): 35 m-es rézvezeték (α = 17·10⁻⁶ 1/°C) −20 °C-ról 35 °C-ra melegszik: `Δl = 35·17·10⁻⁶·55 ≈ 0,033 m = 3,3 cm`. Egy lemezbe vágott lyuk ugyanúgy tágul, mintha anyag lenne a helyén.\n\nHőközlés (Q [J], m [kg]):\n- halmazállapot-változás nélkül: `Q = c·m·ΔT`, c a fajhő [J/(kg·°C)]; hőkapacitás `C = c·m` [J/K], ezzel `Q = C·ΔT`\n- olvadás: `Q = L_o·m` (fagyáskor ugyanennyi hő szabadul fel), L_o az olvadáshő [J/kg]\n- forrás: `Q = L_f·m` (lecsapódáskor ugyanennyi szabadul fel), L_f a forráshő [J/kg]\n- hőszigetelt rendszerben `∑Q = 0`: a leadott hő egyenlő a felvett hővel\n\nAdatok a lapról: víz 4186, jég 2090, vízgőz 2010, vas 448, vörösréz 387, alumínium 900, alkohol 2400 J/(kg·°C); a jég olvadáshője 3,33·10⁵ J/kg, a víz forráshője 2,26·10⁶ J/kg.\n\nKidolgozott keverési példa (11. gyak. III.): 1,5 kg-os, 600 °C-os vaspatkót 20 kg 25 °C-os vízbe dobunk. A T közös hőmérsékletre a leadott hő = felvett hő:\n`1,5·448·(600 − T) = 20·4186·(T − 25)` → `T = (1,5·448·600 + 20·4186·25)/(1,5·448 + 20·4186) ≈ 29,6 °C`.\nEllenőrzés: T a két kezdeti hőmérséklet közé esik, és a nagy hőkapacitású víz hőmérsékletéhez van közel – rendben."
+        },
+        {
+          "type": "task",
+          "title": "Jégkocka melegítése gőzzé (11. gyak. VIII.)",
+          "body": "Mennyi hő kell ahhoz, hogy egy 40 g-os jégkockát −10 °C-ról 110 °C-os gőzzé melegítsünk?",
+          "solution": "A folyamatot szakaszokra bontjuk: ahol a hőmérséklet változik, ott `Q = c·m·ΔT`, ahol a halmazállapot változik (állandó hőmérsékleten), ott `Q = L·m`. m = 0,04 kg.\n\n- jég melegítése −10 → 0 °C: `0,04·2090·10 = 836 J`\n- olvadás 0 °C-on: `0,04·3,33·10⁵ = 13 320 J`\n- víz melegítése 0 → 100 °C: `0,04·4186·100 = 16 744 J`\n- forrás 100 °C-on: `0,04·2,26·10⁶ = 90 400 J`\n- gőz melegítése 100 → 110 °C: `0,04·2010·10 = 804 J`\n\nÖsszesen: `836 + 13 320 + 16 744 + 90 400 + 804 = 122 104 J ≈ 122 kJ`.\n\nTanulság: a hő legnagyobb része (kb. 74%) a forráshoz kell. A halmazállapot-változásokat nem szabad kihagyni, és minden szakaszban a megfelelő fajhőt kell használni (a jég, a víz és a gőz fajhője különböző).",
+          "figure": {
+            "src": "/gamf/fizika/jeg-gozze.svg",
+            "alt": "Méretarányos melegítési görbe 40 g jégre: a hőmérséklet a közölt hő függvényében. Szakaszok: 1. jég −10 → 0 °C: 836 J; 2. olvadás 0 °C-on: 13 320 J; 3. víz 0 → 100 °C: 16 744 J; 4. forrás 100 °C-on: 90 400 J; 5. gőz 100 → 110 °C: 804 J; összesen 122 104 J. A leghosszabb, vízszintes szakasz a forrás.",
+            "width": 480,
+            "height": 285,
+            "caption": "Melegítési görbe: halmazállapot-változás közben a hőmérséklet állandó; a hő kb. 74%-a a forráshoz kell."
+          }
+        },
+        {
+          "type": "task",
+          "title": "Jég és víz keverése – megolvad-e minden? (11. gyak. XI.)",
+          "body": "Hőszigetelt edényben összekeverünk 250 g 0 °C-os jeget 600 g 18 °C-os vízzel. Mekkora lesz a közös hőmérséklet?",
+          "solution": "Csapda: ha vakon felírjuk a keverési egyenletet úgy, mintha minden jég megolvadna, 0 °C alatti „eredményt” kapunk, ami itt lehetetlen. Ezért először összehasonlítjuk a rendelkezésre álló és a szükséges hőt.\n\n1. A víz legfeljebb 0 °C-ig hűlhet, ekkor leadott hője: `Q_víz = 0,6·4186·18 ≈ 45 209 J`.\n\n2. A teljes jég megolvasztásához kellene: `Q_jég = 0,25·3,33·10⁵ = 83 250 J`.\n\n3. Mivel 45 209 J < 83 250 J, a víz nem tudja az összes jeget megolvasztani. A rendszer 0 °C-on áll be, jég és víz keveréke marad.\n\n4. Megolvadó jég: `m = 45 209/(3,33·10⁵) ≈ 0,136 kg = 136 g`, tehát kb. 114 g jég megmarad.\n\nEredmény: a közös hőmérséklet 0 °C. Általános szabály: halmazállapot-változásnál mindig ellenőrizd, elég-e a hő a teljes átalakuláshoz."
+        }
+      ]
+    },
+    {
+      "title": "9. Rezgések és geometriai optika",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Harmonikus rezgőmozgás",
+          "body": "Harmonikus rezgés akkor jön létre, ha a testre a kitéréssel arányos, vele ellentétes irányú eredő erő hat: `F = −D·x`.\n\nJelölések: A az amplitúdó (legnagyobb kitérés) [m], ω a körfrekvencia [1/s], f a frekvencia [Hz], T a periódusidő [s], φ₀ a kezdőfázis [rad], `φ = ω·t + φ₀` a fázis.\n- `x(t) = A·sin(ω·t + φ₀)`\n- `v(t) = A·ω·cos(ω·t + φ₀)`, `v_max = A·ω` (az egyensúlyi helyzetben)\n- `a(t) = −A·ω²·sin(ω·t + φ₀) = −ω²·x`, `a_max = A·ω²` (a szélső helyzetekben)\n- `ω = 2π·f = 2π/T`; rugós rezgőnél `ω = √(D/m)`, `T = 2π·√(m/D)`\n- energia: `E = ½·D·x² + ½·m·v² = ½·D·A² = ½·m·v_max²` (állandó)\n\nPélda (12. gyak. I.): a részecske az x₁ = 5 cm és x₂ = 12 cm között rezeg, v_max = 4,5 m/s. Az amplitúdó a pálya fele: `A = (12 − 5)/2 = 3,5 cm = 0,035 m`. `ω = v_max/A = 4,5/0,035 ≈ 128,6 1/s`, `f = ω/(2π) ≈ 20,5 Hz`, `a_max = A·ω² ≈ 0,035·128,6² ≈ 579 m/s²`.\n\nPélda (12. gyak. IV.): hol egyenlő a rugalmas és a mozgási energia? Ott mindkettő az összes energia fele: `½·D·x² = ½·(½·D·A²)` → `x = A/√2 = 14,14 cm/1,414 ≈ 10 cm`. A tömeg és a frekvencia nem is kell hozzá.\n\nPélda (12. gyak. III.): az egyensúlyi helyzettől az amplitúdó feléig `sin(ω·t) = ½`, azaz ωt = π/6, ez T/12 idő; a szélső helyzetig T/4. A második fél táv tehát `T/4 − T/12 = T/6`, kétszer annyi ideig tart: 0,2 s helyett 0,4 s (kifelé lassul a test).",
+          "figure": {
+            "src": "/gamf/fizika/harmonikus-rezges.svg",
+            "alt": "Az x(t) = A·sin(ω·t) kitérés–idő grafikon egy T periódusra. Az egyensúlyi helyzetből az A/2 kitérésig T/12 idő telik el, A/2-től a szélső helyzetig (A) további T/6, vagyis kétszer annyi. A szélső helyzetben v = 0, az egyensúlyi helyzetben a sebesség nagysága a legnagyobb.",
+            "width": 480,
+            "height": 280,
+            "caption": "Kitérés–idő grafikon: kifelé lassul a test, ezért a második fél táv kétszer annyi ideig tart."
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Geometriai optika: visszaverődés, törés, leképezés",
+          "body": "Visszaverődés: a beesési szög egyenlő a visszaverődési szöggel, `α = β` (a beesési merőlegestől mérve).\n\nTörés (Snellius–Descartes-törvény): `sin α₁/sin α₂ = c₁/c₂ = n₂/n₁ = n₂;₁`, könnyebben megjegyezhető alakban `n₁·sin α₁ = n₂·sin α₂`.\n- α₁ a beesési, α₂ a törési szög; c₁, c₂ a fény sebessége a két közegben; n₂;₁ a második közeg elsőre vonatkoztatott relatív törésmutatója\n- abszolút törésmutató: `n = c/c_közeg`, c = 3·10⁸ m/s (vákuum; a levegőé ≈ 1)\n- közegváltáskor a frekvencia nem változik, a hullámhossz igen: `λ_közeg = λ₀/n`. Példa (12. gyak. VII.): 632,8 nm-es lézer, `f = c/λ = 3·10⁸/(632,8·10⁻⁹) ≈ 4,74·10¹⁴ Hz`; n = 1,5-ös üvegben `λ ≈ 422 nm`, `c_üveg = 2·10⁸ m/s`\n- optikailag sűrűbb közegbe lépve a sugár a beesési merőleges felé törik\n- teljes visszaverődés: sűrűbb közegből ritkábba haladva (n₁ > n₂), ha a beesési szög nagyobb a határszögnél: `sin α_h = n₂/n₁`\n\nGömbtükrök és vékony lencsék:\n- leképezési törvény: `1/t + 1/k = 1/f`, t a tárgytávolság, k a képtávolság, f a fókusztávolság (mindegyik ugyanabban az egységben!)\n- előjelek: virtuális (látszólagos) képnél k negatív; szórólencse és domború tükör fókusztávolsága negatív\n- gömbtükör: `f = r/2` (r a görbületi sugár, homorú tükörnél pozitív, domborúnál negatív)\n- vékony lencse: `1/f = (n − 1)·(1/r₁ + 1/r₂)`, n a lencse anyagának a környezetre vonatkoztatott törésmutatója, domború felületnél r pozitív, homorúnál negatív\n- nagyítás: `N = K/T = |k|/|t|` (K a kép-, T a tárgynagyság); előjelesen `N = −k/t`, a negatív N fordított, a pozitív egyenes állású képet jelent\n- törőerő: `D = 1/f` [dioptria = 1/m]; egymás mellé tett vékony lencséknél `D = D₁ + D₂`\n\nGyűjtőlencse és homorú tükör esetei: t > 2f: kicsinyített, fordított, valós kép; t = 2f: azonos méretű, fordított, valós; f < t < 2f: nagyított, fordított, valós; t = f: nincs kép (párhuzamos sugarak); t < f: nagyított, egyenes, virtuális. Szórólencse és domború tükör mindig kicsinyített, egyenes, virtuális képet ad (pl. a kórházi folyosó domború tükre, 12. gyak. XVIII.)."
+        },
+        {
+          "type": "task",
+          "title": "Fénytörés vízbe és teljes visszaverődés (12. gyak. VIII. és XIV.)",
+          "body": "(a) Egy 589 nm-es nátriumfény 35°-os beesési szöggel éri a vízfelszínt (n_víz = 1,33). Mekkora a törési szög, és mekkora a fény sebessége a vízben?\n\n(b) Mekkora a teljes visszaverődés határszöge levegővel körülvett gyémántra (n = 2,42), flintüvegre (1,66) és jégre (1,31)?",
+          "solution": "(a) Snellius–Descartes: `n_levegő·sin α₁ = n_víz·sin α₂` → `sin α₂ = 1·sin 35°/1,33 = 0,5736/1,33 ≈ 0,4313` → `α₂ ≈ 25,5°` (a lapon 25,6° – kerekítés). A sugár a merőleges felé törik, mert a víz optikailag sűrűbb.\n\nFénysebesség: `c_víz = c/n = 3·10⁸/1,33 ≈ 2,26·10⁸ m/s`. A hullámhossz ehhez nem kell; a vízben `589/1,33 ≈ 443 nm` lenne.\n\n(b) A határszögnél a törési szög éppen 90° lenne: `n·sin α_h = 1·sin 90°` → `sin α_h = 1/n`.\n- gyémánt: `arcsin(1/2,42) ≈ 24,4°`\n- flintüveg: `arcsin(1/1,66) ≈ 37,0°`\n- jég: `arcsin(1/1,31) ≈ 49,8°`\n\nMinél nagyobb a törésmutató, annál kisebb a határszög – ezért csillog a gyémánt: a benne haladó fény nagy része teljesen visszaverődik."
+        },
+        {
+          "type": "task",
+          "title": "Képalkotás gyűjtőlencsével (12. gyak. XIX. és XXI.)",
+          "body": "(a) Egy gyűjtőlencse fókusztávolsága 20 cm. Hol keletkezik a kép, ha a tárgy 40 cm-re, 20 cm-re, illetve 10 cm-re van? Valós vagy virtuális, egyenes vagy fordított, mekkora a nagyítás?\n\n(b) Egy lencse elé 32 cm-re tárgyat teszünk, a kép a lencse mögött 8 cm-re lévő ernyőn jelenik meg. Mekkora a fókusztávolság és a nagyítás? Gyűjtő- vagy szórólencséről van szó?",
+          "solution": "Képletek: `1/k = 1/f − 1/t`, előjeles nagyítás `N = −k/t`.\n\n(a)\n- t = 40 cm (= 2f): `1/k = 1/20 − 1/40 = 1/40` → `k = 40 cm`, valós kép (k > 0), `N = −40/40 = −1`: fordított, azonos méretű.\n- t = 20 cm (= f): `1/k = 1/20 − 1/20 = 0` → nincs kép, a kilépő sugarak párhuzamosak (a kép a végtelenben van).\n- t = 10 cm (< f): `1/k = 1/20 − 1/10 = −1/20` → `k = −20 cm`, a negatív előjel virtuális képet jelent (a lencsének a tárgy felőli oldalán); `N = −(−20)/10 = +2`: egyenes állású, kétszeres nagyítású (így működik a nagyító).\n\n(b) A kép ernyőn jelenik meg, tehát valós: k = +8 cm.\n- `1/f = 1/32 + 1/8 = 1/32 + 4/32 = 5/32` → `f = 6,4 cm`; f > 0, tehát gyűjtőlencse.\n- `N = −k/t = −8/32 = −0,25`: fordított, negyedakkora kép.\n\nEltérés a laptól: a feladatlap a nagyításra −0,20-at ad meg, de 8/32 = 0,25, így −0,25 a helyes érték (valószínűleg elírás).",
+          "figure": {
+            "src": "/gamf/fizika/gyujtolencse-kepalkotas.svg",
+            "alt": "Sugármenet f = 20 cm fókusztávolságú gyűjtőlencsénél. Felül: a tárgy 40 cm-re, a 2F pontban van; a kép a túloldalon 40 cm-re keletkezik, valós, fordított és azonos méretű (N = −1). Alul: a tárgy 10 cm-re, a fókuszon belül van; a kilépő sugarak széttartanak, visszafelé meghosszabbítva a tárgy oldalán, 20 cm-re (az F pontban) metszik egymást: virtuális, egyenes, kétszeres nagyítású kép (k = −20 cm, N = +2).",
+            "width": 480,
+            "height": 300,
+            "caption": "Gyűjtőlencse: t = 2f esetén valós, fordított kép, t < f esetén virtuális, egyenes, nagyított kép."
+          }
+        }
+      ]
+    },
+    {
+      "title": "10. Ellenőrizd magad és vizsgatippek",
+      "items": [
+        {
+          "type": "quiz",
+          "question": "Két egyforma, egyenként 70 dB-es gép egyszerre üzemel. Mekkora a zajszint?",
+          "options": [
+            {
+              "text": "140 dB",
+              "correct": false
+            },
+            {
+              "text": "kb. 73 dB",
+              "correct": true
+            },
+            {
+              "text": "70 dB",
+              "correct": false
+            },
+            {
+              "text": "80 dB",
+              "correct": false
+            }
+          ],
+          "explanation": "Az intenzitások adódnak össze, nem a decibelek: a kétszeres intenzitás `10·lg 2 ≈ 3 dB` növekedést jelent, így `70 + 3 = 73 dB`. 80 dB tíz ilyen géppel jönne ki."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítás igaz a Newton III. törvénye szerinti erőpárra (hatás–ellenhatás)?",
+          "options": [
+            {
+              "text": "Egyenlő nagyságúak és ellentétes irányúak.",
+              "correct": true
+            },
+            {
+              "text": "Különböző testekre hatnak, ezért nem oltják ki egymást.",
+              "correct": true
+            },
+            {
+              "text": "Ugyanarra a testre hatnak, ezért az eredőjük nulla.",
+              "correct": false
+            },
+            {
+              "text": "Csak akkor érvényes, ha a testek nyugalomban vannak.",
+              "correct": false
+            }
+          ],
+          "explanation": "`F_AB = −F_BA`: az egyik erő B-re, a másik A-ra hat, ezért egy test mozgásegyenletében nem lehet őket összeadni. A törvény mozgó, gyorsuló testekre is igaz (például a kötéllel húzott görkorcsolyás diákok: `m₁·a₁ = m₂·a₂`)."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy 2 kg-os könyv vízszintes asztalon fekszik, μ₀ = μ = 0,15. Vízszintesen 2,5 N-nal toljuk. Mekkora a súrlódási erő? (g = 10 m/s²)",
+          "options": [
+            {
+              "text": "2,5 N",
+              "correct": true
+            },
+            {
+              "text": "3 N",
+              "correct": false
+            },
+            {
+              "text": "0 N",
+              "correct": false
+            },
+            {
+              "text": "0,3 N",
+              "correct": false
+            }
+          ],
+          "explanation": "A tapadási súrlódás legfeljebb `μ₀·m·g = 0,15·20 = 3 N` lehet. Mivel a tolóerő (2,5 N) ennél kisebb, a könyv nem mozdul meg, és a tapadási súrlódás pontosan annyi, amennyi az egyensúlyhoz kell: 2,5 N. 25 N-os tolásnál már csúszik: `a = (25 − 3)/2 = 11 m/s²` (5. gyak. IV.)."
+        },
+        {
+          "type": "quiz",
+          "question": "Zárt, merev falú tartályban lévő ideális gázt 20 °C-ról 40 °C-ra melegítünk. Hányszorosára nő a nyomása?",
+          "options": [
+            {
+              "text": "2-szeresére",
+              "correct": false
+            },
+            {
+              "text": "kb. 1,07-szeresére",
+              "correct": true
+            },
+            {
+              "text": "Nem változik.",
+              "correct": false
+            },
+            {
+              "text": "kb. 1,5-szeresére",
+              "correct": false
+            }
+          ],
+          "explanation": "Állandó térfogaton `p/T = áll.`, de T-t kelvinben kell venni: `p₂/p₁ = 313 K / 293 K ≈ 1,07`. A Celsius-fokok aránya (40/20 = 2) értelmetlen, mert a Celsius-skála nullpontja önkényes."
+        },
+        {
+          "type": "quiz",
+          "question": "Két test tökéletesen rugalmatlanul ütközik (összetapadnak). Melyik állítás igaz?",
+          "options": [
+            {
+              "text": "A rendszer teljes lendülete megmarad.",
+              "correct": true
+            },
+            {
+              "text": "A rendszer mozgási energiája megmarad.",
+              "correct": false
+            },
+            {
+              "text": "Ütközés után a testek közös sebességgel mozognak.",
+              "correct": true
+            },
+            {
+              "text": "Ütközés után mindkét test megáll.",
+              "correct": false
+            }
+          ],
+          "explanation": "Rugalmatlan ütközésnél a lendület megmarad, `v = (m₁·u₁ + m₂·u₂)/(m₁ + m₂)`, de a mozgási energia egy része hővé és deformációvá alakul (a vasúti kocsiknál 37 500 J). Megállni csak akkor állnak meg, ha a kezdeti összlendület nulla volt."
+        },
+        {
+          "type": "concept",
+          "title": "Vizsgatippek",
+          "body": "A vizsga-összefoglaló alapján elméleti tételek és tipikus számolási feladatok várhatók.\n\nElméleti tételek – mondd ki pontosan, írd fel a képletet, magyarázd meg a jeleket, és hozz egy példát:\n- SI-mértékegységrendszer: a 7 alapmennyiség és alapegység, prefixumok\n- Newton törvényei (különösen a III.: különböző testekre ható erők!) és az eredő erő számítása\n- Arkhimédész törvénye a nyomáskülönbséges bizonyítással; úszás, lebegés, süllyedés\n- a lendületmegmaradás törvénye; rugalmas és rugalmatlan ütközés\n\nGyakori feladattípusok: kanyarodás (TGV, kicsúszás), decibel-összegzés, mólszám és részecskeszám a gáztörvényből, hidrosztatikai nyomás és erő (akvárium, lék, hidraulikus emelő), csónak a folyón (vektoros sebesség-összeadás), fajhő és keverés, rugóállandó (rugalmas energia, rugó + felhajtóerő), ütközések.\n\nSzokások, amelyek pontot érnek:\n- Először mindent válts SI-be: km/h → m/s (÷3,6), cm² → m² (·10⁻⁴), ℓ → m³ (·10⁻³), g → kg, °C → K (gázoknál kötelező).\n- g = 10 m/s²-tel számolj, ha a feladat mást nem mond (a lap eredményei is így jönnek ki).\n- Előbb betűkkel rendezd az egyenletet, csak a végén helyettesíts be; a végeredmény mellé mértékegység kell.\n- Rajzolj: szabadtest-ábra, sebességháromszög, sugármenet – a jó rajz gyakran a megoldás fele.\n- Figyelj az előjelekre: elmozdulás és megtett út, a súrlódás munkája negatív, virtuális képnél k < 0, visszapattanó test sebességváltozása 2v.\n- Józan ész-ellenőrzés: a keverési hőmérséklet a kiinduló hőmérsékletek közé esik, két 70 dB-es gép nem ad 140 dB-t, a tapadási súrlódás nem nagyobb a húzóerőnél, a lefelé gyorsuló lógó test fonálereje kisebb a súlyánál.\n- Ha a lapon közölt eredmény eltér a tiédtől, nézd át az átváltásokat (pl. 1 atm = 10⁵ Pa vagy 101 325 Pa). A fenti kidolgozásokban jelöltem a lap általam talált eltéréseit: csónakos feladat (2. gyak. XIX.), hajóskapitány iránya (2. gyak. V.), lejtős munka (6. gyak. III.), hidrogén K/°C (9. gyak. XIV.), lencse nagyítása (12. gyak. XXI.)."
+        }
+      ]
+    }
+  ]
+}

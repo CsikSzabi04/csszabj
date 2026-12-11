@@ -1,0 +1,564 @@
+{
+  "slug": "adatbazisok",
+  "title": "Adatbázisok – gyakorlatok és próba-ZH magyarázattal",
+  "subjectIds": [
+    "adatbazisok"
+  ],
+  "intro": "Itt az Adatbázisok gyakorlatok (7–10. hét) anyaga van feldolgozva: EK-modellezés és relációséma, normalizálás 3NF-ig, relációalgebra és MySQL-lekérdezések. A végén a próba-ZH minden feladata kidolgozva. A hivatalos megoldások magyarázattal szerepelnek. A megoldás nélküli feladatoknál jelölve van, hogy saját kidolgozásról van szó, és ahol egy megoldás hibás vagy kétértelmű, azt „figyelem” vagy „bizonytalan” jelöli. ZH előtt érdemes minden feladatot először önállóan megoldani, csak utána megnézni a magyarázatot, végül a kvízekkel és a ZH-tippekkel ellenőrizni magad.",
+  "sources": [
+    {
+      "label": "GitHub: CsikSzabi04/adatbazisok",
+      "href": "https://github.com/CsikSzabi04/adatbazisok"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Alapok: EK-modell, kulcsok, leképezés relációsémára",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Az EK-modell (egyed–kapcsolat modell) elemei és jelölései",
+          "body": "Az EK-modell (angolul ER, entity–relationship) a tervezés első lépése: még nem táblákban, hanem fogalmakban gondolkodunk. A gyakorlati feladatlapok ezt a jelölést használják:\n\n- Egyed (entitás): téglalap, nagybetűs névvel (pl. ÜGYFÉL, FOLYÓSZÁMLA, HAJÓ). Olyan dolog típusa, amelyről adatot tárolunk.\n- Attribútum: ellipszis, vonallal az egyedhez kötve (pl. név, szülidő). A kulcsattribútum neve alá van húzva (pl. ü.az, szlaszam, rendszám).\n- Kapcsolat: rombusz (pl. tulajdonos, Javítása, MEGNÉZ). A kapcsolatnak is lehet saját attribútuma: Javítása → dátum, leírás; Résztvevő → sofőr-e?; KIÉ → hányad.\n- Számosság: a vonal végén lévő „varjúláb” (villa) azt jelenti, hogy abból az egyedből több is tartozhat a másik egyed egy példányához. Villa nélküli vonalvég: legfeljebb egy.\n- Részvétel: a 7. gyakorlat megoldásában a szaggatott vonal jelöli az opcionális részvételt. A 10. heti (draw.io-s) ábrákon a vonalvégi kis kör jelenti a „nulla is lehet”-et, a függőleges vonás a „legalább egy”-et. Így `|<` = egy vagy több, `O<` = nulla vagy több, `||` = pontosan egy, `O|` = nulla vagy egy.\n\nMiért fontos: az EK-diagramon még nincs idegen kulcs, azt a kapcsolat helyettesíti. Ha egy egyednek nincs természetes azonosítója, vegyél fel mesterséges azonosítót (id). A 10. heti feladatlapok is így tesznek: FILM.id, MŰVÉSZ.id, történetID."
+        },
+        {
+          "type": "concept",
+          "title": "Kapcsolattípusok (1:1, 1:N, N:M) és a kötelező részvétel",
+          "body": "A kapcsolat típusát mindig két kérdéssel döntsd el, mindkét irányból: „Egy X-hez hány Y tartozhat?” és „Egy Y-hoz hány X tartozhat?”\n\n- N:M (több–több): ügyfél – folyószámla (egy ügyfélnek több számlája, egy számlának több tulajdonosa lehet). Ugyanilyen a film – rendező, a dolgozó – utazás és a klubtag – film kapcsolat.\n- 1:N (egy–több): folyószámla – kártya (egy számlához több kártya, de egy kártyához csak egy számla tartozik), folyószámla – pénzmozgás, gépjármű – utazás.\n- 1:1 (egy–egy): mindkét irányban legfeljebb egy. Ritka, és sokszor össze is vonható egy egyeddé.\n\nRészvétel: kötelező, ha az egyed minden példányának részt kell vennie a kapcsolatban. A banki megoldás példái:\n- A KÁRTYA kötelezően részt vesz (nincs kártya számla nélkül), a FOLYÓSZÁMLA viszont nem (lehet kártya nélküli számla).\n- Minden PÉNZMOZGÁS egy számlához tartozik. A számla részvétele is kötelező, mert számlanyitáskor be kell fizetni valamennyit, ez máris pénzmozgás.\n- ÜGYFÉL–FOLYÓSZÁMLA: mindkét oldal kötelező. A számla adatait a törvény szerint meg kell őrizni, a megőrzési idő után viszont a személyes adatokat törölni kell.\n\nZH-n a részvételt mindig indokold a szöveg alapján. A javító ezt a gondolatmenetet keresi, nem csak a rajzot."
+        },
+        {
+          "type": "concept",
+          "title": "Kulcsok és értéktartományok",
+          "body": "- Szuperkulcs: olyan attribútumhalmaz, amely minden sort egyértelműen azonosít.\n- Kulcs (kulcsjelölt): minimális szuperkulcs, vagyis egyik attribútuma sem hagyható el úgy, hogy még mindig azonosítson.\n- Elsődleges kulcs: a kiválasztott kulcs, SQL-ben `PRIMARY KEY`.\n- Összetett kulcs: több attribútumból áll, pl. TULAJDONOS(ü_az, szlaszám), KIÁLLÍTOTT(kezd, műtárgy_kód), KIÉ(ID, tulajdonosID).\n- Idegen kulcs: egy másik reláció kulcsára hivatkozó attribútum, pl. KÁRTYA.szlaszám → FOLYÓSZÁMLA. SQL-ben `FOREIGN KEY (...) REFERENCES tabla(...)`.\n- Elsődleges és másodlagos attribútum: elsődleges, ha valamelyik kulcs része, másodlagos, ha egyiknek sem. A 2NF és a 3NF definíciója a másodlagos attribútumokról szól.\n\nÉrtéktartomány, jelölése dom(A): az attribútum megengedett értékei. A megoldásokban szövegesen adják meg, például:\n- dom(ü_az) = {hatjegyű számok ≥ 100000}\n- dom(szig) = {adott formátumú, 10 karakteres szöveg}, amit reguláris kifejezéssel lehet ellenőrizni\n- dom(egyenleg) = {szám ≥ 0}\n- dom(irány) = {bejövő | kimenő}\n- dom(üzemel) = {logikai}\n\nSQL-ben az értéktartományból lesz az adattípus (`INT`, `VARCHAR(30)`, `DATE`, `BIT(1)`) és a megszorítás (`NOT NULL`, `CHECK`, MySQL-ben `ENUM`)."
+        },
+        {
+          "type": "concept",
+          "title": "EK-diagramból relációséma: a három lépés",
+          "body": "A 7. gyakorlat hivatalos megoldása ezt a menetet követi. ZH-n is ebben a sorrendben érdemes dolgozni.\n\n- 1. lépés, az egyedek leképezése: minden egyedből egy reláció lesz, ugyanazokkal az attribútumokkal és ugyanazzal a kulccsal. Minden attribútumhoz értéktartomány is tartozik. A pont helyett aláhúzás kerül a névbe (ü.az → ü_az).\n- 2. lépés, a kapcsolatok leképezése: minden kapcsolatból is reláció lesz. Az attribútumai a kapcsolat saját attribútumai, plusz a kapcsolt egyedek kulcsai, amelyeket sémanévvel jelölhetünk (ügyfél.ü_az). A kulcsot elemzéssel kell meghatározni.\n- 3. lépés, összevonás: az azonos kulcsú sémákat összevonjuk.\n\nHogyan alakul a kulcs a 2. lépésben?\n- N:M kapcsolatnál a két kulcs együtt, pl. TULAJDONOS(ü_az, szlaszám), mert egyik sem azonosítja egyedül a tulajdonviszonyt.\n- 1:N kapcsolatnál a „több” oldali egyed kulcsa önmagában, pl. SZÁMLÁJA(szlaszám, kártyaszám) kulcsa a kártyaszám, mert az már meghatározza a számlát.\n- 1:1 kapcsolatnál bármelyik oldal kulcsa lehet.\n\nKövetkezmény: az 1:N kapcsolat sémája a 3. lépésben beolvad a „több” oldali egyed sémájába. Így ott a másik egyed kulcsa idegen kulcs lesz: KÁRTYA(kártyaszám, típus, ráírtnév, szlaszám). Az N:M kapcsolat sémája külön „kapcsolótábla” marad.\n\nGyorsszabály ZH-ra:\n- 1:N kapcsolat: idegen kulcs a „több” oldali táblába.\n- N:M kapcsolat: külön tábla a két idegen kulccsal (együtt ezek a kulcs), plusz a kapcsolat saját attribútumai.\n- A kapcsolat attribútuma mindig oda kerül, ahová maga a kapcsolat.",
+          "figure": {
+            "src": "/gamf/adatbazisok/ek-relacioschema.svg",
+            "alt": "Az ÜGYFÉL, TULAJDONOS, FOLYÓSZÁMLA és KÁRTYA tábla oszlopai, a kulcsok aláhúzva. A TULAJDONOS kapcsolótábla ü_az és szlaszám oszlopa idegen kulcsként az ÜGYFÉL, illetve a FOLYÓSZÁMLA kulcsára mutat (N:M). A KÁRTYA szlaszám idegen kulcsa a FOLYÓSZÁMLA kulcsára mutat (1:N).",
+            "width": 480,
+            "height": 296,
+            "caption": "N:M → kapcsolótábla, 1:N → idegen kulcs a „több” oldalon (a banki példán)"
+          }
+        }
+      ]
+    },
+    {
+      "title": "7. gyakorlat – EK-diagram és relációséma feladatok",
+      "items": [
+        {
+          "type": "task",
+          "title": "Folyószámlák (07_1/1. feladat): EK-diagram és relációséma",
+          "body": "Adatbázis folyószámlák kezelésére. Ügyfél: ügyfél-azonosító, személyi igazolványszám, név, születési idő. Folyószámla: típus, nyitás időpontja, egyenleg, számlaszám. Egy ügyfélnek több számlája, egy számlának több tulajdonosa lehet. A számlákhoz bankkártyák tartoznak (típus, kártyaszám, ráírt név): egy számlához több kártya is tartozhat, de egy kártya csak egy számlához. Tárolni kell a pénzmozgásokat is (bejövő vagy kimenő, ellenoldali számlaszám és név, tranzakció-azonosító). Rajzolja fel az EK-diagramot, és készítse el a relációsémákat!",
+          "solution": "EK-diagram (a hivatalos megoldás alapján):\n- Négy egyed van, mindegyik kulccsal: ÜGYFÉL (ü.az, szig, név, szülidő), FOLYÓSZÁMLA (szlaszam, nyitdátum, típus, egyenleg), KÁRTYA (kártyaszam, típus, ráírtnév) és PÉNZMOZGÁS (tranz.id, irány, ellenszla, ellennév, összeg).\n- Az összeg nincs benne a szövegben, de a megoldás szerint értelemszerűen tárolni kell.\n- ÜGYFÉL –tulajdonos– FOLYÓSZÁMLA: N:M, mindkét oldalon kötelező részvétellel.\n- FOLYÓSZÁMLA –számlája– KÁRTYA: 1:N. A kártya részvétele kötelező, a számláé opcionális.\n- FOLYÓSZÁMLA –melyik számla– PÉNZMOZGÁS: 1:N, mindkét oldalon kötelező.\n- Ha az ellenoldali számla is a mi bankunkban van, két pénzmozgást tárolunk: az egyik számlán kimenőt, a másikon bejövőt. Így minden pénzmozgás pontosan egy számlához tartozik.\n\nRelációséma lépésenként:\n- Egyedek: ÜGYFÉL(ü_az, név, szig, szülidő), FOLYÓSZÁMLA(szlaszám, nyitdátum, típus, egyenleg), KÁRTYA(kártyaszám, típus, ráírtnév), PÉNZMOZGÁS(tranz_id, ellenszla, ellennév, összeg, irány). Értéktartományok például: dom(tranz_id) = {pozitív egész, automatikus növekménnyel}, dom(összeg) = {pozitív egész}. Kimenő mozgásnál előbb az egyenleget kell ellenőrizni.\n- Kapcsolatok: TULAJDONOS(ü_az, szlaszám), kulcs a kettő együtt (N:M). SZÁMLÁJA(szlaszám, kártyaszám), kulcs a kártyaszám. MELYIK_SZÁMLA(szlaszám, tranz_id), kulcs a tranz_id.\n- Összevonás: a SZÁMLÁJA a KÁRTYA-val, a MELYIK_SZÁMLA a PÉNZMOZGÁS-sal vonható össze, mert azonos a kulcsuk.\n\nVégeredmény (kulcs, ill. idegen kulcs zárójelben):\n- `ÜGYFÉL(ü_az, név, szig, szülidő)`, kulcs: ü_az\n- `TULAJDONOS(ü_az, szlaszám)`, kulcs: {ü_az, szlaszám}, mindkettő idegen kulcs is\n- `FOLYÓSZÁMLA(szlaszám, nyitdátum, típus, egyenleg)`, kulcs: szlaszám\n- `KÁRTYA(kártyaszám, típus, ráírtnév, szlaszám)`, kulcs: kártyaszám, idegen kulcs: szlaszám\n- `PÉNZMOZGÁS(tranz_id, ellenszla, ellennév, összeg, irány, szlaszám)`, kulcs: tranz_id, idegen kulcs: szlaszám\n\nFigyelem, elírás a hivatalos megoldásban: a lap azt írja, hogy a SZÁMLÁJA és a KÁRTYA „azonos a kulcsuk (a szlaszám)” miatt vonható össze. A közös kulcs valójában a kártyaszám (a lap előző bekezdése szerint is), a szlaszám csak idegen kulcs.\n\nAz alábbi SQL a sémák egy részének lehetséges MySQL-változata. Ez illusztráció, nem része a hivatalos megoldásnak. A `NOT NULL` a kartya.szlaszam oszlopon a kártya kötelező részvételét valósítja meg.",
+          "code": "CREATE TABLE ugyfel (\n  u_az     INT PRIMARY KEY,\n  nev      VARCHAR(50) NOT NULL,\n  szig     CHAR(10) NOT NULL,\n  szulido  DATE\n);\n\nCREATE TABLE folyoszamla (\n  szlaszam  CHAR(24) PRIMARY KEY,\n  nyitdatum DATE NOT NULL,\n  tipus     VARCHAR(30),\n  egyenleg  DECIMAL(15,2) NOT NULL DEFAULT 0\n);\n\n-- N:M kapcsolat: önálló kapcsolótábla, összetett kulccsal\nCREATE TABLE tulajdonos (\n  u_az     INT,\n  szlaszam CHAR(24),\n  PRIMARY KEY (u_az, szlaszam),\n  FOREIGN KEY (u_az) REFERENCES ugyfel(u_az),\n  FOREIGN KEY (szlaszam) REFERENCES folyoszamla(szlaszam)\n);\n\n-- 1:N kapcsolat: idegen kulcs a \"több\" oldalon\nCREATE TABLE kartya (\n  kartyaszam CHAR(16) PRIMARY KEY,\n  tipus      VARCHAR(30),\n  rairtnev   VARCHAR(30),\n  szlaszam   CHAR(24) NOT NULL,\n  FOREIGN KEY (szlaszam) REFERENCES folyoszamla(szlaszam)\n);",
+          "language": "sql",
+          "figure": {
+            "src": "/gamf/adatbazisok/folyoszamlak-ek.svg",
+            "alt": "EK-diagram. ÜGYFÉL –tulajdonos– FOLYÓSZÁMLA: villa mindkét végén (N:M). FOLYÓSZÁMLA –számlája– KÁRTYA: villa a KÁRTYA végén, a FOLYÓSZÁMLA felőli vonal szaggatott (opcionális részvétel). FOLYÓSZÁMLA –melyik számla– PÉNZMOZGÁS: villa a PÉNZMOZGÁS végén. Kulcsattribútumok: ü.az, szlaszam, kártyaszam, tranz.id.",
+            "width": 480,
+            "height": 298,
+            "caption": "A folyószámla-feladat EK-diagramja, csak a kulcsattribútumokkal"
+          }
+        },
+        {
+          "type": "task",
+          "title": "Utazás – Gépjármű – Szerviz – Dolgozó (07_2): relációséma az EK-diagramból",
+          "body": "Készítse el az EK-diagram alapján a megfelelő adatbázis-sémát! A diagram:\n- Egyedek: Utazás (uid, ind. dátum, úticél), Dolgozó (did, név, beosztás), Gépjármű (rendszám, típus, beszerzés dátuma), Szerviz (szid, név).\n- Kapcsolatok: Résztvevő (Utazás–Dolgozó, villa mindkét végén, saját attribútuma: sofőr-e?), Melyik (Utazás–Gépjármű, villa csak az Utazás felőli végén), Javítása (Gépjármű–Szerviz, villa mindkét végén, saját attribútumai: dátum, leírás).",
+          "solution": "Ehhez a laphoz nincs hivatalos megoldás a repóban. Az alábbi levezetés a 07_1 megoldásának módszerét követi.\n\nA kapcsolattípusok leolvasása:\n- Résztvevő: N:M. Egy utazáson több dolgozó vesz részt, egy dolgozó több utazáson.\n- Melyik: 1:N. Egy utazáshoz egy gépjármű tartozik, egy gépjárművel több utazás történhet.\n- Javítása: N:M. Egy autót több szervizben javíthattak, egy szerviz több autót javít.\n\nEgyedek → sémák:\n- `UTAZÁS(uid, ind_dátum, úticél)`, `DOLGOZÓ(did, név, beosztás)`, `GÉPJÁRMŰ(rendszám, típus, beszerzés_dátuma)`, `SZERVIZ(szid, név)`\n\nKapcsolatok → sémák:\n- `RÉSZTVEVŐ(uid, did, sofőr_e)`: kulcs {uid, did}. A sofőr_e a kapcsolat attribútuma, mert ugyanaz a dolgozó az egyik úton sofőr, a másikon utas lehet.\n- `MELYIK(uid, rendszám)`: kulcs uid, mert az utazás meghatározza az autót.\n- `JAVÍTÁSA(rendszám, szid, dátum, leírás)`: a kulcs itt elemzést igényel. Ugyanazt az autót ugyanabban a szervizben többször is javíthatják, ezért a {rendszám, szid} nem elég. A kulcs: {rendszám, szid, dátum}.\n\nÖsszevonás: a MELYIK kulcsa (uid) megegyezik az UTAZÁS kulcsával, ezért összevonjuk őket.\n\nVégeredmény:\n- `UTAZÁS(uid, ind_dátum, úticél, rendszám)`, kulcs: uid, idegen kulcs: rendszám → GÉPJÁRMŰ\n- `GÉPJÁRMŰ(rendszám, típus, beszerzés_dátuma)`, kulcs: rendszám\n- `DOLGOZÓ(did, név, beosztás)`, kulcs: did\n- `RÉSZTVEVŐ(uid, did, sofőr_e)`, kulcs: {uid, did}, dom(sofőr_e) = {logikai}\n- `SZERVIZ(szid, név)`, kulcs: szid\n- `JAVÍTÁSA(rendszám, szid, dátum, leírás)`, kulcs: {rendszám, szid, dátum}"
+        },
+        {
+          "type": "task",
+          "title": "Online szakácskönyv (07_1/3. feladat): N:M kapcsolat saját attribútummal",
+          "body": "Az ételekről tárolni kell a nevet, az elkészítés leírását, az elkészítési időt, a fényképet és a feltöltés dátumát. Tárolni kell a hozzávalókat is, név és jellemző mértékegység (pl. „kiskanál”), a mennyiségük pedig receptenként más lehet. Regisztrált felhasználók (felhasználónév, jelszó) is tölthetnek fel receptet. Rajzolja le az EK-diagramot, és készítse el a relációsémákat!",
+          "solution": "A repóban ehhez nincs kidolgozott megoldás. Ez egy saját megoldási javaslat a tipikus gondolatmenettel.\n\nEgyedek:\n- RECEPT (receptID, név, leírás, elk_idő, fénykép, feltöltés_dátuma)\n- HOZZÁVALÓ (hozzávalóID, név, mértékegység)\n- FELHASZNÁLÓ (felhasználónév, jelszó)\n\nKapcsolatok:\n- RECEPT –tartalmaz– HOZZÁVALÓ: N:M. Egy receptben több hozzávaló van, egy hozzávaló több receptben is szerepel.\n- A mennyiség se nem a recept, se nem a hozzávaló tulajdonsága, hanem a kettőé együtt („ebben a receptben ennyi liszt kell”). Ezért a kapcsolat attribútuma lesz. Ez a feladat lényege.\n- FELHASZNÁLÓ –feltöltötte– RECEPT: 1:N. A recept részvétele opcionális, mert a szöveg szerint felhasználók „is” tölthetnek fel, tehát van szerkesztői recept is.\n\nRelációsémák:\n- `RECEPT(receptID, név, leírás, elk_idő, fénykép, feltöltés_dátuma, felhasználónév)`, kulcs: receptID, idegen kulcs: felhasználónév (lehet NULL)\n- `HOZZÁVALÓ(hozzávalóID, név, mértékegység)`, kulcs: hozzávalóID\n- `TARTALMAZ(receptID, hozzávalóID, mennyiség)`, kulcs: {receptID, hozzávalóID}\n- `FELHASZNÁLÓ(felhasználónév, jelszó)`, kulcs: felhasználónév\n\nGyakorlati megjegyzés: valódi rendszerben a jelszót nem nyíltan, hanem hash-elve tároljuk."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy folyószámlához több kártya tartozhat, de egy kártya csak egy számlához. Hová kerül az idegen kulcs a végső sémában?",
+          "options": [
+            {
+              "text": "A KÁRTYA sémába kerül a szlaszám (idegen kulcsként).",
+              "correct": true
+            },
+            {
+              "text": "A FOLYÓSZÁMLA sémába kerül a kártyaszám.",
+              "correct": false
+            },
+            {
+              "text": "Mindenképp külön kapcsolótábla kell (szlaszám, kártyaszám) kulccsal.",
+              "correct": false
+            },
+            {
+              "text": "Sehová, az EK-diagram kapcsolata a táblákban nem jelenik meg.",
+              "correct": false
+            }
+          ],
+          "explanation": "1:N kapcsolatnál a kapcsolat sémájának kulcsa a „több” oldal kulcsa (kártyaszám), így az azonos kulcsú KÁRTYA sémával összevonható. Ezért a szlaszám a KÁRTYA-ba kerül.\n\nHa a FOLYÓSZÁMLA-ba tennénk a kártyaszámot, egy számlához több kártyaszámot kellene egy mezőben tárolni. Ez sérti az 1NF-et. Külön tábla készíthető, de fölösleges, a hivatalos megoldás is összevonja."
+        },
+        {
+          "type": "quiz",
+          "question": "A RECEPT–HOZZÁVALÓ kapcsolat N:M, és a hozzávaló mennyisége receptenként más. Hol tároljuk a mennyiséget?",
+          "options": [
+            {
+              "text": "A kapcsolótáblában: TARTALMAZ(receptID, hozzávalóID, mennyiség).",
+              "correct": true
+            },
+            {
+              "text": "A HOZZÁVALÓ táblában, a mértékegység mellett.",
+              "correct": false
+            },
+            {
+              "text": "A RECEPT táblában, egy szöveges mezőben felsorolva.",
+              "correct": false
+            }
+          ],
+          "explanation": "A mennyiség a (recept, hozzávaló) párt jellemzi, tehát a kapcsolat attribútuma, és a kapcsolatból képzett sémába kerül.\n\nA HOZZÁVALÓ táblában receptenként nem lehetne más. A szöveges felsorolás pedig nem atomi érték, tehát sérti az 1NF-et."
+        }
+      ]
+    },
+    {
+      "title": "8. gyakorlat – Normalizálás (1NF, 2NF, 3NF)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Funkcionális függés és a normálformák definíciói",
+          "body": "Funkcionális függés, jelölése X → Y: ha két sorban az X értéke megegyezik, akkor Y értéke is. Példa: {műtárgy_kód} → {műtárgy_neve, műtárgy_kora}. A függéseket a feladat szövegéből és a józan észből olvassuk ki. Például az „egy osztály csak egy épületben működik” mondatból {osztály_kód} → {épület_kód} következik.\n\n- Teljes függés: Y a kulcs egészétől függ, egyetlen valódi részétől sem.\n- Részleges függés: Y már a kulcs egy részétől is függ. Ez csak összetett kulcsnál fordulhat elő.\n- Tranzitív (közvetett) függés: kulcs → X → Y, ahol X nem kulcs. Példa: műtárgy_kód → ország → földrész.\n\nA normálformák a gyakorlati megoldólapok megfogalmazásában:\n- 1NF: a séma minden attribútuma egyszerű (atomi). Nincs összetett attribútum (pl. cím = irsz + város + utca) és nincs többértékű attribútum.\n- 2NF: 1NF, és minden másodlagos attribútum teljesen függ a séma bármely kulcsától. Ha a kulcs egyetlen attribútum, az 1NF séma automatikusan 2NF.\n- 3NF: 2NF, és minden másodlagos attribútum csak közvetlenül függ a séma bármely kulcsától (nincs tranzitív függés).\n\nHeath tétele, a felbontás eszköze: ha az R(X, Y, Z) sémában X → Y, akkor R veszteségmentesen felbontható R1(X, Y) és R2(X, Z) sémára, azaz R = R1 ⋈ R2. A függés bal oldala (X) mindkét sémában megmarad: R1-ben kulcs lesz, R2-ben idegen kulcs. Ezért nem vész el adat, és a táblák újra összekapcsolhatók."
+        },
+        {
+          "type": "concept",
+          "title": "A normalizálás menete ZH-n (lépésről lépésre)",
+          "body": "- 1. Olvasd el a szöveges feltételeket, ezekből jönnek a függések. Például „minden megnyitó más időpontban” → a kezd azonosítja a kiállítást, „egy darabot csak egy színházban játszanak” → színdarab → színház.\n- 2. 1NF: bontsd szét az összetett attribútumokat, pl. műtárgy_származás → földrész, ország, város.\n- 3. Határozd meg a kulcsot és indokold: melyik attribútumkombináció azonosít egy sort, és miért nem elég kevesebb. A 08_4 megoldása háromféleképpen is indokolja, miért kell mindhárom kulcsattribútum.\n- 4. 2NF: keresd a kulcs egy részétől függő attribútumokat. Mindegyik ilyen függésre alkalmazd Heath tételét.\n- 5. 3NF: minden új sémában keresd a „nem kulcs → nem kulcs” függéseket, és ezeket is bontsd fel.\n- 6. Írd ki a végső sémákat a kulcsokkal, és ellenőrizd, hogy minden eredeti attribútum megvan-e, és a sémák a közös attribútumokon összekapcsolhatók-e.\n\nA feladat kifejezetten kéri, hogy minden sémában jelöld a függéseket és a kulcsokat. Ha ez kimarad, pontot veszítesz, még akkor is, ha a végeredmény jó."
+        },
+        {
+          "type": "task",
+          "title": "08_1. Kiállítás: normalizálás 3NF-re",
+          "body": "KIÁLLÍTÁS(kezd, vége, címe, műtárgy_neve, műtárgy_kód, műtárgy_származás, műtárgy_kora, bizt_érték), ahol a műtárgy_származás összetett (földrész, ország, város). Egy műtárgy egy időben csak egy kiállításon lehet, de több kiállításon is bemutathatják. A megoldólap kiegészítő feltételei: minden megnyitó más időpontban van, és a biztosítási érték kiállításonként változik.",
+          "solution": "- 1NF: a séma nincs 1NF-ben, mert a műtárgy_származás összetett. Helyette a földrész, ország és város attribútumokat vesszük fel.\n- Kulcs: {kezd, műtárgy_kód}. A kezd azonosítja a kiállítást (minden megnyitó más időpontban van), a műtárgy_kód a tárgyat, egy tárgy pedig több kiállításon is szerepelhet.\n- 2NF, részleges függések: {kezd} → {vége, címe} és {műtárgy_kód} → {műtárgy_neve, földrész, ország, város, műtárgy_kora}. A bizt_érték a teljes kulcstól függ, mert kiállításonként más.\n- Heath tételét kétszer alkalmazva: `KIÁLLÍTÁS(kezd, vége, címe)`, `MŰTÁRGY(műtárgy_kód, műtárgy_neve, földrész, ország, város, műtárgy_kora)`, `KIÁLLÍTOTT(kezd, műtárgy_kód, bizt_érték)`.\n- Ez már 2NF: az első két séma egyszerű kulcsú, a harmadikban a bizt_érték teljesen függ a kulcstól.\n- 3NF: minden ország egy földrészhez tartozik, tehát {ország} → {földrész}. Ez tranzitív függés a MŰTÁRGY sémában (műtárgy_kód → ország → földrész).\n\nVégeredmény (3NF):\n- `KIÁLLÍTÁS(kezd, vége, címe)`, kulcs: kezd\n- `ORSZÁGOK(ország, földrész)`, kulcs: ország\n- `MŰTÁRGY(műtárgy_kód, műtárgy_neve, ország, város, műtárgy_kora)`, kulcs: műtárgy_kód\n- `KIÁLLÍTOTT(kezd, műtárgy_kód, bizt_érték)`, kulcs: {kezd, műtárgy_kód}"
+        },
+        {
+          "type": "task",
+          "title": "08_2. Kórházi műszakbeosztás: normalizálás 3NF-re",
+          "body": "MŰSZAK(orvos_név, pecsét_szám, orvos_lakcím, orvos_rang, dátum, orvos_beosztás, osztály_kód, osztály, épület_kód, épület_név, hétvége, ügyelet, kezd, végez, műszak_név, műszak_kód). A lakcím egyszerű szöveg. A megoldólap kiegészítései: egy orvos egy műszakban csak egy osztályon dolgozik, a műszakok egységesen 8 vagy 12 órásak, és minden osztály egy épületben működik.",
+          "solution": "- 1NF: teljesül, minden attribútum egyszerű.\n- Kulcs: {pecsét_szám, műszak_kód}. A pecsét_szám azonosítja az orvost, a műszak_kód egy konkrét műszakot. A műszak dátuma is a műszak_kódtól függ, tehát a kód nem a „délelőtt” típust jelenti, hanem egy adott napi műszakot. Egy orvos sok műszakban dolgozik, egy műszakban több orvos.\n- 2NF, részleges függések: {pecsét_szám} → {orvos_név, orvos_lakcím, orvos_rang, orvos_beosztás} és {műszak_kód} → {műszak_név, dátum, kezd, végez, hétvége, ügyelet}.\n- Felbontás után: `ORVOS(pecsét_szám, orvos_név, orvos_lakcím, orvos_rang, orvos_beosztás)`, `MŰSZAK(műszak_kód, műszak_név, dátum, kezd, végez, hétvége, ügyelet)`, `BEOSZTÁS(pecsét_szám, műszak_kód, osztály_kód, osztály, épület_kód, épület_név)`. Az osztály a teljes kulcstól függ, mert egy orvos egy műszakban egy osztályon dolgozik, ezért marad a BEOSZTÁS-ban.\n- 3NF a MŰSZAK-ban: {dátum} → {hétvége}, mert a dátumból (ünnepnapokkal együtt) kiszámítható, hogy hétvége-e.\n- 3NF a BEOSZTÁS-ban: {osztály_kód} → {osztály, épület_kód} és {épület_kód} → {épület_név}.\n\nVégeredmény (3NF):\n- `ORVOS(pecsét_szám, orvos_név, orvos_lakcím, orvos_rang, orvos_beosztás)`\n- `MŰSZAK(műszak_kód, műszak_név, dátum, kezd, végez, ügyelet)`\n- `DÁTUMOK(dátum, hétvége)`\n- `BEOSZTÁS(pecsét_szám, műszak_kód, osztály_kód)`, kulcs: {pecsét_szám, műszak_kód}\n- `OSZTÁLYOK(osztály_kód, osztály, épület_kód)`\n- `ÉPÜLETEK(épület_kód, épület_név)`\n\nApró elírás a megoldólapon: a 2NF lépésnél „orvos_cím” szerepel, az attribútum neve helyesen orvos_lakcím."
+        },
+        {
+          "type": "task",
+          "title": "08_3. Egyetemi telefonkönyv: normalizálás 3NF-re",
+          "body": "TELEFONKÖNYV(telefonszám, dolgozó_neve, épület, cím, szoba_száma, kar, tanszékcsoport, tanszék, dolgozó_beosztása, sz_egység_vezetője). Egy dolgozónak több telefonszáma lehet, és több szervezeti egységben is dolgozhat, egy számon pedig két-három dolgozó is elérhető. A cím összetett: irányítószám, város, utca_házszám.",
+          "solution": "- 1NF: a cím összetett, ezért irsz, város és utca_házszám attribútumokra bontjuk.\n- Kulcs: {telefonszám, dolgozó_neve}. A megoldás feltételezi, hogy ugyanabban az irodában nem dolgozik két azonos nevű ember. Egyik attribútum sem elég egyedül, mert egy számon több dolgozó, egy dolgozónak több száma van.\n- 2NF, részleges függések: {telefonszám} → {épület, irsz, város, utca_házszám, szoba_száma}, mert a szám egy irodához tartozik, és {dolgozó_neve} → {dolgozó_beosztása}.\n- Felbontás után: `IRODA(telefonszám, épület, irsz, város, utca_házszám, szoba_száma)`, `DOLGOZÓ(dolgozó_neve, dolgozó_beosztása)`, `MUNKATÁRS(telefonszám, dolgozó_neve, kar, tanszékcsoport, tanszék, sz_egység_vezetője)`.\n- 3NF az IRODA-ban: {épület} → {irsz, város, utca_házszám} és {irsz} → {város}.\n- 3NF a MUNKATÁRS-ban: {tanszék} → {kar, tanszékcsoport, sz_egység_vezetője} és {tanszékcsoport} → {kar}.\n\nVégeredmény (3NF):\n- `IRODA(telefonszám, épület, szoba_száma)`\n- `ÉPÜLET(épület, irsz, utca_házszám)`\n- `TELEPÜLÉS(irsz, város)`\n- `DOLGOZÓ(dolgozó_neve, dolgozó_beosztása)`\n- `MUNKATÁRS(telefonszám, dolgozó_neve, tanszék)`, kulcs: {telefonszám, dolgozó_neve}\n- `TANSZÉK(tanszék, tanszékcsoport, sz_egység_vezetője)`\n- `TANSZÉKCSOPORT(tanszékcsoport, kar)`\n\nMegjegyzés: a név mint azonosító gyenge választás (névrokonok). Valódi rendszerben dolgozó_azonosítót vennénk fel. ZH-n az a lényeg, hogy a feltételezést, amire a kulcs épül, le is írd."
+        },
+        {
+          "type": "task",
+          "title": "08_4. Színházi műsor: 1NF, 2NF, 3NF",
+          "body": "SZÍNHÁZ(színház, város, színház_kód, színész_kód, színész, szerep, színdarab, műfaj, dátum). Egy színész egy darabban több szerepet is játszhat, egy darabot több szereposztással is játszhatnak, és minden darabot csak egy színházban játszanak.",
+          "solution": "- 1NF: teljesül.\n- Kulcs: {színész_kód, szerep, színdarab}. Darab és szerep alapján még nem tudjuk a színészt (több szereposztás van). Darab és színész alapján még nem tudjuk a szerepet (több szerepet is játszhat). Szerep és színész alapján pedig nem egyértelmű a darab (különböző darabokban lehetnek azonos nevű szerepek).\n- 2NF, részleges függések: {színdarab} → {színház_kód, színház, város, műfaj}, mert minden darab egy színházban megy, és {színész_kód} → {színész}.\n- Felbontás után: `SZÍNDARABOK(színdarab, színház, város, színház_kód, műfaj)`, `SZÍNÉSZ(színész_kód, színész)`, `BEOSZTÁS(színész_kód, színdarab, szerep, dátum)`.\n- 3NF: a SZÍNDARABOK-ban {színház_kód} → {színház, város}. A {színház} → {város} függés nem áll fenn, mert különböző városokban lehetnek azonos nevű színházak. Ezért kell a kód.\n\nVégeredmény (3NF):\n- `SZÍNDARABOK(színdarab, színház_kód, műfaj)`\n- `SZÍNHÁZ(színház_kód, színház, város)`\n- `SZÍNÉSZ(színész_kód, színész)`\n- `BEOSZTÁS(színész_kód, színdarab, szerep, dátum)`, kulcs: {színész_kód, színdarab, szerep}\n\nBizonytalan pont: a hivatalos megoldásban a dátum nem kulcsattribútum. Ez azt jelenti, hogy egy (színész, darab, szerep) hármashoz egyetlen dátum tartozik, pl. a szereposztás vagy a bemutató dátuma. Ha a dátum az egyes előadások napja, és a darab sokszor megy, akkor a dátumnak a kulcsba kellene kerülnie, vagy külön ELŐADÁS(színdarab, dátum) sémába. ZH-n írd le, melyik értelmezést választod."
+        },
+        {
+          "type": "quiz",
+          "question": "R(A, B, C, D), kulcs: {A, B}. Függések: {A, B} → D és A → C. Mi igaz a sémára?",
+          "options": [
+            {
+              "text": "1NF-ben van, de 2NF-ben nincs, mert C csak a kulcs egy részétől (A) függ.",
+              "correct": true
+            },
+            {
+              "text": "2NF-ben van, de 3NF-ben nincs.",
+              "correct": false
+            },
+            {
+              "text": "3NF-ben van, mert minden attribútum függ a kulcstól.",
+              "correct": false
+            },
+            {
+              "text": "Nincs 1NF-ben.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az A → C részleges függés, mert C a kulcs egy valódi részétől is függ, és ez sérti a 2NF-et. Heath tétele szerint a felbontás: R1(A, C) és R2(A, B, D).\n\nA 3NF-hez először 2NF kell, így a „3NF-ben van” válasz biztosan hibás."
+        },
+        {
+          "type": "quiz",
+          "question": "A MŰTÁRGY(műtárgy_kód, műtárgy_neve, földrész, ország, város, műtárgy_kora) sémában miért nem teljesül a 3NF? (több helyes válasz is lehet)",
+          "options": [
+            {
+              "text": "Mert fennáll az {ország} → {földrész} függés, így a földrész csak közvetve függ a kulcstól.",
+              "correct": true
+            },
+            {
+              "text": "Mert a műtárgy_kód → ország → földrész lánc tranzitív függés.",
+              "correct": true
+            },
+            {
+              "text": "Mert a kulcs összetett.",
+              "correct": false
+            },
+            {
+              "text": "Mert a földrész összetett attribútum.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az első két válasz ugyanazt mondja kétféleképpen: egy másodlagos attribútum (földrész) egy másik másodlagos attribútumon (ország) keresztül függ a kulcstól.\n\nA kulcs itt egyszerű (műtárgy_kód), és az 1NF lépés után már minden attribútum atomi. A javítás: ORSZÁGOK(ország, földrész) leválasztása."
+        }
+      ]
+    },
+    {
+      "title": "9. gyakorlat – Relációalgebra",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Relációalgebrai műveletek és SQL-megfelelőik",
+          "body": "Jelölés ezen az oldalon: alsó index helyett szögletes zárójelet használunk, pl. σ[feltétel](R), π[oszlopok](R), γ[csoportosítás ; kimenet](R). A feladatlap a természetes illesztést *-gal jelöli, itt ⋈ a jele.\n\n- σ[feltétel](R), szelekció: sorokat szűr. SQL: `WHERE`.\n- π[A, B](R), projekció: oszlopokat választ ki. SQL: `SELECT A, B`. A relációalgebrában a reláció halmaz, ezért az ismétlődések eltűnnek. Ennek pontos megfelelője a `SELECT DISTINCT`.\n- R × S, Descartes-szorzat: minden sort minden sorral párosít. SQL: `FROM R, S` vagy `CROSS JOIN`.\n- R ⋈ S, természetes illesztés: az azonos nevű attribútumok egyezése alapján párosít. SQL: `NATURAL JOIN`, vagy gyakrabban `INNER JOIN ... ON`.\n- R ⋈[feltétel] S, théta-illesztés: ugyanaz, mint σ[feltétel](R × S). SQL: `INNER JOIN ... ON feltétel`.\n- R ∪ S, R ∩ S, R − S: halmazműveletek azonos szerkezetű relációkra. SQL: `UNION`, `INTERSECT`, `EXCEPT`. Régebbi MySQL-ben az utóbbi kettő helyett `IN` / `NOT IN` allekérdezést írunk.\n- ρ[új név](R), átnevezés. SQL: `AS` álnév.\n- γ[csoportosító attribútumok ; kimenet](R), csoportosítás és aggregálás (COUNT, SUM, AVG, MIN, MAX). SQL: `GROUP BY` és aggregátumfüggvények. Ha a γ fölé σ kerül, az a csoportokat szűri, SQL-ben ez a `HAVING`.\n\nA kifejezést belülről kifelé építjük: először illesztünk (⋈), aztán szűrünk (σ), végül kiválasztjuk az oszlopokat (π). Ha a π kerülne belülre, a szűréshez szükséges oszlop már nem létezne."
+        },
+        {
+          "type": "code",
+          "title": "9_1 / 1–3. feladat: illesztés, szelekció, projekció (relációalgebra → SQL)",
+          "body": "A séma (a feladatlap ábrája szerint): Aruk(AruKod, AruNev, AruEgysegar, KategKod), Kategoriak(KategKod, KategNev), Szamlak(Szamlaszam, VevoKod, VasarlasDatuma), SzamlakReszletei(Szamlaszam, AruKod, VasaroltMenny), Vevok(VevoKod, VevoNev, Irsz, VevoCim), Irszok(Irsz, Helyseg).\n\nA kommentekben a hivatalos relációalgebrai megoldás áll (9_1_relacioalgebra_megoldasok.pdf). Alatta a saját SQL-fordítás a repóban lévő adatb_gyak05.sql táblaneveivel. Ott az oszlopnevek eltérnek: aru_nev, kategoria_nev, telepulesek stb.\n\n1. feladat, termék neve, egységára, kategóriája: a kategória neve másik táblában van, ezért először illesztünk (Aruk ⋈ Kategoriak), és csak utána vetítünk (π).\n- `FROM aruk a INNER JOIN kategoriak k ON ...`: a két táblát a kategóriakód egyezése alapján párosítjuk. Az `a` és a `k` álnév.\n- `SELECT a.aru_nev, ...`: ez a projekció, csak a kért oszlopok maradnak.\n\n2. feladat, kecskeméti vevők: a helységnév csak az irányítószám-táblában van, ezért illesztés, majd σ[Helyseg = 'Kecskemét'], végül π.\n- A `WHERE` sor a szelekció. A helységnévre szűrünk, nem az irányítószámra: a dumpban Kecskeméthez két irányítószám tartozik (6000 és 6001).\n\n3. feladat, T betűs termékek számlái: három táblát kell illeszteni (Aruk ⋈ SzR ⋈ Szamlak). A számlaszám és a dátum a Szamlak-ban, a mennyiség a SzamlakReszletei-ben, a név és az ár az Aruk-ban van.\n- A relációalgebrai `AruNev = 'T*'` mintaillesztést jelent, ennek SQL-megfelelője a `LIKE 'T%'`.",
+          "language": "sql",
+          "code": "-- 1. π[AruNev, AruEgysegar, KategNev](Aruk ⋈ Kategoriak)\nSELECT a.aru_nev, a.aru_egysegar, k.kategoria_nev\nFROM aruk a\n  INNER JOIN kategoriak k ON a.aru_kategoriakod = k.kategoria_kod;\n\n-- 2. π[VevoNev, Helyseg, VevoCim](σ[Helyseg = 'Kecskemét'](Vevok ⋈ Irszok))\nSELECT v.vevo_nev, t.helyseg, v.vevo_cim\nFROM vevok v\n  INNER JOIN telepulesek t ON v.vevo_irsz = t.irsz\nWHERE t.helyseg = 'Kecskemét';\n\n-- 3. π[Szamlaszam, VasarlasDatuma, AruNev, AruEgysegar, VasaroltMenny]\n--      (σ[AruNev = 'T*'](Aruk ⋈ SzR ⋈ Szamlak))\nSELECT s.szamla_szam, s.szamla_datum, a.aru_nev,\n       a.aru_egysegar, r.szr_vasaroltmennyiseg\nFROM aruk a\n  INNER JOIN szamlakreszletei r ON r.szr_arukod = a.aru_kod\n  INNER JOIN szamlak s ON s.szamla_szam = r.szr_szamlaszam\nWHERE a.aru_nev LIKE 'T%';",
+          "notes": [
+            "A természetes illesztés (⋈, a lapon *) az azonos nevű oszlopokon illeszt. Az SQL-dumpban a nevek eltérnek (aru_kategoriakod és kategoria_kod), ezért ott kötelező az explicit ON feltétel.",
+            "Sorrend: illesztés → szelekció → projekció.",
+            "A relációalgebra halmazokkal dolgozik (nincs ismétlődés), az SQL alapból nem szűri az ismétlődést. Ha ez számít, írj DISTINCT-et."
+          ]
+        },
+        {
+          "type": "task",
+          "title": "9_1 / 4–6. feladat: csoportosítás (γ) és a csoportok szűrése",
+          "body": "- 4. Kategóriánként a kategória neve és az, hogy hányféle termék tartozik bele.\n- 5. Számlánként a számlaszám és a számlán vásárolt termékek összértéke.\n- 6. Termékenként, hány darabot adtak el belőle februárban. Csak azok jelenjenek meg, amelyekből összesen 10-nél kevesebbet adtak el.",
+          "solution": "A hivatalos relációalgebrai megoldások:\n- 4. γ[KategNev ; KategNev, COUNT(*)](Aruk ⋈ Kategoriak)\n- 5. γ[SzamlaSzam ; SzamlaSzam, SUM(AruEgysegar * VasaroltMenny)](Aruk ⋈ SzR)\n- 6. σ[SUM(VasMenny) < 10](γ[AruNev ; AruNev, SUM(VasMenny)](σ[VasarlasDatuma: 02.01.–02.28.](Aruk ⋈ SzR ⋈ Szamlak)))\n\nMagyarázat:\n- 4. feladat: az illesztés után minden sor egy termék a kategórianevével. A γ kategórianév szerint csoportosít, a COUNT(*) a csoport sorait, vagyis a termékfajtákat számolja.\n- 5. feladat: az összérték soronként egységár × mennyiség, ezt kell számlánként összegezni. Ehhez nem kell a Szamlak tábla, mert a számlaszám a SzamlakReszletei-ben is megvan.\n- 6. feladat, a két szűrés helye a lényeg. A februári dátumfeltétel soronkénti, ezért a γ alá kerül (SQL-ben `WHERE`). Az „összesen 10-nél kevesebb” viszont a csoport összegére vonatkozik, ezért a γ fölé kerül (SQL-ben `HAVING`).\n\nFigyelem, két csapda a 6. feladatban:\n- A hivatalos megoldás termékNÉV szerint csoportosít. A dumpban két különböző termék is „Televízió” nevű (aru_kod 5 és 6), ezeket a név szerinti csoportosítás összevonná. Biztosabb a kód és a név szerinti csoportosítás együtt.\n- A 02.01.–02.28. tartomány szökőévben kihagyja február 29-ét. A számlák 2012-esek, ami szökőév, bár ebben a dumpban nincs 29-i számla. A `MONTH(datum) = 2` feltétel biztonságosabb (több év esetén `YEAR`-ral együtt).\n\nAz alábbi SQL saját fordítás az adatb_gyak05 táblaneveivel.",
+          "code": "-- 4. kategóriánként a termékfajták száma\nSELECT k.kategoria_nev, COUNT(*) AS fajtak\nFROM aruk a\n  INNER JOIN kategoriak k ON a.aru_kategoriakod = k.kategoria_kod\nGROUP BY k.kategoria_kod, k.kategoria_nev;\n\n-- 5. számlánkénti összérték\nSELECT r.szr_szamlaszam,\n       SUM(a.aru_egysegar * r.szr_vasaroltmennyiseg) AS osszertek\nFROM aruk a\n  INNER JOIN szamlakreszletei r ON r.szr_arukod = a.aru_kod\nGROUP BY r.szr_szamlaszam;\n\n-- 6. februári eladások, csak a 10 db alattiak\nSELECT a.aru_nev, SUM(r.szr_vasaroltmennyiseg) AS eladott\nFROM aruk a\n  INNER JOIN szamlakreszletei r ON r.szr_arukod = a.aru_kod\n  INNER JOIN szamlak s ON s.szamla_szam = r.szr_szamlaszam\nWHERE MONTH(s.szamla_datum) = 2            -- soronkénti szűrés (γ alatt)\nGROUP BY a.aru_kod, a.aru_nev\nHAVING SUM(r.szr_vasaroltmennyiseg) < 10;  -- csoportszűrés (γ fölött)",
+          "language": "sql"
+        },
+        {
+          "type": "task",
+          "title": "9_1 / 7–8. feladat: összehasonlítás egy kiszámolt értékkel",
+          "body": "- 7. Azoknak a termékeknek az összes adata, amelyek egységára nagyobb az összes termék átlagos egységáránál.\n- 8. Azoknak a termékeknek az összes adata, amelyek drágábbak a legolcsóbb „Műszaki” kategóriájú terméknél.",
+          "solution": "A hivatalos megoldás két lépésben dolgozik: először egy segédértéket számol, aztán azzal szűr.\n- 7. A = γ[ ; AVG(AruEgysegar)](Aruk), majd σ[AruEgysegar > A](Aruk)\n- 8. B = γ[ ; MIN(AruEgysegar)](σ[KategNev = 'Műszaki'](Aruk ⋈ Kategoriak)), majd σ[AruEgysegar > B](Aruk)\n\nA γ csoportosító attribútum nélkül az egész relációt egyetlen csoportnak tekinti, így egyetlen számot ad. A lapon „Műűszak” és „AruEgysegas” elírás szerepel, helyesen Műszaki és AruEgysegar.\n\nSQL-ben a segédérték egy skalár allekérdezés lesz: zárójelben egy SELECT, amely pontosan egy értéket ad vissza.\n- Miért nem jó a `WHERE aru_egysegar > AVG(aru_egysegar)`? A WHERE soronként, még a csoportosítás előtt fut le, ott nem állhat aggregátumfüggvény. Az átlagot külön lekérdezésnek kell kiszámolnia.\n- A 8. feladatban az allekérdezésben kell az illesztés és a kategóriaszűrés. A külső lekérdezés minden terméket (bármely kategóriát) összehasonlít a kapott minimummal.\n- Egyenértékű írásmódok: `> ANY (SELECT ...)` ugyanaz, mint `> (SELECT MIN(...))`, és `> ALL (SELECT ...)` ugyanaz, mint `> (SELECT MAX(...))`.",
+          "code": "-- 7. átlagnál drágább termékek\nSELECT *\nFROM aruk\nWHERE aru_egysegar > (SELECT AVG(aru_egysegar) FROM aruk);\n\n-- 8. a legolcsóbb műszaki cikknél drágább termékek\nSELECT *\nFROM aruk\nWHERE aru_egysegar > (\n    SELECT MIN(a.aru_egysegar)\n    FROM aruk a\n      INNER JOIN kategoriak k ON a.aru_kategoriakod = k.kategoria_kod\n    WHERE k.kategoria_nev = 'Műszaki'\n);",
+          "language": "sql"
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik relációalgebrai kifejezés adja a kecskeméti vevők nevét?",
+          "options": [
+            {
+              "text": "π[VevoNev](σ[Helyseg = 'Kecskemét'](Vevok ⋈ Irszok))",
+              "correct": true
+            },
+            {
+              "text": "σ[Helyseg = 'Kecskemét'](π[VevoNev](Vevok ⋈ Irszok))",
+              "correct": false
+            },
+            {
+              "text": "π[VevoNev](σ[Helyseg = 'Kecskemét'](Vevok × Irszok))",
+              "correct": false
+            },
+            {
+              "text": "π[VevoNev](σ[Helyseg = 'Kecskemét'](Vevok))",
+              "correct": false
+            }
+          ],
+          "explanation": "- A második kifejezés hibás, mert a π után már csak a VevoNev oszlop marad, a Helyseg-re nem lehet szűrni.\n- A harmadik Descartes-szorzatot használ illesztési feltétel nélkül. Így minden vevő párosul a kecskeméti irányítószám-sorokkal, és a végén minden vevő neve megjelenik.\n- A negyediknél a Vevok relációban nincs Helyseg attribútum, csak Irsz."
+        }
+      ]
+    },
+    {
+      "title": "9. gyakorlat – SQL lekérdezések (db1: tanulók, tagozatok, osztályok)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "A SELECT felépítése és a végrehajtás logikai sorrendje",
+          "body": "Az adatbázis (db1.sql): `tanulok(gyerekid, gyereknev, fk_osztalyid, fk_tagozatid, dsk, atlag)`, `tagozatok(tagozat_id, tagozat_nev)`, `osztalyok(osztalyid, osztalyjel)`. Benne 8 tanuló, 3 tagozat (angol, francia, német) és 3 osztály (1.a, 1.b, 1.c). A dsk oszlop 0 vagy 1 értékű, az atlag `DECIMAL(4,1)` típusú.\n\nA záradékok leírási sorrendje: `SELECT … FROM … JOIN … ON … WHERE … GROUP BY … HAVING … ORDER BY …`\n\nA logikai végrehajtás sorrendje ettől eltér: FROM és JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. Ebből következik a legtöbb ZH-szabály:\n- A WHERE-ben nem lehet aggregátum (AVG, COUNT…), mert ekkor még nincsenek csoportok. A csoportra vonatkozó feltétel a HAVING-be kerül.\n- A WHERE a csoportosítás előtt szűr, tehát azt dönti el, mely sorok kerülnek egyáltalán a csoportokba.\n- A SELECT-ben megadott álnév (pl. `COUNT(*) AS db`) az ORDER BY-ban használható, a WHERE-ben nem.\n- GROUP BY esetén a SELECT-ben csak csoportosító oszlop vagy aggregátum állhat. Az újabb MySQL ONLY_FULL_GROUP_BY módban hibát ad, ha ez nem teljesül.\n\nHasznos részletek:\n- LIKE minták: `%` tetszőleges hosszú (akár üres) szöveget, `_` pontosan egy karaktert jelent. Tehát `'a%'` = a-val kezdődik, `'%a'` = a-ra végződik, `'%Balaton%'` = tartalmazza a szót.\n- `COUNT(*)` minden sort megszámol, `COUNT(oszlop)` csak a nem NULL értékeket. Az AVG, a SUM, a MIN és a MAX is kihagyja a NULL-okat.\n- ORDER BY alapból növekvő (ASC) sorrendet ad, csökkenőhöz `DESC` kell. Több rendezési kulcs: `ORDER BY tagozat_nev, osztalyjel`.",
+          "figure": {
+            "src": "/gamf/adatbazisok/select-sorrend.svg",
+            "alt": "Bal oldalon a záradékok leírási sorrendje: SELECT, FROM … JOIN … ON, WHERE, GROUP BY, HAVING, ORDER BY. Jobb oldalon a logikai végrehajtási sorrend: 1. FROM … JOIN … ON, 2. WHERE, 3. GROUP BY, 4. HAVING, 5. SELECT, 6. ORDER BY. A SELECT az első helyről az ötödikre kerül.",
+            "width": 480,
+            "height": 298,
+            "caption": "Leírási és logikai végrehajtási sorrend"
+          }
+        },
+        {
+          "type": "code",
+          "title": "9_2 A): átlag tagozatonként, csak az a-ra végződő nevűek, HAVING-gel",
+          "body": "Feladat: az a-ra végződő nevű tanulók átlaga tagozatonként. Csak a 4.0-nél nagyobb átlagú tagozatok jelenjenek meg, tagozatnév szerint rendezve.\n\nZáradékonként (hivatalos megoldás):\n- `FROM tanulok INNER JOIN tagozatok ON fk_tagozatid = tagozat_id`: a tagozat neve a másik táblában van, ezért illesztünk. A tanuló idegen kulcsa (fk_tagozatid) egyezik a tagozat kulcsával.\n- `WHERE gyereknev LIKE \"%a\"`: soronkénti szűrés, csak az a-ra végződő nevek maradnak. Ennek a csoportosítás előtt kell lefutnia, hiszen az átlagot már csak ezekből a tanulókból számoljuk.\n- `GROUP BY tagozat_nev`: tagozatonként egy csoport.\n- `SELECT tagozat_nev, avg(atlag)`: csoportonként a név és az átlag.\n- `HAVING avg(atlag) > 4`: a csoportok szűrése. Aggregátumra vonatkozik, ezért nem WHERE.\n- `ORDER BY tagozat_nev`: rendezés.\n\nKézzel végigszámolva a db1.sql adataival. Az a-ra végződő nevűek: Nagy Kata (angol, 4.6), Kiss Ilona (német, 3.2), Kiss Renáta (francia, 4.7), Alföldy Petra (angol, 4.0) és Kisjuhász Tamara (francia, 3.6).\n- angol: (4.6 + 4.0) / 2 = 4.3, megmarad\n- francia: (4.7 + 3.6) / 2 = 4.15, megmarad\n- német: 3.2, kiesik a HAVING miatt\n\nAz eredmény tehát két sor: angol 4.3 és francia 4.15.",
+          "language": "sql",
+          "code": "SELECT tagozat_nev, avg(atlag)\nFROM tanulok INNER JOIN tagozatok ON fk_tagozatid = tagozat_id\nWHERE gyereknev LIKE \"%a\"\nGROUP BY tagozat_nev\nHAVING avg(atlag) > 4\nORDER BY tagozat_nev;",
+          "notes": [
+            "Ami soronkénti, az a WHERE-be kerül, ami csoportszintű, az a HAVING-be.",
+            "A megoldás idézőjellel írja a mintát (\"%a\"). MySQL-ben ez alapbeállítással működik, de a szabványos SQL-ben a szöveg aposztróf között áll: '%a'. ANSI_QUOTES módban az idézőjeles szöveg oszlopnévnek számítana.",
+            "Ha az oszlopnév egyértelmű (csak egy táblában van ilyen), nem kötelező elé írni a táblanevet. Több táblánál azért érdemes álnevet használni."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "9_2 B): csoportszűrés nem korrelált allekérdezéssel",
+          "body": "Feladat: mint az A), de csak azok a tagozatok jelenjenek meg, ahol az átlag kisebb az ÖSSZES tanuló átlagánál.\n\nMi változik az A)-hoz képest? Csak a HAVING feltétel, amelyben a 4-es konstans helyére egy allekérdezés kerül.\n- `(SELECT avg(atlag) FROM tanulok)`: nem korrelált (független) allekérdezés. Egyszer fut le, egyetlen számot ad, és nem hivatkozik a külső lekérdezésre.\n- A külső WHERE (a-ra végződő nevek) erre nem vonatkozik, mert az allekérdezésnek saját FROM-ja van szűrés nélkül. Így tényleg az összes tanuló átlagát adja, ahogy a feladat kéri.\n\nKézzel számolva: a 8 tanuló átlagainak összege 33.2, ennek átlaga 33.2 / 8 = 4.15.\n- angol: 4.3, nem kisebb\n- francia: 4.15, egyenlő, tehát nem kisebb (szigorú <)\n- német: 3.2, megmarad\n\nAz eredmény: német 3.2. A MySQL a DECIMAL oszlopon pontosan számol, ezért a 4.15 = 4.15 egyenlőség valóban fennáll.",
+          "language": "sql",
+          "code": "SELECT tagozat_nev, avg(atlag)\nFROM tanulok INNER JOIN tagozatok ON fk_tagozatid = tagozat_id\nWHERE gyereknev LIKE \"%a\"\nGROUP BY tagozat_nev\nHAVING avg(atlag) < (SELECT avg(atlag) FROM tanulok)\nORDER BY tagozat_nev;",
+          "notes": [
+            "A skalár allekérdezés zárójelben áll, és pontosan egy értéket ad vissza. Ezért állhat egy összehasonlító operátor (<, >, =) jobb oldalán.",
+            "A határeseteket (egyenlőség) mindig gondold végig: a < és a <= más eredményt adhat."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "9_2 C): korrelált allekérdezés, tanuló a saját tagozatának átlagához mérve",
+          "body": "Feladat: ábécérendben azok a DSK-s tanulók (név, átlag, tagozat), akiknek az átlaga jobb, mint a velük egy tagozatra járó, nem DSK-s tanulók átlaga.\n\nZáradékonként (hivatalos megoldás):\n- `FROM tanulok AS t1 INNER JOIN tagozatok ...`: a külső lekérdezés tanulói t1 álnevet kapnak, hogy az allekérdezésből hivatkozni lehessen rájuk.\n- `WHERE dsk = 1 AND atlag > (...)`: csak a DSK-s tanulók maradnak, és az átlagukat összehasonlítjuk az allekérdezés eredményével.\n- Az allekérdezés `FROM tanulok AS t2 WHERE t1.fk_tagozatid = t2.fk_tagozatid AND dsk = 0`: a t2 ugyanaz a tábla, másik álnévvel. A `t1.fk_tagozatid` hivatkozás miatt korrelált: a külső lekérdezés minden egyes sorára újra kiértékelődik, és mindig az adott tanuló tagozatának nem DSK-s átlagát adja.\n- Az allekérdezésben a minősítés nélküli `dsk` a legbelső táblára, azaz t2-re vonatkozik. Ez itt helyes, de átláthatóbb, ha kiírod: `t2.dsk = 0`.\n- `ORDER BY gyereknev`: ábécérend.\n\nKézzel végigszámolva:\n- angol tagozat: a DSK-s Nagy Kata, Tóth Péter és Alföldy Petra. Nem DSK-s tanuló nincs, ezért az allekérdezés AVG-je üres halmazon NULL. Az `atlag > NULL` értéke ismeretlen (UNKNOWN), tehát egyikük sem kerül be.\n- francia tagozat: a nem DSK-s átlag Mai János 3.9-e. Kiss Renáta (4.7) bekerül, Kisjuhász Tamara (3.6) nem.\n- német tagozat: nincs DSK-s tanuló.\n\nAz eredmény: Kiss Renáta, 4.7, francia.",
+          "language": "sql",
+          "code": "SELECT gyereknev, atlag, tagozat_nev\nFROM tanulok AS t1 INNER JOIN tagozatok ON fk_tagozatid = tagozat_id\nWHERE dsk = 1\n  AND atlag > (SELECT avg(atlag)\n               FROM tanulok AS t2\n               WHERE t1.fk_tagozatid = t2.fk_tagozatid\n                 AND dsk = 0)\nORDER BY gyereknev;",
+          "notes": [
+            "Korrelált allekérdezés: a belső SELECT a külső sor egy értékére hivatkozik (t1.fk_tagozatid), ezért soronként fut le.",
+            "Az aggregátum üres halmazon NULL-t ad (a COUNT kivételével, az 0-t), és a NULL-lal való összehasonlítás soha nem igaz. Ezért esnek ki itt az angolos DSK-s tanulók.",
+            "Ha a feladat azt kérné, hogy összehasonlítási alap nélkül is megjelenjenek, a feltételt ki kellene egészíteni, pl. NOT EXISTS-szel."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "9_2 D): két illesztés és csoportosítás két oszlop szerint",
+          "body": "Feladat: osztályonként és tagozatonként az osztály jele, a tagozat neve, a tanulók száma és az átlaguk. Rendezés tagozatnév, ezen belül osztályjel szerint.\n\nZáradékonként (hivatalos megoldás):\n- Két INNER JOIN kell, mert három táblából kell adat: a tanulóhoz illesztjük a tagozatot, majd az osztályt. A zárójel a FROM-ban csak a sorrendet teszi láthatóvá, nem kötelező.\n- `GROUP BY osztalyjel, tagozat_nev`: a csoport az (osztály, tagozat) PÁR. Minden olyan párból, amelyhez van tanuló, egy sor lesz.\n- `count(*)` a csoportban lévő tanulók számát adja, `avg(atlag)` az átlagukat.\n- `ORDER BY tagozat_nev, osztalyjel`: először tagozat, azon belül osztály szerint rendez.\n\nKézzel számolva hat sor jön ki (osztály, tagozat, létszám, átlag):\n- 1.a, angol, 1 fő, 4.6\n- 1.b, angol, 1 fő, 5.0\n- 1.c, angol, 1 fő, 4.0\n- 1.b, francia, 1 fő, 4.7\n- 1.c, francia, 2 fő, 3.75\n- 1.a, német, 2 fő, 3.7",
+          "language": "sql",
+          "code": "SELECT osztalyjel, tagozat_nev, count(*), avg(atlag)\nFROM (tanulok INNER JOIN tagozatok ON fk_tagozatid = tagozat_id)\n     INNER JOIN osztalyok ON fk_osztalyid = osztalyid\nGROUP BY osztalyjel, tagozat_nev\nORDER BY tagozat_nev, osztalyjel;",
+          "notes": [
+            "Ahány oszlop szerint csoportosítasz, annyiféle értékkombináció lesz a csoport.",
+            "INNER JOIN esetén csak az illeszkedő sorok maradnak. Az olyan osztály–tagozat pár, amelyhez nincs tanuló, nem jelenik meg.",
+            "Név helyett biztonságosabb kód szerint csoportosítani (pl. tagozat_id, tagozat_nev), ha a nevek ismétlődhetnek. Itt egyediek, ezért nem okoz gondot."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "A 9_2 A) feladatban hol kell szűrni arra, hogy csak a 4.0-nél nagyobb átlagú TAGOZATOK jelenjenek meg?",
+          "options": [
+            {
+              "text": "HAVING avg(atlag) > 4",
+              "correct": true
+            },
+            {
+              "text": "WHERE avg(atlag) > 4",
+              "correct": false
+            },
+            {
+              "text": "WHERE atlag > 4",
+              "correct": false
+            },
+            {
+              "text": "ORDER BY avg(atlag) > 4",
+              "correct": false
+            }
+          ],
+          "explanation": "A tagozat átlaga csoportszintű érték, ezért a HAVING-be kell írni. A `WHERE avg(...)` szintaktikai hiba, mert a WHERE-ben nem lehet aggregátum.\n\nA `WHERE atlag > 4` nem hibás szintaktikailag, de mást jelent: a 4-nél jobb TANULÓKAT válogatja ki az átlagolás előtt, így eltorzítja a tagozatátlagot."
+        },
+        {
+          "type": "quiz",
+          "question": "A 9_2 C) lekérdezésben mi történik egy olyan DSK-s tanulóval, akinek a tagozatán nincs nem DSK-s tanuló?",
+          "options": [
+            {
+              "text": "Kimarad az eredményből, mert az allekérdezés NULL-t ad, és az atlag > NULL nem igaz.",
+              "correct": true
+            },
+            {
+              "text": "Mindig bekerül, mert bármely szám nagyobb a semminél.",
+              "correct": false
+            },
+            {
+              "text": "A lekérdezés hibát ad (\"subquery returns no rows\").",
+              "correct": false
+            },
+            {
+              "text": "Az allekérdezés 0-t ad, ezért bekerül.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az AVG üres halmazon NULL-t ad, nem 0-t. A NULL-lal végzett összehasonlítás eredménye UNKNOWN, a WHERE pedig csak a TRUE sorokat tartja meg.\n\nA db1 adatain épp ez történik az angol tagozat DSK-s tanulóival."
+        }
+      ]
+    },
+    {
+      "title": "10. gyakorlat – PSZR gyakorló feladatsor (balatoni hajók)",
+      "items": [
+        {
+          "type": "code",
+          "title": "DDL és DML: táblák, kulcsok, idegen kulcsok a hajós adatbázis dumpjából",
+          "body": "A gyakorlaton importált adatbázisok phpMyAdmin-exportok (.sql). Ezekből jól látszik, hogyan jön létre egy séma SQL-ben. A kód az adatb1_gyak10.sql rövidített változata. Az utolsó két parancs (UPDATE, DELETE) csak szintaxis-minta, nem a dump része.\n\n- DDL (Data Definition Language): a szerkezetet definiálja, pl. `CREATE DATABASE`, `CREATE TABLE`, `ALTER TABLE`, `DROP TABLE`.\n- DML (Data Manipulation Language): az adatokat kezeli, pl. `INSERT`, `UPDATE`, `DELETE` (és a lekérdező `SELECT`).\n\nSoronként:\n- `CREATE DATABASE … COLLATE utf8_hungarian_ci`: magyar ábécé szerinti rendezés és kis- és nagybetű-érzéketlen összehasonlítás.\n- `CREATE TABLE hajok (…)`: oszlopnév, típus (`INT`, `VARCHAR(255)`, `BIT(1)` mint logikai érték) és NULL-ozhatóság.\n- `ALTER TABLE … ADD PRIMARY KEY (az)`: elsődleges kulcs. Az `ADD KEY tulaz (tulajaz)` egyszerű index a gyorsabb illesztéshez.\n- `ADD CONSTRAINT … FOREIGN KEY (tulajaz) REFERENCES tulajdonosok (az)`: idegen kulcs. Az adatbázis ezután nem engedi, hogy egy hajó nem létező tulajdonosra hivatkozzon.\n- Az export a kulcsokat és a megszorításokat az adatok betöltése UTÁN adja hozzá. Így az INSERT-ek sorrendje nem számít: a hajok tábla előbb töltődik, mint a tulajdonosok.\n- `INSERT INTO … VALUES (…), (…)`: több sor egy utasításban. A `b'1'` bitliterál.",
+          "language": "sql",
+          "code": "-- DDL: szerkezet (adatb1_gyak10.sql alapján, rövidítve)\nCREATE DATABASE IF NOT EXISTS adatb1_gyak10\n  DEFAULT CHARACTER SET utf8 COLLATE utf8_hungarian_ci;\nUSE adatb1_gyak10;\n\nCREATE TABLE tulajdonosok (\n  az    INT(11) NOT NULL,\n  nev   VARCHAR(255) DEFAULT NULL,\n  varos VARCHAR(255) DEFAULT NULL\n) ENGINE=InnoDB;\n\nCREATE TABLE hajok (\n  az      INT(11) NOT NULL,\n  nev     VARCHAR(255) DEFAULT NULL,\n  tipus   VARCHAR(255) DEFAULT NULL,\n  tulajaz INT(11) DEFAULT NULL,\n  uzemel  BIT(1) DEFAULT NULL\n) ENGINE=InnoDB;\n\nCREATE TABLE reginevek (\n  az     INT(11) NOT NULL,\n  hajoaz INT(11) DEFAULT NULL,\n  nev    VARCHAR(255) DEFAULT NULL\n) ENGINE=InnoDB;\n\n-- DML: adatok (két valódi sor a dumpból)\nINSERT INTO hajok (az, nev, tipus, tulajaz, uzemel) VALUES\n  (1, 'Baross Gábor', 'komp', 1, b'1'),\n  (2, 'Akali', 'személyhajó', 1, b'1');\n\n-- kulcsok és idegen kulcsok utólag (így exportál a phpMyAdmin)\nALTER TABLE tulajdonosok ADD PRIMARY KEY (az);\nALTER TABLE hajok ADD PRIMARY KEY (az), ADD KEY tulaz (tulajaz);\nALTER TABLE reginevek ADD PRIMARY KEY (az), ADD KEY hajoaz (hajoaz);\n\nALTER TABLE hajok\n  ADD CONSTRAINT hajok_ibfk_1 FOREIGN KEY (tulajaz) REFERENCES tulajdonosok (az);\nALTER TABLE reginevek\n  ADD CONSTRAINT reginevek_ibfk_1 FOREIGN KEY (hajoaz) REFERENCES hajok (az);\n\n-- szintaxis-minták (nem a dumpból)\nUPDATE hajok SET uzemel = b'0' WHERE az = 1;\nDELETE FROM reginevek WHERE hajoaz = 1;",
+          "notes": [
+            "Idegen kulcsot csak az InnoDB motor tart be. A db1.sql tanulok és osztalyok táblái MyISAM motorúak, ott az fk_ előtagú oszlopok csak névkonvenciót jelentenek, megszorítás nélkül.",
+            "Az idegen kulcs és a hivatkozott kulcs típusa egyezzen meg (itt mindkettő INT(11)).",
+            "WHERE nélküli UPDATE vagy DELETE a tábla összes sorát érinti, ezért mindig nézd meg a feltételt."
+          ]
+        },
+        {
+          "type": "task",
+          "title": "PSZR 1. feladat: filmes adatbázis EK-diagramja",
+          "body": "A két világháború közötti filmek: cím, gyártási (befejezési) év, első bemutató dátuma. Az is kell, hogy a film elérhető-e a YouTube-on, és ha igen, milyen hosszú. Az alkotóknak a nevét és a nemét tároljuk. Egy filmhez több alkotó tartozik (színész, rendező, forgatókönyvíró, operatőr stb.), és egy alkotó több filmben is közreműködhet, akár változó feladattal.",
+          "solution": "A hivatalos megoldás diagramja:\n- FILM egyed: id (kulcs), cím, gyártásiév, bemutató, youtube, hossz.\n- MŰVÉSZ egyed: id (kulcs), név, nem.\n- ALKOTÓ kapcsolat: FILM és MŰVÉSZ között, N:M (villa mindkét oldalon), saját attribútuma a szerepkör.\n\nMiért így?\n- Az N:M abból jön, hogy egy filmnek több alkotója van, és egy alkotó több filmben dolgozik.\n- A szerepkör a kapcsolat attribútuma, nem a művészé, mert ugyanaz az ember az egyik filmben színész, a másikban rendező lehet. A szerepkör tehát a (film, művész) párt jellemzi.\n- A youtube logikai attribútum, a hossz csak akkor kap értéket, ha a film elérhető. Relációs sémában ez NULL-ozható oszlop lesz.\n- Mesterséges kulcsokat (id) használunk, mert sem a cím, sem a név nem biztosan egyedi.\n\nSaját megjegyzés: ha egy ember ugyanabban a filmben két szerepkörben is dolgozott (pl. rendező és színész), akkor a kapcsolótábla kulcsába a szerepkört is fel kell venni: ALKOTÓ(filmID, művészID, szerepkör)."
+        },
+        {
+          "type": "task",
+          "title": "PSZR 2. feladat: balatoni hajók, relációsémák az EK-diagramból",
+          "body": "Az EK-diagram egyedei: TÖRTÉNET (történetID, korábbiNév, váltDátum), HAJÓ (ID, név, típus, üzemel), TULAJDONOS (tulajdonosID, név, székhely). Kapcsolatai: NÉVVÁLT (TÖRTÉNET–HAJÓ) és KIÉ (HAJÓ–TULAJDONOS, saját attribútuma a hányad, vagyis a tulajdoni hányad). Az értéktartományokat csak a HAJÓ egyednél kell megadni.",
+          "solution": "A számosságok a diagramról:\n- NÉVVÁLT: a TÖRTÉNET oldalán „nulla vagy több”, a HAJÓ oldalán „pontosan egy”. Ez 1:N: egy hajónak több (vagy nulla) korábbi neve lehet, egy névváltás pontosan egy hajóhoz tartozik.\n- KIÉ: mindkét oldalon „egy vagy több”, tehát N:M. Egy hajónak több tulajdonosa lehet (ezért kell a hányad), és egy tulajdonosnak több hajója.\n\nA hivatalos megoldás lépései:\n- Az egyedekből és kapcsolatokból először: TÖRTÉNET(történetID, korábbiNév, váltDátum) és NÉVVÁLT(történetID, ID). A NÉVVÁLT kulcsa a történetID, mert egy névváltás egy hajóhoz tartozik.\n- Azonos a kulcsuk, ezért összevonjuk őket: `TÖRTÉNET(történetID, korábbiNév, váltDátum, ID)`, ahol az ID idegen kulcs a HAJÓ-ra (a lapon pontozott aláhúzás jelöli).\n- `HAJÓ(ID, név, típus, üzemel)`, kulcs: ID\n- `KIÉ(ID, tulajdonosID, hányad)`, kulcs: {ID, tulajdonosID}. N:M kapcsolótábla, a hányad a kapcsolat attribútuma.\n- `TULAJDONOS(tulajdonosID, név, székhely)`, kulcs: tulajdonosID\n\nÉrtéktartományok:\n- dom(ID) = {egész szám, egyedi}\n- dom(név) = {legfeljebb 30 karakteres szöveg}\n- dom(típus) = {legfeljebb 30 karakteres szöveg}\n- dom(üzemel) = {logikai}\n\nFigyelem: az importálható adatb1_gyak10 adatbázis egyszerűbb a diagramnál. Ott a hajok.tulajaz miatt egy hajónak csak egy tulajdonosa van (1:N, hányad nélkül), a reginevek táblában pedig nincs dátum. Az SQL-feladatok ezen a táblaszerkezeten dolgoznak."
+        },
+        {
+          "type": "code",
+          "title": "PSZR 3–5. feladat: szűrés, LIKE, csoportosítás (+ relációalgebra)",
+          "body": "Táblák: `hajok(az, nev, tipus, tulajaz, uzemel)`, `tulajdonosok(az, nev, varos)`, `reginevek(az, hajoaz, nev)`. Az SQL és a relációalgebra a hivatalos megoldásból származik, a 3. feladatnál az ORDER BY saját kiegészítés.\n\n3. feladat, a jelenleg üzemelő személyhajók neve ábécérendben (elvárás: 25–32 rekord):\n- `WHERE uzemel AND tipus = 'személyhajó'`: két feltétel ÉS kapcsolatban. Az uzemel `BIT(1)` típusú, a b'1' igaznak számít, ezért elég önmagában leírni. Egyértelműbb az `uzemel = 1` alak.\n- Figyelem: a hivatalos megoldásból hiányzik az `ORDER BY nev`, pedig a feladat ábécérendet kér. ZH-n ezért pontot vonnának le.\n\n4. feladat, a „Balaton” szórészletet tartalmazó nevű hajók és tulajdonosaik (3–8 rekord):\n- `INNER JOIN tulajdonosok t ON h.tulajaz = t.az`: a hajó idegen kulcsát illesztjük a tulajdonos kulcsához.\n- `LIKE '%Balaton%'`: a szó bárhol lehet a névben, így a „Balatonboglár” is illeszkedik. A `_ci` collation miatt a kis- és nagybetű nem számít.\n- Mindkét kimeneti oszlop neve nev. Olvashatóbb, ha álnevet adsz: `h.nev AS hajo, t.nev AS tulajdonos`.\n\n5. feladat, típusonként hány hajó üzemel, darabszám szerint csökkenően (8–15 rekord):\n- A `WHERE uzemel` a csoportosítás előtt szűr, ezért csak az üzemelő hajók számítanak.\n- `GROUP BY tipus` és `COUNT(*) AS db`: típusonként a darabszám.\n- `ORDER BY db DESC`: az álnév az ORDER BY-ban használható.\n\nEllenőrzés: a dump adatain (SQLite-ban lefuttatva) a három lekérdezés 28, 3 és 9 sort ad, mindegyik a megadott tartományban van.",
+          "language": "sql",
+          "code": "-- 3. feladat\nSELECT nev\nFROM hajok\nWHERE uzemel\n  AND tipus = 'személyhajó'\nORDER BY nev;          -- a hivatalos megoldásból hiányzik!\n-- π[hajok.nev](σ[uzemel ∧ tipus = 'személyhajó'](hajok))\n\n-- 4. feladat\nSELECT h.nev, t.nev\nFROM hajok h INNER JOIN tulajdonosok t ON h.tulajaz = t.az\nWHERE h.nev LIKE '%Balaton%';\n-- π[hajok.nev, tulajdonosok.nev](σ[hajok.nev LIKE '*Balaton*'](hajok ⋈ tulajdonosok))\n\n-- 5. feladat\nSELECT tipus, COUNT(*) AS db\nFROM hajok\nWHERE uzemel\nGROUP BY tipus\nORDER BY db DESC;\n-- γ[tipus ; tipus, COUNT(az)](σ[uzemel](hajok))",
+          "notes": [
+            "Ha a feladat rendezést kér (ábécérend, csökkenő sorrend), ORDER BY nélkül nem teljes a megoldás.",
+            "Figyelem, a 4. relációalgebrai kifejezésnél: a természetes illesztés az azonos nevű oszlopokon illeszt, a hajok és a tulajdonosok tábla pedig az az és a nev oszlopban is egyezik. Pontosabb a théta-illesztés: hajok ⋈[hajok.tulajaz = tulajdonosok.az] tulajdonosok.",
+            "A rendezés (ORDER BY) nem része a klasszikus relációalgebrának, ezért hiányzik az 5. kifejezésből."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "PSZR 6–8. feladat: allekérdezések (NOT IN, =, IN)",
+          "body": "6. feladat, hány hajónak nem volt névváltoztatása (1 rekord, 60–70 közötti érték):\n- A belső `SELECT DISTINCT hajoaz FROM reginevek` azoknak a hajóknak az azonosítóit adja, amelyeknek volt régi neve.\n- A külső `WHERE az NOT IN (...)` azokat a hajókat tartja meg, amelyek nincsenek a listában. A `COUNT(*)` megszámolja őket.\n- Figyelem: ha az allekérdezés eredményében NULL is van, a `NOT IN` egyetlen sorra sem lesz igaz, és az eredmény 0. Ebben a dumpban a hajoaz-ban nincs NULL, de a NULL-biztos változat a `NOT EXISTS` (lásd a kód végén).\n\n7. feladat, az Akali nevű hajó tulajdonosának összes hajója, névvel és típussal (40–50 rekord):\n- A belső lekérdezés megkeresi az Akali tulajdonosának azonosítóját. A külső minden olyan hajót kilistáz, amelynek ugyanez a tulajdonosa, magát az Akalit is beleértve.\n- Az `=` csak akkor működik, ha az allekérdezés legfeljebb egy sort ad. Ha két Akali nevű hajó lenne, „Subquery returns more than 1 row” hibát kapnánk. Biztonságosabb az `IN`.\n\n8. feladat, azok a tulajdonosok (név, székhely), akiknek személyhajója és vitorlása is van, mindenki csak egyszer (1–5 rekord):\n- Egy soron belül a tipus nem lehet egyszerre 'személyhajó' és 'vitorlás', ezért a `WHERE tipus = 'személyhajó' AND tipus = 'vitorlás'` mindig üres eredményt adna. A megoldás: a személyhajós sorokat szűrjük, és megköveteljük, hogy a tulajdonos szerepeljen a vitorlástulajdonosok halmazában (`IN`). Relációalgebrában ez metszet.\n- A külső `DISTINCT` kell, mert egy tulajdonosnak több személyhajója is lehet. Az allekérdezésben a DISTINCT fölösleges, de nem árt.\n\nEllenőrzés: a dump adatain (SQLite-ban lefuttatva) a 6. feladat értéke 66, a 7. feladat 48 sort, a 8. feladat 4 sort ad. Mind a megadott tartományban van.",
+          "language": "sql",
+          "code": "-- 6. feladat: névváltoztatás nélküli hajók száma\nSELECT COUNT(*)\nFROM hajok\nWHERE az NOT IN (\n    SELECT DISTINCT hajoaz\n    FROM reginevek\n);\n\n-- 7. feladat: az Akali tulajdonosának hajói\nSELECT nev, tipus\nFROM hajok\nWHERE tulajaz = (\n    SELECT tulajaz\n    FROM hajok\n    WHERE nev = 'Akali'\n);\n\n-- 8. feladat: személyhajó ÉS vitorlás tulajdonosai\nSELECT DISTINCT t.nev, t.varos\nFROM hajok h INNER JOIN tulajdonosok t ON h.tulajaz = t.az\nWHERE tipus = 'személyhajó'\n  AND h.tulajaz IN (\n      SELECT DISTINCT tulajaz\n      FROM hajok\n      WHERE tipus = 'vitorlás'\n  );\n\n-- 6. feladat NULL-biztos változata (saját)\nSELECT COUNT(*)\nFROM hajok h\nWHERE NOT EXISTS (SELECT 1 FROM reginevek r WHERE r.hajoaz = h.az);",
+          "notes": [
+            "IN vagy NOT IN: az allekérdezés egy oszlopot, de akár több sort is adhat. Az = csak egysoros (skalár) allekérdezéssel használható.",
+            "„X-e és Y-a is van” típusú feladat: két halmaz metszete (IN allekérdezés vagy önillesztés), nem egy soron belüli AND.",
+            "A NOT IN és a NULL veszélyes páros. A NOT EXISTS vagy a LEFT JOIN … WHERE … IS NULL nem érzékeny erre."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Ha a reginevek.hajoaz oszlopban lenne egyetlen NULL érték is, mit adna a 6. feladat NOT IN-es lekérdezése?",
+          "options": [
+            {
+              "text": "0-t, mert az az NOT IN (…, NULL) feltétel egyetlen sorra sem lesz igaz.",
+              "correct": true
+            },
+            {
+              "text": "Ugyanannyit, mint NULL nélkül, mert a NULL-t a NOT IN kihagyja.",
+              "correct": false
+            },
+            {
+              "text": "Eggyel többet.",
+              "correct": false
+            },
+            {
+              "text": "Hibát dob.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az `x NOT IN (a, b, NULL)` azt jelenti, hogy `x <> a AND x <> b AND x <> NULL`. Az utolsó tag UNKNOWN, ezért az egész kifejezés soha nem lehet TRUE, így minden sor kiesik, és a COUNT(*) 0 lesz.\n\nA NOT EXISTS-es változatot ez nem érinti."
+        }
+      ]
+    },
+    {
+      "title": "Próba-ZH (adatb_probaZH) – megoldás magyarázattal",
+      "items": [
+        {
+          "type": "concept",
+          "title": "A próba-ZH felépítése, pontozása és az adatbázis",
+          "body": "A próba-ZH hét feladatból áll, összesen 40 pont:\n- 1. EK-diagram tervezése szövegből: 7 pont\n- 2. relációsémák EK-diagramból: 6 pont\n- 3. kulcs meghatározása és normalizálás 3NF-re: 6 pont\n- 4–6. SQL-lekérdezések: 5 + 5 + 5 pont\n- 7. szerkezetmódosítás (ALTER TABLE, idegen kulcs) és adatmódosítás (UPDATE): 6 pont\n\nAz SQL-megoldásokat egy Word-fájlban kell beadni. A feladatok mellett ott a várt rekordszám-tartomány: ezzel ellenőrizheted a saját megoldásodat.\n\nAz importálandó adatbázis (adatb1_gyak09_probazh.sql):\n- `szerelok(az, nev, kezdev)`: 6 szerelő\n- `munkalapok(az, bedatum, javdatum, helyaz, szereloaz, munkaora, anyagar)`: 636 munkalap 2015 januárja és 2016 februárja között\n- `helyek(az, telepules, utca_hsz)`: 496 cím öt településen (Barackfalva, Kékség, Kőváros, Sárgahegy, Zöldhely)\n- `jarasok(az, jarasnev)`: (1, 'Zölddomb járás') és (2, 'Sárgaerdő járás')\n- Idegen kulcsok: munkalapok.szereloaz → szerelok.az és munkalapok.helyaz → helyek.az\n\nFontos: a repóban a próba-ZH-hoz nincs hivatalos megoldás. Az alábbiak saját kidolgozások. Az SQL-lekérdezések a mellékelt dump adatain SQLite-ban lefuttatva (MySQL-szerver nélkül) mind a feladatban megadott tartományba eső sorszámot adták."
+        },
+        {
+          "type": "task",
+          "title": "Próba-ZH 1. feladat: tanfolyamszervező cég EK-diagramja (7 pont)",
+          "body": "Nyilvántartjuk:\n- a tanfolyamokat (elnevezés, szerezhető képzettség, annak szintje, a megkezdéshez szükséges iskolai végzettség, ár);\n- a helyszíneket (irányítószám, város, közelebbi cím, teremszám, férőhelyek száma). Egy tanfolyam több helyszínen is lehet, ilyenkor tudni kell a kezdődátumot, és egy helyszínen több tanfolyam is lehet;\n- a jelentkezőket (név, lakcím egyszerű attribútumként, iskolai végzettség). Egy jelentkező egy tanfolyamot egy adott helyszínen teljesít, de több tanfolyam hallgatója is lehet, akár eltérő helyszínen.",
+          "solution": "Saját megoldás. Nincs hivatalos.\n\nEgyedek, mesterséges kulccsal, mert egyik természetes attribútum sem biztosan egyedi:\n- TANFOLYAM (tanfolyamID, elnevezés, képzettség, képzettség_szint, előfeltétel_végzettség, ár)\n- HELYSZÍN (helyszínID, irsz, város, cím, teremszám, férőhely)\n- JELENTKEZŐ (jelentkezőID, név, lakcím, végzettség)\n\nKapcsolatok:\n- MEGRENDEZÉS: TANFOLYAM és HELYSZÍN között, N:M. Egy tanfolyam több helyszínen, egy helyszínen több tanfolyam. Saját attribútuma a kezdődátum, mert a dátum a (tanfolyam, helyszín) párt jellemzi, nem külön egyiket.\n- JELENTKEZÉS: a jelentkező egy konkrét tanfolyamot egy konkrét helyszínen végez. Ez háromágú kapcsolat a JELENTKEZŐ, a TANFOLYAM és a HELYSZÍN között. Az „egy tanfolyamot egy adott helyszínen teljesít” mondat azt jelenti, hogy a (jelentkező, tanfolyam) pár már meghatározza a helyszínt. A kapcsolat kulcsa tehát {jelentkezőID, tanfolyamID}, a HELYSZÍN felőli ág „egy” számosságú.\n\nElfogadható alternatíva: a MEGRENDEZÉS-ből önálló egyedet csinálunk, pl. INDÍTÁS (indításID, kezdődátum). Ez N:1 kapcsolatban áll a TANFOLYAM-mal és a HELYSZÍN-nel, a JELENTKEZŐ pedig N:M kapcsolatban az INDÍTÁS-sal. Előnye, hogy jelentkezni csak ténylegesen meghirdetett (tanfolyam, helyszín) párra lehet, és ugyanaz a tanfolyam ugyanott több időpontban is indulhat.\n\nPontozási szempontok, amikre érdemes figyelni:\n- minden egyednek legyen aláhúzott kulcsa;\n- a kezdődátum a kapcsolaton legyen, ne a tanfolyamon;\n- a számosságot mindkét végen jelöld;\n- az irányítószám → város függés miatt a TELEPÜLÉS külön egyed is lehet. Ez nem kötelező, de a normalizálás szempontjából jó pont."
+        },
+        {
+          "type": "task",
+          "title": "Próba-ZH 2. feladat: filmklub, relációsémák az EK-diagramból (6 pont)",
+          "body": "Az EK-diagram egyedei: KLUBTAG (tagID, név, belépésdátum), FILM (filmID, cím, dátum, rendező), MŰFAJ (műfajID, megnevezés). Kapcsolatai: MEGNÉZ (KLUBTAG–FILM, saját attribútuma a Vendégszám, vagyis hány vendéget hoz a tag az adott filmre) és MŰFAJA (FILM–MŰFAJ). Az értéktartományokat csak a KLUBTAG egyednél kell megadni.",
+          "solution": "Saját megoldás. Nincs hivatalos.\n\nA számosságok leolvasása:\n- MEGNÉZ: a KLUBTAG és a FILM oldalán is „egy vagy több” (`|<`), tehát N:M.\n- MŰFAJA: a FILM oldalán „egy vagy több”, a MŰFAJ oldalán „nulla vagy egy” (`O|`). Ez 1:N: egy filmnek legfeljebb egy műfaja van, egy műfajhoz több film tartozik.\n\nLépések:\n- Egyedek: KLUBTAG(tagID, név, belépésdátum), FILM(filmID, cím, dátum, rendező), MŰFAJ(műfajID, megnevezés).\n- Kapcsolatok: MEGNÉZ(tagID, filmID, vendégszám), kulcs {tagID, filmID}. MŰFAJA(filmID, műfajID), kulcs a filmID, mert a film meghatározza a műfajt.\n- Összevonás: a MŰFAJA és a FILM kulcsa azonos (filmID), ezért összevonjuk őket.\n\nVégeredmény:\n- `KLUBTAG(tagID, név, belépésdátum)`, kulcs: tagID\n- `FILM(filmID, cím, dátum, rendező, műfajID)`, kulcs: filmID, idegen kulcs: műfajID → MŰFAJ. Lehet NULL, mert a műfaj opcionális.\n- `MŰFAJ(műfajID, megnevezés)`, kulcs: műfajID\n- `MEGNÉZ(tagID, filmID, vendégszám)`, kulcs: {tagID, filmID}, mindkettő idegen kulcs is\n\nÉrtéktartományok a KLUBTAG-nál (javaslat):\n- dom(tagID) = {pozitív egész, egyedi, automatikus növekménnyel}\n- dom(név) = {legfeljebb 50 karakteres, nem üres szöveg}\n- dom(belépésdátum) = {dátum, nem lehet későbbi a mai napnál}\n\nBizonytalan pont: ha egy tag ugyanazt a filmet többször is megnézheti (több vetítésen), akkor a {tagID, filmID} kulcs nem elég. Ilyenkor a vetítés dátumát is a kulcsba kellene venni. A diagram szerint a dátum a FILM attribútuma, ezért a fenti kulcs megfelel a diagramnak."
+        },
+        {
+          "type": "task",
+          "title": "Próba-ZH 3. feladat: PRÓBÁK séma, kulcs és 3NF (6 pont)",
+          "body": "PRÓBÁK(TáncosID, TáncosNév, TáncID, HányÓrában, TáncNév, TeremID, TeremNév). A tábla azt tartja nyilván, hogy melyik táncos melyik tánc próbáin heti hány órában vesz részt. Egy táncos több tánc próbáira is járhat, és egy tánc próbáit mindig ugyanabban a teremben tartják. Határozza meg a kulcsot, és hozza a sémát 3NF-re!",
+          "solution": "Saját megoldás. Nincs hivatalos.\n\n- Kulcs: {TáncosID, TáncID}. Egy táncos több táncra jár, egy táncra több táncos jár, tehát egyik sem elég egyedül. A HányÓrában a kettő együttesétől függ: ennyi órát jár ez a táncos ennek a táncnak a próbáira.\n- 1NF: teljesül, minden attribútum atomi.\n- Függések: TáncosID → TáncosNév; TáncID → {TáncNév, TeremID}, mert egy tánc mindig ugyanabban a teremben van; TeremID → TeremNév; {TáncosID, TáncID} → HányÓrában.\n- 2NF: a TáncosNév és a tánc adatai a kulcs egy részétől függenek (részleges függés). Heath tételével felbontva: `TÁNCOS(TáncosID, TáncosNév)`, `TÁNC(TáncID, TáncNév, TeremID, TeremNév)`, `PRÓBA(TáncosID, TáncID, HányÓrában)`.\n- 3NF: a TÁNC sémában TáncID → TeremID → TeremNév tranzitív függés van, ezért a termet leválasztjuk.\n\nVégeredmény (3NF):\n- `TÁNCOS(TáncosID, TáncosNév)`, kulcs: TáncosID\n- `TÁNC(TáncID, TáncNév, TeremID)`, kulcs: TáncID, idegen kulcs: TeremID\n- `TEREM(TeremID, TeremNév)`, kulcs: TeremID\n- `PRÓBA(TáncosID, TáncID, HányÓrában)`, kulcs: {TáncosID, TáncID}\n\nEllenőrzés: mind a hét eredeti attribútum megvan, és a PRÓBA ⋈ TÁNCOS ⋈ TÁNC ⋈ TEREM illesztés visszaadja az eredeti táblát.",
+          "figure": {
+            "src": "/gamf/adatbazisok/probak-normalizalas.svg",
+            "alt": "A PRÓBÁK séma hét attribútuma, kulcs: {TáncosID, TáncID}. Részleges függések: TáncosID → TáncosNév és TáncID → TáncNév, TeremID; tranzitív függés: TeremID → TeremNév; teljes függés: {TáncosID, TáncID} → HányÓrában. Alatta a 3NF felbontás: PRÓBA(TáncosID, TáncID, HányÓrában), TÁNC(TáncID, TáncNév, TeremID), TÁNCOS(TáncosID, TáncosNév), TEREM(TeremID, TeremNév).",
+            "width": 480,
+            "height": 298,
+            "caption": "A függések és a 3NF felbontás"
+          }
+        },
+        {
+          "type": "code",
+          "title": "Próba-ZH 4. feladat: 2015. májusi munkalapok S/T betűs szerelővel (5 pont)",
+          "body": "Feladat: az anyagár szerint csökkenő sorrendben azoknak a 2015. májusi munkalapoknak az azonosítója, bejelentési dátuma, a szerelő neve és az anyagár, ahol a szerelő neve S vagy T betűvel kezdődik (25–32 rekord).\n\nZáradékonként:\n- `FROM munkalapok m INNER JOIN szerelok s ON m.szereloaz = s.az`: a szerelő neve a szerelok táblában van, ezért a munkalap idegen kulcsán keresztül illesztünk.\n- `WHERE m.bedatum BETWEEN '2015-05-01' AND '2015-05-31'`: a májusi munkalapok. A BETWEEN mindkét végén zárt intervallum, DATE típusnál ez pontosan a május. Egyenértékű: `YEAR(m.bedatum) = 2015 AND MONTH(m.bedatum) = 5`.\n- `AND (s.nev LIKE 'S%' OR s.nev LIKE 'T%')`: a zárójel kötelező! Az AND erősebben köt, mint az OR. Zárójel nélkül a feltétel így értelmeződne: (májusi ÉS S-sel kezdődik) VAGY (T-vel kezdődik), vagyis a T betűs szerelő MINDEN munkalapja bekerülne, bármelyik hónapból.\n- `ORDER BY m.anyagar DESC`: anyagár szerint csökkenő.\n\nEllenőrzés a dump adatain: a zárójeles változat 31 sort ad, ez a tartományban van. Zárójel nélkül 122 sor jön ki, ebből látszik a hiba.\n\nBizonytalan pont: a feladat nem mondja meg, melyik dátum szerint számít egy munkalap „májusinak”. A bejelentési dátum a természetes választás, és a feladat ezt kéri kiírni. A javítási dátummal (javdatum) 28 sor jön ki, ez is a tartományban van. A választásodat érdemes a megoldásban egy mondatban jelezni.",
+          "language": "sql",
+          "code": "SELECT m.az, m.bedatum, s.nev, m.anyagar\nFROM munkalapok m\n  INNER JOIN szerelok s ON m.szereloaz = s.az\nWHERE m.bedatum BETWEEN '2015-05-01' AND '2015-05-31'\n  AND (s.nev LIKE 'S%' OR s.nev LIKE 'T%')\nORDER BY m.anyagar DESC;",
+          "notes": [
+            "AND és OR együtt: mindig tegyél zárójelet az OR-csoport köré.",
+            "Ha a rekordszám jóval a megadott tartomány fölött van, gyakran egy hiányzó zárójel vagy illesztési feltétel a hiba.",
+            "BETWEEN DATETIME oszlopon a '2015-05-31' csak az éjfélt jelenti, ezért ott a < '2015-06-01' feltétel biztonságosabb. DATE oszlopon a BETWEEN megfelelő."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Próba-ZH 5. feladat: azonnali javítások száma településenként (5 pont)",
+          "body": "Feladat: településenként számolja meg, hány olyan munkalap tartozik a településhez, amelyen a bejelentés és a javítás dátuma megegyezik (a javítás a bejelentés napján megtörtént). A listában a település neve is jelenjen meg, a munkalapok száma szerint rendezve (3–8 rekord).\n\nZáradékonként:\n- `INNER JOIN helyek h ON m.helyaz = h.az`: a település a helyek táblában van.\n- `WHERE m.bedatum = m.javdatum`: két oszlop összehasonlítása ugyanazon a soron belül. Soronkénti feltétel, ezért WHERE, és a csoportosítás előtt fut le.\n- `GROUP BY h.telepules` és `COUNT(*) AS db`: településenként a megmaradt munkalapok száma.\n- `ORDER BY db`: a feladat nem adja meg az irányt, ezért az alapértelmezett növekvő sorrend megfelel. Ha csökkenőt szeretnél, írd ki: `ORDER BY db DESC`.\n\nEllenőrzés a dump adatain: 5 sor jön ki (Kőváros 14, Sárgahegy 22, Zöldhely 27, Kékség 30, Barackfalva 32).",
+          "language": "sql",
+          "code": "SELECT h.telepules, COUNT(*) AS db\nFROM munkalapok m\n  INNER JOIN helyek h ON m.helyaz = h.az\nWHERE m.bedatum = m.javdatum\nGROUP BY h.telepules\nORDER BY db;",
+          "notes": [
+            "A „megszámlálja” szó COUNT-ot és GROUP BY-t jelent. Az „ahol …” feltétel a WHERE-be kerül, ha soronkénti.",
+            "Az olyan település, ahol egyetlen azonnali javítás sem volt, INNER JOIN és WHERE után nem jelenik meg. Ha 0-val is látni kellene, LEFT JOIN kellene, a feltétellel az ON részben."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Próba-ZH 6. feladat: a sárgahegyi átlagnál drágább javítások (5 pont)",
+          "body": "Feladat: listázza ki település, azon belül anyagár szerint növekvő sorrendben azoknak a javításoknak a munkalap-azonosítóját, települését és anyagárát, amelyeknél az anyagár nagyobb volt, mint az összes sárgahegyi javítás átlagos anyagára (300–340 rekord).\n\nZáradékonként:\n- A belső, nem korrelált allekérdezés kiszámolja a sárgahegyi munkalapok átlagos anyagárát. Ehhez is illesztés kell, mert a település a helyek táblában van. A dump adataival ez körülbelül 2911,8.\n- A külső lekérdezés MINDEN település munkalapját ehhez az egy számhoz hasonlítja, a sárgahegyieket is. A feladat nem kéri, hogy Sárgahegyet kihagyjuk.\n- `ORDER BY h.telepules, m.anyagar`: két rendezési kulcs. Elsődlegesen település, azon belül anyagár, mindkettő növekvő.\n\nEllenőrzés a dump adatain: 327 sor, ez a tartományban van.",
+          "language": "sql",
+          "code": "SELECT m.az, h.telepules, m.anyagar\nFROM munkalapok m\n  INNER JOIN helyek h ON m.helyaz = h.az\nWHERE m.anyagar > (\n    SELECT AVG(m2.anyagar)\n    FROM munkalapok m2\n      INNER JOIN helyek h2 ON m2.helyaz = h2.az\n    WHERE h2.telepules = 'Sárgahegy'\n)\nORDER BY h.telepules, m.anyagar;",
+          "notes": [
+            "Ugyanaz a minta, mint a 9_1/7. és a 9_2 B) feladatban: egy kiszámolt értékkel hasonlítunk, skalár allekérdezéssel.",
+            "Az allekérdezésben más álnevet (m2, h2) használj, hogy ne keveredjen a külső táblákkal."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Próba-ZH 7. feladat: új idegen kulcs mező és feltöltése (ALTER TABLE + UPDATE, 6 pont)",
+          "body": "a) Egészítse ki a helyek táblát egy jarasaz mezővel, amely a jarasok tábla az elsődleges kulcsára hivatkozik!\n- `ALTER TABLE helyek ADD COLUMN jarasaz INT(11) NULL`: új oszlop. A típusa egyezzen a hivatkozott jarasok.az típusával (INT(11)). Kezdetben NULL, mert még nincs értéke.\n- `ADD CONSTRAINT fk_helyek_jarasok FOREIGN KEY (jarasaz) REFERENCES jarasok(az)`: az idegen kulcs megszorítás. Mindkét tábla InnoDB, ezért a MySQL be is tartatja. A NULL értékek megengedettek, ezért a megszorítás az üres oszlopra is felvehető.\n\nb) Állítsa be az új mezőt úgy, hogy a kővárosi és zöldhelyi címek a Zölddomb járáshoz, a többi a Sárgaerdő járáshoz tartozzon!\n- Az első UPDATE a két településre beállítja a Zölddomb járás azonosítóját. Az azonosítót allekérdezés keresi meg név alapján, így nem kell fejből tudni, hogy az 1-es. A dump szerint (1, 'Zölddomb járás') és (2, 'Sárgaerdő járás'), tehát `SET jarasaz = 1` is helyes.\n- A második UPDATE minden még üres (`IS NULL`) sort a Sárgaerdő járáshoz rendel. Ez pontosan „a többi cím”.\n- Másik helyes sorrend: először minden címet a Sárgaerdő járáshoz rendelsz (WHERE nélkül), majd a kővárosi és zöldhelyi címeket átírod Zölddombra. Ha a „többi” címet feltétellel adod meg, a `telepules NOT IN ('Kőváros', 'Zöldhely')` feltételt használd.\n\nA dump adataival 86 kővárosi és 92 zöldhelyi, összesen 178 cím kerül a Zölddomb járáshoz, a maradék 318 a Sárgaerdő járáshoz.\n\nA végén egy ellenőrző lekérdezés: járásonként és településenként megszámolja a címeket.",
+          "language": "sql",
+          "code": "-- a) új mező + idegen kulcs\nALTER TABLE helyek\n  ADD COLUMN jarasaz INT(11) NULL;\n\nALTER TABLE helyek\n  ADD CONSTRAINT fk_helyek_jarasok\n  FOREIGN KEY (jarasaz) REFERENCES jarasok(az);\n\n-- b) feltöltés\nUPDATE helyek\nSET jarasaz = (SELECT az FROM jarasok WHERE jarasnev = 'Zölddomb járás')\nWHERE telepules IN ('Kőváros', 'Zöldhely');\n\nUPDATE helyek\nSET jarasaz = (SELECT az FROM jarasok WHERE jarasnev = 'Sárgaerdő járás')\nWHERE jarasaz IS NULL;\n\n-- egylépéses alternatíva CASE-szel:\n-- UPDATE helyek\n-- SET jarasaz = CASE WHEN telepules IN ('Kőváros', 'Zöldhely') THEN 1 ELSE 2 END;\n\n-- ellenőrzés\nSELECT j.jarasnev, h.telepules, COUNT(*) AS cimek\nFROM helyek h INNER JOIN jarasok j ON h.jarasaz = j.az\nGROUP BY j.jarasnev, h.telepules;",
+          "notes": [
+            "ALTER TABLE … ADD COLUMN: új oszlop. ADD CONSTRAINT … FOREIGN KEY … REFERENCES: kapcsolat egy másik tábla kulcsához.",
+            "Az UPDATE SET részében állhat allekérdezés egy MÁSIK táblára. MySQL-ben a módosított táblára (helyek) közvetlenül nem lehet allekérdezni.",
+            "A feladat a képernyőképet is elfogadja (phpMyAdmin kapcsolatnézet), de az SQL-parancs egyértelműbb bizonyíték."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Mit ad vissza ez a feltétel: WHERE m.bedatum BETWEEN '2015-05-01' AND '2015-05-31' AND s.nev LIKE 'S%' OR s.nev LIKE 'T%'?",
+          "options": [
+            {
+              "text": "A májusi S betűs szerelős munkalapokat, és a T betűs szerelő összes munkalapját, bármelyik hónapból.",
+              "correct": true
+            },
+            {
+              "text": "Csak a májusi S vagy T betűs szerelős munkalapokat.",
+              "correct": false
+            },
+            {
+              "text": "Szintaktikai hibát, mert zárójel nélkül nem lehet AND és OR egy feltételben.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az AND magasabb precedenciájú, mint az OR, ezért a kifejezés így értelmeződik: (május AND S%) OR (T%). A dump adatain ez 122 sort ad a helyes 31 helyett.\n\nSzintaktikailag nem hibás, „csak” mást jelent, ezért veszélyes. A javítás: `AND (s.nev LIKE 'S%' OR s.nev LIKE 'T%')`."
+        }
+      ]
+    },
+    {
+      "title": "ZH-tippek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Ellenőrzőlista a ZH előtt és közben",
+          "body": "EK-diagram:\n- Minden egyednek legyen aláhúzott kulcsa. Ha nincs természetes kulcs, vegyél fel id-t.\n- A számosságot (villa) és a részvételt (szaggatott vonal, kör vagy vonás) mindkét végen jelöld.\n- A „kapcsolathoz tartozó” adat (mennyiség, kezdődátum, szerepkör, hányad, vendégszám) a rombuszra kerül, nem valamelyik egyedre.\n\nRelációséma:\n- Az 1:N kapcsolatnál az idegen kulcs a „több” oldalra kerül. Az N:M kapcsolatnál külön kapcsolótábla kell, összetett kulccsal.\n- Jelöld a kulcsot (aláhúzás) és az idegen kulcsot. Az értéktartományt (dom) csak ott add meg, ahol a feladat kéri, de ott minden attribútumra.\n\nNormalizálás:\n- Először a kulcs és az indoklása, utána a függések listája, aztán lépésenként 1NF → 2NF → 3NF, mindig Heath tételére hivatkozva.\n- A szöveg feltételeit (pl. „egy tánc mindig ugyanabban a teremben”) fordítsd függéssé.\n\nSQL:\n- Hasonlítsd össze a rekordszámodat a megadott tartománnyal. Ha nagyon eltér, nézd meg az illesztési feltételt, az AND/OR zárójelezést és a DISTINCT-et.\n- Soronkénti feltétel a WHERE-be, aggregátumra vonatkozó a HAVING-be.\n- Ha a feladat rendezést kér, kell az ORDER BY, csökkenőnél a DESC is. A hivatalos PSZR-megoldásból is lemaradt egy ORDER BY.\n- Több táblánál használj álnevet (h, t, m), és minősítsd a többértelmű oszlopokat. Az az és a nev szinte minden táblában szerepel.\n- Allekérdezésnél egy értékhez `=`, listához `IN` kell. A NOT IN és a NULL együtt veszélyes, ilyenkor a NOT EXISTS a biztos megoldás.\n- Szöveges érték aposztrófok közé kerül ('Sárgahegy'), dátum 'ÉÉÉÉ-HH-NN' formában.\n- DDL/DML: ALTER TABLE … ADD COLUMN, ADD CONSTRAINT … FOREIGN KEY … REFERENCES, UPDATE … SET … WHERE. WHERE nélkül az UPDATE minden sort módosít.\n- A megoldásokat a lapok szerint Word-fájlban kell beadni. Minden feladatnál a teljes SQL-parancs szerepeljen."
+        }
+      ]
+    }
+  ]
+}

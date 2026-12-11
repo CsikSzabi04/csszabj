@@ -1,0 +1,662 @@
+{
+  "slug": "mikroproc",
+  "title": "Mikroprocesszorok rendszertechnikája – ZH-gyakorló",
+  "subjectIds": [
+    "mikroprocesszorok-rendszertechnikaja"
+  ],
+  "intro": "Ez az oldal a Mikroprocesszorok rendszertechnikája pontszerző ZH-ira készít fel: előbb előadásonként röviden összefoglalja az anyagot (kapuk, kombinációs és sorrendi hálózatok, tárolók, memóriák, buszok), utána lépésről lépésre kidolgozza a címdekódolási feladatokat és a két minta pontszerző összes feladatát. Először a fogalmakat olvasd át és válaszold meg az ellenőrző kérdéseket, a feladatokat pedig próbáld meg papíron megoldani, mielőtt a megoldást megnézed. A végén a ZH-tippek egy gyors ismétlőlistát adnak.",
+  "sources": [],
+  "sections": [
+    {
+      "title": "1. Logikai kapuk, TTL és CMOS (2. előadás)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Alapkapuk, jelölések, TTL és CMOS",
+          "body": "A ZH minden rajzos feladata alapkapukból épül, ezért az igazságtáblákat kívülről kell tudni.\n\n- ÉS (AND): `Y = A·B`, csak 11-re ad 1-et.\n- VAGY (OR): `Y = A+B`, csak 00-ra ad 0-t.\n- NEM (inverter): `Y = ¬A`.\n- NAND = ¬(A·B), NOR = ¬(A+B): a kimeneti karika jelenti a negálást.\n- XOR: `A⊕B`, akkor 1, ha a két bit különbözik. Két fontos felhasználás: bitenkénti „különbözik-e?” vizsgálat (komparátor) és vezérelt invertálás (X⊕1 = ¬X, X⊕0 = X).\n- XNOR: ¬(A⊕B), egyezéskor 1.\n\nJelölés ezen az oldalon: ¬A a negált (a füzetben felülvonás), · az ÉS, + a VAGY, ⊕ a XOR. Alacsony aktív jelnél (pl. `CS`) a rajzon felülvonás és karika van: a 0 szint jelenti az aktív állapotot. De Morgan: ¬(A·B) = ¬A + ¬B és ¬(A+B) = ¬A·¬B – ebből jön például, hogy két invertált bemenetű ÉS kapu NOR-t ad.\n\nTTL (tranzisztor-tranzisztor logika): bipoláris (BJT) tranzisztorokból és ellenállásokból áll. A szabványos TTL NAND bemenete egy több emitteres NPN tranzisztor, a bemeneti diódák a negatív feszültséget korlátozzák; a 7400-as IC négy kétbemenetű NAND kaput tartalmaz. Előny: gyors, megbízható, nagy zajtűrés és nagy fan-out (hány bemenet köthető egy kimenetre), olcsó. Hátrány: nagyobb fogyasztás és hőtermelés.\n\nCMOS (komplementer MOS): p- és n-csatornás MOSFET párokból áll, a gate feszültsége vezérli a source–drain áramot. Pozitív logika (magas = 1, föld = 0), tápfeszültség típustól függően kb. 3–18 V. Előny: nyugalomban szinte nulla fogyasztás és hő, széles táptartomány, nagy zajtűrés és fan-out. Hátrány a dia szerint: állapotváltáskor lassabb, érzékeny az elektrosztatikus kisülésre (ESD), kapunként több tranzisztor kell.\n\nCMOS építési szabály (a tranzisztoros rajzokhoz):\n- A felhúzó hálózat (Vdd felé) PMOS tranzisztorokból áll (a gate-en karika), a lehúzó hálózat (föld felé) NMOS-okból.\n- A két hálózat duális: ahol az NMOS-ok sorosak, ott a PMOS-ok párhuzamosak, és fordítva.\n- NAND: NMOS sorosan, PMOS párhuzamosan. NOR: NMOS párhuzamosan, PMOS sorosan.\n- Tranzisztorszám: inverter 2, n bemenetű NAND/NOR 2n, ÉS/VAGY = NAND/NOR + inverter = 2n+2.\n\nMiért integrálható jobban a CMOS? Nincs benne ellenállás, és nyugalomban mindig az egyik tranzisztor zár, így gyakorlatilag nem folyik áram. Ezért egy chipre nagyon sok kapu tehető túlmelegedés nélkül – a mai processzorok és memóriák mind CMOS-ból készülnek."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítások igazak egy 3 bemenetű CMOS ÉS kapura?",
+          "options": [
+            {
+              "text": "8 tranzisztorból áll: 3 bemenetű NAND (6) + inverter (2).",
+              "correct": true
+            },
+            {
+              "text": "A NAND részben a 3 NMOS tranzisztor sorosan kapcsolódik a kimenet és a föld közé.",
+              "correct": true
+            },
+            {
+              "text": "A NAND részben a 3 PMOS tranzisztor sorosan kapcsolódik Vdd és a kimenet közé.",
+              "correct": false
+            },
+            {
+              "text": "Nyugalmi állapotban folyamatosan jelentős áramot vesz fel, mint a TTL.",
+              "correct": false
+            }
+          ],
+          "explanation": "A CMOS ÉS kapu egy NAND és egy inverter. A NAND kimenete csak akkor 0, ha minden bemenet 1, ezért a lehúzó NMOS-ok sorosak (mindnek vezetnie kell), a felhúzó PMOS-ok párhuzamosak (bármelyik 0 bemenet felhúzza a kimenetet). 3·2 = 6 tranzisztor + 2 az inverterben = 8. Nyugalomban mindig az egyik ág zár, ezért szinte nincs áram – ez a CMOS fő előnye."
+        }
+      ]
+    },
+    {
+      "title": "2. Kombinációs hálózatok és aritmetika (2–4. előadás)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Kombinációs hálózat; MUX, DEMUX, dekóder",
+          "body": "Kombinációs hálózat: a kimenet csak a pillanatnyi bemenetektől függ, nincs visszacsatolás és nincs memória. (A sorrendi hálózat az eddigi állapottól is függ – lásd a 6. előadást.)\n\n- Multiplexer (MUX): 2ⁿ adatbemenet, 1 kimenet, n vezérlő (kiválasztó) bemenet. A vezérlőbemeneteken lévő bináris szám dönti el, melyik adatbemenet jut a kimenetre. Kapukból: minden adatbemenethez egy ÉS kapu, amely az adatot a saját kiválasztó kombinációjával ÉS-eli, a végén egy VAGY kapu.\n- Demultiplexer (DEMUX): a MUX fordítottja – egy bemenetet a 2ⁿ kimenet közül arra irányít, amelynek sorszáma a vezérlővonalakon lévő k érték.\n- Dekóder: n bites bemenetre a 2ⁿ kimenet közül pontosan egyet állít aktívra. Lényegében DEMUX, amelynek adatbemenete fixen 1 (vagy engedélyező jel).\n- Analóg MUX/DMUX: tipikus alkalmazás, hogy több csatornán felváltva mérünk analóg jelet egyetlen A/D átalakítóval.\n\nMiért fontos ez a rendszertechnikában? A dekóder a címdekóder alapja. A dia példája: 8 db 256 MB-os memóriachip; a cím legfelső 3 bitje (A, B, C) megy a dekóderbe, a 8 kimenet (D0…D7) közül pontosan egy engedélyez egy chipet (0. chip: 0–256 MB, 1. chip: 256–512 MB, …). Mivel egyszerre csak egy kimenet aktív, egyszerre csak egy chip válaszol."
+        },
+        {
+          "type": "concept",
+          "title": "Összeadók, ALU, kettes komplemens, komparátor, shifter, szorzás",
+          "body": "- Félösszeadó: két bitet ad össze. `S = A⊕B`, `C = A·B`. Bejövő átvitelt nem kezel.\n- Teljes összeadó: három bitet (A, B, Cin) ad össze. `S = A⊕B⊕Cin`, `Cout = A·B + Cin·(A⊕B)`. Két félösszeadóból és egy VAGY kapuból építhető.\n- 1 bites ALU négy része: logikai egység (pl. ÉS, VAGY, NEM), teljes összeadó, a műveletet kiválasztó dekóder (F0, F1 → 4 engedélyező vonal) és a kimeneti VAGY kapu (ez MUX-ként működik, mert egyszerre csak egy engedélyezett ág ad jelet). ENA/ENB engedélyezi az operandusokat, INVA invertálja az A-t.\n- 8 bites ALU: 8 db 1 bites ALU, az átvitelek láncba kötve (Cout → következő Cin).\n\nKettes komplemens: a negatív számot úgy kapjuk, hogy az abszolút érték minden bitjét invertáljuk és 1-et adunk hozzá. 5 = `0101` → `1010` → +1 → `1011` = −5. Így a kivonás összeadással megy. A dia példája (4 biten, a kilépő átvitelt eldobva): 15 − 10 = 15 + (−10) = `1111 + 0110 = 1 0101` → `0101` = 5.\n\n- Komparátor (egyenlőség): bitpáronként XOR (1, ha különböznek), majd az eredmények NOR-ja – a kimenet csak akkor 1, ha minden bitpár egyezik. Egybites teljes komparátor: A>B = A·¬B, A<B = ¬A·B, A=B = ¬(A⊕B).\n- Shifter (léptető): a D0…D7 bemenetet 1 bittel eltolva adja ki S0…S7-en. A C vezérlőbit adja az irányt (dia: C=0 balra, C=1 jobbra). Minden kimenet egy VAGY kapu két ÉS kapuval: `Si = ¬C·D(i+1) + C·D(i−1)`; a szélső kimeneteken csak egy ÉS kapu van.\n- Szorzás: egy bit szorzása ÉS művelet (0·x = 0, 1·x = x). A szorzó minden bitjével ÉS-eljük a szorzandót (részszorzatok), ezeket helyiérték szerint eltoljuk és összeadjuk. 7·10: `0111 · 1010` → 0 + 01110 + 0 + 0111000 = `1000110` = 70. Hardverben: ÉS-kapu-mátrix + összeadók hálózata."
+        },
+        {
+          "type": "concept",
+          "title": "BCD és a Double Dabble algoritmus",
+          "body": "BCD (binárisan kódolt decimális): minden decimális számjegyet külön 4 biten tárolunk, mert a kijelzőn számjegyenként jelenítünk meg. 2024 → `0010 0000 0010 0100`. 112 binárisan `01110000`, BCD-ben `0001 0001 0010`. A `1010`…`1111` kódok BCD-ben érvénytelenek.\n\nDouble Dabble (shift-and-add-3), bináris → BCD:\n- A bináris számot egy regiszter jobb szélére írjuk, tőle balra a BCD-oszlopok (egyesek, tízesek, százasok …), kezdetben 0.\n- Az egészet 1 bittel balra léptetjük.\n- Minden léptetés után (az utolsó kivételével) minden BCD-oszlopot megnézünk: ha az értéke > 4, hozzáadunk 3-at.\n- Annyi léptetés kell, ahány bites a bináris szám.\n\nMiért +3? Ha egy oszlop ≥ 5, a következő léptetés (×2) ≥ 10-et adna, ami nem fér el egy decimális jegyben. A +3, majd ×2 éppen +6 korrekció (16 − 10 = 6), így a tízes pontosan átlép a következő oszlopba.\n\nHardveres változat: „add-3” blokkok. 4 bit be, 4 bit ki: ha a bemenet > 4, a kimenet bemenet + 3, különben változatlan. Igazságtábla: 0–4 → változatlan, 5 → 8, 6 → 9, 7 → 10, 8 → 11, 9 → 12, 10–15 → X (nem fordul elő). A blokkok a léptetéseket „kiterítve” háromszög alakban követik egymást (lásd a Pontszerző 1 4. feladatát)."
+        },
+        {
+          "type": "quiz",
+          "question": "Mennyi a −6 kettes komplemens alakja 8 biten?",
+          "options": [
+            {
+              "text": "`11111010`",
+              "correct": true
+            },
+            {
+              "text": "`11111001`",
+              "correct": false
+            },
+            {
+              "text": "`10000110`",
+              "correct": false
+            },
+            {
+              "text": "`00000110`",
+              "correct": false
+            }
+          ],
+          "explanation": "6 = `00000110`. Minden bitet invertálunk: `11111001` (ez az egyes komplemens), majd +1: `11111010`. Ellenőrzés: 256 − 6 = 250 = `11111010b`. A `10000110` az előjel-abszolútérték alak, nem kettes komplemens."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítások igazak a Double Dabble algoritmusra?",
+          "options": [
+            {
+              "text": "Ha egy BCD-oszlop értéke 4-nél nagyobb, 3-at adunk hozzá a következő léptetés előtt.",
+              "correct": true
+            },
+            {
+              "text": "Egy n bites bináris számhoz n léptetés kell.",
+              "correct": true
+            },
+            {
+              "text": "Ha egy oszlop értéke 9-nél nagyobb, 6-ot adunk hozzá.",
+              "correct": false
+            },
+            {
+              "text": "Az utolsó léptetés után is ellenőrizni és korrigálni kell.",
+              "correct": false
+            }
+          ],
+          "explanation": "A Double Dabble a léptetés ELŐTT korrigál (> 4 → +3), így a léptetés után az oszlop sosem lesz 9-nél nagyobb. A +6 korrekció a BCD-összeadásé, nem ezé az algoritmusé. Az utolsó (n-edik) léptetés után már kész a BCD eredmény, nincs több korrekció."
+        }
+      ]
+    },
+    {
+      "title": "3. Tárolók és memóriák (5–7. előadás)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "SR tároló, latch, flip-flop, regiszter",
+          "body": "- SR tároló: két keresztbe csatolt NOR kapu – a legegyszerűbb 1 bites memória, mert a kimenet visszahat a bemenetre. S=1 → Q=1 (beírás), R=1 → Q=0 (törlés), S=R=0 → tartás, S=R=1 tiltott (a NOR-os változatnál mindkét kimenet 0 lenne). Fontos: a NOR-os tárolóban az S azt a kaput hajtja, amelynek kimenete ¬Q (S=1 a ¬Q-t 0-ba húzza, ezért Q=1 lesz).\n- Órajeles SR latch: S és R elé egy-egy ÉS kapu kerül, a másik bemenetük az órajel, így csak órajel=1 alatt hatnak.\n- Órajeles D latch: `S = D·CLK`, `R = ¬D·CLK`. Az inverter miatt S és R sosem lehet egyszerre 1, a tiltott állapot megszűnik. CLK=1 alatt a kimenet követi D-t (átlátszó), CLK=0 alatt tart.\n- Latch vs. flip-flop: a latch szintvezérelt, a flip-flop élvezérelt (csak az órajel felfutó 0→1 vagy lefutó 1→0 élén veszi át az adatot). A rajzon a flip-flop órajel-bemenetén kis háromszög van, lefutó élnél karika is.\n- Élből impulzus: `P = CLK · ¬CLK_késleltetett`. Az inverter késleltetése miatt a felfutó él után rövid ideig mindkét ÉS-bemenet 1 → rövid impulzus. Ezt a D latch órajel-bemenetére vezetve felfutó élre érzékeny D flip-flopot kapunk.\n- JK flip-flop: mint az SR, de J=K=1 esetén billen (negál). Megvalósítás: `S = J·¬Q·P`, `R = K·Q·P`.\n- Regiszter: 8 db közös órajelű D flip-flop = 8 bites regiszter.",
+          "figure": {
+            "src": "/gamf/mikroproc/d-latch-nor-sr.svg",
+            "alt": "Órajeles D latch kapukból: a D és a CLK egy ÉS kapuba megy (S = D·CLK), az invertált D és a CLK egy másik ÉS kapuba (R = ¬D·CLK). S és R egy két keresztbe csatolt NOR kapuból álló SR tárolót hajt: az S-t kapó NOR kimenete ¬Q, az R-t kapóé Q.",
+            "width": 460,
+            "height": 236,
+            "caption": "Órajeles D latch NOR-os SR tárolóra építve"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Memóriák: szervezés, vezérlőjelek, típusok, hierarchia, DDR",
+          "body": "- 4×3-as memória: 4 szó, szavanként 3 bit, D flip-flopokból. Egy olvasás/írás mindig egy teljes szót érint; a szót a címbitekből (A0, A1) dekóder választja ki. Bővítés: 4×8-hoz 5 új oszlop (szavanként +5 bit) kell, 8×3-hoz 4 új sor és egy új címvonal (A2). A szavak száma célszerűen 2 hatványa, a szóhossz tetszőleges.\n- Tri-state puffer: vezérlés=1 → vezetékként átenged, vezérlés=0 → szakadás (nagy impedancia). Ettől lehet sok eszköz egy közös adatbuszon úgy, hogy egyszerre csak egy hajtja. A 4×3-as memória kimenete csak akkor él, ha `CS`, `RD` és `OE` is aktív.\n- Vezérlőjelek: `CS` (Chip Select) kiválasztja a chipet, a többi nem reagál; `WE` (Write Enable) jelzi az írást (különben olvasás); `OE` (Output Enable) meghajtja a kimeneteket, inaktívan a kimenet leválik.\n- Ugyanaz a 4 Mbit kétféleképpen: 512K×8 (19 címvezeték, mert 512K = 2¹⁹, és 8 adatvezeték) vagy 4096K×1 (belül 2048×2048-as mátrix: 11 bites sorcím a `RAS`, utána 11 bites oszlopcím a `CAS` jellel, ugyanazokon a lábakon). A memóriaméretet általában bitben adják meg.\n- Sor/oszlop címzés: kevesebb láb, de két címzési ciklus → lassabb; gyorsítás: egy sorcím után több oszlopcím (egymás utáni bitek egy sorban).\n\nTípusok: ROM (gyárilag beírt), PROM (egyszer programozható), EPROM (UV fénnyel törölhető), EEPROM (elektromosan, bájtonként törölhető), flash (blokkonként törölhető és újraírható, kb. 100 000 törlésig). SRAM: 6 tranzisztoros cella (két keresztbe kötött CMOS inverter + 2 hozzáférő tranzisztor), gyors, drága → cache. DRAM: 1 tranzisztor + 1 kondenzátor (1T1C), a töltés szivárog, frissíteni kell; olcsó, sűrű → főmemória. A RAM-ok illékonyak, a ROM-család és a flash nem.\n\nHierarchia: regiszter (~1 ciklus) → cache (~10 ciklus) → főmemória (~100 ciklus) → flash/SSD (~1 M ciklus) → HDD (~10 M ciklus). Felfelé gyorsabb és drágább, lefelé nagyobb kapacitás. A cache azért kell, mert a processzor teljesítménye évtizedek óta sokkal gyorsabban nő, mint a memóriáé („memory wall”).\n\nFlash: a cella lebegő kapus MOSFET (FGMOS); töltés a lebegő kapuban = 0, nincs töltés = 1. NAND flash: 32–128 sorba kötött cella egy string; a lap (page, 8–16 KB) a legkisebb írható/olvasható, a blokk a legkisebb törölhető egység. Írás Fowler–Nordheim alagúthatással, nagy pozitív impulzusokkal (15–22 V) – ez rongálja az oxidot, ezért véges az élettartam. SLC = 1 bit/cella (50–100 ezer P/E ciklus), MLC = 2 bit (4 feszültségszint, 3 küszöb), TLC = 3 bit (~1000 ciklus).\n\nDRAM-modulok: DIMM → rank → chip → bank → sor → oszlop. Régi aszinkron típusok: FPM, EDO. SDRAM: órajelenként 1 átvitel; DDR: mindkét órajelélen → MT/s. A dia példája: 100 MHz-es SDRAM 100 MT/s, 64 bites (8 bájtos) busszal 800 MB/s; DDR ugyanezen az órajelen 200 MT/s → 1600 MB/s. A belső cellatömb órajeléhez képest DDR1 2×, DDR2 4×, DDR3 8× adatsebesség (prefetch)."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítások igazak egy 4 Mbit-es memória IC-re?",
+          "options": [
+            {
+              "text": "512K×8 szervezésnél 19 címvezetéke és 8 adatvezetéke van.",
+              "correct": true
+            },
+            {
+              "text": "4096K×1 szervezésnél a 2048×2048-as mátrixot 11 címlábon, RAS majd CAS jellel címezzük.",
+              "correct": true
+            },
+            {
+              "text": "A `CS` jel dönti el, hogy írás vagy olvasás történik.",
+              "correct": false
+            },
+            {
+              "text": "Az `OE` inaktív állapotában a chip kimenete leválik a buszról.",
+              "correct": true
+            }
+          ],
+          "explanation": "512K = 2⁹·2¹⁰ = 2¹⁹ → 19 címvezeték; a szó 8 bites → 8 adatvezeték. 4096K = 2²² = 2048·2048, és 2048 = 2¹¹, ezért 11 lábon kétszer (sor, oszlop) adjuk ki a címet. Az írás/olvasás közti választás a `WE` dolga; a `CS` csak a chipet választja ki."
+        }
+      ]
+    },
+    {
+      "title": "4. Sorrendi hálózatok (6. előadás)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Sorrendi hálózatok: típusok, Mealy és Moore, elemi tárolók",
+          "body": "- Digitális hálózatok: kombinációs, aszinkron sorrendi, szinkron sorrendi.\n- Kombinációs: a kimenet csak a bemenetektől függ, nincs visszacsatolás; a kimenetből nem lehet egyértelműen visszakövetkeztetni a bemenetre.\n- Amit kombinációs hálózat nem tud (a dia példája): egy nyomógombbal felváltva be- és kikapcsolt LED. Ehhez emlékezni kell az előző állapotra → sorrendi hálózat.\n- Sorrendi hálózat: a kimenet a bemenetektől ÉS az aktuális állapottól (y) függ, visszacsatolása van. Y(X, y) az állapotfüggvény (következő állapot), Z a kimenet.\n- Mealy-típus: Z = Z(X, y), a kimenet a bemenettől és az állapottól is függ. Moore-típus: Z = Z(y), csak az állapottól függ.\n- Aszinkron: a visszacsatolás közvetlen, nincs közbeiktatott elem. Szinkron: a visszacsatolásban órajeles tárolók (M) vannak, az állapot csak órajelre változik. (A dián a szinkron hálózatnál is az aszinkron szövege maradt – a rajz a mérvadó.)\n- Leírási eszközök: időfüggő igazságtábla (nem használjuk), ütemdiagram (korlátozott), állapotgráf, állapottábla.\n- Elemi tárolók: aszinkron MT, SR, ¬S¬R; szinkron JK, T, D. Az MT tároló a dia szerint: `Y = M + y·T`, `Q = y` (M=1 beír, T=1 mellett megtartja az 1-et, M=T=0 törli).\n\nA szinkron hálózat tervezésének lépései: (1) a feladat leírása a kimenetváltozás feltételeivel, (2) állapottábla felvétele, (3) állapotkódolás, (4) állapotfüggvények vagy vezérlési függvények felírása, (5) realizáció (direkt: D tárolóval, D = Y; vagy JK tárolóval vezérlési táblából).",
+          "figure": {
+            "src": "/gamf/mikroproc/szinkron-sorrendi-halozat.svg",
+            "alt": "Szinkron sorrendi hálózat blokkvázlata: az X bemenetek és az y állapot a kombinációs hálózatba mennek, amely a Z kimeneteket és az Y következő állapotot állítja elő. Y az órajeles M tárolókba kerül, ezek kimenete a visszacsatolt y állapot. Mealy-típusnál Z = Z(X, y), Moore-típusnál Z = Z(y).",
+            "width": 480,
+            "height": 226,
+            "caption": "Szinkron sorrendi hálózat: kombinációs rész és órajeles tárolók a visszacsatolásban"
+          }
+        },
+        {
+          "type": "code",
+          "title": "Állapottábla felvétele – a módszer és az előadás mintapéldája",
+          "body": "Kimenetváltozási feltétel: „ha a bemenet rögzített értéke ez, akkor az órajel UTÁN a kimenet így viselkedik”. A viselkedési mód lehet 0, 1, ¬Z vagy egy függvény (pl. Z = X1).\n\nRecept:\n- Minden viselkedési módhoz (Z=0, Z=X1 …) legalább egy állapot tartozik (a, b …).\n- Ha a feltétel több (egymást követő) órajelet kér, számláló állapotok is kellenek (pl. „egy 01 már jött, de még a régi módban vagyok”).\n- Sorok: régi állapot. Oszlopok: bemeneti kombinációk Gray-sorrendben (00, 01, 11, 10), így a szomszédos oszlopok egy bitben különböznek és a tábla Karnaugh-táblaként olvasható.\n- Cella: új állapot és kimenet. A kimenetet a RÉGI állapot viselkedési módja szerint számoljuk az adott bemenetre (pl. b-ben Z = X1, ezért a 11 és 10 oszlopban 1).\n- Amelyik bemenetről a feltétel nem szól, az nem vált módot.\n- Kódolás: k állapothoz ⌈log₂k⌉ állapotváltozó; célszerű Gray-szerűen (a=00, b=01, c=11, d=10), hogy a gyakori átmenetek egy bitet váltsanak.\n\nA lenti mintapélda feltételei: X1X2=01 → Z=0 (a állapot), X1X2=10 → Z=X1 (b állapot).",
+          "language": "text",
+          "code": "Állapottábla (cella: új állapot, Z)\n y \\ X1X2 |  00    01    11    10\n ---------+------------------------\n    a     |  a 0   a 0   a 0   b 0\n    b     |  b 0   a 0   b 1   b 1\n\nKódolt állapottábla (a=0, b=1; cella: Y Z)\n y \\ X1X2 |  00    01    11    10\n ---------+------------------------\n    0     |  0 0   0 0   0 0   1 0\n    1     |  1 0   0 0   1 1   1 1\n\nKimenet:          Z = X1·y\nÁllapotfüggvény:  Y = X1·y + ¬X2·y + X1·¬X2     (direkt, D tárolóval: D = Y)\n\nJK vezérlési tábla\n(0→0: J=0,K=X   0→1: J=1,K=X   1→0: J=X,K=1   1→1: J=X,K=0)\n y \\ X1X2 |  00    01    11    10\n ---------+------------------------\n    0     |  0X    0X    0X    1X\n    1     |  X0    X1    X0    X0\n\nJ = X1·¬X2      K = ¬X1·X2",
+          "notes": [
+            "A b sorban a kimenet X1 értéke: 00 → 0, 01 → 0, 11 → 1, 10 → 1.",
+            "Az a sorban a 10 oszlop új állapota b, de a kimenet még az a mód szerinti 0.",
+            "JK-nál a don't care (X) cellák miatt egyszerűbbek a függvények, mint D tárolónál."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Egy szinkron sorrendi hálózatnak 6 állapota van. Melyik állítás igaz?",
+          "options": [
+            {
+              "text": "3 állapotváltozó (tároló) kell, a 2 kimaradó kód don't care (X) lehet.",
+              "correct": true
+            },
+            {
+              "text": "2 állapotváltozó elég, mert 2·2 = 4.",
+              "correct": false
+            },
+            {
+              "text": "3 állapotváltozó kell, és a kimaradó kódokat 0-nak kell venni.",
+              "correct": false
+            },
+            {
+              "text": "Moore-típus esetén a kimenet a bemenettől és az állapottól is függ.",
+              "correct": false
+            }
+          ],
+          "explanation": "2² = 4 < 6 ≤ 8 = 2³, tehát 3 állapotváltozó kell. A 8 kódból 2 sosem fordul elő, ezért ezekre X-et írunk, és a Karnaugh-táblában szabadon 0-nak vagy 1-nek vehetjük. Moore-típusnál a kimenet csak az állapottól függ; a bemenettől is függés a Mealy-típus."
+        }
+      ]
+    },
+    {
+      "title": "5. Buszrendszer, címtér, címdekódolás (Címkezelés jegyzet + 7. előadás)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Buszok és a 64Ki-s címtér",
+          "body": "- A CPU három buszon kommunikál: címbusz (melyik rekeszt vagy eszközt éri el, a CPU hajtja), adatbusz (kétirányú, maga az adat), vezérlőbusz (milyen művelet: `MEMR`, `MEMW`, `IOR`, `IOW` – memória olvasás/írás, I/O olvasás/írás).\n- A 7. előadás ábrája: a CPU-n belül on-chip busz köti össze a regisztereket és az ALU-t; kívül a buszvezérlő a memóriabuszon a memóriát, az I/O buszon a perifériákat (lemez, hálózat, nyomtató) éri el.\n- 8 bites processzorok (8080, 8085, Z80): 16 bites cím → 2¹⁶ = 65 536 = 64Ki cím, `0000h`…`FFFFh`. Egy rekesz 1 bájt, így 64 KiB kezelhető.\n- 1Ki = 2¹⁰ = 1024. 2Ki = 2¹¹, 4Ki = 2¹², 8Ki = 2¹³, 16Ki = 2¹⁴, 32Ki = 2¹⁵, 64Ki = 2¹⁶. Egy 2ᵏ rekeszes memória IC-nek k címvezetéke van (A0…A(k−1)).\n- Hexa ↔ bináris: minden hexa jegy 4 bit. `7FFFh = 0111 1111 1111 1111b`, `8000h = 1000 0000 0000 0000b` – a két 32Ki-s felet az A15 választja szét.\n- Méretek hexában: 1Ki = `0400h`, 2Ki = `0800h`, 4Ki = `1000h`, 8Ki = `2000h`, 16Ki = `4000h`, 32Ki = `8000h`. Végcím = kezdőcím + méret − 1.\n- Egyetlen 64Ki-s memóriával nem kell dekódolás, de a gyakorlatban legalább egy ROM (indító program, BIOS, vektortábla) és egy RAM (verem, változók) kell – két IC-nél már el kell dönteni a címből, melyik legyen aktív.\n- Vezérlőjelek az IC-ken: ROM-on csak olvasás (`RD` ← `MEMR`), RAM-on írás is (`WR` ← `MEMW`). Az IC-k `CS` bemenete jellemzően alacsony aktív.",
+          "figure": {
+            "src": "/gamf/mikroproc/buszrendszer.svg",
+            "alt": "Blokkvázlat: a CPU, a ROM, a RAM és az I/O egység három közös buszra csatlakozik. A címbuszt (A0…A15) a CPU hajtja, a többi egység csak fogadja; az adatbusz (D0…D7) kétirányú; a vezérlőbuszon a CPU adja ki a MEMR, MEMW, IOR, IOW jeleket.",
+            "width": 500,
+            "height": 256,
+            "caption": "A CPU, a memóriák és az I/O a cím-, adat- és vezérlőbuszon"
+          }
+        },
+        {
+          "type": "code",
+          "title": "A 74LS138 (8205) címdekóder és az egyszerű esetek",
+          "body": "A 74LS138 egy 3→8 dekóder alacsony aktív kimenetekkel: az A2A1A0 bináris értékének megfelelő Ok kimenet lesz L, de csak ha `E1`=0, `E2`=0 (alacsony aktív engedélyezők) és `E3`=1 (magas aktív). Különben minden kimenet H. Fix 0 a földre kötéssel, fix 1 a tápra (+5 V) ellenálláson át kötéssel állítható elő.\n\nEgy 74LS138 tehát legfeljebb 8 egyforma területet (IC-t) tud közvetlenül kapcsolni. Ha egy IC több alapterületet foglal, a hozzá tartozó kimeneteket ÉS kapuval vonjuk össze: alacsony aktív jeleknél az ÉS kapu VAGY-ként viselkedik (ha bármelyik bemenete 0, a kimenete 0).\n\n32Ki ROM + 32Ki RAM: `0000h–7FFFh` A15=0 → ROM, `8000h–FFFFh` A15=1 → RAM. Dekóder nélkül egy inverter is elég: A15 közvetlenül a ROM `CS`-ére, invertálva a RAM `CS`-ére; A0…A14 mindkét IC-be közvetlenül megy.",
+          "language": "text",
+          "code": "74LS138 igazságtábla\n E1 E2 E3 | A2 A1 A0 | aktív (L) kimenet\n ---------+----------+------------------\n  L  L  H |  L  L  L | O0\n  L  L  H |  L  L  H | O1\n  L  L  H |  L  H  L | O2\n  L  L  H |  L  H  H | O3\n  L  L  H |  H  L  L | O4\n  L  L  H |  H  L  H | O5\n  L  L  H |  H  H  L | O6\n  L  L  H |  H  H  H | O7\n  H  X  X |  X  X  X | nincs (mind H)\n  X  H  X |  X  X  X | nincs (mind H)\n  X  X  L |  X  X  X | nincs (mind H)\n\n32Ki + 32Ki dekóderrel:  DC A0 ← A15, A1 = A2 = 0, E1 = E2 = 0, E3 = 1\n                         O0 → ROM CS (A15=0),  O1 → RAM CS (A15=1)\n\n4×16Ki teljes dekódolás (ROM 0000h–3FFFh, RAM 4000h–7FFFh, felül ÜRES)\n  1. megoldás: DC A0 ← A14, A1 ← A15, A2 = 0, E1 = E2 = 0, E3 = 1\n  2. megoldás: DC A0 ← A14, A1 = A2 = 0, E1 ← A15, E2 = 0, E3 = 1\n  mindkettőnél: O0 → ROM, O1 → RAM\n\n8 db 8Ki-s terület (DC A0 ← A13, A1 ← A14, A2 ← A15; E1 = E2 = 0, E3 = 1)\n terület  kezdő–vég      A15 A14 A13  kimenet  jegyzet példája\n #7       E000h–FFFFh     1   1   1    O7      RAM #5\n #6       C000h–DFFFh     1   1   0    O6      RAM #4\n #5       A000h–BFFFh     1   0   1    O5      RAM #3\n #4       8000h–9FFFh     1   0   0    O4      RAM #2\n #3       6000h–7FFFh     0   1   1    O3      RAM #1\n #2       4000h–5FFFh     0   1   0    O2      RAM #0\n #1       2000h–3FFFh     0   0   1    O1      ROM #1\n #0       0000h–1FFFh     0   0   0    O0      ROM #0",
+          "notes": [
+            "Egy 8Ki-s IC belső címzése A0…A12 (13 bit), ezek közvetlenül a buszról mennek az IC-kbe.",
+            "Ha csak 2 db 8Ki-s IC van (ROM 0000h–1FFFh, RAM 2000h–3FFFh), ugyanez a bekötés teljes dekódolást ad: O2…O7 üres területek."
+          ],
+          "figure": {
+            "src": "/gamf/mikroproc/dekoder-74138.svg",
+            "alt": "A 74LS138 dekóder bekötése 8 db 8Ki-s területhez: A0 ← A13, A1 ← A14, A2 ← A15, E1 és E2 a földre (0), E3 +5 V-ra (1). Az alacsony aktív O0…O7 kimenetek sorban a 0000h–1FFFh, 2000h–3FFFh, …, E000h–FFFFh területet választják ki: O0 a ROM #0, O1 a ROM #1, O2…O7 a RAM #0…#5.",
+            "width": 480,
+            "height": 280,
+            "caption": "8 × 8Ki: a 74LS138 bekötése és a kimenetekhez tartozó területek"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Teljes és részleges címdekódolás – a megoldás menete",
+          "body": "- Teljes címdekódolás: minden címvezeték részt vesz (vagy az IC belső címzésében, vagy a dekódolásban). Minden rekesznek pontosan egy címe van; a nem használt területek ÜRESEK (oda címezve egyik IC sem aktív).\n- Részleges címdekódolás: néhány felső címbitet nem használunk. Ekkor egy rekesz több címen is elérhető – minden kihagyott bit megduplázza a címek számát (k kihagyott bit → 2ᵏ cím). A további előfordulások az árnyékok. Olcsóbb (kevesebb logika), de pazarolja a címteret.\n- Példa a jegyzetből: 16Ki ROM + 16Ki RAM, csak A14-gyel dekódolva. A ROM `0000h`-ja `8000h`-n is elérhető; `8000h–BFFFh` a ROM árnyéka, `C000h–FFFFh` a RAM árnyéka.\n\nA megoldás menete (ezt írd le a ZH-ban is):\n\n1. Minden IC kezdő- és végcíme hexában (vég = kezdő + méret − 1).\n\n2. Alapegység: a legkisebb IC mérete, pl. 2Ki = 2¹¹. Ennyi alsó címbit (A0…A10) a belső címzés, ezek közvetlenül az IC-kbe mennek.\n\n3. Határcímek binárisan, táblázatban (A15…A0). A dekóder három címbemenetére (A0, A1, A2) az alapegység feletti három bit kerül (2Ki-nál A11, A12, A13).\n\n4. A maradék felső bitek teljes dekódolásnál az engedélyezőkre mennek: amelyiknek 0-nak kell lennie → `E1`, `E2`; ha ez kevés, egy inverteren át `E3`-ra (¬A15 = 1, ha A15 = 0). A fel nem használt engedélyezők fixen: E1, E2 földre, E3 +5 V-ra.\n\n5. Minden IC-hez a hozzá tartozó kimenet(ek): a dekódolt 3 bit bináris értéke = a kimenet sorszáma. Több alapegységnyi IC-nél a kimeneteket ÉS kapuval egyesítjük.\n\n6. Vezérlőjelek (ROM `RD` ← `MEMR`, RAM `WR` ← `MEMW`), adatbusz D0…D7 minden IC-re.\n\n7. Ellenőrzés egy-két címmel: melyik kimenet aktív? Az ÜRES terület egy címére ne legyen aktív, bekötött kimenet."
+        },
+        {
+          "type": "task",
+          "title": "Címdekódolás 1: 2Ki ROM + 4Ki RAM",
+          "body": "Címtérkép alulról felfelé: 2Ki ROM, fölötte 4Ki RAM, a többi ÜRES. Adja meg a kezdő- és végcímeket, valamint a 74LS138 címdekóder bekötését! (Címkezelés jegyzet 3. feladat = MEGOLDÁSOK 1.)",
+          "solution": "1. Címek. ROM: 2Ki = `0800h` rekesz → `0000h–07FFh`. RAM: 4Ki = `1000h` → `0800h–17FFh` (`0800h + 0FFFh`). ÜRES: `1800h–FFFFh`.\n\n2. Alapegység a legkisebb IC: 2Ki = 2¹¹ → A0…A10 a belső címzés. A 64Ki-ban 32 db 2Ki-s terület van (32 = 2⁵, az A11…A15 öt bit azonosítja).\n\n3. Bináris határcímek (lenti táblázat): a ROM-nál A13A12A11 = 000, a RAM alsó felénél (`0800h–0FFFh`) 001, felső felénél (`1000h–17FFh`) 010. A15 = A14 = 0 mindenhol.\n\n4. Dekóder: DC A0 ← A11, A1 ← A12, A2 ← A13. A teljes dekódoláshoz A14 és A15 is kell, mindkettőnek 0-nak kell lennie → `E1` ← A14, `E2` ← A15. `E3` ← +5 V ellenálláson át.\n\n5. Kimenetek: `O0` → ROM `CS`. A 4Ki-s RAM két 2Ki-s alapegységet foglal (O1 és O2), ezeket egy 2 bemenetű ÉS kapu egyesíti → RAM `CS` (ha O1 vagy O2 L, az ÉS kimenete is L).\n\n6. IC-k: ROM A0…A10 (11 vezeték), RAM A0…A11 (12 vezeték) közvetlenül a címbuszról; ROM `RD` ← `MEMR`, RAM `WR` ← `MEMW`; D0…D7 mindkettőre.\n\nMegjegyzés: az A11 egyszerre dekóderbemenet és a RAM belső címbitje. Ez nem hiba, csak a RAM két fele „fordított sorrendben” látszik: `0800h`-n A11 = 1, ott a RAM belső `800h` címe van, `1000h`-n pedig a belső `000h`. A működést nem befolyásolja.\n\nEllenőrzés: `1800h` = `0001 1000 0000 0000b` → A13A12A11 = 011 → O3, ami nincs bekötve → ÜRES, helyes.",
+          "code": " terület       cím    A15 A14 | A13 A12 A11 | A10…A0          kimenet\n RAM 2. fele  17FFh    0   0  |  0   1   0  | 111 1111 1111   O2\n RAM 2. fele  1000h    0   0  |  0   1   0  | 000 0000 0000   O2\n RAM 1. fele  0FFFh    0   0  |  0   0   1  | 111 1111 1111   O1\n RAM 1. fele  0800h    0   0  |  0   0   1  | 000 0000 0000   O1\n ROM          07FFh    0   0  |  0   0   0  | 111 1111 1111   O0\n ROM          0000h    0   0  |  0   0   0  | 000 0000 0000   O0\n\nBekötés:\n DC A0 ← A11   DC A1 ← A12   DC A2 ← A13\n DC E1 ← A14   DC E2 ← A15   DC E3 ← +5 V (ellenálláson át)\n O0 → ROM CS\n O1, O2 → 2 bemenetű ÉS → RAM CS\n ROM: A0…A10, RD ← MEMR      RAM: A0…A11, WR ← MEMW",
+          "language": "text",
+          "figure": {
+            "src": "/gamf/mikroproc/cimdekodolas-1-bekotes.svg",
+            "alt": "Az 1. feladat kapcsolása: a 74LS138 A0, A1, A2 bemenetére az A11, A12, A13, az E1-re az A14, az E2-re az A15 kerül, az E3 ellenálláson át +5 V-on van. Az O0 a ROM (0000h–07FFh) CS bemenetére megy, az O1 és az O2 egy ÉS kapun át a RAM (0800h–17FFh) CS bemenetére. Az O3…O7 nincs bekötve, ez az 1800h–3FFFh ÜRES terület. A ROM-ra A0…A10, D0…D7 és RD ← MEMR, a RAM-ra A0…A11, D0…D7, RD ← MEMR és WR ← MEMW kerül.",
+            "width": 480,
+            "height": 268,
+            "caption": "Az 1. feladat bekötése: O0 → ROM, O1 és O2 ÉS kapun át → RAM"
+          }
+        },
+        {
+          "type": "task",
+          "title": "Címdekódolás 2: 1Ki ROM + 2Ki RAM",
+          "body": "Címtérkép alulról: 1Ki ROM, fölötte 2Ki RAM, felül ÜRES/árnyékos. Adja meg a kezdő- és végcímeket és a dekóder bekötését! (Jegyzet 4. = MEGOLDÁSOK 2.)",
+          "solution": "1. Címek: ROM 1Ki = `0400h` → `0000h–03FFh`. RAM 2Ki = `0800h` → `0400h–0BFFh`. Felül: `0C00h–FFFFh`.\n\n2. Alapegység 1Ki = 2¹⁰ → A0…A9 a belső címzés (a MEGOLDÁSOK-ban „1Ki = 10¹⁰” elírás, helyesen 2¹⁰).\n\n3. A dekóder címbemenetei: az alapegység feletti három bit → DC A0 ← A10, A1 ← A11, A2 ← A12.\n\n4. Maradék felső bit: A13, A14, A15 – mindhárom 0 kell, de csak két alacsony aktív engedélyező van. Ezért `E1` ← A13, `E2` ← A14, és A15 egy inverteren át `E3`-ra (E3 magas aktív, ¬A15 = 1 pontosan akkor, ha A15 = 0).\n\n5. Kimenetek: `O0` → ROM `CS`. A RAM két 1Ki-s alapegység: O1 (`0400h–07FFh`) és O2 (`0800h–0BFFh`) → ÉS kapu → RAM `CS`.\n\n6. ROM A0…A9 (10 vezeték), RAM A0…A10 (11 vezeték). Vezérlés: ROM `RD` ← `MEMR`, RAM `WR` ← `MEMW`.\n\nÁrnyékos vagy üres? Ezzel a bekötéssel minden címbit részt vesz → teljes dekódolás, a felső terület ÜRES. Ha A13…A15-öt elhagynánk (E1 = E2 = 0, E3 = 1 fixen), részleges dekódolás lenne: a 3 kihagyott bit miatt minden rekesz 2³ = 8 címen, 8Ki-nként (`2000h`-ként) ismétlődve jelenne meg.",
+          "code": " terület       cím    A15 A14 A13 | A12 A11 A10 | A9…A0         kimenet\n RAM 2. fele  0BFFh    0   0   0  |  0   1   0  | 11 1111 1111  O2\n RAM 2. fele  0800h    0   0   0  |  0   1   0  | 00 0000 0000  O2\n RAM 1. fele  07FFh    0   0   0  |  0   0   1  | 11 1111 1111  O1\n RAM 1. fele  0400h    0   0   0  |  0   0   1  | 00 0000 0000  O1\n ROM          03FFh    0   0   0  |  0   0   0  | 11 1111 1111  O0\n ROM          0000h    0   0   0  |  0   0   0  | 00 0000 0000  O0\n\nBekötés:\n DC A0 ← A10   DC A1 ← A11   DC A2 ← A12\n DC E1 ← A13   DC E2 ← A14   DC E3 ← NEM(A15)\n O0 → ROM CS        O1, O2 → ÉS → RAM CS",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "Címdekódolás 3: 4Ki ROM + 2 db 2Ki RAM",
+          "body": "Címtérkép alulról: 4Ki ROM, 2Ki RAM #0, 2Ki RAM #1, felül ÜRES/árnyékos. Kezdő- és végcímek, dekóderbekötés? (Jegyzet 5. = MEGOLDÁSOK 3.)",
+          "solution": "1. Címek: ROM 4Ki → `0000h–0FFFh`; RAM #0 2Ki → `1000h–17FFh`; RAM #1 → `1800h–1FFFh`; ÜRES `2000h–FFFFh`.\n\n2. Alapegység a legkisebb IC, 2Ki = 2¹¹ → A0…A10 belső cím.\n\n3. Dekóder: DC A0 ← A11, A1 ← A12, A2 ← A13. Maradék: A14, A15 (0 kell) → `E1` ← A14, `E2` ← A15. `E3` fixen 1. (A MEGOLDÁSOK rajzán ezt egy földelt bemenetű inverter adja, ami ugyanúgy 1 – a +5 V ellenálláson át is jó.)\n\n4. Kimenetek: a 4Ki ROM két alapegység: O0 (`0000h–07FFh`) és O1 (`0800h–0FFFh`) → ÉS → ROM `CS`. RAM #0: A13A12A11 = 010 → `O2`. RAM #1: 011 → `O3`.\n\n5. ROM A0…A11 (12 vezeték), RAM-ok A0…A10 (11 vezeték). Azonos IC-knél elég egymás alá rajzolni őket, és csak a `CS` bekötés különbözik.\n\nEllenőrzés: `1A00h` = `0001 1010 0000 0000b` → A15A14 = 00 (engedélyezve), A13A12A11 = 011 → O3 → RAM #1. Valóban `1800h ≤ 1A00h ≤ 1FFFh`.",
+          "code": " terület       cím    A15 A14 | A13 A12 A11 | A10…A0          kimenet\n RAM #1       1FFFh    0   0  |  0   1   1  | 111 1111 1111   O3\n RAM #1       1800h    0   0  |  0   1   1  | 000 0000 0000   O3\n RAM #0       17FFh    0   0  |  0   1   0  | 111 1111 1111   O2\n RAM #0       1000h    0   0  |  0   1   0  | 000 0000 0000   O2\n ROM 2. fele  0FFFh    0   0  |  0   0   1  | 111 1111 1111   O1\n ROM 2. fele  0800h    0   0  |  0   0   1  | 000 0000 0000   O1\n ROM 1. fele  07FFh    0   0  |  0   0   0  | 111 1111 1111   O0\n ROM 1. fele  0000h    0   0  |  0   0   0  | 000 0000 0000   O0\n\nBekötés:\n DC A0 ← A11   DC A1 ← A12   DC A2 ← A13\n DC E1 ← A14   DC E2 ← A15   DC E3 = 1\n O0, O1 → ÉS → ROM CS     O2 → RAM #0 CS     O3 → RAM #1 CS",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "Címdekódolás 4: 4Ki ROM + 2 db 1Ki RAM",
+          "body": "Címtérkép alulról: 4Ki ROM, 1Ki RAM #0, 1Ki RAM #1, felül ÜRES/árnyékos. Kezdő- és végcímek, dekóderbekötés? (Jegyzet 6. = MEGOLDÁSOK 4.)",
+          "solution": "1. Címek: ROM `0000h–0FFFh`; RAM #0 1Ki = `0400h` → `1000h–13FFh`; RAM #1 → `1400h–17FFh`; ÜRES `1800h–FFFFh`.\n\n2. Alapegység 1Ki → A0…A9 belső cím. A dekóder címbemenetei: DC A0 ← A10, A1 ← A11, A2 ← A12.\n\n3. Maradék A13, A14, A15 (mind 0 kell): `E1` ← A13, `E2` ← A14, `E3` ← NEM(A15) inverteren át – ugyanaz a trükk, mint a 2. feladatban.\n\n4. Kimenetek: a 4Ki ROM négy 1Ki-s alapegység → O0, O1, O2, O3 → 4 bemenetű ÉS → ROM `CS`. RAM #0: A12A11A10 = 100 → `O4`. RAM #1: 101 → `O5`. O6, O7 (`1800h–1FFFh`) szabad.\n\n5. ROM A0…A11 (12 vezeték), RAM-ok A0…A9 (10 vezeték).\n\nMiért nem lehet itt 2Ki az alapegység? Mert a RAM-ok 1Ki-sek: 2Ki-s felbontással a két RAM ugyanabba a területbe esne, nem lehetne őket külön kiválasztani. Mindig a legkisebb IC mérete az alapegység.",
+          "code": " terület   cím    A15 A14 A13 | A12 A11 A10 | A9…A0         kimenet\n RAM #1   17FFh    0   0   0  |  1   0   1  | 11 1111 1111  O5\n RAM #1   1400h    0   0   0  |  1   0   1  | 00 0000 0000  O5\n RAM #0   13FFh    0   0   0  |  1   0   0  | 11 1111 1111  O4\n RAM #0   1000h    0   0   0  |  1   0   0  | 00 0000 0000  O4\n ROM      0FFFh    0   0   0  |  0   1   1  | 11 1111 1111  O3\n ROM      0C00h    0   0   0  |  0   1   1  | 00 0000 0000  O3\n ROM      0BFFh    0   0   0  |  0   1   0  | 11 1111 1111  O2\n ROM      0800h    0   0   0  |  0   1   0  | 00 0000 0000  O2\n ROM      07FFh    0   0   0  |  0   0   1  | 11 1111 1111  O1\n ROM      0400h    0   0   0  |  0   0   1  | 00 0000 0000  O1\n ROM      03FFh    0   0   0  |  0   0   0  | 11 1111 1111  O0\n ROM      0000h    0   0   0  |  0   0   0  | 00 0000 0000  O0\n\nBekötés:\n DC A0 ← A10   DC A1 ← A11   DC A2 ← A12\n DC E1 ← A13   DC E2 ← A14   DC E3 ← NEM(A15)\n O0…O3 → 4 bemenetű ÉS → ROM CS     O4 → RAM #0 CS     O5 → RAM #1 CS",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "Címdekódolás 5: 16Ki ROM + 4 db 4Ki RAM",
+          "body": "Címtérkép alulról: 16Ki ROM, 4Ki RAM #0 … #3, felül ÜRES/árnyékos. Kezdő- és végcímek, dekóderbekötés? (Jegyzet 7. = MEGOLDÁSOK 5.)",
+          "solution": "1. Címek: ROM 16Ki = `4000h` → `0000h–3FFFh`; RAM #0 `4000h–4FFFh`, #1 `5000h–5FFFh`, #2 `6000h–6FFFh`, #3 `7000h–7FFFh`; ÜRES `8000h–FFFFh`.\n\n2. Alapegység 4Ki = 2¹² → A0…A11 belső cím. Dekóder: DC A0 ← A12, A1 ← A13, A2 ← A14.\n\n3. Csak az A15 maradt (0 kell) → `E1` ← A15. `E2` fixen 0 (föld), `E3` fixen 1.\n\n4. Kimenetek: a 16Ki ROM négy 4Ki-s alapegység → O0…O3 → 4 bemenetű ÉS → ROM `CS`. RAM #k → O(4+k): A14A13A12 = 100, 101, 110, 111 → `O4`, `O5`, `O6`, `O7`.\n\n5. ROM A0…A13 (14 vezeték), RAM-ok A0…A11 (12 vezeték).\n\nFigyelem: a MEGOLDÁSOK rajzán csak a RAM #0 (O4) és #1 (O5) `CS`-e van bekötve; a RAM #2 → O6 és RAM #3 → O7 vezetéket neked kell berajzolni (a táblázat alapján egyértelmű).\n\nEllenőrzés: `6ABCh` = `0110 1010 1011 1100b` → A15 = 0, A14A13A12 = 110 → O6 → RAM #2. `9000h`: A15 = 1 → az E1 letiltja a dekódert → ÜRES.",
+          "code": " terület   kezdő–vég      A15 | A14 A13 A12 | A11…A0             kimenet\n RAM #3   7000h–7FFFh      0  |  1   1   1  | 0000…0 – 1111…1    O7\n RAM #2   6000h–6FFFh      0  |  1   1   0  | 0000…0 – 1111…1    O6\n RAM #1   5000h–5FFFh      0  |  1   0   1  | 0000…0 – 1111…1    O5\n RAM #0   4000h–4FFFh      0  |  1   0   0  | 0000…0 – 1111…1    O4\n ROM      3000h–3FFFh      0  |  0   1   1  | 0000…0 – 1111…1    O3\n ROM      2000h–2FFFh      0  |  0   1   0  | 0000…0 – 1111…1    O2\n ROM      1000h–1FFFh      0  |  0   0   1  | 0000…0 – 1111…1    O1\n ROM      0000h–0FFFh      0  |  0   0   0  | 0000…0 – 1111…1    O0\n ÜRES     8000h–FFFFh      1  |  x   x   x  |                    nincs (E1 = 1)\n\nBekötés:\n DC A0 ← A12   DC A1 ← A13   DC A2 ← A14\n DC E1 ← A15   DC E2 = 0     DC E3 = 1\n O0…O3 → 4 bemenetű ÉS → ROM CS\n O4 → RAM #0   O5 → RAM #1   O6 → RAM #2   O7 → RAM #3",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "Részleges dekódolás: 8Ki ROM + 8Ki RAM csak az A13-mal",
+          "body": "ROM 8Ki a `0000h–1FFFh`, RAM 8Ki a `2000h–3FFFh` tartományban. A dekódoláshoz csak az A13-at használjuk (A14, A15 nincs bekötve). Hol látszanak az árnyékok, és milyen címeken érhető el a RAM belső `0005h` rekesze? (Gyakorló feladat a jegyzet 7. oldalának megjegyzése alapján.)",
+          "solution": "1. Bekötés: A13 = 0 → ROM, A13 = 1 → RAM. Elég egy inverter: A13 közvetlenül a ROM `CS`-ére, NEM(A13) a RAM `CS`-ére (vagy dekóderrel: DC A0 ← A13, A1 = A2 = 0, E1 = E2 = 0, E3 = 1, O0 → ROM, O1 → RAM). A0…A12 mindkét IC-be közvetlenül.\n\n2. Mivel A14 és A15 nem számít, 2 kihagyott bit → minden rekesz 2² = 4 címen érhető el. A minta 16Ki-nként (`4000h`) ismétlődik.\n\n3. RAM belső `0005h`: A12…A0 = `0 0000 0000 0101`, A13 = 1, A15A14 tetszőleges:\n- 00 → `0010 0000 0000 0101b` = `2005h`\n- 01 → `0110 0000 0000 0101b` = `6005h`\n- 10 → `1010 0000 0000 0101b` = `A005h`\n- 11 → `1110 0000 0000 0101b` = `E005h`\n\n4. Teljes címtérkép (lenti táblázat): az eredeti helyek a `0000h–3FFFh` sávban vannak, fölöttük háromszor ismétlődnek az árnyékok.",
+          "code": " tartomány       A15 A14 A13   látszó IC\n E000h–FFFFh      1   1   1    RAM (árnyék)\n C000h–DFFFh      1   1   0    ROM (árnyék)\n A000h–BFFFh      1   0   1    RAM (árnyék)\n 8000h–9FFFh      1   0   0    ROM (árnyék)\n 6000h–7FFFh      0   1   1    RAM (árnyék)\n 4000h–5FFFh      0   1   0    ROM (árnyék)\n 2000h–3FFFh      0   0   1    RAM (eredeti)\n 0000h–1FFFh      0   0   0    ROM (eredeti)",
+          "language": "text",
+          "figure": {
+            "src": "/gamf/mikroproc/reszleges-dekodolas-arnyekok.svg",
+            "alt": "Címtérkép 8Ki-s sávokkal 0000h-tól FFFFh-ig. Csak az A13 dönt: A13 = 0 esetén a ROM, A13 = 1 esetén a RAM látszik, az A15 és az A14 értéke mindegy. Az eredeti ROM a 0000h–1FFFh, az eredeti RAM a 2000h–3FFFh sávban van, fölöttük háromszor ismétlődnek az árnyékok. A RAM belső 0005h rekesze a 2005h, 6005h, A005h és E005h címen érhető el.",
+            "width": 480,
+            "height": 262,
+            "caption": "Csak az A13-mal dekódolva minden rekesz négy címen látszik"
+          }
+        },
+        {
+          "type": "quiz",
+          "question": "A „Címdekódolás 1” bekötésénél (DC A0 ← A11, A1 ← A12, A2 ← A13, E1 ← A14, E2 ← A15, E3 = 1) melyik kimenet aktív a `1234h` címre?",
+          "options": [
+            {
+              "text": "O2 – a RAM-ot választja ki",
+              "correct": true
+            },
+            {
+              "text": "O1 – a RAM-ot választja ki",
+              "correct": false
+            },
+            {
+              "text": "O0 – a ROM-ot választja ki",
+              "correct": false
+            },
+            {
+              "text": "Egyik sem, mert a cím az ÜRES területre esik",
+              "correct": false
+            }
+          ],
+          "explanation": "`1234h` = `0001 0010 0011 0100b`. A15 = A14 = 0 → a dekóder engedélyezett. A13 A12 A11 = 0 1 0 → 2 → O2. Az O2 a RAM felső 2Ki-s fele (`1000h–17FFh`), és valóban `0800h ≤ 1234h ≤ 17FFh`."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítások igazak a részleges címdekódolásra?",
+          "options": [
+            {
+              "text": "Egy rekesz több címen is elérhető (árnyék keletkezik).",
+              "correct": true
+            },
+            {
+              "text": "Kevesebb dekódoló logika kell, mint teljes dekódolásnál.",
+              "correct": true
+            },
+            {
+              "text": "Minden címvezeték részt vesz a dekódolásban.",
+              "correct": false
+            },
+            {
+              "text": "Ha 2 felső címbitet hagyunk ki, egy rekesz 2 címen érhető el.",
+              "correct": false
+            }
+          ],
+          "explanation": "Részleges dekódolásnál a kihagyott címbitek értéke nem számít, ezért k kihagyott bit 2ᵏ címet ad ugyanarra a rekeszre: 2 bit → 4 cím, nem 2. Az, hogy minden címvezeték részt vesz, éppen a teljes dekódolás definíciója."
+        }
+      ]
+    },
+    {
+      "title": "6. Pontszerző 1 minta – kidolgozott megoldások",
+      "items": [
+        {
+          "type": "task",
+          "title": "P1 / 1., 2. és 12. feladat: MUX, DEMUX és dekóder kapukból",
+          "body": "1. Rajzoljon kapukból egy négy csatornát kezelő MULTIPLEXERT!\n2. Rajzoljon kapukból egy négy csatornát kezelő DEMULTIPLEXERT!\n12. Rajzolja meg kapuk segítségével a kettő bemenettel rendelkező dekódert! Legyenek a kimenetek alacsony szinten aktívak!",
+          "solution": "Négy csatorna → 2 kiválasztó bit (S1 = MSB, S0 = LSB), mert 2² = 4. Mindhárom áramkör magja ugyanaz: két inverter adja ¬S1-et és ¬S0-t, és négy kapu állítja elő a négy kombinációt (¬S1·¬S0, ¬S1·S0, S1·¬S0, S1·S0).\n\nMULTIPLEXER: 2 inverter, 4 db 3 bemenetű ÉS kapu (adat + két kiválasztó literál), 1 db 4 bemenetű VAGY kapu.\n`Y = ¬S1·¬S0·D0 + ¬S1·S0·D1 + S1·¬S0·D2 + S1·S0·D3`\nEgy adott S1S0 mellett csak egy ÉS kapu „nyitott”, a többi kimenete 0, így a VAGY kimenetén a kiválasztott Dk jelenik meg.\n\nDEMULTIPLEXER: 1 adatbemenet (D), 2 inverter, 4 db 3 bemenetű ÉS kapu, nincs VAGY kapu.\n`Y0 = D·¬S1·¬S0`, `Y1 = D·¬S1·S0`, `Y2 = D·S1·¬S0`, `Y3 = D·S1·S0`\nA D csak a kiválasztott kimenetre jut, a többi kimenet 0.\n\nDEKÓDER alacsony aktív kimenetekkel (bemenetek A1, A0): a kiválasztott kimenet 0, a többi 1. Ezért ÉS helyett NAND kapu kell (a NAND kimenete csak akkor 0, ha minden bemenete 1): 2 inverter + 4 db 2 bemenetű NAND.\n`O0 = ¬(¬A1·¬A0)`, `O1 = ¬(¬A1·A0)`, `O2 = ¬(A1·¬A0)`, `O3 = ¬(A1·A0)`\nHa engedélyező bemenet is kell, az minden NAND harmadik bemenetére kerül. Ez a 74LS138 működésének magja (ott 3 bemenet, 8 kimenet).\n\nA rajz mellé írd oda a függvényeket és az igazságtáblát – részpontot ér, és ellenőrzi a rajzot.",
+          "code": " MUX:  S1 S0 | Y      DEMUX:  S1 S0 | Y0 Y1 Y2 Y3     DEKÓDER:  A1 A0 | O0 O1 O2 O3\n       0  0  | D0             0  0  | D  0  0  0                0  0  | 0  1  1  1\n       0  1  | D1             0  1  | 0  D  0  0                0  1  | 1  0  1  1\n       1  0  | D2             1  0  | 0  0  D  0                1  0  | 1  1  0  1\n       1  1  | D3             1  1  | 0  0  0  D                1  1  | 1  1  1  0",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P1 / 3. feladat: 537 átalakítása BCD-re Double Dabble-lel",
+          "body": "A Double Dabble algoritmus segítségével alakítsa át az 537 decimális számot BCD alakra! Először váltsa át az 537-et bináris alakba.",
+          "solution": "1. Decimális → bináris maradékos osztással (2-vel osztunk, a maradékokat alulról felfelé olvassuk):\n537 → 268 m1, 268 → 134 m0, 134 → 67 m0, 67 → 33 m1, 33 → 16 m1, 16 → 8 m0, 8 → 4 m0, 4 → 2 m0, 2 → 1 m0, 1 → 0 m1.\nAlulról olvasva: `1000011001b`. Ellenőrzés: 512 + 16 + 8 + 1 = 537. A szám 10 bites → 10 léptetés kell, 3 BCD-oszlop (százas, tízes, egyes) elég, mert 537 < 1000.\n\n2. Double Dabble (lenti táblázat): minden léptetés után megnézzük az oszlopokat, és ahol az érték > 4, ott +3. Az utolsó (10.) léptetés után nincs korrekció.\n- 4. léptetés után az egyesek = 8 → +3 = 11 (`1011`).\n- 5. után egyesek = 6 → 9 (`1001`).\n- 7. után tízesek = 6 → 9, egyesek = 7 → 10 (`1010`).\n- 9. után tízesek = 6 → 9, egyesek = 8 → 11.\n\n3. Eredmény: `0101 0011 0111` BCD = 5 3 7. Ellenőrzésként a három oszlop decimálisan pont 5, 3, 7.",
+          "code": " lépés              Százas Tízes Egyes | maradék bitek\n kezdés              0000  0000  0000  | 1000011001\n 1. léptetés         0000  0000  0001  | 000011001\n 2. léptetés         0000  0000  0010  | 00011001\n 3. léptetés         0000  0000  0100  | 0011001\n 4. léptetés         0000  0000  1000  | 011001\n    E=8 > 4 → +3     0000  0000  1011  |\n 5. léptetés         0000  0001  0110  | 11001\n    E=6 > 4 → +3     0000  0001  1001  |\n 6. léptetés         0000  0011  0011  | 1001\n 7. léptetés         0000  0110  0111  | 001\n    T=6, E=7 → +3    0000  1001  1010  |\n 8. léptetés         0001  0011  0100  | 01\n 9. léptetés         0010  0110  1000  | 1\n    T=6, E=8 → +3    0010  1001  1011  |\n10. léptetés         0101  0011  0111  |        → 5 3 7",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P1 / 4. feladat: Double Dabble blokkvázlat a 0101110b számhoz",
+          "body": "Adott egy Double Dabble vizsgáló függvényt megvalósító blokk, ami kap egy négybites bináris számot és hozzáad 3-at, ha a szám 4-nél nagyobb, egyébként visszaadja a bemenetet! Ezt használva rajzolja meg a 0101110b szám átváltására alkalmas blokkvázlatot!",
+          "solution": "A szám 7 bites: b6…b0 = 0 1 0 1 1 1 0, értéke 32 + 8 + 4 + 2 = 46. A blokkvázlat a 7 léptetést „kiteríti”: ahol a szoftveres algoritmus +3-ellenőrzést végez, oda egy add-3 blokk kerül (jelölés: K1…K5, a K[3] a blokk kimenetének MSB-je).\n\nHány blokk kell? Az egyesek oszlopában a 3. léptetés után lehet először ≥ 5, ezért a 4., 5., 6. és 7. léptetés előtt kell blokk: 7 − 3 = 4 db (K1…K4). A tízesek oszlopában (a +3 által keletkező átvitel miatt) a 6. léptetés után lehet először 3 bit, így csak a 7. léptetés előtt: 7 − 6 = 1 db (K5). Összesen 5 blokk. Általánosan n bitre: egyesek n−3, tízesek n−6, százasok n−9 blokk – 8 bitre ez a dián látható 5 + 2 = 7.\n\nBekötés: az egyesek lánca minden lépésben a következő bemeneti bitet „lépteti be” alulról, a kilépő MSB-k a tízesek blokkjába mennek (lenti táblázat).\n\nEllenőrzés számértékekkel:\n- K1: be `0010` (2) → nem > 4 → `0010`\n- K2: be `010`+b3 = `0101` (5) → +3 → `1000`\n- K3: be `000`+b2 = `0001` → `0001`\n- K4: be `001`+b1 = `0011` → `0011`\n- K5: be 0, K1[3], K2[3], K3[3] = `0010` → `0010`\n- Eredmény: százas 0, tízes `0100` = 4, egyes `0110` = 6 → 46, helyes.\n\nMegjegyzés: ha a vezető 0-t elhagyva 6 bites számnak (101110) tekintjük, 3 blokk is elég (a tízesek blokkja elmarad). A 7 bites változat is helyes, és általánosabb.",
+          "code": " Add-3 blokk: be = 4 bit, ki = be + 3, ha be > 4, különben be\n\n blokk | bemenet (MSB → LSB)           | példa: be → ki\n ------+-------------------------------+---------------\n K1    | 0,     b6,    b5,    b4       | 0010 → 0010\n K2    | K1[2], K1[1], K1[0], b3       | 0101 → 1000\n K3    | K2[2], K2[1], K2[0], b2       | 0001 → 0001\n K4    | K3[2], K3[1], K3[0], b1       | 0011 → 0011\n K5    | 0,     K1[3], K2[3], K3[3]    | 0010 → 0010\n\n Kimenet:  Százas = K5[3]                     = 0\n           Tízes  = K5[2] K5[1] K5[0] K4[3]   = 0100  (4)\n           Egyes  = K4[2] K4[1] K4[0] b0      = 0110  (6)",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P1 / 5. feladat: ÉS-kapu mátrix a szorzásban",
+          "body": "A szorzási művelet elvégzésekor milyen feladatot lát el a következő áramköri részlet (4×4 db ÉS kapu, bemenetük az A és B 4 bites szám egy-egy bitje, kimenetük P00…P33)? Mivel kell kiegészíteni, hogy a művelet megvalósítható legyen? Mutassa be a művelet folyamatát egy példán keresztül!",
+          "solution": "Feladata: a 4×4 bites szorzás részszorzatainak előállítása. Minden Pij egy ÉS kapu: Pij = Ai·Bj (az ábrán az egyik index az A, a másik a B bitjének sorszáma). Binárisan egy bit szorzása ÉS művelet (0·x = 0, 1·x = x), ezért a 16 ÉS kapu adja mind a 16 részszorzat-bitet.\n\nKiegészítés: összeadókkal. A részszorzatokat helyiérték szerint eltolva össze kell adni: a szorzat k-adik bitje az összes olyan Pij összege, ahol i + j = k, plusz az alacsonyabb helyiértékről jövő átvitel. Ehhez fél- és teljes összeadókból álló hálózat kell (tömbszorzó); 4×4 bitből 8 bites szorzat lesz.\n\nPélda (a dia példája): A = 7 = `0111`, B = 10 = `1010`. B bitjei alulról: 0, 1, 0, 1. Ahol a B bitje 1, ott a részszorzat maga az A (eltolva), ahol 0, ott csupa 0. Összeg: 14 + 56 = 70 = `1000110b` (lenti levezetés).",
+          "code": "         0111   A = 7\n       × 1010   B = 10\n   -----------\n         0000   A·B0  (B0 = 0)\n        0111    A·B1  (B1 = 1), 1 hellyel balra\n       0000     A·B2  (B2 = 0), 2 hellyel balra\n      0111      A·B3  (B3 = 1), 3 hellyel balra\n   -----------\n      1000110   = 64 + 4 + 2 = 70",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P1 / 6. feladat: egybites teljes összeadó",
+          "body": "Rajzoljon meg egy egybites teljes összeadó áramkört!",
+          "solution": "Bemenetek: A, B és a bejövő átvitel Cin. Kimenetek: összeg S és kimenő átvitel Cout.\n\n- S akkor 1, ha páratlan számú bemenet 1 → `S = A⊕B⊕Cin`.\n- Cout akkor 1, ha legalább két bemenet 1 → `Cout = A·B + Cin·(A⊕B)` (ekvivalens alak: A·B + A·Cin + B·Cin).\n\nFelépítés két félösszeadóból: az első félösszeadó A⊕B-t és A·B-t adja; a második (A⊕B)⊕Cin-t és (A⊕B)·Cin-t; a két átvitelt egy VAGY kapu egyesíti. Kapuk: 2 XOR, 2 ÉS, 1 VAGY.\n\nMiért (A⊕B)·Cin és nem A·B·Cin? Mert az átvitel akkor is keletkezik, ha A és B közül pontosan egy 1 és a Cin is 1 – ezt fedi le a második tag; a mindkettő 1 esetet az A·B tag adja.",
+          "code": " A B Cin | A⊕B | S  Cout\n 0 0  0  |  0  | 0   0\n 0 0  1  |  0  | 1   0\n 0 1  0  |  1  | 1   0\n 0 1  1  |  1  | 0   1\n 1 0  0  |  1  | 1   0\n 1 0  1  |  1  | 0   1\n 1 1  0  |  0  | 0   1\n 1 1  1  |  0  | 1   1",
+          "language": "text",
+          "figure": {
+            "src": "/gamf/mikroproc/teljes-osszeado.svg",
+            "alt": "Egybites teljes összeadó két félösszeadóból: az első XOR és ÉS kapu az A, B bemenetből A⊕B-t és A·B-t képez; a második XOR az A⊕B-ből és a Cin-ből adja az S = A⊕B⊕Cin összeget, a második ÉS kapu az (A⊕B)·Cin-t; a VAGY kapu az A·B és az (A⊕B)·Cin jelből adja a Cout = A·B + Cin·(A⊕B) átvitelt.",
+            "width": 480,
+            "height": 246,
+            "caption": "Teljes összeadó két félösszeadóból és egy VAGY kapuból"
+          }
+        },
+        {
+          "type": "task",
+          "title": "P1 / 7. feladat: 1 bites ALU kiegészítése (ÉS, XOR, NOR, ÖSSZEADÁS)",
+          "body": "Egészítse ki az ábrán látható 1-bites teljes ALU-t! Az ALU legyen képes elvégezni az ÉS, XOR, NOR és ÖSSZEADÁS műveleteket. (Az ábrán: A és B egy-egy XOR kapun át kapja az A_INV, B_INV invertáló jelet; néhány ÉS kapu; Carry_IN, S0, S1 bemenet két inverterrel; a Cout-ot adó két ÉS + egy VAGY kapu; a RES kimenet még nincs bekötve.)",
+          "solution": "Gondolatmenet: az ALU négy része – bemeneti előkészítés, dekóder, műveletek (logikai egység + teljes összeadó), kimeneti VAGY.\n\n1. Bemenetek: A' = A⊕A_INV, B' = B⊕B_INV. A XOR vezérelt invertáló: INV = 1 esetén negál. Ez megvan az ábrán.\n\n2. Dekóder az S1, S0 vezérlőbitekből (a két inverter adja ¬S1-et és ¬S0-t), 4 db 2 bemenetű ÉS kapu:\n`D0 = ¬S1·¬S0` (ÉS), `D1 = ¬S1·S0` (XOR), `D2 = S1·¬S0` (NOR), `D3 = S1·S0` (ÖSSZEADÁS). A kiosztás választható, de jelöld a rajzon.\n\n3. Műveletek:\n- ÉS: `A'·B'`\n- XOR: `A'⊕B'`\n- NOR: `¬(A'+B')` egy NOR kapuval. (Alternatíva De Morgan alapján: A_INV = B_INV = 1 mellett az ÉS ág ¬A·¬B = ¬(A+B) értéket ad.)\n- ÖSSZEG: `A'⊕B'⊕Cin` – a XOR ág eredményét még egyszer XOR-oljuk a Carry_IN-nel. Átvitel: `Cout = A'·B' + Cin·(A'⊕B')` – ez a két ÉS + VAGY az ábrán már megvan; szokás a D3-mal is engedélyezni.\n\n4. Engedélyezés és kimenet: minden művelet eredményét ÉS-eljük a hozzá tartozó dekóderkimenettel, majd egy 4 bemenetű VAGY kapu adja a RES-t:\n`RES = D0·(A'·B') + D1·(A'⊕B') + D2·¬(A'+B') + D3·(A'⊕B'⊕Cin)`\nMivel egyszerre csak egy D aktív, a VAGY kapu valójában 4→1 multiplexer.\n\nBizonytalan: a mintaábra minden vezetéke nem olvasható egyértelműen (melyik meglévő ÉS kapu melyik művelethez tartozik), ezért a rajzot a fenti függvényekhez igazítsd – a függvények teljesítik a feladat követelményét.",
+          "code": " S1 S0 | aktív vonal | RES\n  0  0 |     D0      | A'·B'        (ÉS)\n  0  1 |     D1      | A'⊕B'        (XOR)\n  1  0 |     D2      | ¬(A'+B')     (NOR)\n  1  1 |     D3      | A'⊕B'⊕Cin    (ÖSSZEG),  Cout = A'·B' + Cin·(A'⊕B')\n\n ahol A' = A⊕A_INV,  B' = B⊕B_INV",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P1 / 8. és 11. feladat: shifter (léptető) áramkör",
+          "body": "8. Rajzoljon egy 4 bites shiftelő áramkört!\n11. Milyen műveletet lehet végrehajtani a következő kapuhálózattal (D0…D7 bemenet, C vezérlés egy inverterrel, ÉS és VAGY kapuk, S0…S7 kimenet)? Mire alkalmazható a művelet? Mutassa be egy példán keresztül!",
+          "solution": "11. feladat – mit valósít meg? Egy 8 bites, egy bittel léptető shiftert (a 4. előadás ábrája). A C és az inverter két „irányvezetéket” ad (C és ¬C). Minden belső kimenet egy VAGY kapu, amely két ÉS kapu közül választ:\n`Si = ¬C·D(i+1) + C·D(i−1)`, a szélső kimeneteken `S0 = ¬C·D1` és `S7 = C·D6`.\n- C = 0: Si = D(i+1) → a bitek a D0 felé lépnek (az ábrán ez a „balra”, mert ott D0 van bal oldalon); S7-be 0 kerül.\n- C = 1: Si = D(i−1) → a bitek a D7 felé lépnek („jobbra”); S0-ba 0 kerül.\n\nBizonytalan: a dia szövege szerint jobbra léptetéskor 1 kerül a 0. bitbe, de az ábrázolt kapuhálózatban S0 = ¬C·D1, ami C = 1 mellett 0. A rajz alapján 0 lép be.\n\nPélda: D0…D7 = 1 0 1 1 0 0 1 0.\n- C = 0: S0…S7 = 0 1 1 0 0 1 0 0 (mindenki a jobb oldali szomszédja értékét veszi át, S7 = 0).\n- C = 1: S0…S7 = 0 1 0 1 1 0 0 1 (mindenki a bal oldali szomszédjáét, S0 = 0).\n\nMire jó? Ha D0 a legkisebb helyiérték, a D7 felé léptetés 2-vel szorzás, a D0 felé léptetés 2-vel osztás (egészrész). Ezért kell a szorzáshoz/osztáshoz (léptetés + összeadás), a léptető utasításokhoz (SHL/SHR), bitmanipulációhoz és soros–párhuzamos átalakításhoz.\n\n8. feladat – 4 bites shifter: ugyanez a minta 4 bitre. Kell 1 inverter (¬C), 6 db 2 bemenetű ÉS kapu és 2 db VAGY kapu (lenti függvények). A rajzon a két szélső kimenet közvetlenül egy-egy ÉS kapuból jön, a két belső egy VAGY kapuból.",
+          "code": " 4 bites shifter függvényei (C = 0: D0 felé, C = 1: D3 felé)\n   S0 = ¬C·D1\n   S1 = ¬C·D2 + C·D0\n   S2 = ¬C·D3 + C·D1\n   S3 =          C·D2\n\n példa: D0 D1 D2 D3 = 1 1 0 1\n   C = 0 → S0 S1 S2 S3 = 1 0 1 0\n   C = 1 → S0 S1 S2 S3 = 0 1 1 0",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P1 / 9. feladat: vezérelt kettes komplemens képző",
+          "body": "Mit valósít meg a következő áramköri részlet? (B0…B7 bemenetek, mindegyik egy XOR kapun megy át, amelynek másik bemenete a CONV jel; utána 8 összeadóból álló lánc, amelynek másik operandusa 0, az első fokozat átvitel-bemenete pedig szintén CONV; kimenet Y0…Y7.) Mutassa be egy példán keresztül!",
+          "solution": "Ez egy vezérelhető kettes komplemens képző (negáló) áramkör – a kivonás alapja.\n\n- A XOR kapuk vezérelt invertálók: Bi⊕CONV = Bi, ha CONV = 0, és ¬Bi, ha CONV = 1.\n- Az összeadólánc a XOR-ok kimenetéhez 0-t ad, de az első fokozat átvitel-bemenete CONV, így CONV = 1 esetén +1-et ad hozzá.\n- Összesen: `Y = (B⊕CONV) + CONV`. CONV = 0 → Y = B (változatlan). CONV = 1 → Y = ¬B + 1 = −B kettes komplemensben.\n\nPélda: B = 5 = `00000101`, CONV = 1.\n- Invertálás (XOR): `11111010`\n- +1 (Cin = CONV = 1): `11111011` = −5. Ellenőrzés: 256 − 5 = 251 = `11111011b`.\n- Visszaellenőrzés: `00000101 + 11111011 = 1 00000000` → a kilépő átvitelt elhagyva 0, vagyis 5 + (−5) = 0.\nCONV = 0 esetén Y = `00000101`.\n\nMire jó? Egy összeadó elé téve A + (B⊕SUB) + SUB = A − B, tehát ugyanazzal az összeadóval kivonni is tudunk (SUB utasítás)."
+        },
+        {
+          "type": "task",
+          "title": "P1 / 10. feladat: 4 bites egyenlőség-komparátor",
+          "body": "Mit valósít meg a következő kapuhálózat (négy XOR kapu az A0B0 … A3B3 bitpárokon, kimenetük egy 4 bemenetű NOR kapuba megy)? Milyen utasítás végrehajtásakor alkalmazható a CPU-ban?",
+          "solution": "- Ai⊕Bi = 1 pontosan akkor, ha a két bit különbözik.\n- A NOR kimenete csak akkor 1, ha minden bemenete 0, vagyis egyik bitpár sem különbözik.\n- Tehát `Y = ¬((A0⊕B0) + (A1⊕B1) + (A2⊕B2) + (A3⊕B3))` = 1, ha A = B. Ez egy 4 bites egyenlőség-komparátor (az XNOR-ok ÉS kapcsolatával egyenértékű, De Morgan).\n\nPélda: A = `1011`, B = `1011` → XOR-ok: 0, 0, 0, 0 → Y = 1. A = `1011`, B = `1001` → A1⊕B1 = 1 → Y = 0.\n\nMelyik utasításnál? Az összehasonlító utasításnál (CMP) és az erre épülő feltételes ugrásoknál („ugorj, ha egyenlő”, pl. JE/JZ, BEQ): az eredmény a zéró-flaget (Z) állítja. Ugyanez a szerkezet címösszehasonlításra is jó."
+        },
+        {
+          "type": "task",
+          "title": "P1 / 13. feladat: 8→1 multiplexer és a tranzisztorszám",
+          "body": "Milyen funkciót lát el az ábrán látható kapuhálózat (D0…D7 bemenetek, A, B, C és invertáltjaik, 8 db 4 bemenetű ÉS kapu, egy 8 bemenetű VAGY kapu, kimenet F)? Hány darab CMOS tranzisztorból épül fel?",
+          "solution": "Funkció: 8 csatornás multiplexer (8→1 MUX). Minden ÉS kapu egy adatbemenetet és a három kiválasztó jel egy-egy kombinációját kapja (pl. ¬A·¬B·¬C·D0), így az ABC bináris értéke dönti el, melyik Dk jut F-re:\n`F = ¬A·¬B·¬C·D0 + ¬A·¬B·C·D1 + … + A·B·C·D7` (ha A az MSB).\n\nTranzisztorszám, ha minden kaput külön CMOS kapuként valósítunk meg:\n- 3 inverter: 3·2 = 6\n- 8 db 4 bemenetű ÉS = 4 bemenetű NAND (8) + inverter (2) = 10 → 8·10 = 80\n- 1 db 8 bemenetű VAGY = 8 bemenetű NOR (16) + inverter (2) = 18\nÖsszesen: 6 + 80 + 18 = 104 tranzisztor.\n\nBizonytalan: a mintából nem derül ki, pontosan melyik számolási módot várja az oktató, ezért írd le a feltételezést (ÉS = NAND + NEM, VAGY = NOR + NEM, inverter = 2). Optimalizálva (NAND–NAND szerkezet: 8 db NAND4 + 1 db NAND8 + 3 inverter) 64 + 16 + 6 = 86 tranzisztor is elég."
+        },
+        {
+          "type": "task",
+          "title": "P1 / 14., 15. és 16. feladat: CMOS NAND/ÉS, VAGY kapu, TTL és CMOS inverter",
+          "body": "14. Rajzolja meg CMOS tranzisztorokból a két bemenetű NAND kaput! Milyen áramköri részlettel kell kiegészíteni, hogy ÉS kaput kapjunk belőle?\n15. Milyen kaput valósít meg az ábrán látható kapcsolás (A és B PMOS-a sorosan Vdd felől, a két NMOS párhuzamosan a föld felé, utána egy PMOS–NMOS pár)? Adja meg az igazságtábláját! Mivel kell kiegészíteni, hogy három bemenetű legyen?\n16. Mit valósítanak meg a következő áramkörök (Q1…Q4 bipoláris tranzisztorok ellenállásokkal, illetve egy PMOS–NMOS pár)? Mi a különbség a két technológia között, és melyik integrálható hatékonyabban?",
+          "solution": "14. CMOS NAND (4 tranzisztor):\n- Felhúzó ág: 2 PMOS párhuzamosan Vdd és a kimenet (F) között, gate-jük A illetve B.\n- Lehúzó ág: 2 NMOS sorosan F és a föld között, gate-jük A illetve B.\nIndoklás: F csak akkor 0, ha A = 1 és B = 1, mert csak ekkor vezet mindkét soros NMOS (és ekkor mindkét PMOS zár). Ha bármelyik bemenet 0, a hozzá tartozó PMOS vezet és F-et Vdd-re húzza.\nÉS kapuhoz egy CMOS inverter kell a NAND után (1 PMOS + 1 NMOS, közös gate a NAND kimenetén): AND = NOT(NAND), összesen 6 tranzisztor.\n\n15. A és B PMOS-a sorosan van Vdd felől, az NMOS-ok párhuzamosan a földre → a belső pont csak akkor 1, ha A = 0 és B = 0: ez NOR. Utána a jobb oldali PMOS–NMOS pár egy inverter → F = ¬NOR = A + B, tehát VAGY (OR) kapu, 6 tranzisztorból.\nHárom bemenetűhöz: egy harmadik PMOS sorosan a felhúzó ágba és egy harmadik NMOS párhuzamosan a lehúzó ágba (gate: C) → 3 bemenetű NOR + inverter = 3 bemenetű VAGY, 8 tranzisztor.\n\n16. Mindkettő inverter (NEM kapu): bal oldalon TTL (bipoláris) inverter, jobb oldalon CMOS inverter.\n- TTL: Q1…Q4 bipoláris tranzisztorok, R1…R4 ellenállások, D1 bemeneti védődióda, a kimeneten Q3–Q4 „totem-pole” fokozat (Q4 felhúz, Q3 lehúz). Bemenet 1 → kimenet 0, bemenet 0 → kimenet 1.\n- CMOS: 1 PMOS (Vdd felé) + 1 NMOS (Vss felé), közös gate = A, közös drain = Out. A = 1 → az NMOS vezet, Out = 0; A = 0 → a PMOS vezet, Out = 1.\nKülönbség: a TTL áramvezérelt bipoláris technológia ellenállásokkal, nyugalomban is folyik áram → nagyobb fogyasztás és hő (de gyors, nagy fan-out). A CMOS feszültségvezérelt MOSFET-pár, nyugalomban mindig az egyik tranzisztor zár → szinte csak átkapcsoláskor fogyaszt.\nHatékonyabban integrálható: a CMOS – nincs ellenállás, elhanyagolható a nyugalmi fogyasztás, így egy chipre rengeteg kapu tehető túlmelegedés nélkül. (A dia megemlíti, hogy a CMOS kapunként több tranzisztort igényel, de az integrálhatóságot a kis fogyasztás dönti el.)",
+          "code": " A B | NAND  AND |  NOR  OR (15. feladat F)\n 0 0 |  1     0  |   1    0\n 0 1 |  1     0  |   0    1\n 1 0 |  1     0  |   0    1\n 1 1 |  0     1  |   0    1\n\n Tranzisztorszám: NAND2 = 4, AND2 = 6, OR2 = 6, OR3 = 8, inverter = 2",
+          "language": "text"
+        }
+      ]
+    },
+    {
+      "title": "7. Pontszerző 2 minta – kidolgozott megoldások",
+      "items": [
+        {
+          "type": "task",
+          "title": "P2 / 1–3. feladat: D latch, D flip-flop és JK flip-flop SR tárolóra építve",
+          "body": "1. SR tárolóra építve rajzoljon meg egy felfutó élre érzékeny D flip-flopot!\n2. SR tárolóra építve rajzoljon meg egy magas szintre érzékeny D latch-et!\n3. SR tárolóra építve rajzoljon meg egy lefutó élre érzékeny JK flip-flopot!",
+          "solution": "Közös alap: NOR-os SR tároló (két keresztbe csatolt NOR kapu). Az S bemenet a ¬Q-t adó NOR-ra, az R a Q-t adóra kerül. A rajzon írd oda, melyik kimenet a Q és melyik a ¬Q.\n\n2. D latch (magas szintre érzékeny) – ez a legegyszerűbb, ezzel kezdd:\n- `S = D·CLK`, `R = ¬D·CLK` (2 ÉS kapu + 1 inverter a D-n).\n- CLK = 1: D = 1 → S = 1 → Q = 1; D = 0 → R = 1 → Q = 0, tehát Q követi D-t. CLK = 0: S = R = 0 → tartás.\n- Az inverter miatt S = R = 1 sosem fordulhat elő.\n\n1. Felfutó élre érzékeny D flip-flop:\n- Az órajelből impulzusgenerátor készít rövid impulzust: `P = CLK · ¬CLK_késleltetett` – a CLK és egy inverteren átvezetett CLK megy egy ÉS kapuba. Az inverter késleltetése miatt a 0→1 él után néhány ns-ig mindkét bemenet 1 → rövid impulzus; máskor P = 0.\n- Ez a P lesz a D latch órajele: `S = D·P`, `R = ¬D·P`. Így az adat csak a felfutó él pillanatában íródik be.\n\n3. Lefutó élre érzékeny JK flip-flop:\n- Impulzus a lefutó élen: először invertáljuk a CLK-t, és erre tesszük ugyanazt az impulzusgenerátort, tehát `P = ¬CLK · CLK_késleltetett` (a ¬CLK 0→1 éle éppen a CLK 1→0 éle). Figyelj, hogy a késleltető ágban is inverter legyen, különben nem keletkezik impulzus.\n- 3 bemenetű ÉS kapuk visszacsatolással: `S = J·¬Q·P`, `R = K·Q·P`.\n- Működés: J = K = 0 → tartás; J = 1, K = 0 → beírás; J = 0, K = 1 → törlés; J = K = 1 → billen (Q → ¬Q), mert a visszacsatolás miatt mindig csak az „ellenkező irányú” ÉS kapu engedélyezett. Így az SR tiltott S = R = 1 állapota nem állhat elő.\n- A rövid impulzus (élvezérlés) azért kell, hogy J = K = 1 esetén ne billegjen többször, amíg az órajel aktív.",
+          "code": " JK flip-flop               D flip-flop / D latch\n J K | Q(n+1)               D | Q(n+1)\n 0 0 | Q(n)    tartás       0 |  0\n 0 1 | 0       törlés       1 |  1\n 1 0 | 1       beírás\n 1 1 | ¬Q(n)   billen\n\n Összefoglalás:\n   D latch:          S = D·CLK,   R = ¬D·CLK\n   D FF (felfutó):   P = CLK·¬CLK_késl.,   S = D·P,   R = ¬D·P\n   JK FF (lefutó):   P = ¬CLK·CLK_késl.,   S = J·¬Q·P,   R = K·Q·P",
+          "language": "text",
+          "figure": {
+            "src": "/gamf/mikroproc/impulzus-felfuto-el.svg",
+            "alt": "Impulzusgenerátor és idődiagram: a CLK közvetlenül és egy Δt késleltetésű inverteren át is egy ÉS kapuba jut, a kimenet P = CLK · ¬CLK késleltetett. A CLK felfutó éle után Δt ideig mindkét ÉS-bemenet 1, ezért P csak ekkor ad rövid impulzust; a lefutó élnél nincs impulzus.",
+            "width": 480,
+            "height": 262,
+            "caption": "Felfutó élből rövid impulzus: P = CLK · ¬CLK késleltetett"
+          }
+        },
+        {
+          "type": "task",
+          "title": "P2 / 4. feladat: állapottábla (AB=10: Z=0; AB=00: Z=A)",
+          "body": "Kettő bemenettel rendelkező szinkron sorrendi hálózat kimenetváltozási feltételei a következők. Adja meg a kiindulási állapottáblát!\nÓrajel esetén, ha AB=10: Z=0;\nÓrajel esetén, ha AB=00: Z=A;",
+          "solution": "1. Viselkedési módok → állapotok: a = „Z=0” mód (az AB=10 állítja be), b = „Z=A” mód (az AB=00 állítja be). A másik két bemenetre (01, 11) nincs feltétel → a hálózat helyben marad.\n\n2. Új állapot: 10 → a, 00 → b, 01 és 11 → nem változik.\n\n3. Kimenet a RÉGI állapot módja szerint: a-ban Z = 0 minden oszlopban; b-ben Z = A, tehát 00 → 0, 01 → 0, 11 → 1, 10 → 1.\n\n4. A kódolt tábla (a = 0, b = 1) nem volt kérdés, de ebből ellenőrizhető a függvény: `Y = ¬A·¬B + B·y`, `Z = A·y`. Ellenőrzés: y = 1, AB = 10 → Y = 0 + 0 = 0 (a-ba lép), Z = 1·1 = 1 – egyezik a táblával.",
+          "code": "Állapottábla (cella: új állapot, Z)       Kódolt (a=0, b=1; cella: Y Z)\n y \\ AB |  00   01   11   10              y \\ AB |  00   01   11   10\n -------+---------------------            -------+---------------------\n   a    |  b0   a0   a0   a0                0    |  10   00   00   00\n   b    |  b0   b0   b1   a1                1    |  10   10   11   01",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P2 / 5. feladat: két órajeles feltételek (00 kétszer: Z=A; 01 kétszer: Z=A+B)",
+          "body": "Kettő bemenettel rendelkező szinkron sorrendi hálózat kimenetváltozási feltételei a következők. Adja meg a kiindulási állapottáblát és a kódolt állapottáblát!\nKettő órajel esetén, ha AB=00: Z=A;\nKettő órajel esetén, ha AB=01: Z=A+B;",
+          "solution": "1. Értelmezés: „kettő órajel esetén” = két egymást követő órajelen ugyanaz a bemenet. Módonként két állapot kell: egy „nyugodt” és egy „egyet már láttam” állapot.\n- a: Z=A mód, nincs függő bemenet\n- b: Z=A mód, egy 01 már jött\n- c: Z=A+B mód, nincs függő bemenet\n- d: Z=A+B mód, egy 00 már jött\n\n2. Átmenetek:\n- a: 01 → b, minden más → a (a 00 itt nem számít, hiszen már Z=A módban vagyunk).\n- b: a második 01 → c (módváltás); bármi más megszakítja a sorozatot → vissza a-ba.\n- c: 00 → d, minden más → c.\n- d: a második 00 → a; bármi más → c.\n\n3. Kimenet a régi állapot módja szerint: a-ban és b-ben Z = A → 0, 0, 1, 1 (00, 01, 11, 10 oszlop); c-ben és d-ben Z = A+B → 0, 1, 1, 1.\n\n4. Kódolás Gray-szerűen: a = 00, b = 01, c = 11, d = 10. Így minden előforduló átmenet (a↔b, b→c, c↔d, d→a) csak egy bitet vált.\n\nBizonytalan: egy hallgatói megoldásban b és d a „többi” bemenetre helyben marad (pl. b, 00 → b). Ez csak akkor helyes, ha a két órajelnek nem kell egymást követnie. A 6. feladat („három egymást követő”) ugyanott visszaállást használ, ezért itt is ez a következetes. A dolgozatban írd le, melyik értelmezést választottad.",
+          "code": "Állapottábla (cella: új állapot, Z)\n y \\ AB |  00   01   11   10\n -------+---------------------\n   a    |  a0   b0   a1   a1\n   b    |  a0   c0   a1   a1\n   c    |  d0   c1   c1   c1\n   d    |  a0   c1   c1   c1\n\nKódolt állapottábla (a=00, b=01, c=11, d=10; cella: Y1Y2 Z)\n y1y2 \\ AB |  00     01     11     10\n ----------+----------------------------\n    00     |  00 0   01 0   00 1   00 1\n    01     |  00 0   11 0   00 1   00 1\n    11     |  10 0   11 1   11 1   11 1\n    10     |  00 0   11 1   11 1   11 1",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P2 / 6. feladat: három egymást követő 01 → Z=0; 11 → Z=1",
+          "body": "Kettő bemenettel rendelkező szinkron sorrendi hálózat kimenetváltozási feltételei a következők. Adja meg a kiindulási állapottáblát!\nHárom egymást követő órajel esetén, ha AB=01: Z=0;\nÓrajel esetén, ha AB=11: Z=1;",
+          "solution": "1. Állapotok: a = „Z=0” mód. A „Z=1” módban számolni kell az egymást követő 01-eket: b = Z=1 mód, még nem jött 01; c = egy 01 jött; d = két 01 jött.\n\n2. Átmenetek:\n- a: 11 → b (módváltás), minden más → a (a 01 nem változtat, már Z=0 módban vagyunk).\n- b: 01 → c, minden más → b.\n- c: 01 → d, minden más → b (a sorozat megszakadt; a 11 amúgy is Z=1-et ír elő).\n- d: a harmadik 01 → a (módváltás Z=0-ra), minden más → b.\n\n3. Kimenet a régi állapot módja szerint: a-ban mindenhol 0; b-ben, c-ben, d-ben mindenhol 1 (a d → a átmenet cellájában is még 1, mert a módváltás az órajel UTÁN érvényes).\n\n4. Kódolás: a = 00, b = 01, c = 11, d = 10 (a b→c→d→a lánc Gray-sorrend, minden lépés egy bitet vált).",
+          "code": "Állapottábla (cella: új állapot, Z)\n y \\ AB |  00   01   11   10\n -------+---------------------\n   a    |  a0   a0   b0   a0\n   b    |  b1   c1   b1   b1\n   c    |  b1   d1   b1   b1\n   d    |  b1   a1   b1   b1\n\nKódolt (a=00, b=01, c=11, d=10; cella: Y1Y2 Z)\n y1y2 \\ AB |  00     01     11     10\n ----------+----------------------------\n    00     |  00 0   00 0   01 0   00 0\n    01     |  01 1   11 1   01 1   01 1\n    11     |  01 1   10 1   01 1   01 1\n    10     |  01 1   00 1   01 1   01 1",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P2 / 7. feladat: ciklikus kimenet 0, 0, 1, 0, 0, 0",
+          "body": "Egy logikai hálózat órajelekre a következő kimeneteket adja ciklikusan: 0 → 0 → 1 → 0 → 0 → 0 → (újra). Rajzolja fel az állapottábláját, majd a kódolt állapottábláját!",
+          "solution": "1. A kimenet 6 órajelenként ismétlődik → 6 állapot (a…f). Bemenet nincs, minden órajelre a következő állapotba lép: a→b→c→d→e→f→a. Moore-típusú: Z csak az állapottól függ, Z(a…f) = 0, 0, 1, 0, 0, 0.\n\n2. Állapotváltozók száma: 2² = 4 < 6 ≤ 2³ = 8 → 3 változó (y1 y2 y3); 2 kód kimarad → don't care (X).\n\n3. Kódolás Gray-sorrendben: a = 000, b = 001, c = 011, d = 010, e = 110, f = 111; kimaradó: 101, 100. (Az f→a lépés 111→000 három bitet vált – szinkron hálózatnál ez megengedett.)\n\n4. Ha a függvényeket is kérik (Karnaugh-táblából, a két X-et kihasználva): `Y1 = y2·¬y3`, `Y2 = ¬y1·y3 + y2·¬y3`, `Y3 = ¬y2 + y1·¬y3`, `Z = ¬y1·y2·y3`. Ez az állapottábla megegyezik a 9. feladatéval, ott részletesen levezetjük.",
+          "code": "Állapottábla           Kódolt állapottábla\n y | Y | Z             y1y2y3 | Y1Y2Y3 | Z\n a | b | 0              000   |  001   | 0\n b | c | 0              001   |  011   | 0\n c | d | 1              011   |  010   | 1\n d | e | 0              010   |  110   | 0\n e | f | 0              110   |  111   | 0\n f | a | 0              111   |  000   | 0\n                        101   |  XXX   | X\n                        100   |  XXX   | X",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P2 / 8. feladat: 2 bites bináris számláló",
+          "body": "Specifikáljon egy számlálót, ami két bites bináris számlálást végez ciklikusan. Rajzolja fel az állapottábláját, majd a kódolt állapottábláját!",
+          "solution": "1. Specifikáció: bemenet nincs, minden órajelre eggyel nő a szám, 3 után 0 jön: 00 → 01 → 10 → 11 → 00. A kimenet (Z1Z2) maga a számlálóállás → Moore-típus, 4 állapot (a, b, c, d), 2 állapotváltozó.\n\n2. Állapottábla: a → b (Z = 00), b → c (Z = 01), c → d (Z = 10), d → a (Z = 11).\n\n3. Kódolás: a legegyszerűbb, ha a kód megegyezik a kimenettel (a = 00, b = 01, c = 10, d = 11). Ekkor `Z1 = y1`, `Z2 = y2`, és az állapotfüggvények `Y1 = y1⊕y2`, `Y2 = ¬y2`.\n\nFigyelem: Gray-kódolás (a = 00, b = 01, c = 11, d = 10) is választható, de a KIMENETNEK akkor is binárisnak kell lennie: Z1 = y1, Z2 = y1⊕y2 (ekkor Y1 = y2, Y2 = ¬y1). A 00 → 01 → 11 → 10 kimeneti sorozat Gray-számláló, nem bináris – ezt ne keverd össze.",
+          "code": "Állapottábla        Kódolt állapottábla (bináris kód)\n y | Y | Z1Z2        y1y2 | Y1Y2 | Z1Z2\n a | b |  00          00  |  01  |  00\n b | c |  01          01  |  10  |  01\n c | d |  10          10  |  11  |  10\n d | a |  11          11  |  00  |  11\n\n Y1 = y1⊕y2    Y2 = ¬y2    Z1 = y1    Z2 = y2",
+          "language": "text"
+        },
+        {
+          "type": "task",
+          "title": "P2 / 9. feladat: állapot- és kimeneti függvények direkt megvalósításhoz",
+          "body": "Egy logikai hálózat állapottáblája a következőképp néz ki (lent: y1y2y3 → Y1Y2Y3, Z1Z2; a 101 és 100 kód nem fordul elő). Adja meg a direkt megvalósításhoz az állapotfüggvényeket és a kimenetek függvényeit!",
+          "solution": "Direkt megvalósítás (D tárolókkal): az Yi állapotfüggvény közvetlenül a D bemenetre kerül, ezért Y1, Y2, Y3, Z1, Z2 függvényét kell minimalizálni y1, y2, y3 szerint. A 101 és 100 kód nem fordul elő → don't care (X): 0-nak vagy 1-nek vesszük, ahogy nagyobb hurkot ad.\n\nKarnaugh-sorrend (Gray): 000, 001, 011, 010, 110, 111, 101, 100 (a lenti táblázat sorai is így jönnek).\n\n- Y1: 1 a 010 és 110 cellában → `Y1 = y2·¬y3`\n- Y2: 1 a 001, 011, 010, 110 cellában; a 001–011 pár ¬y1·y3, a 010–110 pár y2·¬y3 → `Y2 = ¬y1·y3 + y2·¬y3`\n- Y3: 1 a 000, 001, 110 cellában. A két X-szel ¬y2 négyes hurok (000, 001, 101, 100), a 110 a 100-zal (X) párba fogható → `Y3 = ¬y2 + y1·¬y3`\n- Z1: 1 a 011 és 010 cellában → `Z1 = ¬y1·y2`\n- Z2: csak a 010 cellában 0 → `Z2 = y1 + ¬y2 + y3` (a 0 felől nézve ¬Z2 = ¬y1·y2·¬y3, majd De Morgan)\n\nEllenőrzés egy sorral: y = 110 → Y1 = 1·1 = 1, Y2 = 0 + 1·1 = 1, Y3 = 0 + 1·1 = 1 → 111, egyezik; Z1 = 0·1 = 0, Z2 = 1 → 01, egyezik.\n\nGyakori hibák: Y3-ban y2·¬y3 tag rossz lenne (a 010 cellában Y3 = 0); a Z2 = ¬y1·¬y2 + ¬y1·y3 + y1 alak helyes, de nem minimális.",
+          "code": " y1y2y3 | Y1 Y2 Y3 | Z1 Z2\n  000   |  0  0  1 |  0  1\n  001   |  0  1  1 |  0  1\n  011   |  0  1  0 |  1  1\n  010   |  1  1  0 |  1  0\n  110   |  1  1  1 |  0  1\n  111   |  0  0  0 |  0  1\n  101   |  X  X  X |  X  X\n  100   |  X  X  X |  X  X\n\n Y1 = y2·¬y3\n Y2 = ¬y1·y3 + y2·¬y3\n Y3 = ¬y2 + y1·¬y3\n Z1 = ¬y1·y2\n Z2 = y1 + ¬y2 + y3",
+          "language": "text"
+        },
+        {
+          "type": "quiz",
+          "question": "Egy lefutó élre érzékeny JK flip-flop bemenetein J = K = 1. Mi történik?",
+          "options": [
+            {
+              "text": "Minden lefutó órajelélnél a kimenet az ellenkezőjére vált (billen).",
+              "correct": true
+            },
+            {
+              "text": "A kimenet tartósan 1-be áll.",
+              "correct": false
+            },
+            {
+              "text": "Tiltott állapot, mint az SR tárolónál S = R = 1 esetén.",
+              "correct": false
+            },
+            {
+              "text": "A kimenet a felfutó élnél vált.",
+              "correct": false
+            }
+          ],
+          "explanation": "A JK flip-flop éppen abban különbözik az SR-től, hogy a J = K = 1 nem tiltott: a visszacsatolás (S = J·¬Q·P, R = K·Q·P) miatt mindig csak az „ellenkező irányú” bemenet hat, így a kimenet billen. Lefutó élre érzékeny tárolónál ez az 1→0 órajelélen történik."
+        }
+      ]
+    },
+    {
+      "title": "8. További kidolgozott feladatok: memória, címtér, JK-s megvalósítás, Karnaugh",
+      "items": [
+        {
+          "type": "code",
+          "title": "Flip-flopok vezérlési táblái: SR, JK, D, T",
+          "language": "text",
+          "body": "Ha egy sorrendi hálózatot nem D tárolóval (direkt módon), hanem SR, JK vagy T tárolóval kell megvalósítani, minden állapotbitnél azt kérdezzük: milyen bemenetekkel jut el a tároló a régi Q-ból az új Q-ba? Ez a vezérlési tábla, fejből kell tudni.\n\n- SR: S = 1 beír, R = 1 töröl, S = R = 1 tiltott. 0→0: S = 0, R = X; 0→1: 10; 1→1: X0; 1→0: 01.\n- JK: mint az SR, de J = K = 1 esetén billen, ezért több benne az X. 0→0: 0X; 0→1: 1X; 1→1: X0; 1→0: X1. A sok X miatt a JK-s függvények általában a legegyszerűbbek.\n- D: a D bemenet egyszerűen az új állapot (D = Q_új). Ez a direkt megvalósítás.\n- T: T = 1 billent, T = 0 tart, tehát T = Q_régi ⊕ Q_új.\n\nA menet: kódolt állapottábla → minden cellában, minden állapotbitre a vezérlési táblából kiolvasott bemenetpár (pl. J1K1) → bemenetenként külön Karnaugh-tábla, ahol az X szabadon 0 vagy 1 → minimalizálás. A kimenet (Z) függvénye ugyanaz, bármilyen tárolót használsz.",
+          "code": " Q -> Q' |  S R  |  J K  |  D  |  T\n --------+-------+-------+-----+----\n 0 -> 0  |  0 X  |  0 X  |  0  |  0\n 0 -> 1  |  1 0  |  1 X  |  1  |  1\n 1 -> 1  |  X 0  |  X 0  |  1  |  0\n 1 -> 0  |  0 1  |  X 1  |  0  |  1"
+        },
+        {
+          "type": "task",
+          "title": "53. feladat: négyállapotú hálózat JK tárolókkal",
+          "language": "text",
+          "body": "Egy két bemenetű (x1, x2) szinkron sorrendi hálózat állapottábláját (a lenti első tábla) a kimenetváltozási feltételekből már felvettük. Valósítsa meg JK flip-flopokkal: kódolja az állapotokat, írja fel a J1K1 és J2K2 vezérlési táblát, minimalizálja a J1, K1, J2, K2 függvényeket, adja meg Z-t, és rajzolja meg a hálózatot!",
+          "figure": {
+            "src": "/gamf/mikroproc/jk-53-logisim.png",
+            "alt": "Logisim-kapcsolás: két JK flip-flop közös órajellel; a J1, K1, J2, K2 bemeneteket ÉS kapuk adják az x1, x2, y1, y2 jelekből és negáltjaikból, a Z kimenetet két ÉS kapu és egy VAGY kapu",
+            "width": 954,
+            "height": 815,
+            "caption": "Az 53. feladat hálózata Logisimben (hallgatói rajz). A Z kimenet csak el van forgatva."
+          },
+          "code": "Állapottábla (cella: új állapot, Z)\n y \\ x1x2 |  00    01    11    10\n ---------+------------------------\n    a     |  a 1   b 0   b 0   a 1\n    b     |  b 1   c 0   b 1   b 1\n    c     |  c 1   d 0   c 1   c 1\n    d     |  d 1   a 0   d 1   d 1\n\nKódolás (y1 y2): a = 00, b = 01, c = 11, d = 10\n\nKódolt tábla (cella: Y1Y2 Z)\n y1y2 \\ x1x2 |  00     01     11     10\n ------------+----------------------------\n     00      |  00 1   01 0   01 0   00 1\n     01      |  01 1   11 0   01 1   01 1\n     11      |  11 1   10 0   11 1   11 1\n     10      |  10 1   00 0   10 1   10 1\n\nJ1K1 (y1 -> Y1)\n y1y2 \\ x1x2 |  00  01  11  10\n     00      |  0X  0X  0X  0X\n     01      |  0X  1X  0X  0X\n     11      |  X0  X0  X0  X0\n     10      |  X0  X1  X0  X0\n\nJ2K2 (y2 -> Y2)\n y1y2 \\ x1x2 |  00  01  11  10\n     00      |  0X  1X  1X  0X\n     01      |  X0  X0  X0  X0\n     11      |  X0  X1  X0  X0\n     10      |  0X  0X  0X  0X\n\nJ1 = ¬x1·x2·y2        K1 = ¬x1·x2·¬y2\nJ2 = x2·¬y1           K2 = ¬x1·x2·y1\nZ  = ¬x2 + x1·y1 + x1·y2",
+          "solution": "1. Kódolás: négy állapothoz két állapotbit kell. Gray-szerű kódolással (a = 00, b = 01, c = 11, d = 10) az a → b → c → d → a lánc minden lépése csak egy bitet vált.\n2. Kódolt tábla: minden cellába az új kód (Y1Y2) és Z kerül.\n3. Vezérlési táblák: cellánként az y1 → Y1 átmenetből J1K1, az y2 → Y2 átmenetből J2K2 (0→0: 0X, 0→1: 1X, 1→1: X0, 1→0: X1).\n4. Minimalizálás bemenetenként (az X szabadon 0 vagy 1):\n- J1: egyetlen 1-es van, a b (01) sor 01 oszlopában; a c sor ugyanott X → `J1 = ¬x1·x2·y2`.\n- K1: egyetlen 1-es a d (10) sor 01 oszlopában; az a sor ugyanott X → `K1 = ¬x1·x2·¬y2`.\n- J2: 1-es az a sor 01 és 11 oszlopában, a b sor ugyanott X; a d sor csupa 0, ezért ¬y1 kell → `J2 = x2·¬y1`.\n- K2: 1-es a c (11) sor 01 oszlopában, a d sor ugyanott X → `K2 = ¬x1·x2·y1`.\n5. Kimenet: a 00 és a 10 oszlop csupa 1 → `¬x2`. A 11 oszlopban a b, c és d sorban 1, az a sorban 0 → `x1·y1 + x1·y2` (az x1·y1 a 10 oszlopot is lefedi, de ott amúgy is 1 van). Tehát `Z = ¬x2 + x1·y1 + x1·y2`.\n6. Ellenőrzés egy átmenettel: d (10) állapot, x1x2 = 01. J1 = 0, K1 = 1 → y1 törlődik; J2 = 1·0 = 0, K2 = 1·1·1 = 1 → y2 0 marad. Az új állapot 00 = a, Z = 0 + 0 + 0 = 0. Ez egyezik a tábla „a 0” cellájával.\n\nA hálózat (ábra): a két JK flip-flop órajele közös. A J1, K1, J2, K2 egy-egy ÉS kapu az x1, ¬x1, x2, y1, ¬y1, y2, ¬y2 vezetékekről (a ¬y jeleket a flip-flopok ¬Q kimenete adja). A Z két ÉS kapuból és egy 3 bemenetű VAGY kapuból áll."
+        },
+        {
+          "type": "task",
+          "title": "Memória logikai rajza: 32Ki × 8 ROM, kezdő- és zárócím",
+          "language": "text",
+          "body": "Rajzolja meg a memória logikai rajzát, és adja meg a kezdő- és zárócímét! 32Ki × 8 ROM.",
+          "code": "            +---------------------+\n   A0  ---->|                     |----> Q0\n    :       |      32Ki x 8       |       :\n   A14 ---->|        ROM          |----> Q7\n   RD  ---o>|                     |\n   CS  ---o>|                     |\n            +---------------------+\n   kezdőcím: 0000h        zárócím: 7FFFh\n\n méret   címvezeték   zárócím (0000h-tól)\n 1Ki        10          03FFh\n 2Ki        11          07FFh\n 4Ki        12          0FFFh\n 8Ki        13          1FFFh\n 16Ki       14          3FFFh\n 32Ki       15          7FFFh\n 64Ki       16          FFFFh",
+          "solution": "- Rekeszek száma: 32Ki = 32 · 1024 = 2¹⁵, tehát 15 címvezeték kell: A0…A14.\n- Szóhossz: × 8, tehát 8 adatvezeték. ROM-nál ezek csak kimenetek (Q0…Q7); RAM-nál kétirányúak (D0…D7).\n- Vezérlés: RD (olvasás) és CS (chip select), mindkettő alacsony aktív, ezért a rajzon felülvonás és karika jelzi a bemeneten. RAM-nál ezen felül WR (vagy R/W) is kell.\n- Kezdőcím: 0000h. Zárócím: 2¹⁵ − 1 = 32 767 = 0111 1111 1111 1111b = 7FFFh.\n- A rajz egy téglalap: bal oldalon A0…A14 (elég az A0, szaggatott vonal, majd az A14), alattuk a karikás RD és CS; középen „32Ki × 8 ROM”; jobb oldalon Q0…Q7.\n\nA zárócímet fejből is tudhatod: méret − 1 (a lenti táblázat). Egy IC zárócíme a kezdőcíméből: kezdőcím + méret − 1."
+        },
+        {
+          "type": "task",
+          "title": "Címtérkép: 8Ki ROM + 4Ki RAM + 2Ki RAM",
+          "language": "text",
+          "body": "A címtérkép alulról felfelé: 8Ki ROM, 4Ki RAM, 2Ki RAM, fölöttük ÜRES. Számolja ki a kezdő- és zárócímeket, és adja meg a 74LS138 bekötését teljes címdekódoláshoz!",
+          "code": " terület    kezdő–vég      A15 A14 | A13 A12 A11 | kimenet\n 2Ki RAM    3000h–37FFh     0   0  |  1   1   0  | O6\n 4Ki RAM    2800h–2FFFh     0   0  |  1   0   1  | O5\n 4Ki RAM    2000h–27FFh     0   0  |  1   0   0  | O4\n 8Ki ROM    1800h–1FFFh     0   0  |  0   1   1  | O3\n 8Ki ROM    1000h–17FFh     0   0  |  0   1   0  | O2\n 8Ki ROM    0800h–0FFFh     0   0  |  0   0   1  | O1\n 8Ki ROM    0000h–07FFh     0   0  |  0   0   0  | O0\n ÜRES       3800h–3FFFh     0   0  |  1   1   1  | O7 (nincs bekötve)\n ÜRES       4000h–FFFFh    A15 vagy A14 = 1 -> a dekóder tilt\n\nBekötés:\n DC A0 <- A11   DC A1 <- A12   DC A2 <- A13\n DC E1 <- A14   DC E2 <- A15   DC E3 <- +5 V (ellenálláson át)\n O0, O1, O2, O3 -> 4 bemenetű ÉS -> ROM CS\n O4, O5 -> 2 bemenetű ÉS -> 4Ki RAM CS\n O6 -> 2Ki RAM CS",
+          "solution": "1. Címek (zárócím = kezdőcím + méret − 1, a következő kezdőcím = előző zárócím + 1):\n- 8Ki ROM: 0000h + 1FFFh → `0000h–1FFFh`\n- 4Ki RAM: 1FFFh + 1 = 2000h, 2000h + 0FFFh → `2000h–2FFFh`\n- 2Ki RAM: 3000h + 07FFh → `3000h–37FFh`\n- ÜRES: `3800h–FFFFh`\nA +1 binárisan, az átvitellel együtt: 1FFFh + 1 = 0001 1111 1111 1111b + 1 = 0010 0000 0000 0000b = 2000h.\n\n2. Alapegység a legkisebb IC: 2Ki = 2¹¹, tehát A0…A10 a belső cím, és a dekóder az A11, A12, A13 vonalakat kapja.\n3. A 2Ki-s blokkok: 0000h–07FFh O0, 0800h–0FFFh O1, 1000h–17FFh O2, 1800h–1FFFh O3 (ez a négy a ROM), 2000h–27FFh O4, 2800h–2FFFh O5 (4Ki RAM), 3000h–37FFh O6 (2Ki RAM), 3800h–3FFFh O7 (üres).\n4. Teljes dekódolás: A14 = A15 = 0 kell, ezért `E1` ← A14, `E2` ← A15, `E3` ← +5 V.\n5. Kimenetek: a ROM CS-ét egy 4 bemenetű ÉS kapu adja (O0…O3), a 4Ki RAM CS-ét egy 2 bemenetű (O4, O5), a 2Ki RAM CS-e közvetlenül az O6. Alacsony aktív jeleknél az ÉS kapu VAGY-ként viselkedik: ha bármelyik bemenete L, a kimenete is L.\n6. Az IC-k belső címvezetékei: ROM A0…A12 (13 db), 4Ki RAM A0…A11 (12 db), 2Ki RAM A0…A10 (11 db).\n\nEllenőrzés: 3800h = 0011 1000 0000 0000b → A15A14 = 00, A13A12A11 = 111 → O7, amely nincs bekötve, tehát ÜRES. 4000h-nál A14 = 1, ezért az E1 letiltja a dekódert, minden kimenet H → ÜRES."
+        },
+        {
+          "type": "task",
+          "title": "Címdekódolás (7. feladat): 4Ki ROM + 4Ki SRAM, 8080, MEMR/MEMW",
+          "language": "text",
+          "body": "Tervezze meg a buszrendszertől elindulva a címdekódolást, és kösse be az elemeket az ábrán! A címek felfelé nőnek; az SRAM-nak két vezérlőjele van (RD és WR); a CPU vezérlőjelei a MEMR és a MEMW a memória olvasásához és írásához. A mikroprocesszor 8 bites adatbusszal és 16 bites címbusszal rendelkezik.\n\nCímtérkép: 4Ki ROM 0000h–0FFFh, 4Ki RAM 1000h–1FFFh, ÜRES 2000h–FFFFh.",
+          "figure": {
+            "src": "/gamf/mikroproc/cimdekodolas-7.png",
+            "alt": "A 7. feladat ábrája: 8080 CPU címbusszal (A0–A15), adatbusszal (D0–D7) és vezérlőbusszal; 3→8 dekóder (A0–A2, E1–E3, O0–O7), 4Ki ROM (A0–A11, RD, CS, Q0) és 4Ki SRAM (A0–A11, RW, CS, D0), a ROM és az SRAM címbemenete egy 12 vezetékes köteg",
+            "width": 642,
+            "height": 272,
+            "caption": "A feladatlap ábrája: ide kell bekötni a dekódert, a ROM-ot és az SRAM-ot."
+          },
+          "code": " terület   kezdő–vég      A15 | A14 A13 A12 | A11…A0       kimenet\n RAM       1000h–1FFFh     0  |  0   0   1  | 000h…FFFh    O1\n ROM       0000h–0FFFh     0  |  0   0   0  | 000h…FFFh    O0\n\nBekötés:\n DC A0 <- A12   DC A1 <- A13   DC A2 <- A14\n DC E1 <- A15   DC E2 <- GND   DC E3 <- +5 V (ellenálláson át)\n O0 -> ROM CS          O1 -> SRAM CS\n ROM:  A0…A11, RD <- MEMR, Q0…Q7 -> D0…D7\n SRAM: A0…A11, RD <- MEMR, WR <- MEMW, D0…D7 <-> D0…D7\n (A CS, RD, WR, MEMR, MEMW, E1 és E2 alacsony aktív.)",
+          "solution": "1. Alapegység: mindkét IC 4Ki = 2¹², tehát A0…A11 közvetlenül a címbuszról megy mindkét IC-be (az ábrán a „12” jelölésű köteg).\n2. A dekóder a következő három bitet kapja: DC A0 ← A12, A1 ← A13, A2 ← A14. Így a 64Ki alsó 32Ki-ja nyolc 4Ki-s blokkra oszlik (O0…O7).\n3. Teljes dekódolás: az A15-nek 0-nak kell lennie, ezért `E1` ← A15. `E2` ← GND (0), `E3` ← +5 V ellenálláson át.\n4. Kimenetek: az `O0` (A14A13A12 = 000, 0000h–0FFFh) a ROM CS-ére, az `O1` (001, 1000h–1FFFh) az SRAM CS-ére megy. Az O2…O7 szabad.\n5. Vezérlés: ROM RD ← MEMR; SRAM RD ← MEMR és WR ← MEMW. Az ábrán az SRAM vezérlőbemenete RW-nek van rajzolva, de a szöveg két jelet kér.\n6. Adatbusz: a ROM Q0…Q7 kimenete a D0…D7-re megy (csak olvasható), az SRAM D0…D7 vonalai kétirányúak.\n\nEllenőrzés: 1A00h = 0001 1010 0000 0000b → A15 = 0, A14A13A12 = 001 → O1, tehát RAM, a belső cím (A11…A0) A00h. 2000h → A14A13A12 = 010 → O2, nincs bekötve → ÜRES. 9000h → A15 = 1 → az E1 tilt → ÜRES.\n\nRészleges dekódolás lenne, ha az A15 nem az engedélyezőre menne (E1 = E2 = 0, az A15 sehova). Ekkor a ROM és a RAM 8000h fölött „árnyékként” még egyszer megjelenne."
+        },
+        {
+          "type": "task",
+          "title": "Gyakorlólap: Karnaugh-tábla, NAND-átalakítás, számrendszerek, Quine–McCluskey",
+          "language": "text",
+          "body": "Egy kidolgozott gyakorlólap négy feladata:\n\n- 1. Minimalizálja a lenti Karnaugh-táblát (A, B, C, D változókkal), és adja meg a függvény negáltját és szorzatalakját is!\n- 2. Valósítsa meg csak NAND kapukkal: Q = A·¬B + ¬A·C + B·D.\n- 3. Váltsa át: 356h → decimális és bináris; 127d → hexadecimális és oktális.\n- 4. Quine–McCluskey-módszerrel minimalizálja: Q(A, B, C, D) = Σm(1, 3, 4, 6, 9, 11, 12, 14).",
+          "code": "1. feladat Karnaugh-táblája\n AB \\ CD |  00  01  11  10\n --------+-----------------\n    00   |   0   1   1   0\n    01   |   1   0   0   1\n    11   |   1   0   0   1\n    10   |   0   1   1   0\n\n4. feladat: Quine–McCluskey\n I. (1-esek száma)   II. párok        III. négyesek\n 1 db: 1, 4          1,3   (2)        1,3,9,11   (2,8)  ->  ¬B·D\n 2 db: 3, 6, 9, 12   1,9   (8)        4,6,12,14  (2,8)  ->  B·¬D\n 3 db: 11, 14        4,6   (2)\n                     4,12  (8)\n                     3,11  (8)\n                     9,11  (2)\n                     6,14  (8)\n                     12,14 (2)",
+          "solution": "1. Karnaugh: az 1-esek két négyest alkotnak. A B = 0 sorokban (00 és 10, a tábla két széle szomszédos!) a D = 1 oszlopokban: `¬B·D`. A B = 1 sorokban a D = 0 oszlopokban (00 és 10, szintén szomszédosak): `B·¬D`. Tehát `Q = ¬B·D + B·¬D = B ⊕ D`. A negált a 0-kból olvasható ki: `¬Q = ¬B·¬D + B·D`. Szorzatalak De Morgannal: `Q = ¬(¬B·¬D + B·D) = (B + D)·(¬B + ¬D)`.\n2. Csak NAND: kétszeres negálás, majd De Morgan: `Q = ¬( ¬(A·¬B) · ¬(¬A·C) · ¬(B·D) )`. Az első szinten három 2 bemenetű NAND kell (A és ¬B, ¬A és C, B és D), a második szinten egy 3 bemenetű NAND. Az inverziókat (¬A, ¬B) egy-egy összekötött bemenetű NAND adja: ¬A = NAND(A, A).\n3. 356h: minden hexa jegy 4 bit → 0011 0101 0110b; decimálisan 3·256 + 5·16 + 6 = 768 + 80 + 6 = 854d. 127d = 64 + 32 + 16 + 8 + 4 + 2 + 1 = 0111 1111b; négyes csoportokban 7Fh, hármas csoportokban (001 111 111) 177o.\n4. Quine–McCluskey:\n- Csoportosítás az 1-esek száma szerint: (1 db) 1, 4; (2 db) 3, 6, 9, 12; (3 db) 11, 14.\n- Párok a szomszédos csoportokból, ha egyetlen bitben (2 hatványában) különböznek: 1,3 (2); 1,9 (8); 4,6 (2); 4,12 (8); 3,11 (8); 9,11 (2); 6,14 (8); 12,14 (2).\n- Négyesek: 1,3,9,11 (2,8) → −0−1 = `¬B·D`; 4,6,12,14 (2,8) → −1−0 = `B·¬D`. Több összevonás nincs, ezek a prímimplikánsok.\n- Prímimplikáns-tábla: mindkettő lényeges (az 1-et csak az első, a 4-et csak a második fedi le), tehát `Q = ¬B·D + B·¬D`. Ez ugyanaz, mint az 1. feladat eredménye, és nem véletlenül: a tábla éppen ezt a függvényt ábrázolja. Jó önellenőrzés, hogy a Karnaugh és a QM ugyanazt adja."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy JK flip-flopnak 1-ből 0-ba kell váltania. Mi a J és a K értéke a vezérlési tábla szerint?",
+          "options": [
+            {
+              "text": "J = X, K = 1",
+              "correct": true
+            },
+            {
+              "text": "J = 0, K = 1",
+              "correct": false
+            },
+            {
+              "text": "J = 1, K = X",
+              "correct": false
+            },
+            {
+              "text": "J = X, K = 0",
+              "correct": false
+            }
+          ],
+          "explanation": "Az 1→0 átmenethez törlés kell, tehát K = 1. Ekkor J = 0 (törlés) és J = 1 (billentés 1-ből 0-ba) egyaránt jó, ezért J = X. A teljes tábla: 0→0: 0X, 0→1: 1X, 1→1: X0, 1→0: X1."
+        },
+        {
+          "type": "quiz",
+          "question": "A 0000h-n kezdődő 8Ki ROM fölé kerül egy 4Ki RAM. Mi a RAM zárócíme?",
+          "options": [
+            {
+              "text": "2FFFh",
+              "correct": true
+            },
+            {
+              "text": "3000h",
+              "correct": false
+            },
+            {
+              "text": "27FFh",
+              "correct": false
+            },
+            {
+              "text": "1FFFh",
+              "correct": false
+            }
+          ],
+          "explanation": "A ROM 0000h–1FFFh, a RAM kezdőcíme 1FFFh + 1 = 2000h, a zárócíme 2000h + 4Ki − 1 = 2000h + 0FFFh = 2FFFh."
+        }
+      ]
+    },
+    {
+      "title": "9. ZH-tippek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Gyors ismétlőlista a dolgozat előtt",
+          "body": "- Rajzos feladatnál mindig írd mellé a függvényt (pl. `S = A⊕B⊕Cin`) és egy igazságtáblát – ha a rajz hibás, ezért is jár részpont.\n- Jelöld a kiválasztó bitek súlyát (MSB/LSB) és az alacsony aktív jeleket (karika, felülvonás).\n- Double Dabble: előbb bináris alak maradékos osztással + ellenőrzés helyiértékekkel; minden léptetés után oszloponként > 4 → +3; az utolsó léptetés után nincs korrekció; léptetések száma = bitek száma.\n- Blokkvázlatnál: egyesek n−3, tízesek n−6 add-3 blokk; a kilépő MSB-k mennek a következő oszlopba.\n- Címdekódolás: (1) kezdő- és végcím hexában, vég = kezdő + méret − 1; (2) alapegység = legkisebb IC; (3) bináris táblázat A15…A0; (4) DC A0–A2 ← a belső címbitek feletti 3 bit; (5) a maradék felső bitek → E1, E2 (0 kell), szükség esetén inverterrel E3; (6) több alapegységes IC → ÉS kapu a kimeneteire; (7) `MEMR` → `RD`, `MEMW` → `WR`.\n- Ellenőrizd a dekódolást egy tetszőleges címmel (melyik kimenet aktív?) és az ÜRES terület egy címével (ne legyen aktív kimenet).\n- Sorrendi hálózat: viselkedési módonként egy állapot; több órajeles feltételhez számláló állapotok; oszlopok Gray-sorrendben (00, 01, 11, 10); a cellába új állapot + a RÉGI állapot módja szerinti kimenet; kódolásnál a kimaradt kódok X.\n- K-táblánál használd ki a don't care-eket a nagyobb hurkokhoz, és egy sorral ellenőrizd a kapott függvényt.\n- CMOS: NAND = párhuzamos PMOS + soros NMOS; NOR = soros PMOS + párhuzamos NMOS; ÉS/VAGY = + inverter (+2 tranzisztor).\n- Kettes komplemens: invertálás + 1; a XOR-os vezérelt invertáló + Cin = 1 a kivonó áramkör alapja.\n- Flip-flopoknál írd le, mire érzékeny (szint vagy él, felfutó vagy lefutó), és hogy az impulzusgenerátor miatt lesz élvezérelt."
+        }
+      ]
+    }
+  ]
+}

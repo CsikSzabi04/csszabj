@@ -1,0 +1,222 @@
+{
+  "slug": "analizis",
+  "title": "Analízis I. – differenciálegyenletek (ZH-gyakorló)",
+  "subjectIds": [
+    "analizis-i"
+  ],
+  "intro": "Az elsőrendű differenciálegyenletek képletlapja receptként (szétválasztható, helyettesítéssel visszavezethető, lineáris inhomogén), a másodrendű állandó együtthatós és hiányos egyenletek, valamint a ZH-feladatok lépésről lépésre kidolgozva, behelyettesítéses ellenőrzéssel. Haladj sorban: minden recept után jön egy kidolgozott feladat, a végén egy kvíz és a ZH-tippek.",
+  "sources": [],
+  "sections": [
+    {
+      "title": "1. Elsőrendű egyenletek: a képletlap receptként",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Szétválasztható változójú egyenlet: y′ = f(x)·g(y)",
+          "body": "Akkor szétválasztható, ha a jobb oldal egy csak x-től és egy csak y-tól függő tényező szorzata.\n\nA recept:\n- Írd y′ helyett dy/dx-et: dy/dx = f(x)·g(y).\n- Válaszd szét a változókat: minden y-os tag a dy mellé, minden x-es a dx mellé kerül: (1/g(y)) dy = f(x) dx. A g(y)-nal való osztáshoz g(y) ≠ 0 kell.\n- Integrálj mindkét oldalon: ∫ 1/g(y) dy = ∫ f(x) dx. Elég az egyik oldalra konstanst írni (C).\n- Fejezd ki y-t, ha lehet. Ha ln|y| = F(x) + C, akkor y = e^(F(x) + C) = e^C · e^(F(x)) = K·e^(F(x)), ahol K = ±e^C tetszőleges állandó. A K = 0 az osztásnál elveszett y ≡ 0 megoldást is visszahozza.\n- Ahol g(y) = 0, ott az y ≡ állandó függvény is megoldás. Ezt az osztásnál elveszítjük, érdemes külön megemlíteni.\n\nPélda: y′ = 2x·y → dy/y = 2x dx → ln|y| = x² + C → y = K·e^(x²). Ellenőrzés: y′ = 2x·K·e^(x²) = 2x·y ✓"
+        },
+        {
+          "type": "concept",
+          "title": "Visszavezetés szétválaszthatóra: u = y/x és u = ax + by + c",
+          "body": "Ha a jobb oldal nem bontható szorzatra, egy új u változóval mégis szétválaszthatóvá tehető.\n\nAz y′ = f(y/x) típus: u = y/x\n- y = u·x, deriválva (szorzatszabály): y′ = u′·x + u.\n- Behelyettesítve: u′·x + u = f(u), azaz u′ = (f(u) − u)/x. Ez már szétválasztható: du/(f(u) − u) = dx/x.\n- A végén visszahelyettesítünk: y = x·u(x).\n- Példa: y′ = y/x + 1 → u′·x + u = u + 1 → u′ = 1/x → u = ln|x| + C → y = x·ln|x| + C·x.\n\nAz y′ = f(ax + by + c) típus: u = ax + by + c\n- u′ = a + b·y′ = a + b·f(u), azaz du/(a + b·f(u)) = dx.\n- Példa: y′ = (x + y)² → u = x + y, u′ = 1 + u² → du/(1 + u²) = dx → arctg u = x + C → u = tg(x + C) → y = tg(x + C) − x."
+        },
+        {
+          "type": "concept",
+          "title": "Lineáris inhomogén egyenlet: y′ + f(x)·y = g(x), az állandó variálása",
+          "body": "Lineáris, mert y és y′ csak első hatványon szerepel, és nincsenek összeszorozva. Az f(x) az y együtthatója, a g(x) a „zavaró” tag. Figyelj az előjelre: az y′ − (2/x)·y = … egyenletben f(x) = −2/x.\n\nA recept (a képletlapon: y = k·y_h, és ekkor k′·y_h = g):\n- 1. Homogén egyenlet: y′ + f(x)·y = 0. Ez szétválasztható: dy/y = −f(x) dx → y_h = C·e^(−∫f(x) dx). Egyetlen megoldás kell belőle (C = 1).\n- 2. Az állandó variálása: a C helyére egy k(x) függvényt írunk: y = k(x)·y_h(x).\n- 3. Deriválás szorzatszabállyal: y′ = k′·y_h + k·y_h′.\n- 4. Behelyettesítés az eredeti egyenletbe: a k·(y_h′ + f·y_h) rész 0, mert y_h megoldja a homogén egyenletet, így ez mindig kiesik, ha jól számoltál. Marad: k′·y_h = g.\n- 5. k′ = g/y_h, integrálva k(x) = ∫ g(x)/y_h(x) dx + C. Itt jön be az egyetlen konstans.\n- 6. Visszahelyettesítés: y = k(x)·y_h(x). A megoldás szerkezete mindig: y = partikuláris megoldás + C·y_h.\n\nHa a 4. lépésben a k-s tagok nem esnek ki, akkor az y_h-t vagy a deriválást rontottad el. Ez beépített ellenőrzés."
+        }
+      ]
+    },
+    {
+      "title": "2. Kidolgozott ZH-feladat: lineáris inhomogén egyenlet",
+      "items": [
+        {
+          "type": "task",
+          "title": "y′ − (2/x)·y = 1 + x²/cos²x",
+          "body": "Adja meg az y′ − (2/x)·y = 1 + x²/cos²x differenciálegyenlet általános megoldását! (x ≠ 0, cos x ≠ 0)",
+          "solution": "Típus: y′ + f(x)·y = g(x) alakú, ahol f(x) = −2/x és g(x) = 1 + x²/cos²x. Ez lineáris inhomogén egyenlet, az állandó variálásával oldjuk meg.\n\n- 1. Homogén rész: y′ − (2/x)·y = 0 → dy/dx = (2/x)·y → dy/y = (2/x) dx.\n- 2. Integrálás: ∫ dy/y = ln|y| + C és ∫ (2/x) dx = 2·ln|x| + C, tehát ln|y| = 2·ln|x| + C = ln(x²) + C.\n- 3. Kifejezés: y = e^(ln(x²) + C) = x²·e^C, így `y_h = C·x²` (az e^C is csak egy konstans, ezért C-nek nevezzük át).\n- 4. Az állandó variálása: y = x²·k(x), és a szorzatszabállyal y′ = 2x·k(x) + x²·k′(x).\n- 5. Behelyettesítés: 2x·k + x²·k′ − (2/x)·x²·k = 1 + x²/cos²x. Mivel (2/x)·x²·k = 2x·k, a 2x·k tagok kiesnek: x²·k′ = 1 + x²/cos²x.\n- 6. k′ = 1/x² + 1/cos²x, ebből k(x) = ∫ (x⁻² + 1/cos²x) dx = −1/x + tg x + C.\n- 7. Visszahelyettesítés: y = x²·(−1/x + tg x + C) = −x + x²·tg x + C·x².\n\nEredmény: `y = −x + x²·tg x + C·x²`\n\nEllenőrzés behelyettesítéssel: y′ = −1 + 2x·tg x + x²/cos²x + 2Cx, és (2/x)·y = −2 + 2x·tg x + 2Cx. A különbségük −1 + 2 + x²/cos²x = 1 + x²/cos²x ✓, éppen a jobb oldal. A szerkezet is stimmel: partikuláris rész (−x + x²·tg x) + C·y_h (C·x²)."
+        }
+      ]
+    },
+    {
+      "title": "3. Másodrendű differenciálegyenletek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Állandó együtthatós homogén lineáris egyenlet: y″ + a·y′ + b·y = 0",
+          "body": "Próbafüggvény: y = e^(λx). Ekkor y′ = λ·e^(λx) és y″ = λ²·e^(λx); e^(λx)-szel osztva a karakterisztikus egyenletet kapjuk: λ² + a·λ + b = 0. A jegyzetben álló „λ = y′” csak emlékeztető: y″ helyére λ², y′ helyére λ, y helyére 1 kerül.\n\nA gyökök szerint három eset van:\n- Két különböző valós gyök (D > 0): y = C1·e^(λ1·x) + C2·e^(λ2·x).\n- Kétszeres valós gyök (D = 0): y = (C1 + C2·x)·e^(λx).\n- Komplex gyökpár, λ = α ± β·i (D < 0): y = e^(αx)·(C1·cos βx + C2·sin βx).\n\nEgy másodrendű egyenlet általános megoldásában mindig két független konstans van (C1 és C2)."
+        },
+        {
+          "type": "task",
+          "title": "y″ + 2y′ − 3y = 0",
+          "body": "Adjuk meg az y″ + 2y′ − 3y = 0 differenciálegyenlet általános megoldását!",
+          "solution": "Karakterisztikus egyenlet: λ² + 2λ − 3 = 0. Megoldóképlettel λ = (−2 ± √(4 + 12))/2 = (−2 ± 4)/2, tehát λ1 = 1 és λ2 = −3. Szorzatalakban: (λ − 1)(λ + 3) = 0.\n\nKét különböző valós gyök van, ezért `y = C1·e^(−3x) + C2·e^x`.\n\nEllenőrzés: y = e^x esetén 1 + 2 − 3 = 0 ✓; y = e^(−3x) esetén 9 − 6 − 3 = 0 ✓."
+        },
+        {
+          "type": "concept",
+          "title": "Hiányos másodrendű egyenletek: rendcsökkentés",
+          "body": "Ha az egyenletből y vagy x hiányzik, egy új ismeretlennel elsőrendűvé tehető.\n\nHa y hiányzik (csak x, y′ és y″ szerepel): p(x) = y′, ekkor y″ = p′.\n- Az egyenlet p-re elsőrendű, gyakran szétválasztható. Ebből p = p(x, C1).\n- y = ∫ p dx + C2: a második integrálás hozza a második konstanst.\n\nHa x hiányzik (csak y, y′ és y″ szerepel): p(y) = y′, ekkor y″ = p·dp/dy (láncszabály). Ez p és y közti elsőrendű egyenlet; utána az y′ = p(y) újra szétválasztható."
+        },
+        {
+          "type": "task",
+          "title": "(2 + x³)·y″ = 3x²·y′",
+          "body": "Adjuk meg a (2 + x³)·y″ = 3x²·y′ differenciálegyenlet általános megoldását!",
+          "solution": "Típus: y nem szerepel az egyenletben, ezért p = y′ és p′ = y″.\n\n- 1. Behelyettesítés: (2 + x³)·p′ = 3x²·p, azaz (2 + x³)·dp/dx = 3x²·p.\n- 2. Szétválasztás (osztás (2 + x³)-nal és p-vel, szorzás dx-szel): dp/p = 3x²/(2 + x³) dx.\n- 3. Integrálás: a jobb oldalon a számláló a nevező deriváltja ((2 + x³)′ = 3x²), és ∫ f′/f dx = ln|f|, így ln|p| = ln|2 + x³| + c.\n- 4. p = C1·(2 + x³). A p ≡ 0 eset (y = állandó) a C1 = 0 értékkel benne van.\n- 5. Visszahelyettesítés: y′ = C1·(2 + x³), ebből y = C1·∫(2 + x³) dx = C1·(2x + x⁴/4) + C2.\n\nEredmény: `y = C1·(2x + x⁴/4) + C2`\n\nFigyelj: a két konstans független egymástól, ezért legyen C1 és C2. A kidolgozásban mindkettő „C” volt, ez pontlevonást érhet. Ellenőrzés: y′ = C1·(2 + x³), y″ = 3C1·x², és (2 + x³)·3C1·x² = 3x²·C1·(2 + x³) ✓"
+        }
+      ]
+    },
+    {
+      "title": "4. Ellenőrizd magad",
+      "items": [
+        {
+          "type": "quiz",
+          "question": "Mi az y′ = 2x·y egyenlet általános megoldása?",
+          "options": [
+            {
+              "text": "y = K·e^(x²)",
+              "correct": true
+            },
+            {
+              "text": "y = e^(x²) + C",
+              "correct": false
+            },
+            {
+              "text": "y = x² + C",
+              "correct": false
+            },
+            {
+              "text": "y = K·e^(2x)",
+              "correct": false
+            }
+          ],
+          "explanation": "Szétválasztva dy/y = 2x dx, integrálva ln|y| = x² + C, így y = e^C·e^(x²) = K·e^(x²). A konstans szorzóként jelenik meg, nem összeadandóként: ez az e-ados alak tipikus hibája."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi az y′ + (1/x)·y = x egyenlet általános megoldása (x > 0)?",
+          "options": [
+            {
+              "text": "y = x²/3 + C/x",
+              "correct": true
+            },
+            {
+              "text": "y = x²/2 + C/x",
+              "correct": false
+            },
+            {
+              "text": "y = x²/3 + C·x",
+              "correct": false
+            },
+            {
+              "text": "y = C·x²",
+              "correct": false
+            }
+          ],
+          "explanation": "Homogén rész: dy/y = −dx/x, így y_h = 1/x. Az y = k/x alakot behelyettesítve k′/x = x, tehát k′ = x² és k = x³/3 + C, vagyis y = x²/3 + C/x. Ellenőrzés: y′ = 2x/3 − C/x² és (1/x)·y = x/3 + C/x², az összegük x ✓"
+        },
+        {
+          "type": "quiz",
+          "question": "Mi az y″ − 4y′ + 4y = 0 egyenlet általános megoldása?",
+          "options": [
+            {
+              "text": "y = (C1 + C2·x)·e^(2x)",
+              "correct": true
+            },
+            {
+              "text": "y = C1·e^(2x) + C2·e^(2x)",
+              "correct": false
+            },
+            {
+              "text": "y = C1·e^(2x) + C2·e^(−2x)",
+              "correct": false
+            },
+            {
+              "text": "y = C1·cos 2x + C2·sin 2x",
+              "correct": false
+            }
+          ],
+          "explanation": "λ² − 4λ + 4 = (λ − 2)² = 0, tehát kétszeres gyök: λ = 2. A C1·e^(2x) + C2·e^(2x) valójában csak egy konstanst tartalmaz ((C1 + C2)·e^(2x)), ezért kell az x-es tag."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi az y″ + 4y = 0 egyenlet általános megoldása?",
+          "options": [
+            {
+              "text": "y = C1·cos 2x + C2·sin 2x",
+              "correct": true
+            },
+            {
+              "text": "y = C1·e^(2x) + C2·e^(−2x)",
+              "correct": false
+            },
+            {
+              "text": "y = C1·cos 4x + C2·sin 4x",
+              "correct": false
+            },
+            {
+              "text": "y = (C1 + C2·x)·e^(2x)",
+              "correct": false
+            }
+          ],
+          "explanation": "λ² + 4 = 0, így λ = ±2i, tehát α = 0 és β = 2. A megoldás e^(0·x)·(C1·cos 2x + C2·sin 2x)."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik helyettesítés teszi szétválaszthatóvá az y′ = (x + y + 1)² egyenletet?",
+          "options": [
+            {
+              "text": "u = x + y + 1",
+              "correct": true
+            },
+            {
+              "text": "u = y/x",
+              "correct": false
+            },
+            {
+              "text": "p = y′",
+              "correct": false
+            },
+            {
+              "text": "y = k(x)·y_h",
+              "correct": false
+            }
+          ],
+          "explanation": "Ez y′ = f(ax + by + c) típus. Az u = x + y + 1 helyettesítéssel u′ = 1 + y′ = 1 + u², tehát du/(1 + u²) = dx, arctg u = x + C, és y = tg(x + C) − x − 1."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik egyenlet lineáris elsőrendű? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "y′ + x²·y = sin x",
+              "correct": true
+            },
+            {
+              "text": "y′ = (cos x)·y + eˣ",
+              "correct": true
+            },
+            {
+              "text": "y′ + y² = x",
+              "correct": false
+            },
+            {
+              "text": "y′·y = x",
+              "correct": false
+            }
+          ],
+          "explanation": "Lineáris, ha y és y′ csak első hatványon szerepel, és nincsenek összeszorozva; az együtthatók függhetnek x-től. Az y² és az y′·y tag nemlineáris."
+        }
+      ]
+    },
+    {
+      "title": "ZH-tippek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Mielőtt beadod",
+          "body": "- Először döntsd el a típust. Szorzatra bontható jobb oldal: szétválasztható. y/x vagy ax + by + c kifejezés: helyettesítés. y′ + f(x)·y = g(x): az állandó variálása. Másodrendű, állandó együtthatós: karakterisztikus egyenlet. Hiányzó y vagy x: rendcsökkentés.\n- Integrálok, amelyek mindig előjönnek: ∫1/x dx = ln|x|, ∫f′/f dx = ln|f|, ∫xⁿ dx = xⁿ⁺¹/(n + 1) (pl. ∫x⁻² dx = −1/x), ∫1/cos²x dx = tg x, ∫1/(1 + x²) dx = arctg x, ∫e^(ax) dx = e^(ax)/a.\n- Logaritmus-azonosságok a kifejezéshez: 2·ln|x| = ln(x²), e^(ln A) = A, e^(A + C) = e^A·e^C.\n- Konstansok: elsőrendű egyenletben egy, másodrendűben két független konstans kell (C1, C2). Az e^C, a 2C és a −C is átnevezhető C-nek.\n- Az állandó variálásánál a k·(…) tagoknak ki kell esniük. Ha nem esnek ki, hiba van a homogén megoldásban.\n- A végén mindig helyettesíts vissza. Két perc, és biztosan tudod, hogy jó-e."
+        }
+      ]
+    }
+  ]
+}

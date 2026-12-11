@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="298" viewBox="0 0 480 298">
+<defs><marker id="ah-p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#7c3aed"/></marker><marker id="ah-t" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#0f766e"/></marker><marker id="ah-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#1d4ed8"/></marker><marker id="ah-o" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#c2410c"/></marker></defs>
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8.4" y="72" width="67.2" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="13.4" y="91" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">TáncosID</text>
+<line x1="13.4" y1="93.6" x2="70.6" y2="93.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<rect x="75.6" y="72" width="74.4" height="28" fill="#7c3aed" fill-opacity="0.14" stroke="none"/>
+<rect x="75.6" y="72" width="74.4" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="80.6" y="91" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="64.4" lengthAdjust="spacingAndGlyphs">TáncosNév</text>
+<rect x="149.9" y="72" width="52.9" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="154.9" y="91" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="42.9" lengthAdjust="spacingAndGlyphs">TáncID</text>
+<line x1="154.9" y1="93.6" x2="197.8" y2="93.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<rect x="202.8" y="72" width="81.5" height="28" fill="#c2410c" fill-opacity="0.14" stroke="none"/>
+<rect x="202.8" y="72" width="81.5" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="207.8" y="91" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">HányÓrában</text>
+<rect x="284.3" y="72" width="60.1" height="28" fill="#0f766e" fill-opacity="0.14" stroke="none"/>
+<rect x="284.3" y="72" width="60.1" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="289.3" y="91" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="50.1" lengthAdjust="spacingAndGlyphs">TáncNév</text>
+<rect x="344.4" y="72" width="60.1" height="28" fill="#0f766e" fill-opacity="0.14" stroke="none"/>
+<rect x="344.4" y="72" width="60.1" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="349.4" y="91" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="50.1" lengthAdjust="spacingAndGlyphs">TeremID</text>
+<rect x="404.4" y="72" width="67.2" height="28" fill="#1d4ed8" fill-opacity="0.14" stroke="none"/>
+<rect x="404.4" y="72" width="67.2" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="409.4" y="91" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">TeremNév</text>
+<text x="8.4" y="18" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">PRÓBÁK</tspan> (kulcs aláhúzva)</text>
+<polyline points="42,72 42,54 112.7,54 112.7,69" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#ah-p)"/>
+<text x="77.4" y="48" xml:space="preserve" font-size="13" fill="#7c3aed" text-anchor="middle">részleges</text>
+<polyline points="176.4,72 176.4,36 364.4,36" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<line x1="314.3" y1="36" x2="314.3" y2="69" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#ah-t)"/>
+<line x1="364.4" y1="36" x2="364.4" y2="69" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#ah-t)"/>
+<text x="275.4" y="30" xml:space="preserve" font-size="13" fill="#0f766e" text-anchor="middle">részleges</text>
+<polyline points="384.4,72 384.4,54 438,54 438,69" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ah-b)"/>
+<text x="411.2" y="48" xml:space="preserve" font-size="13" fill="#1d4ed8" text-anchor="middle">tranzitív</text>
+<polyline points="42,100 42,116 243.6,116" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+<line x1="176.4" y1="100" x2="176.4" y2="116" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+<line x1="243.6" y1="116" x2="243.6" y2="103" fill="none" stroke="#c2410c" stroke-width="1.6" marker-end="url(#ah-o)"/>
+<text x="109.2" y="132" xml:space="preserve" font-size="13" fill="#c2410c" text-anchor="middle">teljes</text>
+<line x1="10" y1="150" x2="130.4" y2="150" fill="none" stroke="#24212f" stroke-width="1" stroke-dasharray="5 4" opacity="0.5"/>
+<line x1="349.6" y1="150" x2="470" y2="150" fill="none" stroke="#24212f" stroke-width="1" stroke-dasharray="5 4" opacity="0.5"/>
+<text x="240" y="155" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">felbontás Heath tételével → 3NF</text>
+<text x="12" y="179" xml:space="preserve" font-size="13" font-weight="bold" fill="#c2410c">PRÓBA</text>
+<rect x="12" y="186" width="67.2" height="28" fill="#c2410c" fill-opacity="0.12" stroke="none"/>
+<rect x="12" y="186" width="67.2" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="17" y="205" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">TáncosID</text>
+<line x1="17" y1="207.6" x2="74.2" y2="207.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<rect x="79.2" y="186" width="52.9" height="28" fill="#c2410c" fill-opacity="0.12" stroke="none"/>
+<rect x="79.2" y="186" width="52.9" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="84.2" y="205" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="42.9" lengthAdjust="spacingAndGlyphs">TáncID</text>
+<line x1="84.2" y1="207.6" x2="127.1" y2="207.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<rect x="132.1" y="186" width="81.5" height="28" fill="#c2410c" fill-opacity="0.12" stroke="none"/>
+<rect x="132.1" y="186" width="81.5" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="137.1" y="205" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">HányÓrában</text>
+<text x="260" y="179" xml:space="preserve" font-size="13" font-weight="bold" fill="#0f766e">TÁNC</text>
+<rect x="260" y="186" width="52.9" height="28" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="260" y="186" width="52.9" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="265" y="205" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="42.9" lengthAdjust="spacingAndGlyphs">TáncID</text>
+<line x1="265" y1="207.6" x2="307.9" y2="207.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<rect x="312.9" y="186" width="60.1" height="28" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="312.9" y="186" width="60.1" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="317.9" y="205" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="50.1" lengthAdjust="spacingAndGlyphs">TáncNév</text>
+<rect x="373" y="186" width="60.1" height="28" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="373" y="186" width="60.1" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="378" y="205" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="50.1" lengthAdjust="spacingAndGlyphs">TeremID</text>
+<line x1="378" y1="207.6" x2="428" y2="207.6" fill="none" stroke="#24212f" stroke-width="1.1" stroke-dasharray="1.2 2.2"/>
+<text x="12" y="241" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed">TÁNCOS</text>
+<rect x="12" y="248" width="67.2" height="28" fill="#7c3aed" fill-opacity="0.12" stroke="none"/>
+<rect x="12" y="248" width="67.2" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="17" y="267" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">TáncosID</text>
+<line x1="17" y1="269.6" x2="74.2" y2="269.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<rect x="79.2" y="248" width="74.4" height="28" fill="#7c3aed" fill-opacity="0.12" stroke="none"/>
+<rect x="79.2" y="248" width="74.4" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="84.2" y="267" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="64.4" lengthAdjust="spacingAndGlyphs">TáncosNév</text>
+<text x="260" y="241" xml:space="preserve" font-size="13" font-weight="bold" fill="#1d4ed8">TEREM</text>
+<rect x="260" y="248" width="60.1" height="28" fill="#1d4ed8" fill-opacity="0.12" stroke="none"/>
+<rect x="260" y="248" width="60.1" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="265" y="267" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="50.1" lengthAdjust="spacingAndGlyphs">TeremID</text>
+<line x1="265" y1="269.6" x2="315.1" y2="269.6" fill="none" stroke="#24212f" stroke-width="1.1"/>
+<rect x="320.1" y="248" width="67.2" height="28" fill="#1d4ed8" fill-opacity="0.12" stroke="none"/>
+<rect x="320.1" y="248" width="67.2" height="28" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="325.1" y="267" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">TeremNév</text>
+<text x="332.6" y="294" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">pontozva</tspan>: idegen kulcs</text>
+</g>
+</svg>

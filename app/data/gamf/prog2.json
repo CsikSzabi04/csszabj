@@ -1,0 +1,948 @@
+{
+  "slug": "prog2",
+  "title": "Programozás II. – C# feladatok magyarázattal",
+  "subjectIds": [
+    "programozas-ii"
+  ],
+  "intro": "Ez az oldal a Programozás II. (C#) gyakorlati feladatait magyarázza el a GitHub-repó és a gyakorlati mappa kódjai alapján: fájlbeolvasás, struct, statikus tagok és bővítő metódusok, öröklődés, absztrakt osztály, interfész, a sakkfigurás feladatlap teljes megoldása, végül két minta ZH részletes, javított megoldása. Minden kódnál leírjuk, mit csinál valójában – a megtalált hibákat „figyelem” jelöli, a visszafejtett feladatleírásokat pedig külön jelezzük. ZH előtt haladj sorban: olvasd el a magyarázatot, próbáld meg magad megírni a feladatot, majd ellenőrizd magad a kvízekkel; a ZH-tippeket közvetlenül a ZH előtt is fusd át.",
+  "sources": [
+    {
+      "label": "GitHub: CsikSzabi04/C-sharp",
+      "href": "https://github.com/CsikSzabi04/C-sharp"
+    }
+  ],
+  "sections": [
+    {
+      "title": "1. Alapok: fájlbeolvasás, tömb, struct, egyszerű osztály",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Szöveges adatfájl beolvasása – a recept, amire minden feladat épül",
+          "body": "Szinte minden gyakorlati feladat és a minta ZH is ugyanígy indul: egy txt vagy csv fájl minden sora egy rekord, az első sor gyakran fejléc. Ha ezt a mintát fejből tudod, a ZH első 10 perce biztosan meglesz.\n\n- `string[] sorok = File.ReadAllLines(utvonal);` – az egész fájlt beolvassa, soronként egy tömbelem. Az UTF-8 BOM-ot (a fájl elején lévő láthatatlan jelet) automatikusan levágja. A `System.IO` névteret a .NET 6+ projektekben az `ImplicitUsings` beállítás magától hozzáadja, ezért nincs `using System.IO;` a hallgatói kódokban.\n- Fejléc kihagyása: a ciklus `i = 1`-től indul, a céltömb mérete `sorok.Length - 1`, az index pedig `i - 1`.\n- Sor feldarabolása: `sor.Split(' ')`, `sor.Split(',')`, tabulátornál `sor.Split('\\t')`. Az eredmény `string[]`, az elemek sorrendje az oszlopok sorrendje.\n- Konvertálás: `int.Parse(...)`, `double.Parse(...)`. Tizedesvesszőnél (`6,3`) add meg a kultúrát: `double.Parse(s, new CultureInfo(\"hu-HU\"))`. Angol beállítású gépen enélkül a vesszőt ezres elválasztónak veszi, és `6,3`-ból 63 lesz.\n- Hibakezelés: `try { ... } catch (Exception e) { Console.WriteLine(e.Message); return; }` – ha hiányzik a fájl, érthető üzenetet kapsz, nem összeomlást.\n\nRelatív útvonal: a program a `bin\\Debug\\net10.0` mappából fut. A `..\\..\\..\\adatok.txt` három szinttel feljebb lép (net10.0 → Debug → bin → projektmappa), ahol a forrásfájlok mellett az adatfájl van. C# forrásban ezt `\"..\\\\..\\\\..\\\\adatok.txt\"` vagy `@\"..\\..\\..\\adatok.txt\"` alakban írjuk (a `@` kikapcsolja a `\\` escape-jelentését). A másik út: az adatfájl a futtatási mappában van, ekkor elég `\"adatok.csv\"`. A MintaZH projektben így van: az adatok.csv közvetlenül a `bin\\Debug\\net10.0` mappában található. Oda kézzel is be lehet másolni, vagy Visual Studióban a fájl Copy to Output Directory tulajdonságával automatikusan odakerül; a csproj-ban itt nincs ilyen beállítás, tehát kézzel került oda."
+        },
+        {
+          "type": "code",
+          "title": "Mérőállomások átlaga – struct tömb (2. mappa)",
+          "language": "csharp",
+          "body": "Feladat (a kódból és az adatfájlból visszafejtve, feladatlap nincs): az adatok.txt első sora fejléc (`Kód név mérések`), utána minden sor egy mérőállomás: `#kód név érték1 érték2 ...`. A névben szóköz helyett aláhúzás van, a mérések tizedesvesszős számok, állomásonként eltérő darabszámban (5–11 db). Olvassuk be az állomásokat, és számoljuk ki mindegyik mérési átlagát.\n\nA megoldás lépésenként:\n- `struct Allomas`: egyszerű adatcsomag (kód, név, átlag, mérésszám). A struct értéktípus: a tömb elemei maguk az adatok, ezért `allomas[i-1].kod = ...` közvetlenül a tömbelemet módosítja.\n- A beolvasás try/catch-ben van, hiba esetén \"Problema!\" kiírás után `return` – a program nem fut tovább adatok nélkül.\n- Ellenőrzésként a teljes fájltartalmat kiírja.\n- A ciklus `i = 1`-től megy (fejléc kihagyása), és az `i-1`. tömbelembe ír.\n- `reszek[0].Substring(1)` levágja a `#` jelet, így `\"#4\"`-ből 4 lesz.\n- `Replace('_', ' ')` visszaalakítja a nevet: `Budapest_Normafa` → `Budapest Normafa`.\n- `meresszam = reszek.Length - 2`: az első két darab (kód, név) után minden elem mérés.\n- A belső ciklus `hu-HU` kultúrával összegzi a méréseket, végül elosztja a darabszámmal.\n\nFigyelem:\n- A tömb `sor.Length` méretű, de csak `sor.Length - 1` elemét tölti fel (a fejléc nem állomás), így az utolsó elem üres marad (kód 0, név null). Helyesen: `new Allomas[sor.Length - 1]`.\n- A program kiszámolja az átlagokat, de nem írja ki őket – a feladat eredmény-része hiányzik. Pótlás: `for (int i = 0; i < sor.Length - 1; i++) Console.WriteLine($\"{allomas[i].kod} {allomas[i].nev}: {allomas[i].atlag:F2} ({allomas[i].meresszam} mérés)\");`\n\nAz adatokból kézzel számolt átlagok (ellenőrzéshez; a programot nem futtattuk): Győr déli 1: 8,38 (6 mérés); Budapest Csepel észak: 9,85 (11); Budapest Normafa: 8,72 (9); Budapest Békásmegyer: 7,44 (5); Szolnok Zagyvapart: 8,92 (9); Szolnok városháza: 8,88 (10).",
+          "code": "struct Allomas{\n    public int kod;\n    public string nev;\n    public double atlag;\n    public int meresszam;\n}\n\nstatic void Main(string[] args){\n    string[] sor;\n    Console.Write(\"Fajl tartalma: \\n\");\n    try{\n        sor = File.ReadAllLines(\"..\\\\..\\\\..\\\\adatok.txt\");\n    } catch (Exception exc){\n        Console.WriteLine(\"Problema!\\n\");\n        return;\n    }\n\n    foreach (var s in sor) Console.WriteLine(s);\n    Console.WriteLine();\n\n    Allomas[] allomas = new Allomas[sor.Length];   // figyelem: 1-gyel több a kelleténél\n\n    for (int i = 1; i < sor.Length; i++) {          // 0. sor = fejléc\n        string s = sor[i];\n        string[] reszek = s.Split(' ');\n        allomas[i-1].kod = int.Parse(reszek[0].Substring(1));   // \"#4\" -> 4\n        allomas[i-1].nev = reszek[1].Replace('_',' ');\n        allomas[i-1].meresszam = reszek.Length- 2;\n        allomas[i-1].atlag = 0;\n        for (int a = 2; a < reszek.Length; a++)\n            allomas[i-1].atlag += double.Parse(reszek[a],\n                System.Globalization.NumberStyles.Any,\n                new System.Globalization.CultureInfo(\"hu-HU\"));\n        allomas[i-1].atlag /= allomas[i-1].meresszam;\n    }\n    // figyelem: az eredmények kiírása hiányzik\n}",
+          "notes": [
+            "A struct értéktípus: tömbelemként közvetlenül módosítható.",
+            "Fejléc → ciklus 1-től, index i-1, tömbméret Length-1.",
+            "Tizedesvesszőhöz CultureInfo(\"hu-HU\") kell.",
+            "figyelem: a kiírás hiányzik, a tömb egy elemmel nagyobb a kelleténél."
+          ],
+          "figure": {
+            "src": "/gamf/prog2/struct-vs-class.svg",
+            "alt": "Felül: az allomas változó egy Allomas-tömbre hivatkozik, a struct elemek maguk tartalmazzák a kod, nev, atlag és meresszam mezőt; az utolsó, [6]-os elem üres (kod = 0, nev = null). Alul összehasonlításként: a v változó Versenyzok-tömbjének elemei csak hivatkozások, amelyek a halomban lévő külön Versenyzok objektumokra mutatnak.",
+            "width": 480,
+            "height": 296,
+            "caption": "Értéktípus a tömbben (struct Allomas) és referenciatípus (class Versenyzok)"
+          }
+        },
+        {
+          "type": "code",
+          "title": "Versenyzők – osztály, sorból építkező konstruktor, ToString felülírása (ConsoleApp1 gyökér)",
+          "language": "csharp",
+          "body": "Feladat (visszafejtve): az adatok.txt minden sora egy versenyző: `rajtszám vezetéknév keresztnév eredmény1 eredmény2 ...` (pl. `#24 Juan Valerio 390 407 377 398`), fejléc nincs. Olvassuk be a versenyzőket objektumokba, és írjuk ki mindegyikük adatait, eredményeit és legjobb eredményét (a metódus neve alapján ugrásokról van szó).\n\nA megoldás lépésenként:\n- Privát mezők (egységbezárás): kívülről csak a `ToString()` és a `LegjobbUgras()` érhető el, az adatokat senki nem írhatja át.\n- A konstruktor egy teljes sort kap, és maga darabolja fel: 0. elem rajtszám, 1. vezetéknév, 2. keresztnév, a 3. indextől minden elem egy eredmény, ezek egy `List<int>`-be kerülnek. Lista kell, mert az eredmények száma soronként más (2–4 db).\n- `private static List<Versenyzok> list`: osztályszintű lista, amelyből egyetlen példány létezik. Minden konstruktorhívás beleteszi az új objektumot (`list.Add(this)`), így az osztály nyilvántartja az összes létrehozott versenyzőt. A kód ezt a listát később sehol nem használja.\n- `LegjobbUgras()`: maximumkeresés. A 0 kezdőérték itt működik, mert minden eredmény pozitív. Általános esetben az első elemmel kell indulni.\n- `public override string ToString()`: felülírja az `object` osztály virtuális metódusát, ezért `Console.WriteLine(d)` vagy egy `{d}` interpoláció automatikusan ezt a formátumot használja.\n- A Main tömbje `sorok.Length` méretű (fejléc nincs), a ciklus minden sorból `new Versenyzok(sorok[i])`-t készít.\n\nVárható kimenet az adatokból (kézzel követve; a \" - legjobb\" előtt dupla szóköz lesz, mert minden eredmény után szóköz kerül):\n- `#12 Nagy Gábor, eredményei: 399 400 390  - legjobb: 400`\n- `#7 Kis Csaba, eredményei: 403 392  - legjobb: 403`\n- `#24 Juan Valerio, eredményei: 390 407 377 398  - legjobb: 407`\n- `#3 Gipsz Jakab, eredményei: 390 375  - legjobb: 390`\n- `#9 Kis Csaba, eredményei: 346 379 401  - legjobb: 401`\n\nFigyelem: a darabolás feltételezi, hogy a név pontosan két szó. Egy háromtagú névnél elcsúsznának az indexek, és az `int.Parse` FormatException-t dobna. A két \"Kis Csaba\" különböző versenyző – őket csak a rajtszám különbözteti meg.",
+          "code": "internal class Versenyzok{\n    private string id;\n    private string veznev;\n    private string kernev;\n    private List<int> eredmények;\n    private static List<Versenyzok> list = new List<Versenyzok>();  // közös, osztályszintű\n\n    public Versenyzok(string adatok) {\n        string[] részek = adatok.Split(\" \");\n        id = részek[0];\n        veznev = részek[1];\n        kernev = részek[2];\n        eredmények = new List<int>();\n        for (int i = 3; i < részek.Length; i++) {\n            int a = int.Parse(részek[i]);\n            eredmények.Add(a);\n        }\n        list.Add(this);\n    }\n\n    public int LegjobbUgras(){\n        int i = 0;\n        foreach (var a in eredmények) if (a > i) i = a;\n        return i;\n    }\n\n    public override string ToString() {\n        string s = $\"{id} {veznev} {kernev}, eredményei: \";\n        foreach(var item in eredmények) s += $\"{item} \";\n        s += $\" - legjobb: {LegjobbUgras()}\";\n        return s;\n    }\n}\n\n// Program.Main\nVersenyzok[] v;\ntry {\n    string[] sorok = File.ReadAllLines(@\"..\\..\\..\\adatok.txt\");\n    v = new Versenyzok[sorok.Length];\n    for (int i = 0; i < sorok.Length; i++) v[i] = new Versenyzok(sorok[i]);\n}\ncatch (Exception exc){\n    Console.WriteLine(exc.Message);\n    return;\n}\nforeach (Versenyzok d in v) Console.WriteLine($\"{d.ToString()} \");",
+          "notes": [
+            "Konstruktor, amely egy sorból építi fel az objektumot: gyakori ZH-minta.",
+            "List<int>, ha az elemszám soronként változik.",
+            "A static mezőből egy példány van, minden objektum közösen használja.",
+            "A ToString felülírása után a Console.WriteLine(obj) ezt használja."
+          ]
+        },
+        {
+          "type": "task",
+          "title": "EU GDP-növekedés – Beolvas metódus out paraméterekkel (eugdp)",
+          "language": "csharp",
+          "body": "A projekt félkész. A Main meghívja a `Beolvas(\"..\\\\..\\\\..\\\\adatok.txt\", out string[] orszagok, out double[] GPDnov)` metódust, de a metódus törzse csak `throw new NotImplementedException();` (ezt a vázat a Visual Studio generálja, ha egy még nem létező metódust hívsz, és a Generate method gyorsjavítást választod – erre utalnak a generált paraméternevek is: `v`, `gPDnov`). Ezzel a kóddal futáskor kivétel keletkezne.\n\nAz adatok.txt tabulátorral tagolt: fejléc (`Ország\tGDP növekedés (%)`), majd 27 sor `Ország<TAB>érték` alakban, tizedesvesszővel, például `Magyarország\t0,6` vagy `Finnország\t-0,6`.\n\nFeladat (visszafejtve): írd meg a Beolvas metódust, majd a Main-ben számold ki és írd ki az országok számát, az átlagos növekedést, valamint a legnagyobb és a legkisebb növekedésű országot.",
+          "solution": "Gondolatmenet:\n- Az `out` paraméterrel a metódus a hívónak ad vissza értéket. Itt két tömb is kell, a `return` pedig csak egy értéket tud visszaadni. A fordító megköveteli, hogy a metódus minden `out` paraméternek értéket adjon, mielőtt visszatér (különben CS0177 fordítási hiba). A hívásban az `out string[] orszagok` egyszerre deklarálja és fogadja a változót.\n- A tömbök mérete `sorok.Length - 1` a fejléc miatt.\n- Darabolás `Split('\\t')`-vel, a szám `double.Parse(..., hu)` kultúrával, mert tizedesvesszős.\n- Átlag: összegzés, majd osztás. Szélsőértéknél az indexet érdemes tárolni, mert abból az ország neve és az értéke is kiolvasható.\n\nMegjegyzés: a kódban lévő `struct GPD { public int varos; public string gpd; }` sehol nincs használva, és a mezők neve/típusa sem illik az adatokhoz. Ha structot szeretnél: `struct Orszag { public string Nev; public double Novekedes; }`, és akkor egyetlen `Orszag[]` tömb elég a két párhuzamos tömb helyett.\n\nAz adatokból számolt eredmény (kézzel ellenőrizve): 27 ország, átlag kb. 2,22%, legnagyobb Írország (10,9), legkisebb Finnország (-0,6). Magyarország értéke 0,6.",
+          "code": "static void Main(string[] args)\n{\n    Beolvas(\"..\\\\..\\\\..\\\\adatok.txt\", out string[] orszagok, out double[] GPDnov);\n\n    double osszeg = 0;\n    int maxI = 0, minI = 0;\n    for (int i = 0; i < GPDnov.Length; i++)\n    {\n        osszeg += GPDnov[i];\n        if (GPDnov[i] > GPDnov[maxI]) maxI = i;\n        if (GPDnov[i] < GPDnov[minI]) minI = i;\n    }\n    Console.WriteLine($\"Országok száma: {orszagok.Length}\");\n    Console.WriteLine($\"Átlag: {osszeg / GPDnov.Length:F2} %\");\n    Console.WriteLine($\"Legnagyobb: {orszagok[maxI]} ({GPDnov[maxI]} %)\");\n    Console.WriteLine($\"Legkisebb: {orszagok[minI]} ({GPDnov[minI]} %)\");\n}\n\nprivate static void Beolvas(string fajl, out string[] orszagok, out double[] gdpNov)\n{\n    string[] sorok = File.ReadAllLines(fajl);\n    var hu = new System.Globalization.CultureInfo(\"hu-HU\");\n    int n = sorok.Length - 1;                  // fejléc nélkül\n    orszagok = new string[n];                  // out: kötelező értéket adni\n    gdpNov = new double[n];\n    for (int i = 1; i < sorok.Length; i++)\n    {\n        string[] r = sorok[i].Split('\\t');\n        orszagok[i - 1] = r[0];\n        gdpNov[i - 1] = double.Parse(r[1], hu);\n    }\n}"
+        },
+        {
+          "type": "quiz",
+          "question": "Az Allomas egy struct (értéktípus). Melyik állítás igaz?",
+          "options": [
+            {
+              "text": "`Allomas[] t = new Allomas[5]; t[0].kod = 3;` lefordul, és a tömb első elemét módosítja.",
+              "correct": true
+            },
+            {
+              "text": "`List<Allomas> l = new List<Allomas> { new Allomas() }; l[0].kod = 3;` lefordul, és a lista első elemét módosítja.",
+              "correct": false
+            },
+            {
+              "text": "`Allomas a = t[0]; a.kod = 9;` után `t[0].kod` is 9 lesz.",
+              "correct": false
+            },
+            {
+              "text": "Ha az Allomas class lenne (és t[0] egy létező objektum), akkor `Allomas a = t[0]; a.kod = 9;` után `t[0].kod` is 9 lenne.",
+              "correct": true
+            }
+          ],
+          "explanation": "A tömbelem-hozzáférés (`t[0]`) magát a tárolt változót adja, ezért a struct mezője helyben módosítható. A `List<T>` indexelője viszont metódus (getter), amely egy másolatot ad vissza. A másolat mezőjének módosítása értelmetlen lenne, ezért a fordító megtiltja (CS1612 hiba). Az `Allomas a = t[0];` értéktípusnál másolatot készít, így az eredeti nem változik. Class (referenciatípus) esetén `a` és `t[0]` ugyanarra az objektumra mutat, így a módosítás mindkettőn keresztül látszik."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy angol (en-US) területi beállítású gépen mit ad a `double.Parse(\"6,3\")` hívás, ha nem adunk meg kultúrát?",
+          "options": [
+            {
+              "text": "6.3",
+              "correct": false
+            },
+            {
+              "text": "63, mert ott a vessző ezres elválasztó, és a double.Parse alapból elfogadja",
+              "correct": true
+            },
+            {
+              "text": "Mindig FormatException-t dob",
+              "correct": false
+            },
+            {
+              "text": "6, mert a vessző utáni részt eldobja",
+              "correct": false
+            }
+          ],
+          "explanation": "A `double.Parse(string)` az aktuális kultúrát használja, és alapból engedi az ezres elválasztót (`NumberStyles.Float | NumberStyles.AllowThousands`). en-US kultúrában a vessző ezres elválasztó, ezért `6,3`-ból 63 lesz – kivétel nélkül, csendben. Ezért írja a 2. feladat kifejezetten a `new CultureInfo(\"hu-HU\")`-t: így a program minden gépen ugyanúgy működik. Magyar beállítású gépen kultúra nélkül is jó lenne, de erre ne építs."
+        }
+      ]
+    },
+    {
+      "title": "2. Statikus tagok és bővítő metódusok (Statics01)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "static: az osztályhoz tartozó tagok",
+          "body": "- Példányszintű tag: minden objektumnak saját példánya van (pl. minden versenyzőnek saját eredménylistája).\n- Statikus tag (`static`): az osztályhoz tartozik, egyetlen példányban létezik, és minden objektum ugyanazt látja. Az osztály nevével hivatkozunk rá: `Class1.GetMin(k)`, `Figura.Tábla`.\n- Statikus metódusban nincs `this`, ezért közvetlenül nem éri el a példánytagokat – csak a paramétereit és más statikus tagokat. Emiatt jó segédfüggvényeknek (minimum, maximum, egyedi elemek), amelyeknek nincs szükségük objektumállapotra.\n- `static class`: nem példányosítható (`new` nem használható rá), csak statikus tagjai lehetnek. Ilyen a `Math` és a `Console` is.\n- Bővítő (extension) metódus: statikus osztályban lévő statikus metódus, amelynek első paramétere előtt `this` áll: `public static string ToFormattedString(this int[] a)`. Ezután úgy hívható, mintha a tömb saját metódusa lenne: `k.ToFormattedString()`. A fordító valójában `Class2.ToFormattedString(k)` hívást készít belőle.\n- Példák a repóból: `Versenyzok.list` (közös nyilvántartás), `Figura.Tábla` a SakkTabla projektben (minden figura ugyanazt a táblát látja), és maga a `static void Main`, amely objektum létrehozása nélkül indítja a programot."
+        },
+        {
+          "type": "code",
+          "title": "Statics01 – statikus statisztikai metódusok és egy bővítő metódus",
+          "language": "csharp",
+          "body": "Feladat (visszafejtve): írj statikus metódusokat egy egész tömb minimumára, maximumára és egyedi elemeire, valamint egy bővítő metódust, amely `{2,3,4}` alakban formázza a tömböt. Teszttömb: `{ 2, 2, 2, 2, 3, 3, 3, 4, 6, 7, 8 }`.\n\nA megoldás lépésenként:\n- `GetMin`: klasszikus minimumkeresés, a kezdőérték az első elem, a ciklus 1-től indul.\n- `GetMax`: ugyanez lenne, de figyelem, a feltétel hibás: `a[(int)a[i]] > max` az elem értékét indexként használja, vagyis `a[a[i]]`-t hasonlítja `max`-hoz. Helyesen: `if (a[i] > max) max = a[i];`. A fölösleges `(int)` kasztolás is elírásra utal.\n- A teszttömbre véletlenül mégis jó eredményt ad (8). Végigkövetve: `max` csak i = 7-nél változik (`a[a[7]] = a[4] = 3 > 2`, ezért `max = a[7] = 4`) és i = 10-nél (`a[a[10]] = a[8] = 6 > 4`, ezért `max = a[10] = 8`). Más tömbnél, pl. `{1, 5, 3}` esetén `a[5]`-öt kérné, és IndexOutOfRangeException keletkezne. Tanulság: egy jó eredményt adó teszteset nem bizonyítja a helyességet.\n- `GetUnique`: egy `List<int>`-be gyűjti azokat az elemeket, amelyek még nincsenek benne (`Contains`), végül `ToArray()`-jel tömbbé alakítja. LINQ-kal ugyanez egy sor: `a.Distinct().ToArray()`.\n- `ToFormattedString`: bővítő metódus egy `static class`-ban. Kapcsos zárójelek közé, vesszővel elválasztva fűzi össze az elemeket, az utolsó után nem tesz vesszőt (`if (i < a.Length - 1)`).\n\nA program kimenete (a kódból követve):\n- `k= {2,2,2,2,3,3,3,4,6,7,8}`\n- `Min: 2`\n- `Max: 8`\n- `Unique: {2,3,4,6,7,8}`\n\nA `GetFrequency` kikommentezve maradt, és a paraméterlista végi vessző (`int[] u,)`) miatt így nem is fordulna le. A megírását lásd a következő feladatban.",
+          "code": "internal class Class1{\n    public static int GetMin(int[] a){\n        int min = a[0];\n        for (int i = 1; i < a.Length; i++) if(a[i] < min) min = a[i];\n        return min;\n    }\n\n    public static int GetMax(int[] a){\n        int max = a[0];\n        for(int i = 1;i < a.Length;i++) if(a[(int)a[i]] > max) max = a[i];  // figyelem: a[a[i]]\n        return max;\n    }\n\n    public static int[] GetUnique(int[] a){\n        int[] uniqe;\n        List<int> list = new List<int>();\n        for(int i = 0; i< a.Length; i++){\n            if (!list.Contains(a[i])) list.Add(a[i]);\n        }\n        uniqe = list.ToArray();\n        return uniqe;\n    }\n}\n\nstatic class Class2\n{\n    public static string ToFormattedString(this int[] a)   // bővítő metódus\n    {\n        string s = \"{\";\n        for (int i = 0; i < a.Length; i++)\n        {\n            s += a[i];\n            if (i < a.Length - 1)\n                s += \",\";\n        }\n        s += \"}\";\n        return s;\n    }\n}\n\n// Program.Main\nint[] k = { 2, 2, 2, 2, 3, 3, 3, 4, 6, 7, 8 };\nConsole.WriteLine($\"k= \" + k.ToFormattedString());\nConsole.WriteLine($\"Min: {Class1.GetMin(k)}\");\nConsole.WriteLine($\"Max: {Class1.GetMax(k)}\");\nvar u = Class1.GetUnique(k);\nConsole.WriteLine(\"Unique: \"+u.ToFormattedString());",
+          "notes": [
+            "Statikus metódust az osztály nevével hívunk: Class1.GetMin(k).",
+            "Bővítő metódus = static class + static metódus + this az első paraméter előtt.",
+            "figyelem: GetMax a[a[i]]-t hasonlítja, helyesen a[i]; a teszttömbre csak véletlenül jó.",
+            "Üres tömbre GetMin és GetMax is IndexOutOfRangeException-t dob (a[0])."
+          ]
+        },
+        {
+          "type": "task",
+          "title": "GetFrequency – gyakoriságszámítás megírása",
+          "language": "csharp",
+          "body": "Pótold a Statics01 kikommentezett metódusát! A `GetFrequency(int[] a, int[] u)` kapja meg az eredeti tömböt (`a`) és az egyedi elemek tömbjét (`u`, a GetUnique eredményét). Adjon vissza egy `u`-val azonos hosszú tömböt, amelynek i. eleme azt mondja meg, hányszor fordul elő `u[i]` az `a`-ban. Írd ki az eredményt a ToFormattedString segítségével.",
+          "solution": "Gondolatmenet:\n- Az eredménytömb hossza `u.Length`. Az új `int[]` minden eleme automatikusan 0, ezért nem kell nullázni.\n- Minden egyedi értékhez (`u[i]`) végigmegyünk az eredeti tömbön, és megszámoljuk az egyezéseket. Ez két egymásba ágyazott ciklus (n·m lépés), ekkora adatnál bőven elég.\n- Önellenőrzés: a gyakoriságok összege mindig az eredeti tömb hossza.\n\nA teszttömbre: `u = {2,3,4,6,7,8}` esetén az eredmény `{4,3,1,1,1,1}`, összege 11 = `k.Length`.\n\nAlternatíva: `Dictionary<int, int>`, ahol a kulcs az érték, az érték a darabszám. Ehhez nem kell előre kiszámolni az egyedi elemeket, egyetlen bejárás elég.",
+          "code": "public static int[] GetFrequency(int[] a, int[] u)\n{\n    int[] freq = new int[u.Length];            // minden elem 0-val indul\n    for (int i = 0; i < u.Length; i++)\n        for (int j = 0; j < a.Length; j++)\n            if (a[j] == u[i]) freq[i]++;\n    return freq;\n}\n\n// Main-ben:\nvar f = Class1.GetFrequency(k, u);\nConsole.WriteLine(\"Frequency: \" + f.ToFormattedString());   // {4,3,1,1,1,1}\n\n// Alternatíva szótárral:\nvar gyak = new Dictionary<int, int>();\nforeach (int x in k)\n    gyak[x] = gyak.TryGetValue(x, out int db) ? db + 1 : 1;\nforeach (var par in gyak) Console.WriteLine($\"{par.Key}: {par.Value} db\");"
+        },
+        {
+          "type": "quiz",
+          "question": "Mi szükséges ahhoz, hogy a `k.ToFormattedString()` hívás működjön egy `int[] k` tömbön? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "A metódus egy statikus (static) osztályban legyen.",
+              "correct": true
+            },
+            {
+              "text": "A metódus maga is static legyen.",
+              "correct": true
+            },
+            {
+              "text": "Az első paramétere előtt a `this` kulcsszó álljon: `this int[] a`.",
+              "correct": true
+            },
+            {
+              "text": "Az int[] típusból le kell származtatni egy saját osztályt.",
+              "correct": false
+            },
+            {
+              "text": "A metódusnak virtual-nak kell lennie.",
+              "correct": false
+            }
+          ],
+          "explanation": "A bővítő metódus három feltétele: statikus osztály, statikus metódus, és `this` az első paraméter előtt. Örököltetni nem kell (tömbből nem is lehet), a virtual pedig statikus metódusnál értelmetlen. A bővítő metódus csak szintaktikai kényelem: a fordító `Class2.ToFormattedString(k)` hívást készít belőle, és a metódus csak a típus publikus tagjait éri el."
+        },
+        {
+          "type": "quiz",
+          "question": "A Versenyzok osztályban `private static List<Versenyzok> list = new List<Versenyzok>();` van, a konstruktor pedig `list.Add(this)`-t hív. Mi igaz az 5 soros adatfájl beolvasása után?",
+          "options": [
+            {
+              "text": "Egyetlen közös lista létezik, és 5 elem van benne.",
+              "correct": true
+            },
+            {
+              "text": "Minden versenyzőnek saját listája van, mindegyikben 1 elemmel.",
+              "correct": false
+            },
+            {
+              "text": "A lista üres, mert statikus mezőt konstruktorból nem lehet módosítani.",
+              "correct": false
+            },
+            {
+              "text": "Nem fordul le, mert `this` nem adható át statikus listának.",
+              "correct": false
+            }
+          ],
+          "explanation": "A statikus mező az osztályhoz tartozik: egyszer jön létre (legkésőbb az osztály első használatakor), és minden objektum ugyanazt látja. A példánykonstruktor nyugodtan írhatja, a `this` pedig az éppen létrejövő objektum hivatkozása, ami bárhová átadható. Így 5 konstruktorhívás után a közös listában 5 hivatkozás van."
+        }
+      ]
+    },
+    {
+      "title": "3. Objektum és véletlen szimuláció: a Kikötő (4. mappa)",
+      "items": [
+        {
+          "type": "code",
+          "title": "Kikötő szimulátor – mezők, metódusok, Random, while ciklus",
+          "language": "csharp",
+          "body": "Feladat (a kódból visszafejtve): egy kikötő 2–11. számú helyein hajók állnak, a darabszámukat a `Hajok` tömb tárolja. Az index a hely száma, a 0. és 1. elem nincs használva, összesen 63 hajó van. Minden lépésben két dobókockával dobunk, és a dobott összegnek megfelelő helyről elmegy egy hajó, ha van ott. A szimuláció a kikötő kiürüléséig tart, közben ki kell írni az állapotot és a lépések számát. A `ClassDiagram1.cd` a Visual Studio osztálydiagramja: két osztályt mutat (Program, Kikötő), kapcsolat nélkül.\n\nA megoldás lépésenként:\n- Mezők: `public int[] Hajok` tömbinicializálóval, `public int LépesekSzáma` (az int mező alapértéke 0, ezért nem kell inicializálni), `Random rand` – hozzáférés-módosító nélkül, tehát private.\n- `Mutat()`: minden helyhez annyi 'H' betűt ír, ahány hajó ott áll. A `new string('H', n)` egy n darab H-ból álló szöveget készít.\n- `HajokSzama()`: összegzés a 2. indextől. Egydimenziós tömbnél a `Hajok.GetLength(0)` ugyanaz, mint a `Hajok.Length`.\n- `Sorsol()`: a `rand.Next(1, 7)` 1 és 6 közötti számot ad (a felső határ kizárt!), két kocka összege tehát 2..12. Ha az adott helyen van hajó, csökkenti a számát. A lépésszám minden dobásnál nő, akkor is, ha nem ment el hajó.\n- Main: létrehozza a Kikötő objektumot, kiírja az állapotot, majd `while (k.HajokSzama() > 0)` ciklusban billentyűre vár (`Console.ReadKey()` bármelyik billentyűre továbblép, nem csak szóközre), sorsol és újra kiír.\n\nFigyelem, valódi hiba: a tömb 12 elemű (indexei 0..11), de két hatos dobásakor `index = 12`, és a `Hajok[12]` IndexOutOfRangeException-t dob. Ennek esélye dobásonként 1/36. A kikötő kiürítéséhez sok száz dobás kell (csak a 2-es helyről 5 hajónak kell elmennie, a 2-es összeg pedig szintén 1/36 eséllyel jön ki), ezért a program szinte biztosan összeomlik, mielőtt a kikötő kiürülne. Javítás: 13 elemű tömb, amelyben a 12-es helynek is van értéke, és a `Mutat` ciklusa `i < Hajok.Length` feltétellel fusson. Másik lehetőség az ellenőrzés: `if (index < Hajok.Length && Hajok[index] > 0)`.",
+          "code": "internal class Kikötő{\n    public int[] Hajok = { 0,0,5,2,11,4,5,3,7,7,9,10};   // index = hely száma (2..11)\n    public int LépesekSzáma;\n    Random rand = new Random();\n\n    public void Mutat(){\n        for (int i = 2; i < 12; i++) Console.WriteLine($\"{i}: \" + new string('H', Hajok[i]));\n    }\n\n    /// <summary>Visszaadja a kikötőben levő hajók számát</summary>\n    public int HajokSzama() {\n        int ÖsszHajó = 0;\n        for(int i = 2; i < Hajok.GetLength(0); i++) ÖsszHajó += Hajok[i];\n        return ÖsszHajó;\n    }\n\n    public void Sorsol(){\n        int kocka1 = rand.Next(1,7);        // 1..6\n        int kocka2 = rand.Next(1,7);\n        int index = kocka1 + kocka2;        // 2..12  -> figyelem: Hajok[12] nem létezik!\n        if (Hajok[index] > 0) Hajok[index]--;\n        LépesekSzáma++;\n    }\n}\n\n// Program.Main\nConsole.WriteLine(\"Kikötő szimulátor\");\nKikötő k = new Kikötő();\nk.Mutat();\nConsole.WriteLine(\"Hajó száma a kikötőben: \" + $\"{k.HajokSzama()}\");\nwhile (k.HajokSzama() > 0){\n    Console.WriteLine(\"\\nPress space to continue!\");\n    Console.ReadKey();\n    k.Sorsol();\n    k.Mutat();\n    Console.WriteLine(\"Hajó száma a kikötőben: \" + $\"{k.HajokSzama()}\");\n    Console.WriteLine(\"Lépések száma: \" + $\"{k.LépesekSzáma}\");\n}",
+          "notes": [
+            "Random.Next(min, max): a max kizárt, ezért Next(1,7) = 1..6.",
+            "new string('H', n): n darab H betű.",
+            "figyelem: 12-es dobásnál túlindexelés, 13 elemű tömb kell.",
+            "Módosító nélküli mező (Random rand) alapból private."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Milyen értékeket vehet fel a `rand.Next(1, 7) + rand.Next(1, 7)` kifejezés, és mi történik a Kikötő `Sorsol()` metódusában a legnagyobb értéknél?",
+          "options": [
+            {
+              "text": "2..12; 12-nél IndexOutOfRangeException, mert a Hajok tömb utolsó indexe 11",
+              "correct": true
+            },
+            {
+              "text": "2..14; 14-nél kivétel",
+              "correct": false
+            },
+            {
+              "text": "2..12; 12-nél a C# csendben az utolsó elemet csökkenti",
+              "correct": false
+            },
+            {
+              "text": "1..12; a tömb automatikusan megnő",
+              "correct": false
+            }
+          ],
+          "explanation": "A `Random.Next(min, max)` alsó határa benne van, a felső nincs, ezért egy kocka 1..6, két kocka összege 2..12. C#-ban minden tömbhozzáférésnél futásidejű indexellenőrzés van: a 12 elemű tömb 12-es indexe IndexOutOfRangeException-t okoz. A tömb mérete létrehozás után nem változik; ha változó méret kell, `List<T>` való."
+        }
+      ]
+    },
+    {
+      "title": "4. Öröklődés, absztrakt osztály, interfész",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Öröklődés és polimorfizmus – a kulcsszavak, amelyeket a ZH-n tudni kell",
+          "body": "- `class Kutya : Allat` – a Kutya az Allat leszármazottja: megkapja a tagjait. A private tagokat a leszármazott nem éri el közvetlenül, a protected és public tagokat igen. C#-ban egy osztálynak csak egy ősosztálya lehet, interfészt viszont többet is megvalósíthat.\n- `protected`: az osztályon és a leszármazottain belül látható, kívülről nem. Ilyen például a Figura `JelenPozíció` mezője vagy az Allat `Nev`, `Kor` mezője.\n- `abstract class`: nem példányosítható (`new Allat(...)` fordítási hiba), csak örökölni lehet belőle. Lehetnek benne mezők, konstruktor és kész (konkrét) metódusok is.\n- `abstract` metódus: nincs törzse (pontosvesszővel végződik), és minden nem absztrakt leszármazott köteles `override`-dal megvalósítani. Csak absztrakt osztályban állhat.\n- `virtual` metódus: van alapértelmezett törzse, a leszármazott felülírhatja (`override`), de nem kötelező. A `ToString()` az `object` osztályban virtual, ezért írhatunk `public override string ToString()`-et bármelyik osztályban.\n- Ha a leszármazott egy virtual (vagy sima) ősmetódussal azonos nevű metódust `override` nélkül ír, az csak elrejti az ősét (a fordító figyelmeztet, a `new` módosító elnémítja). Ilyenkor nincs polimorfizmus: ős típusú változón keresztül az ős metódusa fut. Absztrakt ősmetódusnál az override hiánya fordítási hiba.\n- `base(...)`: így hívja a leszármazott konstruktora az ős konstruktorát, például `public Kutya(string nev, int kor, string ivar) : base(nev, kor, ivar) { }`. Ha az ősnek nincs paraméter nélküli konstruktora, ez kötelező.\n- Polimorfizmus: egy `List<Allat>`-ban lehet Kutya és Macska is, és az `a.Hangot()` hívás futáskor a tényleges típus metódusát hívja (dinamikus kötés). Ez teszi lehetővé, hogy a Menetrend egyetlen ciklussal kezeljen háromféle járatot.\n- `interface`: csak szerződés (tagok aláírása), egy osztály többet is megvalósíthat. Az `IComparable<T>` a `CompareTo` metódust írja elő, és erre épít a `List.Sort()`.\n- Mikor melyik? Absztrakt osztály, ha közös adat és közös kód is van (Figura: pozíció, lépéslista, kirajzolás; Jarat: adatok, menetidő-számítás). Interfész, ha csak egy képességet írunk elő akár egymástól független osztályoknak (pl. rendezhetőség)."
+        },
+        {
+          "type": "code",
+          "title": "Állatmenhely – absztrakt ős, override és IComparable (CSHARPGYAK/ConsoleApp2)",
+          "language": "csharp",
+          "body": "Feladat (gyakorló példa): az adatok.csv fejléce `fajta,nev,kor,ivar`, alatta 5 állat (Rex, Mici, Boby, Tigi, Lassie). Olvasd be őket a fajtájuknak megfelelő osztályba (Kutya vagy Macska, közös absztrakt ősük az Allat), írd ki őket, majd rendezd őket kor szerint.\n\nA megoldás lépésenként:\n- `abstract class Allat : IComparable<Allat>` – absztrakt ős, amely egyben interfészt is megvalósít.\n- Protected mezők és egy konstruktor, amelyet a leszármazottak `base(...)`-szel hívnak.\n- `public abstract string Hangot();` – minden állat ad hangot, de mindegyik mást, ezért az ősben nincs értelmes törzse.\n- A `ToString()` az ősben van, és a `Hangot()`-ot hívja. Az ős kódja így a leszármazott megvalósítását futtatja: ez a polimorfizmus lényege (a sablonmetódus minta egyszerű esete).\n- `CompareTo`: `this.Kor.CompareTo(masik.Kor)` – negatív, ha ez az állat fiatalabb; 0, ha egyidősek; pozitív, ha idősebb.\n- Main: `List<Allat>`, és a fajta mező alapján `new Kutya(...)` vagy `new Macska(...)`. Ugyanez a minta a MintaZH-ban a járattípusnál.\n- `allatok.Sort()` paraméter nélkül a `CompareTo`-t használja. Ha az Allat nem valósítaná meg az IComparable-t, futáskor InvalidOperationException keletkezne.\n\nKimenet az adatokból (kézzel követve):\n- Beolvasási sorrend: `Rex (3 éves, him) - hangja: Vau-vau!`, majd Mici (5, Miau!), Boby (1), Tigi (2), Lassie (7).\n- Kor szerint rendezve: Boby (1), Tigi (2), Rex (3), Mici (5), Lassie (7).\n\nMiért kényelmes itt az interfész? A `Kor` protected, kívülről (a Program osztályból) nem látszik, így egy `allatok.Sort((x, y) => x.Kor.CompareTo(y.Kor))` lambda le sem fordulna. Az összehasonlítást az osztály maga végzi el a CompareTo-ban. Megjegyzés: a List.Sort nem stabil, azonos korú állatok sorrendje nem garantált (itt minden kor különböző).",
+          "code": "abstract class Allat : IComparable<Allat>\n{\n    protected string Nev;\n    protected int Kor;\n    protected string Ivar;\n\n    public Allat(string nev, int kor, string ivar)\n    {\n        Nev = nev; Kor = kor; Ivar = ivar;\n    }\n\n    public abstract string Hangot();          // nincs törzs, kötelező felülírni\n\n    public override string ToString()\n    {\n        return $\"{Nev} ({Kor} éves, {Ivar}) - hangja: {Hangot()}\";\n    }\n\n    public int CompareTo(Allat masik)\n    {\n        return this.Kor.CompareTo(masik.Kor);\n    }\n}\n\nclass Kutya : Allat\n{\n    public Kutya(string nev, int kor, string ivar) : base(nev, kor, ivar) { }\n    public override string Hangot() { return \"Vau-vau!\"; }\n}\n\nclass Macska : Allat\n{\n    public Macska(string nev, int kor, string ivar) : base(nev, kor, ivar) { }\n    public override string Hangot() { return \"Miau!\"; }\n}\n\n// Program.Main\nList<Allat> allatok = new List<Allat>();\nstring[] sorok = File.ReadAllLines(\"adatok.csv\");\nfor (int i = 1; i < sorok.Length; i++)            // 0. sor: fejléc\n{\n    string[] reszek = sorok[i].Split(\",\");\n    string fajta = reszek[0];\n    string nev = reszek[1];\n    int kor = int.Parse(reszek[2]);\n    string ivar = reszek[3];\n    if (fajta == \"Kutya\") allatok.Add(new Kutya(nev, kor, ivar));\n    else if (fajta == \"Macska\") allatok.Add(new Macska(nev, kor, ivar));\n}\nforeach (Allat a in allatok) Console.WriteLine(a);   // ToString() automatikusan\nallatok.Sort();                                      // CompareTo alapján\nforeach (Allat a in allatok) Console.WriteLine(a);",
+          "notes": [
+            "Absztrakt metódus az ősben + override a leszármazottban = polimorfizmus.",
+            "Az ős ToString-je hívhatja az absztrakt Hangot()-ot: futáskor a leszármazotté fut.",
+            "IComparable<T>.CompareTo: negatív / 0 / pozitív; erre épít a List.Sort().",
+            "A fájlolvasás itt nincs try/catch-ben: hiányzó fájlnál a program kivétellel leáll."
+          ],
+          "figure": {
+            "src": "/gamf/prog2/allat-uml.svg",
+            "alt": "UML-osztálydiagram. Az absztrakt Allat osztály védett Nev, Kor és Ivar mezővel, konstruktorral, absztrakt Hangot(), valamint ToString() és CompareTo(masik: Allat) metódussal; megvalósítja az IComparable<Allat> interfészt (szaggatott nyíl), amelyet az allatok.Sort() használ. A Kutya és a Macska az Allatból származik, és felülírja a Hangot() metódust.",
+            "width": 480,
+            "height": 290,
+            "caption": "Az állatmenhely osztálydiagramja"
+          }
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítás igaz az absztrakt osztályokra C#-ban? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "Ha az Allat absztrakt, akkor `new Allat(\"Rex\", 3, \"him\")` fordítási hibát ad.",
+              "correct": true
+            },
+            {
+              "text": "Absztrakt osztálynak lehet konstruktora, amelyet a leszármazott `base(...)`-szel hív.",
+              "correct": true
+            },
+            {
+              "text": "Absztrakt osztályban minden metódusnak absztraktnak kell lennie.",
+              "correct": false
+            },
+            {
+              "text": "Egy osztály egyszerre két absztrakt osztályból is örökölhet.",
+              "correct": false
+            }
+          ],
+          "explanation": "Absztrakt osztályból nem lehet objektumot létrehozni, de lehet benne konstruktor (a leszármazott objektum létrehozásakor fut le), mező és kész metódus – a Figura például `Kirajzol()`-t és `VéletlenLép()`-et is tartalmaz törzzsel. C#-ban csak egyszeres öröklődés van osztályok között; több \"őst\" interfészekkel lehet megvalósítani."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a különbség a `virtual` és az `abstract` metódus között? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "A virtual metódusnak van törzse, és a felülírása nem kötelező; az abstract metódusnak nincs törzse, és a nem absztrakt leszármazottnak kötelező felülírnia.",
+              "correct": true
+            },
+            {
+              "text": "Mindkettőt az `override` kulcsszóval írjuk felül a leszármazottban.",
+              "correct": true
+            },
+            {
+              "text": "A virtual metódust kötelező felülírni.",
+              "correct": false
+            },
+            {
+              "text": "Egy osztályban lévő abstract metódus egyben static is lehet.",
+              "correct": false
+            }
+          ],
+          "explanation": "A virtual alapértelmezett viselkedést ad, amelyet a leszármazott lecserélhet (pl. `object.ToString()`). Az abstract csak előírja, hogy legyen ilyen metódus (pl. `Jarat.Terheles()`, `Figura.LépésekListája()`), a törzset a leszármazott adja. A felülírás mindkét esetben `override`. A polimorfizmus példányszintű: osztályban a static nem lehet sem abstract, sem virtual."
+        },
+        {
+          "type": "quiz",
+          "question": "Az Allat.CompareTo törzse `return this.Kor.CompareTo(masik.Kor);`. Mit ad vissza, ha `this` 3 éves, `masik` 5 éves, és milyen sorrendet ad az `allatok.Sort()`?",
+          "options": [
+            {
+              "text": "Negatív számot; a Sort növekvő korsorrendbe rendez",
+              "correct": true
+            },
+            {
+              "text": "Pozitív számot; a Sort csökkenő sorrendbe rendez",
+              "correct": false
+            },
+            {
+              "text": "false értéket, mert 3 < 5",
+              "correct": false
+            },
+            {
+              "text": "Mindig 0-t, mert két különböző objektumról van szó",
+              "correct": false
+            }
+          ],
+          "explanation": "A CompareTo int-et ad vissza: negatív, ha az aktuális objektum előrébb való; 0, ha egyenrangú; pozitív, ha hátrébb való. 3 kisebb 5-nél, ezért negatív, és a rendezés növekvő lesz (Boby 1, Tigi 2, Rex 3, Mici 5, Lassie 7). Csökkenő sorrendhez fordítsd meg: `return masik.Kor.CompareTo(this.Kor);`."
+        }
+      ]
+    },
+    {
+      "title": "5. Sakkfigura feladat a feladatlap szerint (CSHARPGYAK/SakkTabla)",
+      "items": [
+        {
+          "type": "task",
+          "title": "A SakkFigura feladatlap – követelmények és tervezés",
+          "body": "A feladatlap címe \"Programozási paradigmák és technikák gyakorló feladat\": írj programot, amely egy sakktáblát és rajta két figura, a király és a huszár mozgását modellezi. A követelmények saját szavakkal:\n\n- Pozíció osztály: két publikus int tag (x, y), felülírt `ToString()`, formátuma `(x, y)`, pl. `(0, 3)`.\n- Figura absztrakt osztály protected tagokkal: Név (char), JelenPozíció (Pozíció), Lépések (Pozíció-lista az eddigi lépésekről, sorrendben), rnd (Random).\n- Paraméteres konstruktor (kezdő Pozíció + char név): ha x vagy y nincs a 0..7 tartományban, a hibás érték helyett 0 kerüljön be. Létre kell hoznia a Lépések listát az első elemével (a kezdőpozícióval), és inicializálnia kell az rnd-t.\n- `Kirajzol()`: 8x8-as mátrixként írja ki a táblát, a figura helyére a Név karaktert, máshová '0'-t.\n- `LépésekListája(…)`: absztrakt metódus, Pozíció-listát ad vissza.\n- `VéletlenLép()`: a lehetséges lépések közül véletlenszerűen választ egyet, átállítja a JelenPozíciót, felveszi a Lépések listába, és kirajzolja a táblát.\n- `LépéseketListáz(…)`: kiírja az eddigi lépéseket.\n- Király és Huszár a Figurából örököl. A konstruktoruk csak a kezdőpozíciót kapja, az ős konstruktorát hívja, és a Név 'K' vagy 'H' lesz. Megvalósítják a `LépésekListája()`-t: a lehetséges lépések nem vezethetnek le a tábláról és nem léphetnek másik figurára; ha nincs lépés, a lista üres.\n- Main: hozz létre egy Királyt és egy Huszárt, és teszteld a metódusaikat.",
+          "solution": "Tervezés, mielőtt kódolnál:\n\n- Osztálydiagram: Pozíció (adat); Figura (abstract) ← Király, Huszár. A Figura tartalmazza a Pozíció-t és egy `List<Pozíció>`-t (kompozíció).\n- Ami minden figuránál ugyanaz, az a Figurába kerül (konstruktor és validálás, Kirajzol, VéletlenLép, LépéseketListáz). Ami figurafüggő, az absztrakt: csak a lépésszabály (`LépésekListája`). A VéletlenLép tehát közös kód, amely a leszármazott lépésszabályát hívja – ugyanaz a minta, mint az Allat.ToString / Hangot párosnál.\n- A kulcskérdés: \"nem léphet más figurára\". Ehhez a figuráknak tudniuk kell egymásról, a feladatlap szerinti tagok viszont csak a saját pozíciót tartalmazzák. Lehetőségek: (1) közös statikus tábla a Figura osztályban – a SakkTabla projekt ezt választja; (2) statikus lista az összes figuráról; (3) a másik figura átadása paraméterként. A feladatlap a paraméterlistát `(…)`-tal jelöli, tehát ez is belefér.\n- A VéletlenLép sorrendje: a lapon a \"kirajzol\" előbb szerepel, mint a pozíció átállítása, de logikusan ez a jó sorrend: lehetséges lépések → véletlen választás → JelenPozíció átállítása → Lépések bővítése → Kirajzol a végén.\n- Validálás: feltételes operátorral tömör, pl. `int x = (p.x >= 0 && p.x <= 7) ? p.x : 0;`.\n- Lépésszabályok irányvektorokkal: két tömb (dx, dy) a 8 lehetséges elmozdulással, egy ciklus, határ- és foglaltság-ellenőrzés. Ezzel a király és a huszár kódja csak a tömbök tartalmában különbözik.\n\nA következő elemek a CSHARPGYAK mappa SakkTabla projektjén mutatják be a teljes megoldást.",
+          "figure": {
+            "src": "/gamf/prog2/sakkfigura-uml.svg",
+            "alt": "UML-osztálydiagram a feladatlap szerint. Az absztrakt Figura védett tagjai: Név: char, JelenPozíció: Pozíció, Lépések: List<Pozíció>, rnd: Random; metódusai: konstruktor, Kirajzol(), absztrakt LépésekListája(), VéletlenLép(), LépéseketListáz(). A Figura tartalmazza a Pozíció osztályt (x, y, ToString). A Király és a Huszár a Figurából származik, saját konstruktorral és LépésekListája() megvalósítással.",
+            "width": 480,
+            "height": 294,
+            "caption": "A feladatlap szerinti osztályszerkezet"
+          }
+        },
+        {
+          "type": "code",
+          "title": "Pozíció és az absztrakt Figura: mezők, konstruktor, validálás (SakkTabla)",
+          "language": "csharp",
+          "body": "Mit kér a feladat: Pozíció osztály x, y taggal és ToString-gel, valamint absztrakt Figura osztály protected tagokkal és validáló konstruktorral (lásd az előző elemet).\n\nHogyan oldja meg a kód:\n- A `Pozíció` a lapnak megfelelő: publikus `x`, `y`, kényelmi konstruktor, `ToString()` → `(x, y)`.\n- A Figura mezői a lap szerintiek, plusz két kiegészítés: `FiguraTípus` (a SakkFigurák enum egy értéke: WK, BK, WH, BH) és a `public static SakkFigurák[,] Tábla`. Ez az egyetlen közös 8x8-as tábla, amelyet minden figura lát. A `new SakkFigurák[8, 8]` minden eleme automatikusan az enum 0 értéke (`__`), vagyis üres mező.\n- A konstruktor feltételes operátorral validál: a hibás koordináta 0 lesz. Utána új Pozíció objektumot hoz létre, nem a paramétert tárolja el. Így ha a hívó később módosítja a saját Pozíció objektumát, az nem változtatja meg a figurát.\n- A Lépések lista első eleme szintén egy másolat (`new Pozíció(JelenPozíció.x, JelenPozíció.y)`), így a lépéstörténet független a jelenlegi pozíciótól.\n- `rnd = new Random();`, majd a figura beírja magát a közös táblába.\n- `MezőSzabad(x, y)`: protected segédmetódus, a leszármazottak a lépésszabályban használják.\n- `PozícióLekér() => JelenPozíció;` – kifejezéstörzsű (expression-bodied) metódus. A protected mezőt kívülről nem lehet lecserélni, de a visszaadott objektum ugyanaz, mint a figuráé, és mivel a Pozíció x, y mezői publikusak, azon keresztül módosítható lenne. Teljesen biztonságos egy másolat visszaadása: `new Pozíció(JelenPozíció.x, JelenPozíció.y)`.\n\nEltérés a feladatlaptól: a konstruktor harmadik paramétert is kap (a típust), a Kirajzol pedig a közös táblát rajzolja enum-jelekkel ('0' helyett `·`). A laphoz pontosan illeszkedő Kirajzol-t lásd lejjebb, külön feladatként.",
+          "code": "public class Pozíció\n{\n    public int x;\n    public int y;\n    public Pozíció(int x, int y) { this.x = x; this.y = y; }\n    public override string ToString() { return $\"({x}, {y})\"; }\n}\n\npublic enum SakkFigurák { __, WK, BK, WH, BH }   // a Program.cs-ben\n\npublic abstract class Figura\n{\n    protected char Név;\n    protected Pozíció JelenPozíció;\n    protected List<Pozíció> Lépések;\n    protected Random rnd;\n    protected SakkFigurák FiguraTípus;\n\n    // Globális 8x8 tábla enum értékekkel – minden figura ezt látja\n    public static SakkFigurák[,] Tábla = new SakkFigurák[8, 8];\n\n    public Pozíció PozícióLekér() => JelenPozíció;\n\n    public Figura(Pozíció kezdőPozíció, char név, SakkFigurák típus)\n    {\n        Név = név;\n        FiguraTípus = típus;\n\n        int validX = (kezdőPozíció.x >= 0 && kezdőPozíció.x <= 7) ? kezdőPozíció.x : 0;\n        int validY = (kezdőPozíció.y >= 0 && kezdőPozíció.y <= 7) ? kezdőPozíció.y : 0;\n        JelenPozíció = new Pozíció(validX, validY);\n\n        Lépések = new List<Pozíció>();\n        Lépések.Add(new Pozíció(JelenPozíció.x, JelenPozíció.y));\n\n        rnd = new Random();\n        Tábla[JelenPozíció.x, JelenPozíció.y] = FiguraTípus;\n    }\n\n    public abstract List<Pozíció> LépésekListája();\n\n    protected bool MezőSzabad(int x, int y)\n    {\n        return Tábla[x, y] == SakkFigurák.__;\n    }\n    // Kirajzol(), VéletlenLép(), LépéseketListáz() – lásd később\n}",
+          "notes": [
+            "Feltételes operátor validáláshoz: feltétel ? jó_érték : 0.",
+            "Másolat (new Pozíció(...)) tárolása: nem osztozik az objektumon a hívóval.",
+            "static Tábla: egyetlen közös tábla, így ellenőrizhető a foglaltság.",
+            "A new SakkFigurák[8,8] elemei az enum 0 értékével (__) indulnak."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Király és Huszár – LépésekListája irányvektorokkal",
+          "language": "csharp",
+          "body": "Mit kér a feladat: a két leszármazott konstruktora csak a kezdőpozíciót kapja, a Név 'K' vagy 'H' legyen, a `LépésekListája()` pedig adja vissza a táblán belüli, szabad mezőre vezető lépéseket.\n\nHogyan oldja meg a kód:\n- Konstruktor: `: base(kezdőPozíció, 'K', fehér ? SakkFigurák.WK : SakkFigurák.BK)`. A Név rögzített ('K' / 'H'), a szín egy opcionális paraméterből jön (`bool fehér = true`), amelyet nem kötelező megadni. A Main névvel adott argumentummal hívja: `fehér: true`.\n- Irányvektorok: a `dx`, `dy` tömbök azonos indexű elemei együtt adnak ki egy elmozdulást. Király: a 8 szomszéd (mindkét koordináta -1, 0 vagy +1, de nem mindkettő 0). Huszár: az L alakú lépések (±1 és ±2 kombinációi).\n- A ciklus mind a 8 irányt kiszámolja, és csak akkor veszi fel, ha a mező a táblán van (0..7) és szabad (`MezőSzabad`). Az `&&` rövidzáras: ha a határellenőrzés hamis, a `MezőSzabad` nem fut le, így nem lesz túlindexelés.\n- Ha egyik irány sem jó, üres listát ad vissza, ahogy a lap kéri.\n- A két osztály kódja csak a tömbök tartalmában különbözik. A közös ciklust ki lehetne emelni a Figurába egy `protected List<Pozíció> Lépések(int[] dx, int[] dy)` segédmetódusba – ZH-n plusz pontot érhet, de nem kötelező.\n\nA Main kezdőállásában (király a (4, 0)-n, huszár az (1, 7)-en) a kódból kiszámolva:\n- király lehetséges lépései: `(3, 0) (3, 1) (4, 1) (5, 0) (5, 1)` – az y = -1 irányok kiesnek, mert a király az alsó soron áll;\n- huszár lehetséges lépései: `(0, 5) (2, 5) (3, 6)` – a többi öt L-lépés lelépne a tábláról.",
+          "code": "public class Király : Figura\n{\n    public Király(Pozíció kezdőPozíció, bool fehér = true)\n        : base(kezdőPozíció, 'K', fehér ? SakkFigurák.WK : SakkFigurák.BK)\n    {\n    }\n\n    public override List<Pozíció> LépésekListája()\n    {\n        var lista = new List<Pozíció>();\n        int[] dx = { -1, -1, -1, 0, 0, 1, 1, 1 };\n        int[] dy = { -1, 0, 1, -1, 1, -1, 0, 1 };\n\n        for (int i = 0; i < 8; i++)\n        {\n            int újX = JelenPozíció.x + dx[i];\n            int újY = JelenPozíció.y + dy[i];\n            if (újX >= 0 && újX <= 7 && újY >= 0 && újY <= 7 && MezőSzabad(újX, újY))\n                lista.Add(new Pozíció(újX, újY));\n        }\n        return lista;\n    }\n}\n\npublic class Huszár : Figura\n{\n    public Huszár(Pozíció kezdőPozíció, bool fehér = true)\n        : base(kezdőPozíció, 'H', fehér ? SakkFigurák.WH : SakkFigurák.BH)\n    {\n    }\n\n    public override List<Pozíció> LépésekListája()\n    {\n        var lista = new List<Pozíció>();\n        int[] dx = { -2, -2, -1, -1, 1, 1, 2, 2 };\n        int[] dy = { -1, 1, -2, 2, -2, 2, -1, 1 };\n\n        for (int i = 0; i < 8; i++)\n        {\n            int újX = JelenPozíció.x + dx[i];\n            int újY = JelenPozíció.y + dy[i];\n            if (újX >= 0 && újX <= 7 && újY >= 0 && újY <= 7 && MezőSzabad(újX, újY))\n                lista.Add(new Pozíció(újX, újY));\n        }\n        return lista;\n    }\n}",
+          "notes": [
+            "Leszármazott konstruktor: : base(...) hívja az ősét.",
+            "Irányvektor-tömbök: egy ciklus kezeli a 8 lehetséges lépést.",
+            "&& rövidzár: előbb a határellenőrzés, csak utána a tömbindexelés.",
+            "Opcionális paraméter (bool fehér = true) és névvel adott argumentum (fehér: true)."
+          ],
+          "figure": {
+            "src": "/gamf/prog2/kiraly-huszar-lepesek.svg",
+            "alt": "8×8-as tábla, x vízszintesen, y függőlegesen (y = 0 alul). A király a (4, 0) mezőn, lehetséges lépései: (3, 0), (3, 1), (4, 1), (5, 0), (5, 1). A huszár az (1, 7) mezőn, lehetséges lépései: (0, 5), (2, 5), (3, 6). A táblán kívülre eső lépések szaggatott mezőként a tábla szélén.",
+            "width": 480,
+            "height": 292,
+            "caption": "A Main kezdőállásának lehetséges lépései"
+          }
+        },
+        {
+          "type": "code",
+          "title": "VéletlenLép, Kirajzol, LépéseketListáz és a Main (SakkTabla)",
+          "language": "csharp",
+          "body": "Mit kér a feladat: véletlen lépés a lehetségesek közül, a pozíció és a lépéstörténet frissítése, kirajzolás, a lépések listázása, és a Main-ben a metódusok tesztelése.\n\nHogyan oldja meg a kód:\n- `VéletlenLép()`: elkéri a leszármazott `LépésekListája()`-ját (polimorf hívás: a király a királyszabályt, a huszár a huszárszabályt kapja). Üres listánál üzenetet ír és kilép. Egyébként `rnd.Next(lista.Count)` indexet sorsol (0..Count-1), törli a régi mezőt a közös táblán, átállítja a JelenPozíciót (új objektummal), felveszi a Lépések listába, beírja az új mezőt, végül kirajzol.\n- `Kirajzol()`: a sorokat 7-től 0-ig írja ki, így a 0. sor alul van, mint egy valódi táblán, ahol a világos oldal lent van. Az első index az x (oszlop): `Tábla[oszlop, sor]`. A `cell switch { ... }` switch-kifejezés minden enum-értékhez egy jelet rendel, a `_` ág a \"minden más\" eset.\n- `LépéseketListáz()`: sorszámmal írja ki a lépéseket. A `{i,2}` jobbra igazít 2 karakter szélességre.\n- Main: létrehoz egy fehér királyt (4, 0) és egy fehér huszárt (1, 7), kiírja a kezdőállást és mindkét figura lehetséges lépéseit, majd mindkettővel 4–4 véletlen lépést tesz, és kilistázza a lépéseket. Mivel a lépések véletlenek, a kimenet futásonként más, de minden lista 5 elemű lesz (kezdőpozíció + 4 lépés), hacsak egy figura el nem akad.\n- Érvénytelen pozíció teszt: előbb új, üres táblát állít be (`Figura.Tábla = new SakkFigurák[8, 8];`) – a statikus tábla közös állapot, ezért kell kézzel \"takarítani\". Ezután `new Király(new Pozíció(10, 3))`, és a kiírás: `Megadott: (10, 3)  →  Beállított: (0, 3)`.\n\nMegjegyzés a Random-ról: minden figura saját `new Random()` objektumot kap. .NET Core / .NET 5+ alatt ez rendben van, mert minden példány eltérő magot kap. A régi .NET Frameworkben az azonos pillanatban létrehozott példányok ugyanazt a számsort adhatták. Biztosabb egy közös `static Random` vagy a `Random.Shared` (.NET 6+).",
+          "code": "// --- Figura osztályban ---\npublic void VéletlenLép()\n{\n    List<Pozíció> lehetségesLépések = LépésekListája();     // polimorf hívás\n    if (lehetségesLépések.Count == 0)\n    {\n        Console.WriteLine($\"[{FiguraTípus}] Nincs lehetséges lépés!\");\n        return;\n    }\n    int index = rnd.Next(lehetségesLépések.Count);          // 0..Count-1\n    Pozíció újPozíció = lehetségesLépések[index];\n    Console.WriteLine($\"[{FiguraTípus}] Lép: {JelenPozíció} → {újPozíció}\");\n\n    Tábla[JelenPozíció.x, JelenPozíció.y] = SakkFigurák.__;  // régi mező törlése\n    JelenPozíció = new Pozíció(újPozíció.x, újPozíció.y);\n    Lépések.Add(new Pozíció(JelenPozíció.x, JelenPozíció.y));\n    Tábla[JelenPozíció.x, JelenPozíció.y] = FiguraTípus;     // új mező\n    Kirajzol();\n}\n\npublic void Kirajzol()     // rövidítve: keret és fejléc nélkül\n{\n    for (int sor = 7; sor >= 0; sor--)\n    {\n        Console.Write($\"{sor} │\");\n        for (int oszlop = 0; oszlop <= 7; oszlop++)\n        {\n            string jel = Tábla[oszlop, sor] switch\n            {\n                SakkFigurák.__ => \" ·\", SakkFigurák.WK => \" K\", SakkFigurák.BK => \" k\",\n                SakkFigurák.WH => \" H\", SakkFigurák.BH => \" h\", _ => \" ?\"\n            };\n            Console.Write(jel);\n        }\n        Console.WriteLine(\" │\");\n    }\n    Console.WriteLine(\"    0 1 2 3 4 5 6 7\");\n}\n\npublic void LépéseketListáz()\n{\n    Console.WriteLine($\"[{FiguraTípus}] Megtett lépések ({Lépések.Count} db):\");\n    for (int i = 0; i < Lépések.Count; i++)\n        Console.WriteLine($\"  {i,2}. {Lépések[i]}\");\n}\n\n// --- Program.Main (rövidítve) ---\nKirály király = new Király(new Pozíció(4, 0), fehér: true);\nHuszár huszár = new Huszár(new Pozíció(1, 7), fehér: true);\nkirály.Kirajzol();\nforeach (var p in király.LépésekListája()) Console.Write($\"{p} \");\nforeach (var p in huszár.LépésekListája()) Console.Write($\"{p} \");\nfor (int i = 0; i < 4; i++) király.VéletlenLép();\nfor (int i = 0; i < 4; i++) huszár.VéletlenLép();\nkirály.LépéseketListáz();\nhuszár.LépéseketListáz();\n\nFigura.Tábla = new SakkFigurák[8, 8];                       // friss tábla a teszthez\nKirály tesztKirály = new Király(new Pozíció(10, 3));\nConsole.WriteLine($\"Megadott: (10, 3)  →  Beállított: {tesztKirály.PozícióLekér()}\");",
+          "notes": [
+            "A közös kód (VéletlenLép) az ősben van, a változó rész (LépésekListája) absztrakt.",
+            "rnd.Next(n) → 0..n-1, pont jó listaindexnek.",
+            "Lépés: régi mező törlése → pozíció frissítése → történet bővítése → új mező → rajzolás.",
+            "A statikus tábla közös állapot: új teszt előtt újra kell létrehozni."
+          ]
+        },
+        {
+          "type": "task",
+          "title": "Kirajzol pontosan a feladatlap szerint ('0' és a Név karakter)",
+          "language": "csharp",
+          "body": "A feladatlap szerint a `Kirajzol()` 8x8-as mátrixként írja ki a táblát: ahol a figura áll, oda a Név karaktert ('K' vagy 'H'), máshová '0'-t. Írd meg (a) úgy, hogy a figura csak önmagát rajzolja ki, és (b) úgy, hogy egy közös statikus listán keresztül minden figurát kirajzoljon, és a foglaltság ellenőrzése is ebből a listából történjen (enum-os tábla nélkül).",
+          "solution": "(a) Két egymásba ágyazott ciklus: kívül a sorok (y), belül az oszlopok (x). Minden mezőnél eldöntjük, hogy itt áll-e a figura. A feltételes operátor mindkét ága char (`Név` és `'0'`), így a `Console.Write(char)` hívódik. Az y-t 7-től 0-ig futtatjuk, hogy a 0. sor alul legyen. A lap ezt nem írja elő, fentről lefelé is elfogadható, csak legyen következetes.\n\n(b) A Figurába egy `protected static List<Figura> Figurak` kerül, és a konstruktor végén `Figurak.Add(this);`. Kirajzoláskor minden mezőnél végignézzük a listát. A foglaltság (`Foglalt`) ugyanígy működik, így a \"nem léphet más figurára\" szabály enum-tábla nélkül is teljesül. Egy Figura-metódusban egy másik Figura objektum protected mezője is elérhető (`f.JelenPozíció`), mert a hozzáférés a Figura osztályon belül történik.\n\nMindkét változatnál fontos, hogy a VéletlenLép a pozíció átállítása után hívja a Kirajzol-t, különben a régi állapot jelenne meg.",
+          "code": "// (a) csak a saját figura – a Figura osztályban\npublic void Kirajzol()\n{\n    for (int y = 7; y >= 0; y--)\n    {\n        for (int x = 0; x < 8; x++)\n            Console.Write(x == JelenPozíció.x && y == JelenPozíció.y ? Név : '0');\n        Console.WriteLine();\n    }\n    Console.WriteLine();\n}\n\n// (b) minden figura egy közös statikus listából\nprotected static List<Figura> Figurak = new List<Figura>();   // konstruktorban: Figurak.Add(this);\n\npublic void KirajzolMind()\n{\n    for (int y = 7; y >= 0; y--)\n    {\n        for (int x = 0; x < 8; x++)\n        {\n            char c = '0';\n            foreach (Figura f in Figurak)\n                if (f.JelenPozíció.x == x && f.JelenPozíció.y == y) c = f.Név;\n            Console.Write(c);\n        }\n        Console.WriteLine();\n    }\n}\n\nprotected bool Foglalt(int x, int y)\n{\n    foreach (Figura f in Figurak)\n        if (f.JelenPozíció.x == x && f.JelenPozíció.y == y) return true;\n    return false;\n}"
+        },
+        {
+          "type": "quiz",
+          "question": "A SakkTabla programban a huszár az (1, 7) mezőn áll, a király a (4, 0)-n. Hány elemű listát ad vissza a huszár `LépésekListája()` metódusa?",
+          "options": [
+            {
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": true
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "8",
+              "correct": false
+            }
+          ],
+          "explanation": "A 8 L-lépés közül azok maradnak, amelyeknél az új x és y is 0..7 között van, és a mező szabad. (1, 7)-ből: (-1, 6) és (-1, 8) kiesik (x < 0), (0, 9), (2, 9) és (3, 8) kiesik (y > 7), marad (0, 5), (2, 5), (3, 6). A király messze van, így egyik mezőt sem foglalja. Tehát 3 elem, ebben a sorrendben, mert a ciklus a dx/dy tömbök sorrendjében halad."
+        },
+        {
+          "type": "quiz",
+          "question": "Miért `static` a `Tábla` mező a SakkTabla projekt Figura osztályában?",
+          "options": [
+            {
+              "text": "Hogy minden figura ugyanazt az egy táblát lássa, így ellenőrizhető, hogy egy mező foglalt-e.",
+              "correct": true
+            },
+            {
+              "text": "Mert absztrakt osztályban csak statikus mező lehet.",
+              "correct": false
+            },
+            {
+              "text": "Hogy minden figurának saját, független táblája legyen.",
+              "correct": false
+            },
+            {
+              "text": "Csak a gyorsabb elérés miatt, más szerepe nincs.",
+              "correct": false
+            }
+          ],
+          "explanation": "A statikus mezőből egyetlen példány létezik az egész programban, így a király és a huszár ugyanazt a táblát olvassa és írja. Ezért tudja a `MezőSzabad` a másik figurát is figyelembe venni. Hátránya, hogy globális állapot: a Main-nek kézzel kell új táblát létrehoznia az érvénytelen pozíció teszt előtt. A SakkFigura-master változat ugyanezt nem statikus mezővel oldja meg: a Main egyetlen tömböt hoz létre, és annak referenciáját adja át minden figurának."
+        }
+      ]
+    },
+    {
+      "title": "6. Sakkfigura enum-táblával: SakkFigura-master és -masterAD",
+      "items": [
+        {
+          "type": "code",
+          "title": "Pozíció tulajdonságokkal (property), validálással és két konstruktorral",
+          "language": "csharp",
+          "body": "A SakkFigura-master egy másik megközelítés: a mappanév (-master) és a sablonos MIT LICENSE.txt alapján valószínűleg egy GitHub-repóból letöltött kiinduló kód (bizonytalan, hogy a tanártól származik-e). A Program.cs végén magyar nyelvű magyarázó komment írja le az osztályokat. Itt a pozíció valódi sakk-koordináta: oszlop 'a'..'h', sor 1..8.\n\nHogyan működik a Pozíció:\n- Privát háttérmezők (`_sor`, `_oszlop`) és publikus tulajdonságok (property) `get`/`set` blokkal. A `set` validál: hibás értéknél 1-et, illetve 'a'-t tárol. Ez az egységbezárás előnye: hibás érték be sem kerülhet.\n- Számított tulajdonságok: az `i1` és az `i2` nem tárolnak semmit, a sakk-koordinátát alakítják mátrixindexszé. `i1 = 8 - sor` (a 8. sor a mátrix 0. sora, így kirajzoláskor a 8. sor kerül felülre, mint egy valódi táblán, ahol a világos oldal lent van), `i2 = oszlop - 'a'` (char-ból char-t kivonva int jön ki: 'a' → 0, 'h' → 7).\n- Az `i1`, `i2` settere visszaalakít és a `sor` / `oszlop` setterén keresztül ír, tehát ott is van validálás. A `(char)(value + 'a')` explicit kasztolás kell, mert az int + char eredménye int.\n- Két konstruktor (túlterhelés, overloading): `Pozíció(char o, int s)` sakk-koordinátákkal és `Pozíció(int ind1, int ind2)` mátrixindexekkel. A fordító a paraméterek típusa alapján választ: `new Pozíció('e', 1)` az elsőt, `new Pozíció(3, 0)` a másodikat hívja.\n- Példák: `('a', 5)` esetén i1 = 3, i2 = 0; `('h', 1)` esetén i1 = 7, i2 = 7. A ToString `(a,5)` alakú.\n\nFigyelem: a validálás csendben \"javít\". A `new Pozíció(-1, 0)` esetén a `sor = 9` érvénytelen, ezért 1 lesz belőle, vagyis a táblán kívüli index a tábla alsó sorára kerül. Ezért a határellenőrzést még a Pozíció létrehozása előtt kell elvégezni, ahogy a LehetségesLépések teszi. Stílus: C#-ban a tulajdonságneveket nagybetűvel szokás kezdeni (Sor, Oszlop).",
+          "code": "internal class Pozíció\n{\n    private int _sor;     // 1-8 közötti érték\n    private char _oszlop; // 'a'-'h' közötti karakter\n\n    public int sor\n    {\n        get { return _sor; }\n        set { _sor = (value < 1 || value > 8 ? 1 : value); }        // hibás adat -> 1\n    }\n    public char oszlop\n    {\n        get { return _oszlop; }\n        set { _oszlop = (value < 'a' || value > 'h' ? 'a' : value); } // hibás adat -> 'a'\n    }\n\n    // Mátrix indexek (0-7)\n    public int i1\n    {\n        get { return 8 - _sor; }      // a 8. sor a mátrix 0. sora\n        set { sor = 8 - value; }\n    }\n    public int i2\n    {\n        get { return _oszlop - 'a'; } // 'a' oszlop a 0. index\n        set { oszlop = (char)(value + 'a'); }\n    }\n\n    public override string ToString() { return $\"({oszlop},{sor})\"; }  // pl. (e,4)\n\n    public Pozíció(char o, int s) { oszlop = o; sor = s; }      // sakk-koordinátákkal\n    public Pozíció(int ind1, int ind2) { i1 = ind1; i2 = ind2; } // mátrixindexekkel\n}",
+          "notes": [
+            "Property set-blokkban validálás: hibás érték nem kerülhet a mezőbe.",
+            "Számított property (i1, i2): nincs saját mezője, mindig a tárolt adatból számol.",
+            "char aritmetika: 'e' - 'a' = 4; visszafelé (char)(4 + 'a') = 'e'.",
+            "Konstruktor-túlterhelés: a paramétertípusok döntik el, melyik fut."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Figura és Király enum-os táblával (SakkFigura-master) – és miért marad nyom a táblán",
+          "language": "csharp",
+          "body": "Mit modellez: egy `enum SakkFigurák { __ = 0, WK, BK }` típusú 8x8-as tábla, amelyen királyok lépnek véletlenszerűen.\n\nHogyan működik:\n- A Figura absztrakt. A Név itt nem char, hanem az enum egy értéke (WK vagy BK), és egy referenciát is tárol a táblára. A tábla nem statikus: a konstruktor paraméterben kapja, és mivel a tömb referenciatípus, ha a Main ugyanazt a tömböt adja minden figurának, mindegyik ugyanazt a táblát módosítja.\n- Két absztrakt metódus: `protected abstract List<Pozíció> LehetségesLépések()` (csak a leszármazott belső használatára) és `public abstract void VéletlenLép()`. Ez eltér a feladatlaptól, ahol a VéletlenLép közös kód az ősben – így minden új figurának újra meg kell írnia.\n- A Király irányvektorokkal számolja a szomszédos mezőket (dx a sorindexre, dy az oszlopindexre), határellenőrzéssel.\n- A ToString: `Név + \" \" + JelenPozíció`. Az enum stringgé alakítva a nevét adja, így pl. `WK (e,4)`.\n\nHibák és hiányosságok ebben a változatban:\n- A VéletlenLép nem törli a régi mezőt, csak az újat írja be, ezért a király nyomot hagy: minden mezőn, ahol járt, WK marad a táblán.\n- A Lépések lista nem bővül lépéskor, csak a kezdőpozíció van benne.\n- A LehetségesLépések nem nézi, hogy a mező foglalt-e, így a király a másik királyra is ráléphet.\n- A Main csak egy üzenetet ír ki, a tábla és a figurák létrehozása kommentben van (ez egy váz).",
+          "code": "internal abstract class Figura // Absztrakt szülőosztály, nem példányosítható\n{\n    protected SakkFigurák Név;           // a figura típusa (enum)\n    protected Pozíció JelenPozíció;\n    protected List<Pozíció> Lépések;\n    protected Random rnd;\n    protected SakkFigurák[,] Tábla;      // referencia a közös sakktáblára\n\n    public Figura(Pozíció p, SakkFigurák név, SakkFigurák[,] tábla)\n    {\n        JelenPozíció = p;\n        Név = név;\n        Lépések = new List<Pozíció>();\n        Lépések.Add(JelenPozíció);\n        Tábla = tábla;\n        Tábla[JelenPozíció.i1, JelenPozíció.i2] = Név;\n        rnd = new Random();\n    }\n\n    protected abstract List<Pozíció> LehetségesLépések();\n    public abstract void VéletlenLép();\n    public override string ToString() { return Név + \" \" + JelenPozíció; }\n}\n\ninternal class Király : Figura\n{\n    public Király(Pozíció p, SakkFigurák név, SakkFigurák[,] tábla) : base(p, név, tábla) { }\n\n    public override void VéletlenLép()\n    {\n        var ll = LehetségesLépések();\n        if (ll.Count == 0) { Console.WriteLine(Név + \" nem tud lépni!\"); return; }\n        JelenPozíció = ll[rnd.Next(ll.Count)];\n        Tábla[JelenPozíció.i1, JelenPozíció.i2] = Név;   // figyelem: a régi mező nincs törölve\n        Console.Write(Név + \" lépett: \" + JelenPozíció);\n    }\n\n    protected override List<Pozíció> LehetségesLépések()\n    {\n        var lépések = new List<Pozíció>();\n        int[] dx = { -1, -1, -1, 0, 0, 1, 1, 1 };\n        int[] dy = { -1, 0, 1, -1, 1, -1, 0, 1 };\n        for (int i = 0; i < 8; i++)\n        {\n            int úji1 = JelenPozíció.i1 + dx[i];\n            int úji2 = JelenPozíció.i2 + dy[i];\n            if (úji1 >= 0 && úji1 < 8 && úji2 >= 0 && úji2 < 8)   // foglaltságot nem néz\n                lépések.Add(new Pozíció(úji1, úji2));\n        }\n        return lépések;\n    }\n}",
+          "notes": [
+            "A tömb referenciatípus: ugyanaz a tábla-objektum minden figuránál.",
+            "protected abstract: a leszármazott megvalósítja, kívülről nem hívható.",
+            "figyelem: a régi mező törlése és a Lépések bővítése hiányzik.",
+            "Enum + string összefűzés: az enum neve kerül a szövegbe (WK)."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "SakkFigura-masterAD: ütés, gyalog (Pawn) – és két fordítási hiba",
+          "language": "csharp",
+          "body": "Mit akar az AD változat (a mintazh mappa SakkFigura projektje ugyanez, gyalog nélkül): két királyt (fehér a5, fekete h1) és két \"gyalogot\" (WP b2, BP c3) léptet véletlenszerűen 5 körön át, minden kör után kirajzolja a táblát, és megengedi a másik színű figura leütését.\n\nVáltoztatások a master-hez képest, és ami elromlott:\n- A régi mező törlését próbálja pótolni, de `Tábla[...] == SakkFigurák.__;` szerepel `=` helyett. Ez összehasonlítás, amely önmagában nem lehet utasítás, ezért fordítási hiba (CS0201). Javítás: `=`.\n- `private static void Kirajzol(SakkFigurák[,], tábla)` – a típus és a paraméternév között vessző áll, ez szintaktikai hiba. Javítás: `SakkFigurák[,] tábla`. A két hiba miatt a projekt így nem fordul le.\n- Ütés az enum sorrendjére építve: a fehér király mehet olyan mezőre, ahol `>= BK` érték áll, a fekete olyanra, ahol `< BK`. Az eredeti enumnál (`__`=0, WK=1, BK=2) ez azt jelenti: WK üres mezőre vagy BK-ra léphet, BK üres mezőre vagy WK-ra. A WP=3, BP=4 felvétele után viszont a fehér király a saját gyalogját is leütheti (3 >= 2), a fekete király pedig a fehér gyalogot nem (3 < 2 hamis). Tanulság: ne a számértékek sorrendjébe kódold a színt. Használj segédmetódust, pl. `static bool Feher(SakkFigurák f) => f == SakkFigurák.WK || f == SakkFigurák.WP;`.\n- A Pawn a Király másolata (copy-paste): 8 irányba lép, foglaltságot sem néz, így bármely figurát felülírhat. Valódi gyaloglépés (egyet előre, ütni átlósan) nincs benne.\n- Ütéskor a leütött figura objektuma nem tud róla. A következő VéletlenLép-jében a saját régi mezőjét törli, ahol már az ütő figura áll, így az ütő eltűnik a tábláról. Egy konzisztens megoldáshoz vagy tiltani kell a foglalt mezőre lépést, vagy a leütött figurát \"leütve\" állapotba kell tenni.\n- A Kirajzol az enum-értékek nevét írja ki (`__`, `WK`, `BK`...), elé `8 - i`-t, hogy a felső sor 8-as legyen.",
+          "code": "enum SakkFigurák {\n    __=0, // Üres mező\n    WK,   // fehér király   (1)\n    BK,   // fekete király  (2)\n    WP,   // (3)  <- az új értékek elrontják a \">= BK\" színvizsgálatot\n    BP    // (4)\n}\n\n// Király (AD)\npublic override void VéletlenLép() {\n    var ll = LehetségesLépések();\n    if (ll.Count==0){ Console.WriteLine(Név+\" nem tud lépni!\"); return; }\n    Tábla[JelenPozíció.i1, JelenPozíció.i2] == SakkFigurák.__;   // CS0201: == helyett = kell\n    JelenPozíció = ll[rnd.Next(ll.Count)];\n    Tábla[JelenPozíció.i1, JelenPozíció.i2] = Név;\n    Console.Write(Név + \" lépett: \"+ JelenPozíció);\n}\n\nprotected override List<Pozíció> LehetségesLépések(){\n    var lépések=new List<Pozíció>();\n    int[] dx = {-1,-1,-1, 0,0, 1,1,1 };\n    int[] dy = {-1, 0, 1,-1,1,-1,0,1 };\n    for (int i = 0; i < 8; i++){\n        int úji1 = JelenPozíció.i1 + dx[i];\n        int úji2 = JelenPozíció.i2 + dy[i];\n        if ( úji1>=0 && úji1<=7 && úji2>=0 && úji2<=7 && (Tábla[úji1, úji2]==SakkFigurák.__ ||\n            ((Név==SakkFigurák.WK && Tábla[úji1, úji2] >= SakkFigurák.BK) ||\n             (Név == SakkFigurák.BK && Tábla[úji1, úji2] < SakkFigurák.BK) ) ))\n            lépések.Add(new Pozíció(úji1, úji2));\n    }\n    return lépések;\n}\n\n// Program (AD)\nprivate static void Kirajzol(SakkFigurák[,], tábla){     // szintaktikai hiba: SakkFigurák[,] tábla\n    for (int i = 0; i < 8; i++) {\n        Console.Write(8 - i);\n        for (int j = 0; j < 8; j++) Console.Write(tábla[i, j]+\" \");\n        Console.WriteLine();\n    }\n    Console.WriteLine(\"  a  b  c  d  e  f  g  h\");\n}",
+          "notes": [
+            "C#-ban a `x == y;` önálló utasításként fordítási hiba (C-ben csak figyelmeztetés lenne).",
+            "Paraméterlista: típus név, típus név – vessző csak paraméterek között áll.",
+            "Enum-összehasonlítás a mögöttes int értékeken történik: új értéktől felborulhat a logika.",
+            "A copy-paste kód (Pawn) a hibákat is másolja."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Mi történik a `Tábla[JelenPozíció.i1, JelenPozíció.i2] == SakkFigurák.__;` sorral?",
+          "options": [
+            {
+              "text": "Fordítási hiba: egy összehasonlító kifejezés önmagában nem lehet utasítás (CS0201).",
+              "correct": true
+            },
+            {
+              "text": "Lefordul, és üresre állítja a mezőt.",
+              "correct": false
+            },
+            {
+              "text": "Lefordul, csak figyelmeztetést ad, és nem csinál semmit.",
+              "correct": false
+            },
+            {
+              "text": "Lefordul, de futáskor kivételt dob.",
+              "correct": false
+            }
+          ],
+          "explanation": "C#-ban utasításként csak értékadás, metódushívás, növelés/csökkentés, await és objektumlétrehozás állhat. Az `a == b` egy bool értékű kifejezés, amelyet nem használunk semmire, ezért a fordító hibát jelez. (C/C++-ban ez csak figyelmeztetés lenne, ezért becsapós.) A szándék az értékadás volt: `Tábla[...] = SakkFigurák.__;`."
+        },
+        {
+          "type": "quiz",
+          "question": "Legyen `enum SakkFigurák { __ = 0, WK, BK, WP, BP }`. Melyik kifejezés értéke true? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "`SakkFigurák.WP >= SakkFigurák.BK`",
+              "correct": true
+            },
+            {
+              "text": "`(int)SakkFigurák.BK == 2`",
+              "correct": true
+            },
+            {
+              "text": "`SakkFigurák.WK > SakkFigurák.BK`",
+              "correct": false
+            },
+            {
+              "text": "`SakkFigurák.BP.ToString() == \"4\"`",
+              "correct": false
+            }
+          ],
+          "explanation": "Ha nincs megadva érték, az enum tagjai az előzőhöz képest eggyel nagyobb számot kapnak: `__`=0, WK=1, BK=2, WP=3, BP=4. Az összehasonlító operátorok ezeken a számokon dolgoznak, ezért WP (3) >= BK (2) igaz – emiatt a hiba az AD változat ütéslogikájában. A `ToString()` az enum tag nevét adja (\"BP\"), nem a számot. Egy enum-tömb elemeinek alapértéke 0, ezért a `new SakkFigurák[8, 8]` eleve üres (`__`) mezőkkel indul."
+        }
+      ]
+    },
+    {
+      "title": "7. Minta ZH 1: BAHART menetrend (ConsoleApp1 – „MintaZH”)",
+      "items": [
+        {
+          "type": "task",
+          "title": "A MintaZH feladat – az adatfájl és a követelmények (a kódból visszafejtve)",
+          "body": "A repóban nincs feladatlap, de a ConsoleApp1/ConsoleApp1 projekt Main-je \"MintaZH\" címet ír ki, és ugyanez a projekt a CSHARPGYAK/ConsoleApp1 mappában is megvan (a fájlok egyeznek). A mintazh mappában lévő ConsoleApp1 csak egy üres \"Hello, World!\" projekt. Az alábbi feladatleírás a kódból és az adatokból készült rekonstrukció, a pontos eredeti szöveg nem ismert.\n\nAz adatok.csv a BAHART (balatoni hajózás) 92 járatát tartalmazza, fejléccel, vesszővel tagolva, 11 oszlopban: `datum, indulas, erkezes, menetido, hajo_neve, indulo_kikoto, cel_kikoto, tipus, tipus_nyers, fordaid, reszlet_url`. Például: `2026-05-03,12:00,12:30,30 perc,Füred ms,Badacsony 30 perc,Fonyód,menetrendi,Menetrendi,413728,https://...`. Típusok: 64 menetrendi, 16 séta, 12 komp. A menetidő szövegesen szerepel: `30 perc`, `8 perc`, `1 óra`, `1 óra 15 perc`, `1 óra 50 perc`. Adathiba: az indulo_kikoto oszlopba a menetidő is bekerült (`Badacsony 30 perc`), ezért az útvonal kiírásakor ez is megjelenik.\n\nA valószínű követelmények:\n- absztrakt Jarat ősosztály a közös adatokkal, `Utvonal()` és `MenetidoPercben()` metódussal, absztrakt `Terheles()`-sel és felülírt `ToString()`-gel;\n- három leszármazott: MenetrendiJarat, SetaJarat és KompJarat, a terhelés a percben vett menetidő 1-, 2-, illetve 3-szorosa;\n- `JaratTipus` enum (Menetrendi, Seta, Komp);\n- Menetrend osztály egy `List<Jarat>`-tel: listázás, átlagos menetidő, leghosszabb járat, legkisebb terhelésű járat, keresés hajónév-részletre (kis- és nagybetűtől függetlenül), új járat felvétele, típusok kiírása;\n- Main: beolvasás hibakezeléssel, majd az eredmények kiírása.",
+          "solution": "Így érdemes nekiállni a ZH-n (ebben a sorrendben, mindegyik lépés után fordítás és futtatás):\n\n- Adatmodell: melyik oszlop melyik mezőbe kerül, mi a típusa (a fordaid int, a többi szöveg). A nem használt oszlopokat (tipus_nyers, reszlet_url) nem kell eltárolni.\n- Öröklési hierarchia: Jarat (abstract) ← MenetrendiJarat, SetaJarat, KompJarat. Ami minden járatnál ugyanaz (adatok, útvonal, menetidő, kiírás), az az ősbe kerül; ami típusfüggő (terhelés, típus), az absztrakt, és a leszármazott adja meg.\n- Gyártási döntés: a tipus oszlop alapján hozzuk létre a megfelelő leszármazottat (if/else vagy switch). Ehhez a `Trim()` fontos, ha szóköz kerülhet az érték köré.\n- A gyűjtő osztály (Menetrend) és a lekérdezések egyenként: átlag (összeg / darab, double-ként!), maximum- és minimumkeresés objektumokon, szűrés.\n- A legkockázatosabb rész a szöveges menetidő átváltása – ezt kézzel is ellenőrizd néhány értéken (`30 perc` → 30, `1 óra` → 60, `1 óra 15 perc` → 75).\n\nA hallgatói megoldás elemzése és a javított, teljes változat a következő elemekben található."
+        },
+        {
+          "type": "code",
+          "title": "Az absztrakt Jarat osztály – és a MenetidoPercben hibája",
+          "language": "csharp",
+          "body": "Mit kér a feladat: közös ősosztályt a járatok adataival, útvonal- és menetidő-számítással, absztrakt terheléssel és szöveges megjelenítéssel.\n\nHogyan oldja meg a kód:\n- `public abstract class Jarat` publikus mezőkkel (egyszerű, ZH-n elfogadható; szebb lenne tulajdonságokkal). A konstruktor 8 paramétert kap, és mindet eltárolja.\n- `Utvonal()`: `\"induló -> cél\"` szöveget ad vissza.\n- `MenetidoPercben()`: szóközök mentén darabolja a menetidőt (`\"1 óra 15 perc\"` → `[\"1\", \"óra\", \"15\", \"perc\"]`), és az `óra` / `perc` szó előtti elemet számként adja hozzá a megfelelő változóhoz.\n- `public abstract int Terheles();` – nincs törzse, minden leszármazott a saját szorzójával valósítja meg.\n- `ToString()` felülírása, így a `Console.WriteLine(j)` és a `{j}` szép sort ad.\n\nFigyelem, valódi hiba: az órát kétszer váltja percre. Az `ora += int.Parse(...) * 60` már percet tárol, a `return ora*60 + percek` pedig újra 60-nal szoroz. Ezért `1 óra` → 3600, `1 óra 15 perc` → 3615, `1 óra 50 perc` → 3650 (helyesen 60, 75, 110). Javítás: vagy `ora += int.Parse(reszek[i - 1]);` és marad a `return ora * 60 + percek;`, vagy marad a szorzás, és `return ora + percek;`.\n\nA hiba hatása a 92 járatra (a kódból és az adatokból számolva, nem futtatva): az átlagos menetidő kb. 882,9 perc lesz a helyes kb. 36,4 helyett. A leghosszabb és a legkisebb terhelésű járat viszont véletlenül helyes marad, mert a hiba nem változtatja meg a sorrendet (a legnagyobb a 110 perces út marad, a legkisebb terhelés a komp 8 × 3 = 24 értéke). Ez a hiba veszélyes fajtája: a kimenet nagy része hihetőnek tűnik.\n\nApróságok: a `Fordald` elírás (FordaId helyett). A ciklus `i = 0`-tól indul, és `reszek[i - 1]`-et olvas; ha a szöveg az `óra` szóval kezdődne, -1-es index lenne. Az adatokban ez nem fordul elő, de `i = 1`-től indulni biztonságosabb.",
+          "code": "public abstract class Jarat\n{\n    public string Datum;\n    public string Indulas;\n    public string Erkezes;\n    public string Menetido;\n    public string HajoNeve;\n    public string InduloKikoto;\n    public string CelKikoto;\n    public int Fordald;\n\n    public Jarat(string datum, string indulas, string erkezes, string menetido,\n                 string hajoneve, string indulokikoto, string celkikoto, int fordald)\n    {\n        Datum = datum; Indulas = indulas; Erkezes = erkezes; Menetido = menetido;\n        HajoNeve = hajoneve; InduloKikoto = indulokikoto; CelKikoto = celkikoto;\n        Fordald = fordald;\n    }\n\n    public string Utvonal()\n    {\n        return $\"{InduloKikoto} -> {CelKikoto}\";\n    }\n\n    public int MenetidoPercben()\n    {\n        int percek = 0; int ora = 0;\n        string[] reszek = Menetido.Split(' ');\n        for (int i = 0; i < reszek.Length; i++)\n        {\n            if (reszek[i] == \"óra\") ora += int.Parse(reszek[i - 1]) * 60;   // már perc!\n            else if (reszek[i] == \"perc\") percek += int.Parse(reszek[i - 1]);\n        }\n        return ora*60 + percek;          // figyelem: másodszor is *60 -> \"1 óra\" = 3600\n    }\n\n    public abstract int Terheles();\n\n    public override string ToString()\n    {\n        return $\"{Datum} {Indulas}-{Erkezes} {HajoNeve}, {Utvonal()}, menetidő: {Menetido}\";\n    }\n}",
+          "notes": [
+            "Absztrakt ős: közös adatok és kód + absztrakt Terheles().",
+            "Szöveges mennyiség feldolgozása: Split, majd a mértékegység előtti szám.",
+            "figyelem: dupla *60 – az átlag 882,9 perc lesz 36,4 helyett.",
+            "Kézi teszt 2-3 értéken (30 perc, 1 óra, 1 óra 15 perc) azonnal kiszúrja a hibát."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Leszármazottak és a JaratTipus enum",
+          "language": "csharp",
+          "body": "Mit kér a feladat: háromféle járat, eltérő terhelésszámítással, és a típus enumként.\n\nHogyan oldja meg a kód:\n- Mindhárom leszármazott konstruktora mind a 8 paramétert továbbadja az ősnek (`: base(...)`), a törzsük üres.\n- A `Terheles()` felülírása a szorzóban különbözik: menetrendi × 1, séta × 2, komp × 3.\n- Mindegyikben van egy `public JaratTipus Tipus = JaratTipus.X;` mező. Az enum a Program.cs-ben van, explicit értékekkel (0, 1, 2).\n\nTervezési kritika: a Tipus mező mindhárom osztályban külön szerepel, és Jarat típusú változón keresztül nem érhető el. Ezért kell a Menetrendben `is` típusvizsgálat. Jobb megoldás egy absztrakt tulajdonság az ősben: `public abstract JaratTipus Tipus { get; }`, a leszármazottakban `public override JaratTipus Tipus => JaratTipus.Komp;`. Így a `j.Tipus` bármelyik járaton működik – polimorfizmus típusvizsgálat helyett.\n\nHozzáférési szint: a Jarat public, a leszármazottak és az enum internal (módosító nélkül). Ez lefordul, mert a public Jarat publikus felületén nem szerepel az internal enum. Ha viszont a public Jarat-ba `public abstract JaratTipus Tipus { get; }` kerülne, az inkonzisztens hozzáférés hiba lenne (CS0053). Megoldás: az enum legyen public, vagy a Jarat internal.",
+          "code": "enum JaratTipus            // Program.cs – módosító nélkül: internal\n{\n    Menetrendi = 0,\n    Seta = 1,\n    Komp = 2\n}\n\ninternal class MenetrendiJarat : Jarat\n{\n    public JaratTipus Tipus = JaratTipus.Menetrendi;\n    public MenetrendiJarat(string datum, string indulas, string erkezes, string menetido,\n        string hajoneve, string indulokikoto, string celkikoto, int fordald)\n        : base(datum, indulas, erkezes, menetido, hajoneve, indulokikoto, celkikoto, fordald) { }\n\n    public override int Terheles() { return MenetidoPercben() * 1; }\n}\n\ninternal class SetaJarat : Jarat\n{\n    public JaratTipus Tipus = JaratTipus.Seta;\n    public SetaJarat(/* ugyanaz a 8 paraméter */ ...) : base(...) { }\n    public override int Terheles() { return MenetidoPercben() * 2; }\n}\n\ninternal class KompJarat : Jarat\n{\n    public JaratTipus Tipus = JaratTipus.Komp;\n    public KompJarat(/* ugyanaz a 8 paraméter */ ...) : base(...) { }\n    public override int Terheles() { return MenetidoPercben() * 3; }\n}",
+          "notes": [
+            "override: a leszármazott adja az absztrakt Terheles() törzsét.",
+            "Az ugyanolyan nevű Tipus mező három osztályban nem polimorf – absztrakt property lenne az.",
+            "public osztály publikus tagjában nem szerepelhet internal típus (CS0053).",
+            "A kódrészletben a ... rövidítés, nem érvényes C#."
+          ],
+          "figure": {
+            "src": "/gamf/prog2/jarat-uml.svg",
+            "alt": "UML-osztálydiagram. Az absztrakt Jarat (HajoNeve, Menetido, Fordald és további mezők; Utvonal(), MenetidoPercben(), absztrakt Terheles(), ToString()) leszármazottai a MenetrendiJarat, a SetaJarat és a KompJarat; mindegyikben külön Tipus: JaratTipus mező és Terheles() felülírás (perc × 1, × 2, × 3). Mellette a JaratTipus enum: Menetrendi = 0, Seta = 1, Komp = 2.",
+            "width": 480,
+            "height": 298,
+            "caption": "A járatok öröklési hierarchiája és a JaratTipus enum"
+          }
+        },
+        {
+          "type": "code",
+          "title": "Menetrend: beolvasás, lekérdezések és a Main – várható eredményekkel",
+          "language": "csharp",
+          "body": "Mit kér a feladat: a járatok gyűjtő osztálya és a lekérdezések.\n\nHogyan oldja meg a kód:\n- A `Menetrend(string adatok)` konstruktor egyetlen CSV-sort kap: feldarabolja, a `tipus` (Trim-elve) alapján létrehozza a megfelelő leszármazottat, és felveszi a saját listájába. A `Jarat j;` változó ős típusú, de leszármazott objektumra mutat.\n- A Main minden sorhoz külön Menetrend objektumot készít (`m = new Menetrend[sorok.Length-1]`, a fejléc kimarad), majd egy üres `kozos` Menetrend-be átrakja mindegyik egyetlen járatát (`n.Jaratok[0]`). Működik, de furcsa terv: egy Menetrend az egész menetrendet kellene jelentse. A sor → járat átalakítás egy statikus gyártó metódusba való (pl. `Jarat.Letrehoz(sor)`), a Menetrend konstruktora pedig a fájlt olvashatná.\n- `AtlagMenetido()`: összegzés, majd `(double)osszeg / Jaratok.Count` – a kasztolás nélkül egész osztás lenne.\n- `Leghosszabb()` és `LegkisebbTerheles()`: maximum- és minimumkeresés objektumokon. Az első elemmel indul, és szigorú `>` / `<` relációt használ, így egyenlőségnél az elsőként talált marad. A `j.Terheles()` polimorf hívás: mindig a tényleges típus szorzója számít.\n- `KeresHajoAlapjan()`: `ToLower().Contains(...)` – mindkét oldalt kisbetűsíti, így a keresés kis- és nagybetűtől független.\n- `TipusokListazasa()`: `if (j is MenetrendiJarat mj)` – mintaillesztéses típusvizsgálat. Ha j valóban MenetrendiJarat, az mj változón keresztül elérhető a Tipus mező.\n- Az `adatok.csv` relatív útvonal a futtatási mappára (bin\\Debug\\net10.0) vonatkozik, a fájl ott is van. Ha hiányzik, a catch kiírja az üzenetet.\n\nVárható eredmények a 92 járatra (az adatokból kézzel számolva, nem futtatva):\n- Átlagos menetidő: a hallgatói kóddal kb. 882,9 perc (81231 / 92), a javított menetidővel kb. 36,4 perc (3351 / 92). Az F1 formátum az aktuális kultúrát használja, magyar gépen tizedesvesszővel.\n- Leghosszabb járat: `2026-05-03 15:50-17:40 Keszthely ms, Badacsony 1 óra 50 perc -> Balatonmáriafürdő, menetidő: 1 óra 50 perc` (az első 1 óra 50 perces járat).\n- Legkisebb terhelésű járat: az első komp, `2026-05-03 11:15-11:23 Kompok, Tihanyrév 8 perc -> Szántódrév, menetidő: 8 perc` (terhelés 8 × 3 = 24, kisebb, mint a 30 perces menetrendi járatok 30-a).\n- Keresés 'Füred': 19 sor (a Füred ms járatai).",
+          "code": "public class Menetrend\n{\n    public List<Jarat> Jaratok = new List<Jarat>();\n\n    public Menetrend(string adatok)              // EGY csv-sorból EGY járat\n    {\n        // rövidítve: az eredetiben az elemek előbb helyi változókba kerülnek (datum, indulas, ...)\n        string[] részek = adatok.Split(',');\n        string tipus = részek[7].Trim();\n        int fordaId = int.Parse(részek[9]);\n        Jarat j;\n        if (tipus == \"menetrendi\")\n            j = new MenetrendiJarat(részek[0], részek[1], részek[2], részek[3], részek[4], részek[5], részek[6], fordaId);\n        else if (tipus == \"séta\")\n            j = new SetaJarat(részek[0], részek[1], részek[2], részek[3], részek[4], részek[5], részek[6], fordaId);\n        else\n            j = new KompJarat(részek[0], részek[1], részek[2], részek[3], részek[4], részek[5], részek[6], fordaId);\n        Jaratok.Add(j);\n    }\n    public Menetrend() {}\n\n    public double AtlagMenetido()\n    {\n        int osszeg = 0;\n        foreach (Jarat j in Jaratok) osszeg += j.MenetidoPercben();\n        return (double)osszeg / Jaratok.Count;\n    }\n\n    public Jarat Leghosszabb()\n    {\n        Jarat max = Jaratok[0];\n        foreach (Jarat j in Jaratok)\n            if (j.MenetidoPercben() > max.MenetidoPercben()) max = j;\n        return max;\n    }\n\n    public Jarat LegkisebbTerheles()\n    {\n        Jarat min = Jaratok[0];\n        foreach (Jarat j in Jaratok)\n            if (j.Terheles() < min.Terheles()) min = j;      // polimorf hívás\n        return min;\n    }\n\n    public void KeresHajoAlapjan(string reszlet)\n    {\n        foreach (Jarat j in Jaratok)\n            if (j.HajoNeve.ToLower().Contains(reszlet.ToLower())) Console.WriteLine(j.ToString());\n    }\n\n    public void UjJaratHozzaadasa(Jarat j) { Jaratok.Add(j); }\n\n    public void TipusokListazasa()\n    {\n        foreach (Jarat j in Jaratok)\n        {\n            if (j is MenetrendiJarat mj) Console.WriteLine($\"{j.ToString()} | Típus: {mj.Tipus}\");\n            else if (j is SetaJarat sj) Console.WriteLine($\"{j.ToString()} | Típus: {sj.Tipus}\");\n            else if (j is KompJarat kj) Console.WriteLine($\"{j.ToString()} | Típus: {kj.Tipus}\");\n        }\n    }\n    // Listaz() – minden járat kiírása foreach-csel\n}\n\n// Program.Main\nMenetrend[] m;\ntry\n{\n    string[] sorok = File.ReadAllLines(\"adatok.csv\");\n    m = new Menetrend[sorok.Length-1];\n    for (int i = 1; i < sorok.Length; i++) m[i-1] = new Menetrend(sorok[i]);\n}\ncatch (Exception exc) { Console.WriteLine(exc.Message); return; }\n\nMenetrend kozos = new Menetrend();\nforeach (Menetrend n in m) kozos.UjJaratHozzaadasa(n.Jaratok[0]);\nkozos.Listaz();\nConsole.WriteLine($\"\\nÁtlagos menetidő: {kozos.AtlagMenetido():F1} perc\");\nConsole.WriteLine($\"\\nLeghosszabb járat: {kozos.Leghosszabb()}\");\nConsole.WriteLine($\"\\nLegkisebb terhelésű járat: {kozos.LegkisebbTerheles()}\");\nkozos.KeresHajoAlapjan(\"Füred\");\nkozos.TipusokListazasa();",
+          "notes": [
+            "Ős típusú változó (Jarat j) + leszármazott objektum = polimorfizmus.",
+            "(double) kasztolás az osztás előtt, különben egész osztás.",
+            "Szélsőérték-keresés objektumokon: az első elemmel indulunk, szigorú relációval.",
+            "is-minta: if (j is SetaJarat sj) – típusvizsgálat és kasztolás egyben."
+          ]
+        },
+        {
+          "type": "task",
+          "title": "Javított, teljes MintaZH-megoldás",
+          "language": "csharp",
+          "body": "Írd meg újra a MintaZH-t úgy, hogy (1) a menetidő átváltása helyes legyen, (2) egyetlen Menetrend objektum olvassa be a teljes fájlt, (3) a típus polimorf tulajdonság legyen (típusvizsgálat nélkül), (4) a lekérdezések és a kiírások ugyanazok maradjanak.",
+          "solution": "A javítások és az okuk:\n- MenetidoPercben: az óraszámot csak egyszer váltjuk percre (`ora * 60` a return-ben), és a ciklus `i = 1`-től indul, így `p[i - 1]` sosem lehet -1-es index.\n- Gyártó metódus: a `static Jarat Letrehoz(string sor)` dönti el a típus alapján, melyik leszármazott jön létre. Egy statikus metódus az absztrakt osztályban is létrehozhat leszármazott objektumot, csak magát az absztrakt osztályt nem lehet példányosítani. Így a Menetrendnek nem kell tudnia a CSV szerkezetéről.\n- A konstruktor `string[]`-öt kap a 8 külön paraméter helyett: rövidebb, és a mezők sorrendje egy helyen van leírva. ZH-n mindkettő elfogadható.\n- Absztrakt `Tipus` tulajdonság: a `TipusokListazasa` egyetlen sor lesz, és új járattípusnál sem kell módosítani.\n- A Menetrend konstruktora az egész fájlt olvassa, kihagyja a fejlécet és az esetleges üres sorokat.\n- Minden osztály internal (módosító nélkül), így nincs hozzáférési ütközés az internal enummal.\n\nVárható kimenet a javított kóddal: átlagos menetidő kb. 36,4 perc, a leghosszabb és a legkisebb terhelésű járat, valamint a 19 Füred-találat ugyanaz, mint az előző elemben.\n\nLINQ-os alternatívák (a hallgatói kód nem használ LINQ-t – ZH előtt kérdezd meg, szabad-e): `jaratok.Average(j => j.MenetidoPercben())`, `jaratok.MaxBy(j => j.MenetidoPercben())`, `jaratok.MinBy(j => j.Terheles())` (.NET 6+), `jaratok.Where(j => j.HajoNeve.Contains(reszlet, StringComparison.OrdinalIgnoreCase)).ToList()`, típusonkénti darabszám: `jaratok.GroupBy(j => j.Tipus)` – az adatokra Menetrendi 64, Seta 16, Komp 12.",
+          "code": "enum JaratTipus { Menetrendi, Seta, Komp }\n\nabstract class Jarat\n{\n    public string Datum, Indulas, Erkezes, Menetido, HajoNeve, InduloKikoto, CelKikoto;\n    public int FordaId;\n    protected Jarat(string[] r)\n    {\n        Datum = r[0]; Indulas = r[1]; Erkezes = r[2]; Menetido = r[3];\n        HajoNeve = r[4]; InduloKikoto = r[5]; CelKikoto = r[6];\n        FordaId = int.Parse(r[9]);\n    }\n    public static Jarat Letrehoz(string sor)          // gyártó metódus\n    {\n        string[] r = sor.Split(',');\n        switch (r[7].Trim())\n        {\n            case \"menetrendi\": return new MenetrendiJarat(r);\n            case \"séta\":       return new SetaJarat(r);\n            default:           return new KompJarat(r);\n        }\n    }\n    public abstract JaratTipus Tipus { get; }\n    public abstract int Terheles();\n    public string Utvonal() => $\"{InduloKikoto} -> {CelKikoto}\";\n    public int MenetidoPercben()\n    {\n        int ora = 0, perc = 0;\n        string[] p = Menetido.Split(' ');\n        for (int i = 1; i < p.Length; i++)\n        {\n            if (p[i] == \"óra\") ora += int.Parse(p[i - 1]);\n            else if (p[i] == \"perc\") perc += int.Parse(p[i - 1]);\n        }\n        return ora * 60 + perc;                       // órát csak itt váltjuk percre\n    }\n\n    public override string ToString() =>\n        $\"{Datum} {Indulas}-{Erkezes} {HajoNeve}, {Utvonal()}, menetidő: {Menetido}\";\n}\n\nclass MenetrendiJarat : Jarat\n{\n    public MenetrendiJarat(string[] r) : base(r) { }\n    public override JaratTipus Tipus => JaratTipus.Menetrendi;\n    public override int Terheles() => MenetidoPercben() * 1;\n}\nclass SetaJarat : Jarat\n{\n    public SetaJarat(string[] r) : base(r) { }\n    public override JaratTipus Tipus => JaratTipus.Seta;\n    public override int Terheles() => MenetidoPercben() * 2;\n}\nclass KompJarat : Jarat\n{\n    public KompJarat(string[] r) : base(r) { }\n    public override JaratTipus Tipus => JaratTipus.Komp;\n    public override int Terheles() => MenetidoPercben() * 3;\n}\n\nclass Menetrend\n{\n    private readonly List<Jarat> jaratok = new List<Jarat>();\n\n    public Menetrend(string fajl)\n    {\n        string[] sorok = File.ReadAllLines(fajl);\n        for (int i = 1; i < sorok.Length; i++)            // 0. sor: fejléc\n            if (sorok[i].Trim() != \"\") jaratok.Add(Jarat.Letrehoz(sorok[i]));\n    }\n\n    public void Listaz() { foreach (Jarat j in jaratok) Console.WriteLine(j); }\n\n    public double AtlagMenetido()\n    {\n        int osszeg = 0;\n        foreach (Jarat j in jaratok) osszeg += j.MenetidoPercben();\n        return (double)osszeg / jaratok.Count;\n    }\n\n    public Jarat Leghosszabb()\n    {\n        Jarat max = jaratok[0];\n        foreach (Jarat j in jaratok) if (j.MenetidoPercben() > max.MenetidoPercben()) max = j;\n        return max;\n    }\n\n    public Jarat LegkisebbTerheles()\n    {\n        Jarat min = jaratok[0];\n        foreach (Jarat j in jaratok) if (j.Terheles() < min.Terheles()) min = j;\n        return min;\n    }\n\n    public List<Jarat> KeresHajo(string reszlet)\n    {\n        var talalat = new List<Jarat>();\n        foreach (Jarat j in jaratok)\n            if (j.HajoNeve.Contains(reszlet, StringComparison.OrdinalIgnoreCase)) talalat.Add(j);\n        return talalat;\n    }\n\n    public void TipusokListazasa()\n    {\n        foreach (Jarat j in jaratok) Console.WriteLine($\"{j} | Típus: {j.Tipus}\");   // nincs is\n    }\n}\n\n// Program.Main\nMenetrend m;\ntry { m = new Menetrend(\"adatok.csv\"); }\ncatch (Exception e) { Console.WriteLine(e.Message); return; }\nm.Listaz();\nConsole.WriteLine($\"\\nÁtlagos menetidő: {m.AtlagMenetido():F1} perc\");\nConsole.WriteLine($\"\\nLeghosszabb járat: {m.Leghosszabb()}\");\nConsole.WriteLine($\"\\nLegkisebb terhelésű járat: {m.LegkisebbTerheles()}\");\nforeach (Jarat j in m.KeresHajo(\"Füred\")) Console.WriteLine(j);\nm.TipusokListazasa();"
+        },
+        {
+          "type": "quiz",
+          "question": "Mit ad vissza a hallgatói `MenetidoPercben()` (a dupla *60-as változat), ha `Menetido == \"1 óra 15 perc\"`?",
+          "options": [
+            {
+              "text": "75",
+              "correct": false
+            },
+            {
+              "text": "3615",
+              "correct": true
+            },
+            {
+              "text": "4500",
+              "correct": false
+            },
+            {
+              "text": "135",
+              "correct": false
+            }
+          ],
+          "explanation": "A darabolás után `[\"1\", \"óra\", \"15\", \"perc\"]` lesz. Az `óra` szónál `ora += 1 * 60`, tehát ora = 60. A `perc` szónál percek = 15. A return `ora*60 + percek` = 60 · 60 + 15 = 3615. A helyes érték 75 lenne. A 4500 (75 · 60) akkor jönne ki, ha a perceket is szorozná."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy `Jarat j` változóra mit csinál az `if (j is SetaJarat sj) Console.WriteLine(sj.Tipus);` sor?",
+          "options": [
+            {
+              "text": "Futáskor megnézi, hogy j valójában SetaJarat-e. Ha igen, SetaJarat típusú sj változóként elérhetővé teszi, és kiírja a Tipus mezőt.",
+              "correct": true
+            },
+            {
+              "text": "Fordítási hiba, mert Jarat-ból nem lehet SetaJarat-ra váltani.",
+              "correct": false
+            },
+            {
+              "text": "Mindig igaz, mert minden Jarat egyben SetaJarat is.",
+              "correct": false
+            },
+            {
+              "text": "Ha j nem SetaJarat, InvalidCastException keletkezik.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az `is` mintaillesztés biztonságos lefelé kasztolás: ha a típus nem egyezik, egyszerűen false, kivétel nincs. InvalidCastException az explicit kasztolásnál `(SetaJarat)j` keletkezne, ha j nem SetaJarat. Mivel a Tipus mező csak a leszármazottban van, Jarat típusú változón keresztül csak így lehet elérni – ezért jobb az absztrakt Tipus tulajdonság az ősben."
+        },
+        {
+          "type": "quiz",
+          "question": "A `LegkisebbTerheles()` ciklusában `j` típusa Jarat, de éppen egy KompJarat objektumra mutat. Melyik Terheles fut le a `j.Terheles()` hívásnál?",
+          "options": [
+            {
+              "text": "A KompJarat.Terheles (menetidő × 3), mert az abstract/override metódus a tényleges objektumtípus szerint hívódik.",
+              "correct": true
+            },
+            {
+              "text": "A Jarat.Terheles, mert a változó típusa Jarat.",
+              "correct": false
+            },
+            {
+              "text": "Fordítási hiba, mert a Jarat.Terheles absztrakt, nincs törzse.",
+              "correct": false
+            },
+            {
+              "text": "Mindhárom leszármazott Terheles-e lefut, és az eredmények összeadódnak.",
+              "correct": false
+            }
+          ],
+          "explanation": "Ez a dinamikus kötés (polimorfizmus): virtual/abstract metódusnál nem a változó deklarált típusa dönt, hanem az, hogy milyen objektum van a memóriában. Absztrakt metódust nyugodtan hívhatunk ős típusú változón, mert absztrakt osztályból nem létezhet objektum, minden tényleges objektum valamelyik leszármazotté, és annak van törzse."
+        },
+        {
+          "type": "quiz",
+          "question": "Miért van `(double)osszeg / Jaratok.Count` az AtlagMenetido-ban, és nem csak `osszeg / Jaratok.Count`?",
+          "options": [
+            {
+              "text": "Mert két int osztása egész osztás: a tört rész elveszne (pl. 3351 / 92 = 36 lenne 36,42 helyett).",
+              "correct": true
+            },
+            {
+              "text": "Mert a Count tulajdonság double típusú.",
+              "correct": false
+            },
+            {
+              "text": "Mert az F1 formátum csak double értékkel működik.",
+              "correct": false
+            },
+            {
+              "text": "Nincs jelentősége: C#-ban az int / int is tizedes törtet ad.",
+              "correct": false
+            }
+          ],
+          "explanation": "C#-ban ha mindkét operandus egész, az osztás is egész osztás (csonkol). Ha az egyiket double-lé alakítjuk, a másik is automatikusan double lesz, és valós osztás történik. A kasztolásnak az osztás előtt kell megtörténnie: a `(double)(osszeg / Jaratok.Count)` már késő, mert akkor a csonkolt egész eredményt alakítja át. Az F1 formátum int-tel is működne (36,0 lenne a kiírás), de az már a rossz érték."
+        }
+      ]
+    },
+    {
+      "title": "8. Minta ZH 2: a mintazh mappa – két király a táblán",
+      "items": [
+        {
+          "type": "task",
+          "title": "A mintazh/SakkFigura feladat – kijavítva és végigmagyarázva",
+          "language": "csharp",
+          "body": "A mintazh mappa SakkFigura projektje a SakkFigura-masterAD változat gyalog nélkül (Pozíció, Figura, Király, Program). A mellette lévő ConsoleApp1 csak egy \"Hello, World!\". A feladat a kódból visszafejtve: enum alapú 8x8-as tábla (`__`, WK, BK), egy fehér király az a5, egy fekete király a h1 mezőn. Öt körön át billentyűnyomásra mindkét király véletlenszerűen lép egyet, minden kör után ki kell rajzolni a táblát. A király csak a táblán belül léphet, és nem léphet foglalt mezőre (ezt a feladatlap is kéri: \"nem léphet más figurára\").\n\nA beadott kód két fordítási hiba miatt nem fordul le, és logikai hibák is vannak benne. Javítsd ki, egészítsd ki a lépéstörténettel, és magyarázd el a futást.",
+          "solution": "A javítások:\n- Fordítási hiba 1: `Tábla[...] == SakkFigurák.__;` helyett `=` (értékadás) kell.\n- Fordítási hiba 2: `Kirajzol(SakkFigurák[,], tábla)` helyett `Kirajzol(SakkFigurák[,] tábla)`.\n- A Lépések lista lépéskor nem bővült: `Lépések.Add(JelenPozíció);` a pozíció átállítása után.\n- A `Console.Write` helyett `Console.WriteLine`, különben a két király üzenete egy sorba fut.\n- Ütés helyett foglalt mezőre lépés tiltása (csak `== SakkFigurák.__` mező jó). A beadott változat megengedte, hogy a király a másikra lépjen, de a leütött király objektuma tovább élt, és a következő lépésében a saját régi mezőjét – ahol már az ütő állt – törölte. A tiltással a tábla mindig konzisztens marad.\n- Új közös metódus az ősben: `LépéseketListáz()`. A `string.Join(\" \", Lépések)` minden elemre a Pozíció.ToString()-et hívja.\n- A sorszám után szóköz (`8 - i + \" \"`), így az oszlopbetűk a mezők fölé kerülnek.\n\nA futás lépésről lépésre:\n- `new SakkFigurák[8, 8]`: minden mező `__` (az enum 0 értéke).\n- WK: `Pozíció('a', 5)` → i1 = 8 - 5 = 3, i2 = 'a' - 'a' = 0, tehát `Tábla[3, 0] = WK`. BK: `Pozíció('h', 1)` → `Tábla[7, 7] = BK`. A konstruktor mindkettőt beírja a közös táblába, mert ugyanazt a tömbreferenciát kapják.\n- Kiírás: `Kezdő állás: WK (a,5), BK (h,1)`. A kirajzolásban a 4. kiírt sor (`5`-ös címke) első mezője WK, az utolsó (`1`-es) sor utolsó mezője BK.\n- Minden körben: a király kiszámolja a táblán belüli üres szomszédait, sorsol egyet, törli a régi mezőt, átáll, felveszi a történetbe, beírja magát az új mezőbe. A konkrét lépések véletlenek, futásonként mások.\n- A végén mindkét lépéslista 6 elemű (kezdőpozíció + 5 lépés). Király mindig tud lépni, mert a táblán legalább 3 szomszédja van, és legfeljebb egyet foglalhat a másik király.\n\nTovábbfejlesztési ötlet (valódi sakkszabály): két király sosem állhat szomszédos mezőn. Ehhez a cél mező 8 szomszédját is meg kell vizsgálni, hogy nincs-e ott a másik király.",
+          "code": "enum SakkFigurák { __ = 0, WK, BK }\n\ninternal abstract class Figura\n{\n    protected SakkFigurák Név;\n    protected Pozíció JelenPozíció;\n    protected List<Pozíció> Lépések;\n    protected Random rnd;\n    protected SakkFigurák[,] Tábla;\n\n    public Figura(Pozíció p, SakkFigurák név, SakkFigurák[,] tábla)\n    {\n        JelenPozíció = p;\n        Név = név;\n        Lépések = new List<Pozíció> { p };          // kezdőpozíció az első elem\n        Tábla = tábla;                               // közös tábla-referencia\n        Tábla[p.i1, p.i2] = Név;\n        rnd = new Random();\n    }\n\n    protected abstract List<Pozíció> LehetségesLépések();\n    public abstract void VéletlenLép();\n\n    public void LépéseketListáz() =>\n        Console.WriteLine(Név + \" lépései: \" + string.Join(\" \", Lépések));\n\n    public override string ToString() => Név + \" \" + JelenPozíció;\n}\n\ninternal class Király : Figura\n{\n    public Király(Pozíció p, SakkFigurák név, SakkFigurák[,] tábla) : base(p, név, tábla) { }\n\n    public override void VéletlenLép()\n    {\n        var ll = LehetségesLépések();\n        if (ll.Count == 0) { Console.WriteLine(Név + \" nem tud lépni!\"); return; }\n        Tábla[JelenPozíció.i1, JelenPozíció.i2] = SakkFigurák.__;   // = és nem ==\n        JelenPozíció = ll[rnd.Next(ll.Count)];\n        Lépések.Add(JelenPozíció);\n        Tábla[JelenPozíció.i1, JelenPozíció.i2] = Név;\n        Console.WriteLine(Név + \" lépett: \" + JelenPozíció);\n    }\n\n    protected override List<Pozíció> LehetségesLépések()\n    {\n        var lépések = new List<Pozíció>();\n        int[] dx = { -1, -1, -1, 0, 0, 1, 1, 1 };\n        int[] dy = { -1, 0, 1, -1, 1, -1, 0, 1 };\n        for (int i = 0; i < 8; i++)\n        {\n            int ú1 = JelenPozíció.i1 + dx[i], ú2 = JelenPozíció.i2 + dy[i];\n            if (ú1 >= 0 && ú1 <= 7 && ú2 >= 0 && ú2 <= 7 && Tábla[ú1, ú2] == SakkFigurák.__)\n                lépések.Add(new Pozíció(ú1, ú2));\n        }\n        return lépések;\n    }\n}\n\ninternal class Program\n{\n    static void Main(string[] args)\n    {\n        Console.WriteLine(\"SAKK TÁBLA\");\n        SakkFigurák[,] Tábla = new SakkFigurák[8, 8];        // minden mező __\n        Király WK = new Király(new Pozíció('a', 5), SakkFigurák.WK, Tábla);\n        Király BK = new Király(new Pozíció('h', 1), SakkFigurák.BK, Tábla);\n        Console.WriteLine($\"Kezdő állás: {WK}, {BK}\");\n        Kirajzol(Tábla);\n        for (int i = 0; i < 5; i++)\n        {\n            Console.ReadKey();\n            Console.WriteLine($\"\\n {i + 1}. lépés: \");\n            WK.VéletlenLép();\n            BK.VéletlenLép();\n            Kirajzol(Tábla);\n        }\n        WK.LépéseketListáz();\n        BK.LépéseketListáz();\n    }\n\n    private static void Kirajzol(SakkFigurák[,] tábla)     // típus + név, vessző nélkül\n    {\n        for (int i = 0; i < 8; i++)\n        {\n            Console.Write(8 - i + \" \");\n            for (int j = 0; j < 8; j++) Console.Write(tábla[i, j] + \" \");\n            Console.WriteLine();\n        }\n        Console.WriteLine(\"  a  b  c  d  e  f  g  h\");\n    }\n}"
+        },
+        {
+          "type": "quiz",
+          "question": "A mintazh Pozíció osztályában mennyi lesz az `i1` és az `i2` a `new Pozíció('a', 5)` után?",
+          "options": [
+            {
+              "text": "i1 = 3, i2 = 0",
+              "correct": true
+            },
+            {
+              "text": "i1 = 5, i2 = 0",
+              "correct": false
+            },
+            {
+              "text": "i1 = 0, i2 = 3",
+              "correct": false
+            },
+            {
+              "text": "i1 = 4, i2 = 1",
+              "correct": false
+            }
+          ],
+          "explanation": "`i1 = 8 - sor = 8 - 5 = 3` (a 8. sor a mátrix 0. sora), `i2 = oszlop - 'a' = 'a' - 'a' = 0`. A fehér király tehát a `Tábla[3, 0]` cellába kerül, a fekete (`'h', 1`) a `Tábla[7, 7]`-be. Ezért jelenik meg a WK a kirajzolás 4. sorában (címke: 5), a BK az utolsó sor végén."
+        },
+        {
+          "type": "quiz",
+          "question": "A Main egyetlen `SakkFigurák[,] Tábla` tömböt hoz létre, és mindkét Király konstruktorának átadja. Mi igaz? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "A tömb referenciatípus, ezért mindkét figura ugyanazt a táblát látja és módosítja.",
+              "correct": true
+            },
+            {
+              "text": "Mindkét figura saját másolatot kap a tábláról.",
+              "correct": false
+            },
+            {
+              "text": "A tömböt ref kulcsszóval kellene átadni, különben a figura nem tudná módosítani az elemeit.",
+              "correct": false
+            },
+            {
+              "text": "Ugyanezt a közös táblát a SakkTabla projekt egy static mezővel valósítja meg.",
+              "correct": true
+            }
+          ],
+          "explanation": "Paraméterátadáskor a referencia másolódik, nem a tömb: mindkét Figura.Tábla mező ugyanarra a tömbre mutat, így az elemek módosítása mindenhol látszik. A `ref` csak akkor kellene, ha a metódus magát a változót akarná egy másik tömbre állítani. A SakkTabla projekt ugyanezt `public static SakkFigurák[,] Tábla`-val éri el – ott nem kell átadni, viszont a tábla globális állapot."
+        }
+      ]
+    },
+    {
+      "title": "9. Minta ZH 3: Könyvtári dokumentumok (Dokumentum, Konyv, Folyoirat, Konyvtar)",
+      "items": [
+        {
+          "type": "task",
+          "title": "A feladat: követelmények és tervezés",
+          "body": "A feladatlap (két fénykép) lényege: a dokumentumok.txt soronként egy könyvtári dokumentum adatait tartalmazza, pontosvesszővel tagolva, legfeljebb 100 sorban. Ezekből objektumokat kell építeni, és egy Konyvtar osztályban lekérdezéseket írni.\n\n- Dokumentum: absztrakt osztály, minden adattagja publikus: ID (int), Cim (string), Kategoria (string), Ar (int), Darab (int), Kolcsonzesildo (int). Kell bele paraméteres konstruktor, `Osszertek()` (= Ar * Darab), absztrakt `KezelesiTerheles()` és a minta szerint felülírt `ToString()`.\n- A minta: `[Cím] - [Kategória] ([ID]), Ára: [Ár] Ft, kölcsönzési idő: [idő] nap, darab: [darab] db`. Ha ToString nélkül, a Listaz-ban oldod meg, az pontlevonással jár.\n- Konyv: KezelesiTerheles = kölcsönzési idő * darab. Folyoirat: kölcsönzési idő * darab * 2.\n- Mindkét leszármazott valósítsa meg az IComparable interfészt ár szerint, hogy a lista ár szerint növekvő sorrendbe rendezhető legyen.\n- Konyvtar: egy publikus List<Dokumentum>, és ezek a metódusok: Beolvas, Listaz, AtlagAr, Legdragabb, LegkisebbTerheles, KeresCimAlapjan, KategoriaSzerint, UjDokumentumHozzaadasa, RendezArSzerint, Mentes.\n- Beolvas: a Main-től kapott elérési úttal, „a tanult módon”. Hiányzó fájlra pontosan ezt kell kiírnia: „Hiba, a megadott fájl nem található!” Minden más hibát elég általánosan kezelni.\n- Program.cs: kérje be a fájl elérését, példányosítsa a Konyvtar-t, olvassa be az adatokat, és hívja meg az összes metódust. Plusz pont jár, ha végtelen ciklusban menü van, és gombnyomás után törlődik a konzol, majd újra megjelenik a menü.\n\nTiltások: nem használható a File osztály és a tömb (adattárolásra), sem más, órán nem tanult technika (pl. LINQ). Amelyik metódusnak van visszatérési értéke, abban nem lehet kiírás, csak a Main-ben. Csak a futó, fordítási hiba nélküli kód értékelhető.",
+          "solution": "Tervezés öt percben, mielőtt kódolsz:\n\n- Osztálydiagram: a Dokumentum (abstract) a közös ős, a Konyv és a Folyoirat (mindkettő `: Dokumentum, IComparable`) a leszármazottai. A Konyvtar egy `List<Dokumentum>`-ot tartalmaz, a Program pedig csak a Konyvtar-ral dolgozik.\n- Ami közös, az az ősbe kerül: az adattagok, a konstruktor, az Osszertek és a ToString. A leszármazottba csak az kerül, ami eltér: a KezelesiTerheles (override) és a CompareTo.\n- A File osztály helyett StreamReader kell a beolvasáshoz és StreamWriter a mentéshez, a tömb helyett List. A `sor.Split(';')` eredménye technikailag string[], de ez csak a sor feldarabolására kell, tárolásra nem, és az órai beolvasás is így néz ki. Ha a tanár ezt is kifogásolná, a sor IndexOf-fal is feldarabolható (lásd lent).\n- Visszatérési érték vagy kiírás: az AtlagAr (double), a Legdragabb és a LegkisebbTerheles (Dokumentum), valamint a KeresCimAlapjan (List<Dokumentum>) nem ír ki semmit. A void metódusok (Beolvas, Listaz, KategoriaSzerint, Mentes) kiírhatnak.\n- Az adatfájl szerkezete nem látszik a lapon. Valahonnan ki kell derülnie, hogy egy sor könyv vagy folyóirat, ezért a megoldás ezt a sorformát feltételezi: `Tipus;ID;Cim;Kategoria;Ar;Darab;Kolcsonzesildo`, például `Konyv;1;Egri csillagok;Regény;3500;4;21`. A ZH-n az első dolgod a valódi fájl megnézése. Ha más az oszlopok sorrendje, csak a Beolvas indexeit kell átírni (a[0] … a[6]). Ha van fejléc, egy `sr.ReadLine();` a ciklus előtt átugorja.\n- Sorrend: Dokumentum → Konyv, Folyoirat → Beolvas + Listaz (futtatás!) → lekérdezések egyenként → a menü a végén. Így ha kifutsz az időből, ami kész van, az fut.\n- A projektet ne nevezd Konyvtar-nak, különben a névtér és az osztály neve ütközik (lásd a kvízt)."
+        },
+        {
+          "type": "code",
+          "title": "Dokumentum: az absztrakt ős",
+          "language": "csharp",
+          "body": "- `abstract class`: nem példányosítható (a `new Dokumentum(...)` fordítási hiba), csak a leszármazottai.\n- A „bárhonnan hozzáférhető” adattag `public`. Publikus mező helyett tulajdonság is jó (`public int Ar { get; set; }`).\n- A konstruktor paraméterei kisbetűsek, ezért nem kell `this.` elé. Ha ugyanaz lenne a nevük, `this.ID = ID;` kellene.\n- Az `Osszertek()` sima metódus, mert minden dokumentumnál ugyanígy számol.\n- `public abstract int KezelesiTerheles();`: pontosvessző, nincs törzs. Absztrakt metódus csak absztrakt osztályban lehet, és minden nem absztrakt leszármazottnak felül kell írnia, különben nem fordul le.\n- A `ToString()`-hez `override` kell, mert az object-ben már van ilyen virtuális metódus. Ezután a `Console.WriteLine(d)` magától ezt hívja.",
+          "code": "abstract class Dokumentum\n{\n    // \"minden adattagja legyen bárhonnan hozzáférhető\" -> public\n    public int ID;\n    public string Cim;\n    public string Kategoria;\n    public int Ar;\n    public int Darab;\n    public int Kolcsonzesildo;\n\n    public Dokumentum(int id, string cim, string kategoria, int ar, int darab, int kolcsonzesildo)\n    {\n        ID = id;\n        Cim = cim;\n        Kategoria = kategoria;\n        Ar = ar;\n        Darab = darab;\n        Kolcsonzesildo = kolcsonzesildo;\n    }\n\n    public int Osszertek()\n    {\n        return Ar * Darab;\n    }\n\n    // nincs törzse: a leszármazottak más-más szabállyal számolnak\n    public abstract int KezelesiTerheles();\n\n    // Minta: [Cím] - [Kategória] ([ID]), Ára: [Ár] Ft, kölcsönzési idő: [idő] nap, darab: [darab] db\n    public override string ToString()\n    {\n        return $\"{Cim} - {Kategoria} ({ID}), Ára: {Ar} Ft, kölcsönzési idő: {Kolcsonzesildo} nap, darab: {Darab} db\";\n    }\n}",
+          "notes": [
+            "A mintát karakterre pontosan kövesd, a szóközökkel és a vesszőkkel együtt.",
+            "Gyors teszt: a `new Konyv(1, \"Egri csillagok\", \"Regény\", 3500, 4, 21).ToString()` eredménye `Egri csillagok - Regény (1), Ára: 3500 Ft, kölcsönzési idő: 21 nap, darab: 4 db`."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Konyv és Folyoirat: override és IComparable",
+          "language": "csharp",
+          "body": "- `class Konyv : Dokumentum, IComparable`: elöl az ősosztály, utána az interfész.\n- A konstruktor a `: base(...)` hívással továbbadja a paramétereket az ősnek. A törzse üres, mert minden adattagot az ős állít be. Ez nem hagyható el, mert az ősnek nincs paraméter nélküli konstruktora.\n- `override int KezelesiTerheles()`: könyvnél `Kolcsonzesildo * Darab`, folyóiratnál ugyanez `* 2`. Ez a polimorfizmus: a Konyvtar egy `Dokumentum` típusú változón keresztül hívja, és futáskor a valódi típus (Konyv vagy Folyoirat) metódusa fut le.\n- A `CompareTo` negatívat ad, ha ez az objektum az olcsóbb, 0-t, ha egyforma az áruk, és pozitívat, ha ez a drágább. Így lesz a rendezés ár szerint növekvő, és az `int.CompareTo` pontosan ezt adja.\n- Miért a nem generikus `IComparable` (object paraméterrel)? A lista `List<Dokumentum>`, ezért a `Sort()` a Dokumentum típuson keresi az `IComparable<Dokumentum>`-ot. Mivel az ős nem valósítja meg, a Sort a nem generikus `IComparable`-re vált, és azt a konkrét objektumon (Konyv, Folyoirat) keresi. Ha a leszármazottak `IComparable<Dokumentum>`-ot valósítanának meg, a program lefordulna, de a Sort futáskor leállna ezzel: „InvalidOperationException: Failed to compare two elements in the array. … At least one object must implement IComparable.” Ezt .NET 10-en ki is próbáltuk.\n- Az `if (obj is Dokumentum masik)` típusellenőrzés és átalakítás egyben, null esetén hamis. A régi, órai alak (`Dokumentum masik = (Dokumentum)obj;`) ugyanúgy működik, csak sárga null-figyelmeztetést ad, ami nem fordítási hiba.\n- Mivel a CompareTo `Dokumentum`-ra alakít, egy könyv és egy folyóirat is összehasonlítható, tehát a vegyes lista is rendezhető.",
+          "code": "class Konyv : Dokumentum, IComparable\n{\n    public Konyv(int id, string cim, string kategoria, int ar, int darab, int kolcsonzesildo)\n        : base(id, cim, kategoria, ar, darab, kolcsonzesildo)\n    {\n    }\n\n    public override int KezelesiTerheles()\n    {\n        return Kolcsonzesildo * Darab;\n    }\n\n    // ár szerint növekvő: negatív, ha ez az olcsóbb\n    public int CompareTo(object? obj)\n    {\n        if (obj is Dokumentum masik)\n            return Ar.CompareTo(masik.Ar);\n        return 1;   // null mindig a lista elejére kerül\n    }\n}\n\nclass Folyoirat : Dokumentum, IComparable\n{\n    public Folyoirat(int id, string cim, string kategoria, int ar, int darab, int kolcsonzesildo)\n        : base(id, cim, kategoria, ar, darab, kolcsonzesildo)\n    {\n    }\n\n    public override int KezelesiTerheles()\n    {\n        return Kolcsonzesildo * Darab * 2;\n    }\n\n    public int CompareTo(object? obj)\n    {\n        if (obj is Dokumentum masik)\n            return Ar.CompareTo(masik.Ar);\n        return 1;   // null mindig a lista elejére kerül\n    }\n}",
+          "notes": [
+            "Rövidebb megoldás, ha az ős valósítja meg az interfészt: `abstract class Dokumentum : IComparable<Dokumentum>`, egyetlen CompareTo-val az ősben. A feladat viszont kifejezetten a két leszármazottat kéri, ezért a ZH-n maradj a fenti változatnál."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Konyvtar: beolvasás StreamReaderrel, lekérdezések, mentés",
+          "language": "csharp",
+          "body": "Beolvas:\n- `using (StreamReader sr = new StreamReader(eleres))`: a using a blokk végén akkor is bezárja a fájlt, ha közben kivétel keletkezik. Ha órán `sr.Close()`-zal tanultátok, az is elfogadható.\n- A `while (!sr.EndOfStream)` ciklus soronként halad, és átugorja az üres sorokat (ilyen gyakran van a fájl végén), különben az int.Parse kivételt dobna.\n- A típusmező alapján `new Konyv(...)` vagy `new Folyoirat(...)` jön létre, és mindkettő a `List<Dokumentum>`-ba kerül. A `ToLower().StartsWith(\"k\")` a Konyv, a Könyv és a konyv alakot is elfogadja.\n- A catch ágak sorrendje: elöl a specifikus kivételek, a végén az általános (Exception). Fordított sorrendben a kód nem fordul le (CS0160: az előző catch már elkapja). A DirectoryNotFoundException azért kell, mert ha már a mappa sem létezik (pl. `C:\\nincs\\x.txt`), a .NET nem FileNotFoundException-t dob, pedig ez is „a fájl nem található” eset.\n- A Beolvas void, tehát szabad benne kiírni a hibaüzenetet.\n\nLekérdezések:\n- AtlagAr: `(double)osszeg / Dokumentumok.Count`. A kasztolás az osztás előtt kell, különben egész osztás lesz. Üres listánál 0-t ad, nem NaN-t.\n- Legdragabb és LegkisebbTerheles: szélsőérték-keresés, amely az első elemből indul, nem 0-ból. Üres listánál null jön vissza, ezt a Main kezeli. A szigorú `>` és `<` miatt egyenlőségnél az első találat marad.\n- LegkisebbTerheles: a `d.KezelesiTerheles()` a valódi típus szerint számol, itt dolgozik a polimorfizmus.\n- KeresCimAlapjan: mindkét oldalt kisbetűsre alakítja, és `Contains`-szel keres, így a „csill” megtalálja az „Egri csillagok”-at. Új listát ad vissza, és nem ír ki semmit.\n- KategoriaSzerint: a feladat szerint „kilistázza”, ezért void, és maga ír ki. Ha List-et adna vissza, a kiírás a Main-be kerülne, és az is szabályos.\n- RendezArSzerint: a paraméter nélküli `Sort()` a CompareTo-t használja.\n- Mentes: StreamWriterrel, ugyanabban a formában ír, ahogy beolvastuk, így a mentett fájl újra beolvasható. A típus szövegét a `d is Konyv` dönti el.",
+          "code": "class Konyvtar\n{\n    // \"egy Listában tárolja, amely bárhonnan elérhető legyen\"\n    public List<Dokumentum> Dokumentumok = new List<Dokumentum>();\n\n    // Sor: Tipus;ID;Cim;Kategoria;Ar;Darab;Kolcsonzesildo   pl. Konyv;1;Egri csillagok;Regény;3500;4;21\n    public void Beolvas(string eleres)\n    {\n        try\n        {\n            using (StreamReader sr = new StreamReader(eleres))\n            {\n                while (!sr.EndOfStream)\n                {\n                    string? sor = sr.ReadLine();\n                    if (sor == null || sor.Trim() == \"\") continue;   // üres sor (pl. a fájl végén)\n\n                    string[] a = sor.Split(';');\n                    string tipus = a[0].Trim().ToLower();\n                    int id = int.Parse(a[1]);\n                    string cim = a[2];\n                    string kategoria = a[3];\n                    int ar = int.Parse(a[4]);\n                    int darab = int.Parse(a[5]);\n                    int ido = int.Parse(a[6]);\n\n                    if (tipus.StartsWith(\"k\"))                 // Konyv / Könyv\n                        Dokumentumok.Add(new Konyv(id, cim, kategoria, ar, darab, ido));\n                    else                                       // Folyoirat / Folyóirat\n                        Dokumentumok.Add(new Folyoirat(id, cim, kategoria, ar, darab, ido));\n                }\n            }\n        }\n        catch (FileNotFoundException)\n        {\n            Console.WriteLine(\"Hiba, a megadott fájl nem található!\");\n        }\n        catch (DirectoryNotFoundException)                    // nem létező mappa is \"nem található\"\n        {\n            Console.WriteLine(\"Hiba, a megadott fájl nem található!\");\n        }\n        catch (Exception e)                                   // minden más hiba általánosan\n        {\n            Console.WriteLine(\"Hiba történt a beolvasás során: \" + e.Message);\n        }\n    }\n\n    // void metódus, ezért itt szabad kiírni\n    public void Listaz()\n    {\n        foreach (Dokumentum d in Dokumentumok)\n            Console.WriteLine(d);                              // a ToString()-et hívja\n    }\n\n    public double AtlagAr()\n    {\n        if (Dokumentumok.Count == 0) return 0;\n        int osszeg = 0;\n        foreach (Dokumentum d in Dokumentumok)\n            osszeg += d.Ar;\n        return (double)osszeg / Dokumentumok.Count;\n    }\n\n    public Dokumentum? Legdragabb()\n    {\n        if (Dokumentumok.Count == 0) return null;\n        Dokumentum max = Dokumentumok[0];\n        foreach (Dokumentum d in Dokumentumok)\n            if (d.Ar > max.Ar) max = d;\n        return max;\n    }\n\n    public Dokumentum? LegkisebbTerheles()\n    {\n        if (Dokumentumok.Count == 0) return null;\n        Dokumentum min = Dokumentumok[0];\n        foreach (Dokumentum d in Dokumentumok)\n            if (d.KezelesiTerheles() < min.KezelesiTerheles()) min = d;   // polimorf hívás\n        return min;\n    }\n\n    public List<Dokumentum> KeresCimAlapjan(string reszlet)\n    {\n        List<Dokumentum> talalatok = new List<Dokumentum>();\n        foreach (Dokumentum d in Dokumentumok)\n            if (d.Cim.ToLower().Contains(reszlet.ToLower()))\n                talalatok.Add(d);\n        return talalatok;\n    }\n\n    // \"kilistázza\" -> kiír, ezért void\n    public void KategoriaSzerint(string kategoria)\n    {\n        int db = 0;\n        foreach (Dokumentum d in Dokumentumok)\n        {\n            if (d.Kategoria.ToLower() == kategoria.ToLower())\n            {\n                Console.WriteLine(d);\n                db++;\n            }\n        }\n        if (db == 0) Console.WriteLine(\"Nincs ilyen kategóriájú dokumentum.\");\n    }\n\n    public void UjDokumentumHozzaadasa(Dokumentum d)\n    {\n        Dokumentumok.Add(d);\n    }\n\n    // a Konyv és a Folyoirat CompareTo-ja alapján (ár szerint növekvő)\n    public void RendezArSzerint()\n    {\n        Dokumentumok.Sort();\n    }\n\n    // ugyanabban a formátumban írja ki, ahogy beolvastuk, így újra beolvasható\n    public void Mentes(string eleres)\n    {\n        try\n        {\n            using (StreamWriter sw = new StreamWriter(eleres))\n            {\n                foreach (Dokumentum d in Dokumentumok)\n                {\n                    string tipus = d is Konyv ? \"Konyv\" : \"Folyoirat\";\n                    sw.WriteLine($\"{tipus};{d.ID};{d.Cim};{d.Kategoria};{d.Ar};{d.Darab};{d.Kolcsonzesildo}\");\n                }\n            }\n            Console.WriteLine($\"Mentve: {eleres} ({Dokumentumok.Count} sor)\");\n        }\n        catch (Exception e)\n        {\n            Console.WriteLine(\"Hiba a mentés során: \" + e.Message);\n        }\n    }\n}"
+        },
+        {
+          "type": "code",
+          "title": "Ha a Split sem megengedett: darabolás IndexOf-fal, tömb nélkül",
+          "language": "csharp",
+          "body": "A `Split` tömböt ad vissza. Ha a „ne használjon tömböt” tiltást a tanár szigorúan veszi, ez a segédmetódus ugyanazt a darabolást List<string>-be végzi. A Beolvas-ban a `string[] a = sor.Split(';');` sor helyére `List<string> a = Darabolo.Darabol(sor);` kerül, a többi sor (a[0] … a[6]) változatlan marad.\n\n- Az `IndexOf(';', kezdet)` a következő pontosvessző helyét adja meg a kezdet pozíciótól, vagy -1-et, ha nincs több.\n- A `Substring(kezdet, hossz)` a két pontosvessző közti szöveget vágja ki.\n- A ciklus után az utolsó mezőt külön kell hozzáadni, mert utána már nincs pontosvessző.",
+          "code": "static class Darabolo\n{\n    // Tömb nélküli darabolás: \"Konyv;1;Egri csillagok\" -> [\"Konyv\", \"1\", \"Egri csillagok\"]\n    public static List<string> Darabol(string sor)\n    {\n        List<string> mezok = new List<string>();\n        int kezdet = 0;\n        int poz = sor.IndexOf(';');\n        while (poz != -1)\n        {\n            mezok.Add(sor.Substring(kezdet, poz - kezdet));\n            kezdet = poz + 1;\n            poz = sor.IndexOf(';', kezdet);\n        }\n        mezok.Add(sor.Substring(kezdet));          // az utolsó mező\n        return mezok;\n    }\n}",
+          "notes": [
+            "Kipróbálva: a `Konyv;1;Egri csillagok;Regény;3500;4;21` sorból 7 mező lesz, a `a;;b;` sorból 4 (az üres mezők is megmaradnak, mint a Split-nél)."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Program.cs: bekérés, minden metódus meghívása, menü végtelen ciklusban",
+          "language": "csharp",
+          "body": "- Az elérési utat a `Console.ReadLine()` kéri be. A `+ \"\"` csak a null-figyelmeztetést tünteti el (a ReadLine elvileg null-t is adhat), el is hagyható.\n- A menü egy `while (true)` ciklus. Az elején `Console.Clear()` áll, a végén „Nyomj meg egy gombot…” és `Console.ReadKey()`. Így gombnyomás után törlődik a konzol, és újra a menü jelenik meg: ez a plusz pontos rész. A 0-s menüpont `return`-nel lép ki a top-level programból, mert a `break` csak a switch-ből lépne ki.\n- Minden Konyvtar-metódust meghív valamelyik menüpont, a 9-es pedig minden dokumentumra az Osszertek-et és a KezelesiTerheles-t is. Így tényleg az összes metódus lefut.\n- A visszatérési értékkel rendelkező metódusok eredményét a Main írja ki (2–5. pont), ahogy a feladat kéri.\n- A `Dokumentum? dragab` típusban a `?` jelzi, hogy az érték null is lehet (üres lista). A `case` ágakban deklarált változóknak különböző nevűnek kell lenniük, mert a switch egyetlen közös hatókör.\n- Új dokumentum felvételénél a számokat `int.Parse` alakítja át. Hibás bevitelnél a FormatException-t elkapjuk, így a program nem áll le.\n- Ha a menü nem kötelező, a „hívja meg az összes metódust” rész egyszerűen a metódusok egymás utáni hívása ugyanebben a sorrendben.",
+          "code": "// Program.cs (top-level statements, .NET 6+)\nConsole.Write(\"Add meg a fájl elérési útját: \");\nstring eleres = Console.ReadLine() + \"\";\n\nKonyvtar konyvtar = new Konyvtar();\nkonyvtar.Beolvas(eleres);\nConsole.WriteLine($\"Beolvasott dokumentumok: {konyvtar.Dokumentumok.Count} db\");\nConsole.WriteLine(\"Nyomj meg egy gombot a menühöz...\");\nConsole.ReadKey();\n\nwhile (true)                                   // végtelen ciklus, a 0 lép ki\n{\n    Console.Clear();\n    Console.WriteLine(\"===== KÖNYVTÁR =====\");\n    Console.WriteLine(\"1 - Listázás\");\n    Console.WriteLine(\"2 - Átlagár\");\n    Console.WriteLine(\"3 - Legdrágább dokumentum\");\n    Console.WriteLine(\"4 - Legkisebb kezelési terhelés\");\n    Console.WriteLine(\"5 - Keresés cím alapján\");\n    Console.WriteLine(\"6 - Kategória szerinti listázás\");\n    Console.WriteLine(\"7 - Új dokumentum hozzáadása\");\n    Console.WriteLine(\"8 - Rendezés ár szerint\");\n    Console.WriteLine(\"9 - Összérték és terhelés dokumentumonként\");\n    Console.WriteLine(\"10 - Mentés\");\n    Console.WriteLine(\"0 - Kilépés\");\n    Console.Write(\"Választás: \");\n    string valasztas = Console.ReadLine() + \"\";\n    Console.WriteLine();\n\n    switch (valasztas)\n    {\n        case \"1\":\n            konyvtar.Listaz();\n            break;\n        case \"2\":\n            Console.WriteLine($\"Átlagár: {konyvtar.AtlagAr():F2} Ft\");\n            break;\n        case \"3\":\n            Dokumentum? dragab = konyvtar.Legdragabb();\n            Console.WriteLine(dragab == null ? \"Nincs adat.\" : \"Legdrágább: \" + dragab);\n            break;\n        case \"4\":\n            Dokumentum? legkisebb = konyvtar.LegkisebbTerheles();\n            if (legkisebb == null) Console.WriteLine(\"Nincs adat.\");\n            else Console.WriteLine($\"Legkisebb terhelés ({legkisebb.KezelesiTerheles()}): {legkisebb}\");\n            break;\n        case \"5\":\n            Console.Write(\"Címrészlet: \");\n            string reszlet = Console.ReadLine() + \"\";\n            List<Dokumentum> talalatok = konyvtar.KeresCimAlapjan(reszlet);\n            if (talalatok.Count == 0) Console.WriteLine(\"Nincs találat.\");\n            foreach (Dokumentum d in talalatok) Console.WriteLine(d);\n            break;\n        case \"6\":\n            Console.Write(\"Kategória: \");\n            konyvtar.KategoriaSzerint(Console.ReadLine() + \"\");\n            break;\n        case \"7\":\n            try\n            {\n                Console.Write(\"Típus (k = könyv, f = folyóirat): \");\n                string tipus = (Console.ReadLine() + \"\").Trim().ToLower();\n                Console.Write(\"ID: \"); int id = int.Parse(Console.ReadLine() + \"\");\n                Console.Write(\"Cím: \"); string cim = Console.ReadLine() + \"\";\n                Console.Write(\"Kategória: \"); string kat = Console.ReadLine() + \"\";\n                Console.Write(\"Ár: \"); int ar = int.Parse(Console.ReadLine() + \"\");\n                Console.Write(\"Darab: \"); int db = int.Parse(Console.ReadLine() + \"\");\n                Console.Write(\"Kölcsönzési idő (nap): \"); int ido = int.Parse(Console.ReadLine() + \"\");\n                if (tipus == \"k\") konyvtar.UjDokumentumHozzaadasa(new Konyv(id, cim, kat, ar, db, ido));\n                else konyvtar.UjDokumentumHozzaadasa(new Folyoirat(id, cim, kat, ar, db, ido));\n                Console.WriteLine(\"Hozzáadva.\");\n            }\n            catch (FormatException)\n            {\n                Console.WriteLine(\"Hibás szám, a dokumentum nem került be.\");\n            }\n            break;\n        case \"8\":\n            konyvtar.RendezArSzerint();\n            Console.WriteLine(\"Rendezve ár szerint növekvő sorrendbe:\");\n            konyvtar.Listaz();\n            break;\n        case \"9\":\n            foreach (Dokumentum d in konyvtar.Dokumentumok)\n                Console.WriteLine($\"{d.Cim}: összérték {d.Osszertek()} Ft, kezelési terhelés {d.KezelesiTerheles()}\");\n            break;\n        case \"10\":\n            Console.Write(\"Mentés ide (pl. mentes.txt): \");\n            konyvtar.Mentes(Console.ReadLine() + \"\");\n            break;\n        case \"0\":\n            return;                            // kilépés a programból\n        default:\n            Console.WriteLine(\"Nincs ilyen menüpont.\");\n            break;\n    }\n\n    Console.WriteLine(\"\\nNyomj meg egy gombot a folytatáshoz...\");\n    Console.ReadKey();                         // gombnyomás után a ciklus elején Console.Clear()\n}"
+        },
+        {
+          "type": "task",
+          "title": "Próbafuttatás mintafájllal: ezt kell kapnod",
+          "language": "text",
+          "body": "Mentsd el a lenti öt sort dokumentumok.txt néven (UTF-8 kódolással), add meg az elérési útját, és futtasd végig a menüt. Mit ír ki az egyes menüpont?",
+          "code": "Konyv;1;Egri csillagok;Regény;3500;4;21\nFolyoirat;2;National Geographic;Ismeretterjesztő;1890;10;7\nKonyv;3;A csillagok háborúja;Sci-fi;4990;2;14\nFolyoirat;4;Élet és Tudomány;Ismeretterjesztő;990;6;7\nKönyv;5;Abigél;regény;2990;3;21",
+          "solution": "Ezeket az értékeket a fenti kód tényleges futtatása adta (.NET 10):\n\n- 1 (Listázás): öt sor, az első `Egri csillagok - Regény (1), Ára: 3500 Ft, kölcsönzési idő: 21 nap, darab: 4 db`. Az 5. sor „Könyv” típusa ékezettel is könyvként olvasódik be.\n- 2 (Átlagár): (3500 + 1890 + 4990 + 990 + 2990) / 5 = 14 360 / 5 = 2872,00 Ft.\n- 3 (Legdrágább): A csillagok háborúja (4990 Ft).\n- 4 (Legkisebb terhelés): a terhelések Egri csillagok 21 · 4 = 84, National Geographic 7 · 10 · 2 = 140, A csillagok háborúja 14 · 2 = 28, Élet és Tudomány 7 · 6 · 2 = 84, Abigél 21 · 3 = 63. A legkisebb: A csillagok háborúja (28).\n- 5 („csill” keresése): Egri csillagok és A csillagok háborúja.\n- 6 („regény” kategória): Egri csillagok és Abigél, mert a kis- és nagybetű nem számít. Nem létező kategóriánál: „Nincs ilyen kategóriájú dokumentum.”\n- 8 (Rendezés): Élet és Tudomány (990), National Geographic (1890), Abigél (2990), Egri csillagok (3500), A csillagok háborúja (4990).\n- 9 (Összérték): például National Geographic 1890 · 10 = 18 900 Ft.\n- 10 (Mentés): a mentett fájl ugyanilyen formátumú és újra beolvasható; rendezés után ár szerinti sorrendben áll benne.\n- Nem létező fájl (pl. `nincs.txt` vagy `C:\\nincs\\x.txt`): „Hiba, a megadott fájl nem található!”, és 0 dokumentum."
+        },
+        {
+          "type": "quiz",
+          "question": "A Konyv és a Folyoirat a generikus `IComparable<Dokumentum>`-ot valósítja meg, a Dokumentum semmilyen interfészt. Mi történik a `Dokumentumok.Sort()` hívásnál, ha a lista `List<Dokumentum>`?",
+          "options": [
+            {
+              "text": "Lefordul, de futáskor InvalidOperationException-nel leáll",
+              "correct": true
+            },
+            {
+              "text": "Fordítási hibát kapunk, mert a Dokumentum nem IComparable",
+              "correct": false
+            },
+            {
+              "text": "Ár szerint növekvő sorrendbe rendez",
+              "correct": false
+            },
+            {
+              "text": "Semmi sem történik, a lista sorrendje változatlan marad",
+              "correct": false
+            }
+          ],
+          "explanation": "A `List<Dokumentum>.Sort()` az alapértelmezett összehasonlítót a Dokumentum típusra kéri. Mivel a Dokumentum nem `IComparable<Dokumentum>`, a nem generikus `IComparable`-t keresi az elemeken, azt viszont a leszármazottak nem valósítják meg. A hibaüzenet: „Failed to compare two elements in the array. … At least one object must implement IComparable.” Javítás: a leszármazottak a nem generikus `IComparable`-t valósítsák meg (`CompareTo(object? obj)`), vagy az ős az `IComparable<Dokumentum>`-ot."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik catch-sorrend fordul le a Beolvas metódusban?",
+          "options": [
+            {
+              "text": "Először `catch (FileNotFoundException)`, utána `catch (Exception)`",
+              "correct": true
+            },
+            {
+              "text": "Először `catch (Exception)`, utána `catch (FileNotFoundException)`",
+              "correct": false
+            },
+            {
+              "text": "Mindkettő lefordul, csak más üzenetet írnak ki",
+              "correct": false
+            }
+          ],
+          "explanation": "A catch ágakat a program sorban próbálja végig. Ha az általános Exception áll elöl, az minden kivételt elkap, a mögötte lévő FileNotFoundException-ág elérhetetlen lesz, és a fordító CS0160 hibát ad. Mindig a specifikus kivételtől haladj az általános felé."
+        },
+        {
+          "type": "quiz",
+          "question": "A projekt neve Konyvtar, ezért a Visual Studio az új osztályt `namespace Konyvtar { class Konyvtar { … } }` alakban hozza létre. Mi történik a top-level Program.cs `Konyvtar k = new Konyvtar();` sorával?",
+          "options": [
+            {
+              "text": "CS0118 fordítási hiba: a Konyvtar névtér, de típusként használjuk",
+              "correct": true
+            },
+            {
+              "text": "Lefordul, mert az osztály ugyanabban a projektben van",
+              "correct": false
+            },
+            {
+              "text": "Lefordul, de futáskor NullReferenceException keletkezik",
+              "correct": false
+            },
+            {
+              "text": "Csak figyelmeztetést kapunk",
+              "correct": false
+            }
+          ],
+          "explanation": "A top-level Program a globális névtérben fut, ahol a `Konyvtar` név először a névteret találja meg, nem az osztályt. Javítás: más projektnév (pl. KonyvtarZH), vagy teljes név: `Konyvtar.Konyvtar k = new Konyvtar.Konyvtar();`. Kipróbálva: error CS0118: 'Konyvtar' is a namespace but is used like a type."
+        },
+        {
+          "type": "quiz",
+          "question": "A feladat szabálya szerint melyik metódusban állhat `Console.WriteLine`? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "Listaz()",
+              "correct": true
+            },
+            {
+              "text": "KategoriaSzerint(string kategoria), a void változatban",
+              "correct": true
+            },
+            {
+              "text": "AtlagAr()",
+              "correct": false
+            },
+            {
+              "text": "KeresCimAlapjan(string reszlet)",
+              "correct": false
+            }
+          ],
+          "explanation": "A szabály: „Ahol a függvény visszatérési értékkel rendelkezik, ott ne történjen kiírás, csak a főfüggvényben.” Az AtlagAr double-t, a KeresCimAlapjan listát ad vissza, ezeket a Main írja ki. A void metódusok (Listaz, KategoriaSzerint, a Beolvas hibaüzenete, Mentes) kiírhatnak."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy Folyoirat kölcsönzési ideje 7 nap, darabszáma 10, ára 1890 Ft. Mennyi a KezelesiTerheles() és az Osszertek() értéke?",
+          "options": [
+            {
+              "text": "140 és 18 900",
+              "correct": true
+            },
+            {
+              "text": "70 és 18 900",
+              "correct": false
+            },
+            {
+              "text": "140 és 1890",
+              "correct": false
+            },
+            {
+              "text": "70 és 3780",
+              "correct": false
+            }
+          ],
+          "explanation": "Folyóiratnál a terhelés kölcsönzési idő · darab · 2 = 7 · 10 · 2 = 140. Az összérték minden dokumentumnál Ar · Darab = 1890 · 10 = 18 900 Ft."
+        }
+      ]
+    },
+    {
+      "title": "10. ZH-tippek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "ZH-ellenőrzőlista",
+          "body": "- Olvasd végig a teljes feladatot, és rajzolj fel egy mini osztálydiagramot: ki kitől örököl, mi az absztrakt, mi kerül az ősbe és mi a leszármazottba.\n- Először a beolvasás és egy egyszerű listázás legyen kész, és fusson. Csak utána jöjjenek a lekérdezések, egyenként, mindegyik után fordítás és futtatás.\n- Beolvasás: fejléc kihagyása (ciklus 1-től, tömbméret Length-1), helyes elválasztó (`' '`, `','`, `'\\t'`), tizedesvesszőnél `CultureInfo(\"hu-HU\")`, try/catch üzenettel és `return`-nel.\n- Öröklés: abstract metódus az ősben → `override` minden leszármazottban, a leszármazott konstruktor `: base(...)`. A `ToString()`-et mindig írd felül, mert sok kiírást leegyszerűsít.\n- Polimorfizmus: ős típusú listában (`List<Jarat>`, `List<Allat>`) tárold az objektumokat, és a típusfüggő viselkedést override-dal oldd meg, ne `is`-láncokkal.\n- Szélsőérték-keresés: az első elemmel indulj (ne 0-val), és gondold végig, hogy egyenlőségnél az első vagy az utolsó kell-e (`>` vagy `>=`).\n- Átlag: `(double)osszeg / db` – a kasztolás az osztás előtt legyen.\n- Teszteld kézzel 2-3 adatsoron, különösen a szöveges átváltásokat (pl. \"1 óra 15 perc\" → 75).\n- Határesetek: üres lista (`lista[0]` kivételt dob), túlindexelés (Kikötő 12-es dobás), táblán kívüli lépés.\n- Hozzáférés: ha egy publikus osztály publikus tagjában saját típust használsz, az is legyen public, vagy legyen minden internal.\n- `static` csak az legyen, ami tényleg közös (közös tábla, segédfüggvény). A közös állapotot új teszt előtt vissza kell állítani."
+        },
+        {
+          "type": "concept",
+          "title": "Gyakori hibák a repó kódjaiból – ezeket ne kövesd el a ZH-n",
+          "body": "- `==` értékadás helyett (`Tábla[...] == SakkFigurák.__;`): fordítási hiba. Értékadás: `=`, összehasonlítás: `==`.\n- Hibás paraméterlista (`Kirajzol(SakkFigurák[,], tábla)`): a típus és a név között nincs vessző.\n- Túlindexelés: a Kikötőben a 2..12 dobás 12 elemű tömbbe megy; a Statics01 GetMax `a[a[i]]`-t olvas `a[i]` helyett. Az utóbbi a teszttömbön véletlenül jó eredményt ad – egyetlen teszt nem bizonyít.\n- Kétszeres mértékegység-váltás (MenetidoPercben: `* 60` kétszer): az átlag 882,9 perc lesz 36,4 helyett, miközben a többi eredmény hihetőnek tűnik.\n- Tömbméret a fejléccel együtt (2. mappa): egy üres elem marad a tömb végén.\n- Kiszámolt, de ki nem írt eredmény (2. mappa): a ZH-n a kiírás is pontot ér.\n- Enum számértékének sorrendjére épített logika (AD ütésvizsgálat): új enum-tag felvételétől elromlik.\n- Copy-paste osztály (Pawn = Király): a gyalog királyként lép, a hibák is másolódnak.\n- Hiányzó állapotfrissítés (master VéletlenLép): a régi mező nem törlődik, a lépéstörténet nem bővül.\n- Félkész váz (`throw new NotImplementedException()` az eugdp-ben): ha nincs időd, inkább egy egyszerűbb, de működő megoldást adj be."
+        }
+      ]
+    }
+  ]
+}

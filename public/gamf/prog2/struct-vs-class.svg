@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="296" viewBox="0 0 480 296">
+<defs><marker id="ah-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#24212f"/></marker></defs>
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<text x="50" y="14" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" opacity="0.65" text-anchor="middle">verem</text>
+<text x="290" y="14" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" opacity="0.65" text-anchor="middle">halom (heap)</text>
+<line x1="98" y1="40" x2="98" y2="132" fill="none" stroke="#24212f" stroke-width="1" stroke-dasharray="5 4" opacity="0.4"/>
+<line x1="98" y1="160" x2="98" y2="292" fill="none" stroke="#24212f" stroke-width="1" stroke-dasharray="5 4" opacity="0.4"/>
+<text x="8" y="34" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#7c3aed" x="8" textLength="100.1" lengthAdjust="spacingAndGlyphs">struct Allomas</tspan><tspan x="108.1"> – értéktípus: az adat magában a tömbelemben van</tspan></text>
+<rect x="10" y="78" width="78" height="24" rx="3" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<text x="24" y="95" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="50.1" lengthAdjust="spacingAndGlyphs">allomas</text>
+<line x1="88" y1="90" x2="109" y2="90" fill="none" stroke="#24212f" stroke-width="1.6" marker-end="url(#ah-ink)"/>
+<rect x="110" y="56" width="276" height="72" fill="none" stroke="#24212f" stroke-width="1.8"/>
+<text x="142.3" y="51" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.7" textLength="21.5" lengthAdjust="spacingAndGlyphs">[0]</text>
+<rect x="112" y="58" width="82" height="68" fill="#7c3aed" fill-opacity="0.1" stroke="#24212f" stroke-width="1.2"/>
+<text x="119" y="73" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="1" textLength="21.5" lengthAdjust="spacingAndGlyphs">kod</text>
+<text x="119" y="89" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="1" textLength="21.5" lengthAdjust="spacingAndGlyphs">nev</text>
+<text x="119" y="105" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="1" textLength="35.8" lengthAdjust="spacingAndGlyphs">atlag</text>
+<text x="119" y="121" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="1" textLength="64.4" lengthAdjust="spacingAndGlyphs">meresszam</text>
+<text x="224.3" y="51" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.7" textLength="21.5" lengthAdjust="spacingAndGlyphs">[1]</text>
+<rect x="194" y="58" width="82" height="68" fill="#7c3aed" fill-opacity="0.1" stroke="#24212f" stroke-width="1.2"/>
+<text x="201" y="73" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="1" textLength="21.5" lengthAdjust="spacingAndGlyphs">kod</text>
+<text x="201" y="89" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="1" textLength="21.5" lengthAdjust="spacingAndGlyphs">nev</text>
+<text x="201" y="105" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="1" textLength="35.8" lengthAdjust="spacingAndGlyphs">atlag</text>
+<text x="201" y="121" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="1" textLength="64.4" lengthAdjust="spacingAndGlyphs">meresszam</text>
+<text x="289" y="97" xml:space="preserve" font-size="14" fill="#24212f" text-anchor="middle">…</text>
+<text x="332.3" y="51" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.7" textLength="21.5" lengthAdjust="spacingAndGlyphs">[6]</text>
+<rect x="302" y="58" width="82" height="68" fill="none" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="309" y="73" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.45" textLength="21.5" lengthAdjust="spacingAndGlyphs">kod</text>
+<text x="309" y="89" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.45" textLength="21.5" lengthAdjust="spacingAndGlyphs">nev</text>
+<text x="309" y="105" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.45" textLength="35.8" lengthAdjust="spacingAndGlyphs">atlag</text>
+<text x="309" y="121" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.45" textLength="64.4" lengthAdjust="spacingAndGlyphs">meresszam</text>
+<text x="394" y="74" xml:space="preserve" font-size="13" font-weight="bold" fill="#c2410c">üres elem:</text>
+<text x="394" y="92" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#c2410c" textLength="50.1" lengthAdjust="spacingAndGlyphs">kod = 0</text>
+<text x="394" y="110" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#c2410c" textLength="71.5" lengthAdjust="spacingAndGlyphs">nev = null</text>
+<text x="8" y="154" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#0f766e" x="8" textLength="114.4" lengthAdjust="spacingAndGlyphs">class Versenyzok</tspan><tspan x="122.4"> – referenciatípus: a tömbelem csak hivatkozás</tspan></text>
+<rect x="10" y="174" width="78" height="24" rx="3" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<text x="45.4" y="191" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="7.2" lengthAdjust="spacingAndGlyphs">v</text>
+<line x1="88" y1="186" x2="109" y2="186" fill="none" stroke="#24212f" stroke-width="1.6" marker-end="url(#ah-ink)"/>
+<text x="117.3" y="168" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.7" textLength="21.5" lengthAdjust="spacingAndGlyphs">[0]</text>
+<rect x="112" y="174" width="32" height="24" fill="#0f766e" fill-opacity="0.1" stroke="#24212f" stroke-width="1.4"/>
+<circle cx="128" cy="186" r="3.2" fill="#24212f" stroke="none"/>
+<text x="149.3" y="168" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.7" textLength="21.5" lengthAdjust="spacingAndGlyphs">[1]</text>
+<rect x="144" y="174" width="32" height="24" fill="#0f766e" fill-opacity="0.1" stroke="#24212f" stroke-width="1.4"/>
+<circle cx="160" cy="186" r="3.2" fill="#24212f" stroke="none"/>
+<rect x="176" y="174" width="32" height="24" fill="none" stroke="#24212f" stroke-width="1.4"/>
+<text x="192" y="191" xml:space="preserve" font-size="14" fill="#24212f" text-anchor="middle">…</text>
+<rect x="110" y="172" width="100" height="28" fill="none" stroke="#24212f" stroke-width="1.8"/>
+<rect x="112" y="220" width="150" height="22" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="112" y="220" width="150" height="76" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="112" y1="242" x2="262" y2="242" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="187" y="236" xml:space="preserve" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">Versenyzok</text>
+<text x="120" y="258" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">id = &quot;#12&quot;</text>
+<text x="120" y="274" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="107.3" lengthAdjust="spacingAndGlyphs">veznev = &quot;Nagy&quot;</text>
+<text x="120" y="290" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="114.4" lengthAdjust="spacingAndGlyphs">kernev = &quot;Gábor&quot;</text>
+<rect x="290" y="220" width="150" height="22" fill="#0f766e" fill-opacity="0.12" stroke="none"/>
+<rect x="290" y="220" width="150" height="76" fill="none" stroke="#24212f" stroke-width="1.6"/>
+<line x1="290" y1="242" x2="440" y2="242" fill="none" stroke="#24212f" stroke-width="1.2"/>
+<text x="365" y="236" xml:space="preserve" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">Versenyzok</text>
+<text x="298" y="258" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="64.4" lengthAdjust="spacingAndGlyphs">id = &quot;#7&quot;</text>
+<text x="298" y="274" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="100.1" lengthAdjust="spacingAndGlyphs">veznev = &quot;Kis&quot;</text>
+<text x="298" y="290" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="114.4" lengthAdjust="spacingAndGlyphs">kernev = &quot;Csaba&quot;</text>
+<line x1="128" y1="189" x2="148.3" y2="217.6" fill="none" stroke="#24212f" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+<line x1="160" y1="189" x2="337" y2="219.5" fill="none" stroke="#24212f" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+</g>
+</svg>

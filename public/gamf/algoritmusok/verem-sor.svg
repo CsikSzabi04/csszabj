@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="252" viewBox="0 0 480 252">
+
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<line x1="240" y1="8" x2="240" y2="246" fill="none" stroke="#24212f" stroke-width="1" stroke-dasharray="5 4" opacity="0.35"/>
+<text x="8" y="18" xml:space="preserve" font-size="15" font-weight="bold" fill="#24212f">Sor (FIFO)</text>
+<text x="8" y="36" xml:space="preserve" font-size="13" fill="#24212f" opacity="0.8">E = eleje, V = vége</text>
+<text x="111.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="137.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">2</text>
+<text x="163.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">3</text>
+<text x="189.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="215.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="8" y="79" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="64.4" lengthAdjust="spacingAndGlyphs">Sorba(10)</text>
+<rect x="102" y="62" width="26" height="24" fill="#0f766e" fill-opacity="0.15" stroke="#0f766e" stroke-width="2"/>
+<text x="107.9" y="79" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#0f766e" textLength="14.3" lengthAdjust="spacingAndGlyphs">10</text>
+<text x="115" y="100" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">E,V</text>
+<rect x="128" y="62" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="154" y="62" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="180" y="62" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="206" y="62" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<text x="8" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">Sorba(5)</text>
+<rect x="102" y="108" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="1"/>
+<text x="107.9" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="14.3" lengthAdjust="spacingAndGlyphs">10</text>
+<text x="115" y="146" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">E</text>
+<rect x="128" y="108" width="26" height="24" fill="#0f766e" fill-opacity="0.15" stroke="#0f766e" stroke-width="2"/>
+<text x="137.4" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#0f766e" textLength="7.2" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="141" y="146" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">V</text>
+<rect x="154" y="108" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="180" y="108" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="206" y="108" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<text x="8" y="171" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="64.4" lengthAdjust="spacingAndGlyphs">Sorból(x)</text>
+<text x="8" y="188" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#c2410c" textLength="42.9" lengthAdjust="spacingAndGlyphs">x = 10</text>
+<rect x="102" y="154" width="26" height="24" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="4 3"/>
+<rect x="128" y="154" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="1"/>
+<text x="137.4" y="171" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="7.2" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="141" y="192" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">E,V</text>
+<rect x="154" y="154" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="180" y="154" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="206" y="154" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<text x="8" y="217" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="57.2" lengthAdjust="spacingAndGlyphs">Sorba(7)</text>
+<rect x="102" y="200" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="128" y="200" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="1"/>
+<text x="137.4" y="217" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="7.2" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="141" y="238" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">E</text>
+<rect x="154" y="200" width="26" height="24" fill="#0f766e" fill-opacity="0.15" stroke="#0f766e" stroke-width="2"/>
+<text x="163.4" y="217" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#0f766e" textLength="7.2" lengthAdjust="spacingAndGlyphs">7</text>
+<text x="167" y="238" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">V</text>
+<rect x="180" y="200" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="206" y="200" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<text x="252" y="18" xml:space="preserve" font-size="15" font-weight="bold" fill="#24212f">Verem (LIFO)</text>
+<text x="252" y="36" xml:space="preserve" font-size="13" fill="#24212f" opacity="0.8">T = teteje (veremmutató)</text>
+<text x="355.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="381.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">2</text>
+<text x="407.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">3</text>
+<text x="433.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="459.4" y="56" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" opacity="0.6" textLength="7.2" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="252" y="79" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="78.7" lengthAdjust="spacingAndGlyphs">Verembe(10)</text>
+<rect x="346" y="62" width="26" height="24" fill="#0f766e" fill-opacity="0.15" stroke="#0f766e" stroke-width="2"/>
+<text x="351.9" y="79" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#0f766e" textLength="14.3" lengthAdjust="spacingAndGlyphs">10</text>
+<text x="359" y="100" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">T</text>
+<rect x="372" y="62" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="398" y="62" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="424" y="62" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="450" y="62" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<text x="252" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="71.5" lengthAdjust="spacingAndGlyphs">Verembe(7)</text>
+<rect x="346" y="108" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="1"/>
+<text x="351.9" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="14.3" lengthAdjust="spacingAndGlyphs">10</text>
+<rect x="372" y="108" width="26" height="24" fill="#0f766e" fill-opacity="0.15" stroke="#0f766e" stroke-width="2"/>
+<text x="381.4" y="125" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#0f766e" textLength="7.2" lengthAdjust="spacingAndGlyphs">7</text>
+<text x="385" y="146" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">T</text>
+<rect x="398" y="108" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="424" y="108" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="450" y="108" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<text x="252" y="171" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="78.7" lengthAdjust="spacingAndGlyphs">Veremből(x)</text>
+<text x="252" y="188" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#c2410c" textLength="35.8" lengthAdjust="spacingAndGlyphs">x = 7</text>
+<rect x="346" y="154" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="1"/>
+<text x="351.9" y="171" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="14.3" lengthAdjust="spacingAndGlyphs">10</text>
+<text x="359" y="192" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">T</text>
+<rect x="372" y="154" width="26" height="24" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="4 3"/>
+<rect x="398" y="154" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="424" y="154" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="450" y="154" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<text x="252" y="217" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="78.7" lengthAdjust="spacingAndGlyphs">Verembe(20)</text>
+<rect x="346" y="200" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="1"/>
+<text x="351.9" y="217" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#24212f" textLength="14.3" lengthAdjust="spacingAndGlyphs">10</text>
+<rect x="372" y="200" width="26" height="24" fill="#0f766e" fill-opacity="0.15" stroke="#0f766e" stroke-width="2"/>
+<text x="377.9" y="217" xml:space="preserve" font-size="13" font-family="Consolas, 'Courier New', monospace" font-weight="bold" fill="#0f766e" textLength="14.3" lengthAdjust="spacingAndGlyphs">20</text>
+<text x="385" y="238" xml:space="preserve" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">T</text>
+<rect x="398" y="200" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="424" y="200" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+<rect x="450" y="200" width="26" height="24" fill="none" stroke="#24212f" stroke-width="1.2" opacity="0.4"/>
+</g>
+</svg>

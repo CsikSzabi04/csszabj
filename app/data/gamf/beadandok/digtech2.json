@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Arduino akadályérzékelő rendszer",
+    "kicker": "Beadandó · Digitális technika II.",
+    "tags": ["3 × Arduino UNO", "4 ultrahangos szenzor", "DC motor, L293D H-híd", "LCD és 4×4 keypad", "C++ / AVR", "TinkerCAD"],
+    "body": "Három együttműködő Arduino, mindegyiknek külön feladata van:\n- Főegység: négy irányban mér ultrahangos szenzorral, RGB LED-del jelez, vezérli a motort, és az EBS vészfék akadálynál azonnal megállítja.\n- Monitor: LCD-n kiírja az állapotot, és watchdogként figyeli a főegység életjelét (váltakozó jel az A3 lábon).\n- Keypad: a 4×4-es billentyűzetről állítható a vészfék küszöbe (10–100 cm), amit SoftwareSerialon küld a főegységnek.\n\nA diasor bemutatja a távolságmérést, a két kommunikációs módszert, a motor bekötését, a várható kérdéseket rövid válaszokkal és a fejlesztési lehetőségeket (a millis()-hiba javítása, I2C).",
+    "width": 1600,
+    "height": 900,
+    "slides": [
+      { "src": "/gamf/digtech2/s01.webp", "alt": "Arduino akadályérzékelő rendszer: 3 Arduino, 4 szenzor, motor, LCD, keypad" },
+      { "src": "/gamf/digtech2/s02.webp", "alt": "Rendszer áttekintése: a három Arduino együttműködése" },
+      { "src": "/gamf/digtech2/s03.webp", "alt": "1. Arduino – szenzormérés: hogyan számítja ki a távolságot a Measure() függvény?" },
+      { "src": "/gamf/digtech2/s04.webp", "alt": "1. Arduino – EBS vészfék: azonnali megállás akadály esetén" },
+      { "src": "/gamf/digtech2/s05.webp", "alt": "1. Arduino – jelzések és Send(): RGB LED és életjel az A3 lábon" },
+      { "src": "/gamf/digtech2/s06.webp", "alt": "2. Arduino – watchdog és kijelző: három állapot figyelése" },
+      { "src": "/gamf/digtech2/s07.webp", "alt": "3. Arduino – keypad és kommunikáció: küszöbérték beállítása" },
+      { "src": "/gamf/digtech2/s08.webp", "alt": "Arduino–Arduino kommunikáció: két módszer, két feladatra" },
+      { "src": "/gamf/digtech2/s09.webp", "alt": "Motorvezérlés: L293D H-híd, motorállapotok és bekötés" },
+      { "src": "/gamf/digtech2/s10.webp", "alt": "Várható kérdések – rövid válaszok" },
+      { "src": "/gamf/digtech2/s11.webp", "alt": "Mit tanultam a projektből? Visszatekintés és fejlesztési lehetőségek" },
+      { "src": "/gamf/digtech2/s12.webp", "alt": "Köszönöm a figyelmet! – összefoglaló" }
+    ]
+  }
+]

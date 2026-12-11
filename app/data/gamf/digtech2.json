@@ -1,0 +1,11 @@
+{
+  "slug": "digtech2",
+  "title": "Digitális technika II. – beadandó",
+  "subjectIds": [
+    "digitalis-technika-ii",
+    "beagyazott-rendszerek-alapjai"
+  ],
+  "intro": "A Digitális technika II. beadandója: egy Arduino-alapú akadályérzékelő rendszer, TinkerCAD-ben megépítve és szimulálva. Lent a bemutató teljes diasora.",
+  "sources": [],
+  "sections": []
+}

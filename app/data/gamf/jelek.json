@@ -1,0 +1,593 @@
+{
+  "slug": "jelek",
+  "title": "Jelek és rendszerek – pontszerző-gyakorló",
+  "subjectIds": [
+    "jelek-es-rendszerek"
+  ],
+  "intro": "Felkészítő a Jelek és rendszerek három pontszerző dolgozatára: PSZ1 (komplex módszer és Bode-diagram), PSZ2 (Laplace-transzformáció, tranziens) és PSZ3 (diagramok olvasása). Minden PSZ-nél előbb a szükséges fogalmak és képletek jönnek, minden jel jelentésével, utána a hivatalos minták és a tesztlapok feladatai lépésről lépésre, végül ellenőrző kérdések. A feladatokat előbb próbáld meg magad megoldani, és csak utána nyisd meg a megoldást; a dolgozat előtti napon a kvízekkel és a Tippek résszel ellenőrizd magad.",
+  "sources": [],
+  "sections": [
+    {
+      "title": "Követelmények és a dolgozatok felépítése",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Hogyan lehet pontszerzőkkel teljesíteni?",
+          "body": "Az előadás fóliái („Opcionális teljesítés”, „Tematika”) szerint a félév végi 100 pontos, 90 perces írásbeli vizsga kiváltható a szorgalmi időszakban írt pontszerző dolgozatokkal (a fólián PZH/KZH néven). A lapok fejléce szerint a dolgozatok 90 percesek; toll és számológép használható, mobil és okosóra nem, a lapot nem szabad félbehajtani.\n\n- PSZ1 (35 p, „Jelek”): I. rész 20 p – egy 3–4 elemes R, L, C kapcsolás feszültségei, áramai, eredő impedanciája és teljesítményei, feleletválasztós formában (a mintán 5 × 4 p, a tesztlapokon 4 × 5 p). II. rész 15 p – egy RC, CR, LR vagy RL kör törtvonalas Bode-diagramja levezetéssel, ezt kézzel javítják. Legalább 20 p kell, különben 0-nak számít, és később az 1–2. anyagot együtt (70 p) lehet megírni.\n- PSZ2 (35 p, „Rendszerek”): differenciálegyenlettel adott rendszer – W(s), zérus, pólus, kimenet egységugrásra vagy Dirac-impulzusra, Heaviside-kifejtés, tranziens, végérték, W(jω). A Tematika-fólia szerint itt is min. 20 p kell, és a folyamatábra szerint a két dolgozat együtt legalább 40 p (azaz >39 p) – ez a 2–3-as szint.\n- PSZ3 (10 p, rövid): diagramok olvasása – két jelalakból csúcsérték, effektív érték, periódus, ω, fáziseltolás, vagy Bode-diagram alapján egy többkomponensű jel kimenete. 40 p felett írható, a 3–4-es szinthez.\n- 65 p felett (a folyamatábrán „>64 p”) jöhet a 20 pontos, csak elméleti kis vizsga (SHORT) a 4–5-ös szintért; egyébként normál vizsga.\n\nA pontos jegyhatárokat (hány ponttól melyik jegy) a meglévő anyagok nem tartalmazzák – ezt érdemes megkérdezni az oktatótól. A tantárgyleírás szerint aláírási feltétel nincs."
+        }
+      ]
+    },
+    {
+      "title": "PSZ1 – alapok: szinuszos jelek és a komplex módszer",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Szinuszos jel jellemzői",
+          "body": "Egy szinuszos feszültség általános alakja: `u(t) = Û·cos(ωt + φ)`.\n\n- Û: csúcsérték (amplitúdó) [V] – a legnagyobb kitérés a 0 vonaltól.\n- U = Û/√2: effektív érték (a feladatokban a kalap nélküli U). Pl. Û = 3 V → U ≈ 2,121 V.\n- ω: körfrekvencia [rad/s]; f = ω/(2π) a frekvencia [Hz]; T = 1/f = 2π/ω a periódusidő [s].\n- φ: kezdőfázis [° vagy rad]. Mivel sin(ωt) = cos(ωt − 90°), mindent koszinuszra hozunk.\n\nMiért elég ennyi? Lineáris (R, L, C) áramkörben a frekvencia nem változik, csak az amplitúdó és a fázis. Ezért két számot kell követni, Û-t és φ-t – ezt a párt tárolja egyetlen komplex szám.\n\nPélda: `u(t) = 13·cos(2000t)` V → Û = 13 V, ω = 2000 rad/s, f ≈ 318,3 Hz, T ≈ 3,14 ms, φ = 0°.",
+          "figure": {
+            "src": "/gamf/jelek/szinuszos-jel.svg",
+            "alt": "Az u(t) = 13·cos(2000t) V szinuszos feszültség időfüggvénye 0 és 7 ms között. Bejelölve a 13 V-os csúcsérték (Û), szaggatott vonallal a 9,19 V-os effektív érték (U = Û/√2), és két szomszédos völgy között a T = 2π/ω ≈ 3,14 ms periódusidő.",
+            "width": 480,
+            "height": 250,
+            "caption": "u(t) = 13·cos(2000t) V: csúcsérték, effektív érték és periódusidő"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "A komplex módszer és az impedanciák",
+          "body": "A komplex módszer négy lépése (előadás):\n\n- 1. Kiolvassuk a fizikai adatokat (Û, φ, ω, R, L, C).\n- 2. Komplexre váltunk: `Û·cos(ωt + φ) → Û·e^(jφ)`, az elemek helyére impedanciát írunk.\n- 3. Úgy számolunk, mint egyenáramnál (Ohm-törvény, soros/párhuzamos eredő, feszültségosztó), csak komplex számokkal.\n- 4. Visszaváltunk: `Û·e^(jφ) → Û·cos(ωt + φ)`.\n\nImpedanciák (Z, mértékegysége Ω):\n\n- Ellenállás: `Z_R = R` – feszültség és áram fázisban van.\n- Tekercs: `Z_L = jωL` – az áram 90°-ot késik a feszültséghez képest.\n- Kondenzátor: `Z_C = 1/(jωC) = −j/(ωC)` – az áram 90°-ot siet.\n\nMiért jelenik meg a j? A tekercsnél `u = L·di/dt`, és e^(jωt) deriválása jω-szorzót ad; a kondenzátornál az integrálás 1/(jω)-t. Így a differenciálegyenletből algebrai egyenlet lesz.\n\nCsapdák:\n\n- `1/j = −j`, ezért `1/(jωC) = −j/(ωC)`.\n- ω rad/s-ban kell, nem Hz-ben. Prefixek: m = 10⁻³, µ = 10⁻⁶, n = 10⁻⁹, k = 10³.\n- Példák: ω = 2000 rad/s, L = 100 mH → `Z_L = j·2000·0,1 = j200 Ω`; ω = 3125 rad/s, C = 2,5 µF → `Z_C = −j/(3125·2,5·10⁻⁶) = −j128 Ω`."
+        },
+        {
+          "type": "concept",
+          "title": "Eredők, feszültségosztó és gyors komplex számolás",
+          "body": "- Soros eredő: `Z = Z₁ + Z₂ + …` – rajtuk ugyanaz az áram folyik.\n- Párhuzamos eredő: `Z₁ × Z₂ = Z₁·Z₂/(Z₁ + Z₂)` – rajtuk ugyanaz a feszültség van. A feladatlapokon a × jel a „replusz”, nem szorzás!\n- Feszültségosztó: `Û_k = Û·Z_k/Z_összes` – csak sorba kötött tagokra (közös áram mellett) érvényes.\n- Áram: `Î = Û/|Z|`. Párhuzamos ágak áramait komplexen kell összeadni (csomóponti törvény), nem nagyság szerint.\n\nNagyság és szög:\n\n- `|a + jb| = √(a² + b²)`, a szög `arctg(b/a)`; ha a < 0, a szöghöz ±180° kell (a gyakorlat 14. diája külön figyelmeztet erre).\n- Hányados nagysága: `|Z₁/Z₂| = |Z₁|/|Z₂|` – a csúcsérték-kérdésekhez általában elég a nagyságokkal számolni.\n- Párhuzamos R és jX: `R × jX = (R·X² + j·R²·X)/(R² + X²)`.\n\nPélda: `150 × j200 = (150·200² + j·150²·200)/(150² + 200²) = (6 000 000 + j4 500 000)/62 500 = 96 + j72 Ω`, nagysága 120 Ω."
+        },
+        {
+          "type": "concept",
+          "title": "Teljesítmények csúcsértékekkel",
+          "body": "A PSZ1 lapokon a feszültség csúcsértéke adott, ezért a komplex teljesítmény: `S = ½·Û·Î*` (Î* az áram konjugáltja). Ebből:\n\n- Hatásos teljesítmény: `P = ½·Û·Î·cos φ = ½·Î²·Re(Z)` [W] – csak az ellenállásokon alakul hővé.\n- Meddő teljesítmény: `Q = ½·Û·Î·sin φ = ½·Î²·Im(Z)` [VAr] – induktív kapcsolásnál pozitív, kapacitívnál negatív.\n- Látszólagos teljesítmény (a komplex teljesítmény nagysága): `|S| = ½·Û·Î = √(P² + Q²)` [VA].\n\nItt φ a feszültség és az áram közti fázisszög, ami megegyezik az eredő Z szögével.\n\nMiért ½? Effektív értékekkel `P = U·I·cos φ`, és `U·I = (Û/√2)·(Î/√2) = ½·Û·Î`. A két felírás ugyanazt adja.\n\nGyors út, ha ismertek az ágáramok: `P = ∑ ½·Î_k²·R_k` az ellenállásokra, `Q = ∑ ½·Î_k²·X_k` (tekercsnél X = +ωL, kondenzátornál X = −1/(ωC)). A lapokon mW, mVAr, mVA az egység – váltsd át!\n\nEllenőrzés a hivatalos mintán: Î = 20 mA, Z = 646 + j72 Ω → `Q = ½·0,02²·72 = 0,0144 VAr = 14,4 mVAr`, ez a megoldókulcs J betűje."
+        },
+        {
+          "type": "code",
+          "title": "PSZ1 I. rész – számolási sablon",
+          "body": "Ezt a sorrendet érdemes minden kapcsolásnál végigcsinálni: a négy-öt kérdés szinte mindig ugyanabból a pár részeredményből jön.",
+          "language": "text",
+          "code": "1. Kiolvasás: Û, ω, R, L, C   (prefixek: m, µ, n, k!)\n2. Reaktanciák:  X_L = ω·L        X_C = 1/(ω·C)\n3. Szerkezet: mi van sorban, mi párhuzamosan?\n   közös áram → soros      közös feszültség → párhuzamos\n4. Részeredők:  Z_p = Z_a × Z_b = Z_a·Z_b/(Z_a + Z_b)\n5. Eredő: Z = ...   |Z| = √(Re² + Im²)   ← „látszólagos ellenállás”\n6. Generátoráram:  Î = Û/|Z|\n7. Soros elem feszültsége:      Û_k = Î·|Z_k|\n   párhuzamos tag feszültsége:  Û_p = Î·|Z_p|\n8. Ágáramok:  Î_ág = Û_ág/|Z_ág|\n9. Teljesítmények (csúcsértékekkel):\n   P = ½·Î²·Re(Z)     Q = ½·Î²·Im(Z)     |S| = ½·Û·Î\n10. Egységek: mA, mW, mVAr, mVA → a legközelebbi opciót válaszd",
+          "notes": [
+            "Párhuzamos ágak áramait komplexen add össze (pl. 12,5 mA + (3,5 + j12) mA = 16 + j12 mA → 20 mA), ne nagyság szerint!",
+            "Ha egy elem közvetlenül párhuzamos a generátorral, a feszültsége maga a bemenet (Û).",
+            "Kapacitív kapcsolásnál Q negatív – a válaszlehetőségek is negatívak lesznek."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PSZ1 – I. rész: kidolgozott feladatok",
+      "items": [
+        {
+          "type": "task",
+          "title": "Hivatalos PSZ1-minta: R₁ + (R₂ ∥ L)",
+          "body": "A generátorral sorban R₁, utána L és R₂ párhuzamosan (R₁ = 550 Ω, R₂ = 150 Ω, L = 100 mH), a bemenet `u(t) = 13·cos(2000t)` V. Kérdések: (1) R₁ feszültségének kiszámításához használható kifejezés; (2) R₂ feszültségének kifejezése; (3) L feszültségének csúcsértéke [V]; (4) a kapcsolás látszólagos ellenállása [Ω]; (5) a meddő teljesítmény [mVAr]. A hivatalos kulcs: T, H, T, B, J.",
+          "solution": "1. Szerkezet: R₁ soros tag, a második tag `Z_R2 × Z_L`. Feszültségosztó R₁-re: `Û·Z_R1/(Z_R1 + (Z_R2 × Z_L))` → T.\n\n2. R₂ és L párhuzamos, tehát ugyanazt a feszültséget kapják: `Û·(Z_R2 × Z_L)/(Z_R1 + (Z_R2 × Z_L))` → H. Az a válasz, ahol csak Z_R2 áll a számlálóban, azért rossz, mert R₂ nem önálló soros tag.\n\n3. Számolás:\n\n- `Z_L = j·2000·0,1 = j200 Ω`\n- `Z_p = 150 × j200 = 96 + j72 Ω`, `|Z_p| = 120 Ω`\n- `Z = 550 + 96 + j72 = 646 + j72 Ω`, `|Z| = √(646² + 72²) = √422 500 = 650 Ω`\n- `Î = 13/650 = 0,02 A = 20 mA`\n- `Û_L = Î·|Z_p| = 0,02·120 = 2,4 V` → T (2.4)\n\n4. `|Z| = 650 Ω` → B.\n\n5. `Q = ½·Î²·Im(Z) = ½·0,02²·72 = 0,0144 VAr = 14,4 mVAr` → J.\n\nEllenőrzés: `Û_R1 = 0,02·550 = 11 V`. Hogy 11 + 2,4 ≠ 13, az nem hiba: a két feszültség fázisa eltér, ezért komplexen adódnak össze. A hatásos teljesítmény `P = ½·0,02²·646 = 129,2 mW` lenne.",
+          "figure": {
+            "src": "/gamf/jelek/psz1-minta-kapcsolas.svg",
+            "alt": "Kapcsolási rajz: a szinuszos generátorral (u(t) = 13·cos(2000t) V) sorba kötött R₁ = 550 Ω-os ellenállás, utána egymással párhuzamosan az R₂ = 150 Ω-os ellenállás és az L = 100 mH-s tekercs (Z_L = j200 Ω). A párhuzamos részt szaggatott keret jelöli: Z_p = R₂ × Z_L = 96 + j72 Ω.",
+            "width": 480,
+            "height": 206,
+            "caption": "A minta kapcsolása: R₁ az egyik soros tag, az R₂ ∥ L replusz a másik"
+          }
+        },
+        {
+          "type": "task",
+          "title": "YHS tesztlap: R₁ ∥ (C₁ + R₂ + C₂)",
+          "body": "A generátorral közvetlenül párhuzamos R₁, és vele párhuzamos egy ág, amelyben C₁, R₂ és C₂ sorban van (C₁ = 2,5 µF, C₂ = 500 nF, R₁ = 800 Ω, R₂ = 224 Ω), Û = 10 V, ω = 3125 rad/s. Kérdések: 1.a C₂ feszültségének csúcsértéke [V]; 1.b R₁ áramának csúcsértéke [mA]; 1.c a generátoráram csúcsértéke [mA]; 1.d a hatásos teljesítmény [mW]. Hivatalos kulcs: E (8,0), D (12,5), H (20,0), E (80,0).",
+          "solution": "Reaktanciák: `X_C1 = 1/(3125·2,5·10⁻⁶) = 128 Ω`, `X_C2 = 1/(3125·500·10⁻⁹) = 640 Ω`.\n\n1.a A soros ág: `Z_ág = 224 − j(128 + 640) = 224 − j768 Ω`, `|Z_ág| = √(224² + 768²) = 800 Ω`. Az ág a teljes 10 V-ot kapja (párhuzamos a generátorral), így `Î_ág = 10/800 = 12,5 mA`, és `Û_C2 = 12,5 mA·640 Ω = 8 V` → E.\n\n1.b R₁ közvetlenül a generátoron van: `Î_R1 = 10/800 = 12,5 mA` → D.\n\n1.c A két ágáramot komplexen kell összeadni:\n\n- `Î_R1 = 12,5 mA` (fázisban a feszültséggel)\n- `Î_ág = 10/(224 − j768) = 10·(224 + j768)/640 000 = 3,5 + j12 mA`\n- `Î_g = 16 + j12 mA`, `|Î_g| = √(16² + 12²) = 20 mA` → H\n\nNagyság szerinti összeadással (12,5 + 12,5 = 25 mA) rossz választ kapnál.\n\n1.d `P = ½·Û·Re(Î_g) = ½·10·16 mA = 80 mW` → E. Ellenőrzés ellenállásonként: `½·0,0125²·800 + ½·0,0125²·224 = 62,5 + 17,5 = 80 mW`.",
+          "figure": {
+            "src": "/gamf/jelek/yhs-aramok-fazor.svg",
+            "alt": "Fazorábra a komplex számsíkon, mA-ben: Î_R1 = 12,5 mA a valós tengelyen, Î_ág = 3,5 + j12 mA (nagysága szintén 12,5 mA), és a paralelogramma-szabállyal kapott összegük, a generátoráram Î_g = 16 + j12 mA, amelynek nagysága 20 mA. Mellette a figyelmeztetés: nagyság szerint összeadva 12,5 + 12,5 = 25 mA jönne ki, ami hibás.",
+            "width": 480,
+            "height": 250,
+            "caption": "Az ágáramokat komplexen kell összeadni: 20 mA, nem 25 mA"
+          }
+        },
+        {
+          "type": "task",
+          "title": "RTI tesztlap: kapacitív soros kör, negatív meddő teljesítmény",
+          "body": "C₁, majd R₁ ∥ R₂, majd C₂ sorban a generátorral (C₁ = 2 µF, C₂ = 5 µF, R₁ = 1100 Ω, R₂ = 1650 Ω), Û = 13 V, ω = 625 rad/s. Kérdések: 1.a C₁ feszültségének csúcsértéke [V]; 1.b R₂ áramának csúcsértéke [mA]; 1.c a látszólagos ellenállás [Ω]; 1.d a meddő teljesítmény [mVAr]. Hivatalos kulcs: A (8,0), G (4,0), B (1300), D (−56,0).",
+          "solution": "- `X_C1 = 1/(625·2·10⁻⁶) = 800 Ω`, `X_C2 = 1/(625·5·10⁻⁶) = 320 Ω`\n- `R₁ × R₂ = 1100·1650/2750 = 660 Ω`\n- `Z = 660 − j(800 + 320) = 660 − j1120 Ω`, `|Z| = √(660² + 1120²) = √1 690 000 = 1300 Ω` → 1.c: B\n- `Î = 13/1300 = 10 mA` – ez folyik minden soros elemen.\n- 1.a `Û_C1 = 10 mA·800 Ω = 8 V` → A\n- 1.b A párhuzamos tag feszültsége `10 mA·660 Ω = 6,6 V`, így `Î_R2 = 6,6/1650 = 4 mA` → G. Áramosztóval ugyanez: `Î·R₁/(R₁ + R₂) = 10·1100/2750 = 4 mA`.\n- 1.d `Q = ½·Î²·Im(Z) = ½·0,01²·(−1120) = −0,056 VAr = −56 mVAr` → D. A negatív előjel a kapacitív jelleget mutatja.\n\nMellékesen: `P = ½·0,01²·660 = 33 mW`."
+        },
+        {
+          "type": "task",
+          "title": "EHY tesztlap (fotóról): L₁ + (L₂ ∥ (R₁ + R₂))",
+          "body": "A generátorral sorban L₁; utána egy csomópontból L₂, illetve a sorba kötött R₁ + R₂ megy vissza, egymással párhuzamosan (L₁ = 290 mH, L₂ = 750 mH, R₁ = 475 Ω, R₂ = 25 Ω), Û = 8,5 V, ω = 500 rad/s. Kérdések: 1.a L₁ feszültségének csúcsértéke [V]; 1.b R₁ áramának csúcsértéke [mA]; 1.c a látszólagos ellenállás [Ω]; 1.d a hatásos teljesítmény [mW]. Ehhez a laphoz nincs hivatalos kulcs a mappában; az alábbi saját, ellenőrzött számolás. Ugyanez a kapcsolás szerepel a YMI lapon (L₁ = 570 mH, Û = 11,1 V), ott a hivatalos kulcs ugyanezzel a módszerrel jön ki.",
+          "solution": "- `X_L1 = 500·0,29 = 145 Ω`, `X_L2 = 500·0,75 = 375 Ω`, `R₁ + R₂ = 500 Ω`\n- Párhuzamos tag: `j375 × 500 = (500·375² + j·500²·375)/(500² + 375²) = 180 + j240 Ω`, `|Z_p| = 300 Ω`\n- Eredő: `Z = j145 + 180 + j240 = 180 + j385 Ω`, `|Z| = √(180² + 385²) = 425 Ω` → 1.c: 425 (H)\n- `Î = 8,5/425 = 20 mA`\n- 1.a `Û_L1 = 20 mA·145 Ω = 2,9 V` (J)\n- 1.b `Û_p = 20 mA·300 Ω = 6 V`; az R-ágban `Î_R = 6/500 = 12 mA` (A). R₁ és R₂ sorban van, tehát mindkettőn 12 mA folyik.\n- 1.d `P = ½·Î²·Re(Z) = ½·0,02²·180 = 36 mW` (B); ellenőrzés: `½·0,012²·500 = 36 mW`.\n\nYMI-ellenőrzés (L₁ = 570 mH, Û = 11,1 V): `Z = 180 + j525 Ω`, `|Z| = 555 Ω`, Î = 20 mA, `Û_R2 = 12 mA·25 Ω = 0,3 V`, `Î_R2 = 12 mA`, P = 36 mW – ez pontosan a hivatalos kulcs (F, H, B, C)."
+        }
+      ]
+    },
+    {
+      "title": "PSZ1 – II. rész: Bode-diagram (15 p)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Átviteli függvény, decibel, töréspont",
+          "body": "A komplex átviteli függvény a kimenet és a bemenet komplex hányadosa: `ā(ω) = Û_ki/Û_be = a(ω)·e^(jφ(ω))`. Két valós függvényt ad:\n\n- amplitúdómenet `a(ω) = |ā(ω)|` – hányszorosára változik az amplitúdó (mértékegység nélküli);\n- fázismenet `φ(ω)` – mennyivel tolja el a fázist.\n\nA Bode-diagram ezt a kettőt ábrázolja logaritmikus ω-tengelyen; az amplitúdót decibelben: `a_dB = 20·lg a`. Fontos értékek: 1 → 0 dB, 10 → 20 dB, 0,1 → −20 dB, 0,01 → −40 dB, 1/√2 → −3,01 dB, 2/3 → −3,5 dB.\n\nEgy törésponttal rendelkező szűrő normalizált átviteli függvénye `1/(1 + jω/ω₀)` vagy `(jω/ω₀)/(1 + jω/ω₀)`, ahol ω₀ a törésponti (levágási) körfrekvencia: RC-nél `ω₀ = 1/(RC)`, RL-nél `ω₀ = R/L`. Miért? A nevezőben az „1” mértékegység nélküli, így jωRC is az – tehát RC mértékegysége s/rad, a reciproka körfrekvencia.\n\nTörtvonalas közelítés: ω ≪ ω₀ és ω ≫ ω₀ esetén az 1 vagy a jω/ω₀ tag elhanyagolható, és egyenes szakaszokat kapunk. A közelítés legnagyobb hibája a töréspontban 3,01 dB; a fázisnál a 0–90°-os sáv legfeljebb kb. 5%-a."
+        },
+        {
+          "type": "concept",
+          "title": "Az RC, CR, LR és RL szűrők összefoglalása",
+          "body": "Elnevezés: az első betű a soros (felső) elem, a második az, amelyiken a kimenetet mérjük.\n\n- RC (soros R, kimenet a C-n): `ā = 1/(1 + jω/ω₀)`, `ω₀ = 1/(RC)` – aluláteresztő (LPF).\n- LR (soros L, kimenet az R-en): `ā = 1/(1 + jω/ω₀)`, `ω₀ = R/L` – aluláteresztő.\n- CR (soros C, kimenet az R-en): `ā = (jω/ω₀)/(1 + jω/ω₀)`, `ω₀ = 1/(RC)` – felüláteresztő (HPF).\n- RL (soros R, kimenet az L-en): `ā = (jω/ω₀)/(1 + jω/ω₀)`, `ω₀ = R/L` – felüláteresztő.\n\nAluláteresztő törtvonalas Bode-diagramja: amplitúdó 0 dB ω₀-ig, felette −20 dB/dekád egyenes (`a_dB = −20·lg(ω/ω₀)`); fázis 0° ω₀/10-ig, −90° 10·ω₀-tól, közte egyenes, ω₀-nál −45°.\n\nFelüláteresztő: amplitúdó ω₀ alatt +20 dB/dekád egyenes (`a_dB = 20·lg(ω/ω₀)`), ω₀ felett 0 dB; fázis +90° ω₀/10-ig, 0° 10·ω₀-tól, ω₀-nál +45°.\n\nFizikai ellenőrzés: kis frekvencián a kondenzátor szakadás (`|Z_C| → ∞`), a tekercs rövidzár; nagy frekvencián fordítva. Pl. CR: kis ω-n a soros C nem enged át semmit, a kimenet 0 → felüláteresztő. RL: kis ω-n a kimeneti L rövidzár → kimenet 0 → felüláteresztő.",
+          "figure": {
+            "src": "/gamf/jelek/rc-cr-lr-rl-szurok.svg",
+            "alt": "Négy kapcsolási rajz, mindegyik bal oldalán az u_be bemeneti, jobb oldalán az u_ki kimeneti kapocspár. RC: soros R, kimenet a C-n – aluláteresztő. CR: soros C, kimenet az R-en – felüláteresztő. LR: soros L, kimenet az R-en – aluláteresztő. RL: soros R, kimenet az L-en – felüláteresztő. Alattuk a töréspont: ω₀ = 1/(RC), illetve ω₀ = R/L.",
+            "width": 480,
+            "height": 262,
+            "caption": "Az első betű a soros elem, a második az, amelyiken a kimenetet mérjük"
+          }
+        },
+        {
+          "type": "code",
+          "title": "Bode-feladat pontszerző sablonja",
+          "body": "A PSZ1 koncepciója szerint a 15 pont így oszlik meg: feszültségosztó felírása (2 p), az átvitel azonosítása és a képlet „csinosítása” (2 p), normalizált alak (1 p); kisfrekvenciás vizsgálat számolással (3 p) és rajz (2 p); nagyfrekvenciás vizsgálat számolással (3 p) és rajz (2 p). Minden lépést írj le – a javítás kézi. Az alábbi példa a YHS tesztlap 2. feladata (CR kör, fázismenetet kérnek).",
+          "language": "text",
+          "code": "CR kör, R = 10 kΩ, C = 10 µF\n\n1) Feszültségosztó:\n   ā(ω) = Û_ki/Û_be = Z_R/(Z_R + Z_C) = R/(R + 1/(jωC))\n2) Csinosítás (számláló és nevező szorzása jωC-vel):\n   ā(ω) = jωRC/(1 + jωRC)\n3) Normalizálás:  ω₀ = 1/(RC) = 1/(10⁴·10⁻⁵) = 10 rad/s\n   ā(ω) = (jω/ω₀)/(1 + jω/ω₀)\n4) ω ≪ ω₀:  ā ≈ jω/ω₀   →  a = ω/ω₀\n   a_dB = 20·lg ω − 20·lg ω₀ = 20·lg ω − 20     (+20 dB/dekád)\n   φ = arg(j) = +90°\n5) ω ≫ ω₀:  ā ≈ (jω/ω₀)/(jω/ω₀) = 1  →  0 dB,  φ = 0°\n6) Rajz: töréspont ω₀ = 10 (lg ω₀ = 1)\n   amplitúdó: ω = 1-nél −20 dB, ω = 10-nél 0 dB, felette vízszintes\n   fázis: +90° ω = 1-ig, +45° ω = 10-nél, 0° ω = 100-tól",
+          "notes": [
+            "Színes tollal rajzolni szabad, sőt ajánlott.",
+            "A törtvonalas fázismenet a töréspont előtt és után egy-egy dekádon át egyenes.",
+            "Mindig írd fel a két határesetet képlettel is – a rajz önmagában csak 2-2 pontot ér."
+          ]
+        },
+        {
+          "type": "task",
+          "title": "Hivatalos minta, II. rész: bemenettel párhuzamos R, utána CR kör",
+          "body": "A bemenettel párhuzamosan egy R, utána soros C, a kimeneten R (R = 1 kΩ, C = 10 µF). Vizsgálja meg a kapcsolást, határozza meg az átviteli függvényt, majd állítsa elő a Bode-diagramot (15 p).",
+          "solution": "1. A bal oldali R közvetlenül a bemenetre van kötve, így a feszültsége maga u_be – a kimenetet nem befolyásolja. Csak a jobb oldali CR kört kell vizsgálni (ezt mondja a hivatalos megoldás is).\n\n2. Feszültségosztó: `ā(ω) = R/(R + 1/(jωC)) = jωRC/(1 + jωRC) = (jω/ω₀)/(1 + jω/ω₀)`.\n\n3. `ω₀ = 1/(RC) = 1/(1000·10·10⁻⁶) = 100 rad/s` (lg ω₀ = 2).\n\n4. Kis frekvencia (ω ≪ 100): `ā ≈ jω/ω₀`, `a_dB = 20·lg ω − 40`. Pontok: ω = 1 → −40 dB, ω = 10 → −20 dB, ω = 100 → 0 dB; meredekség +20 dB/dekád. Fázis +90°.\n\n5. Nagy frekvencia (ω ≫ 100): `ā ≈ 1` → 0 dB, fázis 0°.\n\n6. Rajz: felüláteresztő (HPF). Amplitúdó: +20 dB/dekádos egyenes, amely ω = 100-nál éri el a 0 dB-t, utána vízszintes. Fázis (ha kérik): +90° ω = 10-ig, ω = 100-nál +45°, ω = 1000-től 0°. A valódi görbe ω₀-nál 3,01 dB-lel a töréspont alatt halad.",
+          "figure": {
+            "src": "/gamf/jelek/bode-cr-w0-100.svg",
+            "alt": "A CR felüláteresztő kör Bode-diagramja ω₀ = 100 rad/s törésponttal, logaritmikus ω-tengelyen 1-től 10⁴ rad/s-ig. Felül az amplitúdómenet: a törtvonalas közelítés ω = 1-nél −40 dB, ω = 10-nél −20 dB, ω = 100-nál 0 dB (+20 dB/dekád), utána vízszintes; a valódi görbe a töréspontban −3 dB. Alul a fázismenet: +90° ω = 10-ig, ω₀-nál +45°, ω = 1000-től 0°; a valódi görbe ettől kissé eltér.",
+            "width": 480,
+            "height": 300,
+            "caption": "CR kör, ω₀ = 100 rad/s: törtvonalas közelítés és valódi görbe"
+          }
+        },
+        {
+          "type": "task",
+          "title": "EHY tesztlap, 2. feladat: LR kör amplitúdómenete – tipikus hiba",
+          "body": "Soros L, a kimenet az R-en (R = 330 Ω, L = 3,3 H). Elemezze az átvitelt, adja meg a törtvonalas Bode-diagram amplitúdómenetét. A kitöltött lap fotóján ω₀ = 10 rad/s szerepel – keresd meg a hibát!",
+          "solution": "1. Feszültségosztó: `ā(ω) = Z_R/(Z_R + Z_L) = R/(R + jωL)`; R-rel osztva: `ā(ω) = 1/(1 + jωL/R) = 1/(1 + jω/ω₀)`.\n\n2. `ω₀ = R/L = 330/3,3 = 100 rad/s`. A fotón `33/3,3 = 10` áll: a 330 Ω-ból 33 lett, ezért a töréspont egy dekáddal rossz helyre került.\n\n3. ω ≪ ω₀: `ā ≈ 1` → 0 dB, fázis 0°.\n\n4. ω ≫ ω₀: `ā ≈ 1/(jω/ω₀) = −j·ω₀/ω`, `a = ω₀/ω`, `a_dB = −20·lg ω + 40`. Pontok: ω = 1000 → −20 dB, ω = 10⁴ → −40 dB, ω = 10⁵ → −60 dB.\n\n5. Aluláteresztő (LPF): 0 dB-es vízszintes ω = 100-ig, onnan −20 dB/dekád. A fázis 0°-ról ω₀-nál −45°-on át −90°-ra megy.\n\nTanulság: ω₀-t mindig ellenőrizd a mértékegységekkel (Ω/H = 1/s), és nézd meg, hogy a töréspont „kerek” helyre esik-e a diagram tartományán belül.",
+          "figure": {
+            "src": "/gamf/jelek/bode-lr-hibas-torespont.svg",
+            "alt": "Az LR aluláteresztő kör törtvonalas amplitúdómenete logaritmikus ω-tengelyen 1-től 10⁵ rad/s-ig. A helyes görbe (folytonos) 0 dB ω₀ = R/L = 330/3,3 = 100 rad/s-ig, onnan −20 dB/dekád: ω = 10³-nál −20 dB, 10⁴-nél −40 dB, 10⁵-nél −60 dB. Szaggatott vonallal a fotón szereplő hibás változat, amelynek töréspontja 33/3,3 = 10 rad/s, így egy dekáddal balra tolódik.",
+            "width": 480,
+            "height": 282,
+            "caption": "330 Ω helyett 33 Ω-mal a töréspont egy dekáddal rossz helyre kerül"
+          }
+        }
+      ]
+    },
+    {
+      "title": "PSZ1 – ellenőrizd magad",
+      "items": [
+        {
+          "type": "quiz",
+          "question": "Mekkora egy 100 mH-s tekercs impedanciája ω = 2000 rad/s-on?",
+          "options": [
+            {
+              "text": "j200 Ω",
+              "correct": true
+            },
+            {
+              "text": "−j200 Ω",
+              "correct": false
+            },
+            {
+              "text": "j200 000 Ω",
+              "correct": false
+            },
+            {
+              "text": "200 Ω (tisztán valós)",
+              "correct": false
+            }
+          ],
+          "explanation": "`Z_L = jωL = j·2000·0,1 = j200 Ω`. A −j a kondenzátorra jellemző; j200 000 Ω akkor jönne ki, ha az L-t mH-ben hagynád (100 helyett 0,1 H kell)."
+        },
+        {
+          "type": "quiz",
+          "question": "Az R₁ + (R₂ ∥ L) kapcsolásban mely állítások igazak az L feszültségére? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "Û·(Z_R2 × Z_L)/(Z_R1 + (Z_R2 × Z_L))",
+              "correct": true
+            },
+            {
+              "text": "Û·Z_L/(Z_R1 + Z_R2 + Z_L)",
+              "correct": false
+            },
+            {
+              "text": "Megegyezik R₂ feszültségével.",
+              "correct": true
+            },
+            {
+              "text": "Û·Z_R1/(Z_R1 + (Z_R2 × Z_L))",
+              "correct": false
+            }
+          ],
+          "explanation": "L és R₂ párhuzamos, tehát ugyanaz a feszültség jut rájuk; ezt a feszültségosztó adja, ahol a második soros tag a `Z_R2 × Z_L` replusz. A `Z_R1 + Z_R2 + Z_L` nevező tisztán soros kapcsolásra lenne igaz, az utolsó kifejezés pedig R₁ feszültsége."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy kapcsolás eredő impedanciája Z = 660 − j1120 Ω. Milyen a meddő teljesítmény előjele és a kapcsolás jellege?",
+          "options": [
+            {
+              "text": "Negatív, kapacitív",
+              "correct": true
+            },
+            {
+              "text": "Pozitív, induktív",
+              "correct": false
+            },
+            {
+              "text": "Pozitív, kapacitív",
+              "correct": false
+            },
+            {
+              "text": "Nulla, mert van benne ellenállás",
+              "correct": false
+            }
+          ],
+          "explanation": "`Q = ½·Î²·Im(Z)`, és Im(Z) = −1120 Ω < 0, tehát Q negatív – ez a kapacitív jelleg (az áram siet a feszültséghez képest). Ez az RTI tesztlap kapcsolása: Q = −56 mVAr."
+        },
+        {
+          "type": "quiz",
+          "question": "Mekkora a töréspont és mi a jellege egy RL körnek (soros R = 10 kΩ, a kimenet az L = 1 H tekercsen)?",
+          "options": [
+            {
+              "text": "ω₀ = 10⁴ rad/s, felüláteresztő",
+              "correct": true
+            },
+            {
+              "text": "ω₀ = 10⁴ rad/s, aluláteresztő",
+              "correct": false
+            },
+            {
+              "text": "ω₀ = 10⁻⁴ rad/s, felüláteresztő",
+              "correct": false
+            },
+            {
+              "text": "ω₀ = 10 rad/s, aluláteresztő",
+              "correct": false
+            }
+          ],
+          "explanation": "`ω₀ = R/L = 10 000/1 = 10⁴ rad/s`. Kis frekvencián a tekercs rövidzár, így a rajta mért kimenet 0 – magas frekvencián „nagy ellenállás”, ott a teljes bemenet rajta van: felüláteresztő. (TIL és YZX tesztlapok 2. feladata.)"
+        },
+        {
+          "type": "quiz",
+          "question": "Egy felüláteresztő CR kör töréspontja ω₀ = 100 rad/s. Mennyi a törtvonalas amplitúdómenet ω = 1 rad/s-on, és mennyi a valódi görbe értéke a töréspontban?",
+          "options": [
+            {
+              "text": "−40 dB, illetve kb. −3 dB",
+              "correct": true
+            },
+            {
+              "text": "−20 dB, illetve 0 dB",
+              "correct": false
+            },
+            {
+              "text": "0 dB, illetve −3 dB",
+              "correct": false
+            },
+            {
+              "text": "−40 dB, illetve −20 dB",
+              "correct": false
+            }
+          ],
+          "explanation": "Kis frekvencián `a_dB = 20·lg(ω/ω₀) = 20·lg(1/100) = −40 dB`. A töréspontban `|ā| = |j/(1 + j)| = 1/√2`, azaz −3,01 dB – ennyi a törtvonalas közelítés legnagyobb hibája."
+        }
+      ]
+    },
+    {
+      "title": "PSZ2 – alapok: Laplace-transzformáció és átviteli függvény",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Differenciálegyenletből átviteli függvény",
+          "body": "Jelölés: ẏ, ÿ, y‴ az y(t) kimenet első, második, harmadik deriváltja; ẋ, ẍ ugyanez az x(t) bemenetre.\n\nA Laplace-transzformáció (nulla kezdeti feltételekkel) a deriválást s-sel való szorzásra cseréli:\n\n- `ẏ → s·Y(s)`, `ÿ → s²·Y(s)`, `y‴ → s³·Y(s)`; ugyanígy x-re.\n- Linearitás: `C₁·x + C₂·y → C₁·X(s) + C₂·Y(s)`.\n\nEzért a differenciálegyenlet egyszerű törtté válik: `W(s) = Y(s)/X(s)` = (jobb oldal együtthatói s-hatványokkal) / (bal oldal együtthatói s-hatványokkal). Itt s = σ + jω komplex változó, X(s) és Y(s) a be- és kimenet transzformáltja, W(s) az átviteli függvény – a rendszer modellje az operátortartományban.\n\nPélda: `2ÿ + 52ẏ + 96y = 2ẋ + 98x` → `(2s² + 52s + 96)·Y = (2s + 98)·X` → `W(s) = (2s + 98)/(2s² + 52s + 96)`.\n\n„Legegyszerűbb alak”: ha a számlálóból és a nevezőből is kiemelhető ugyanaz a tényező (tipikusan s), egyszerűsíts! `y‴ + 7ÿ + 6ẏ = ẋ` → `W(s) = s/(s³ + 7s² + 6s) = 1/(s² + 7s + 6)`. De `(s² + 12s)/(s² + 17s + 66)` nem egyszerűsíthető, mert a nevezőnek nincs s tényezője."
+        },
+        {
+          "type": "concept",
+          "title": "Zérusok, pólusok, vizsgálójelek és végérték",
+          "body": "- Zérus: a számláló gyöke (`B(s) = 0`), ott W(s) = 0. Pólus: a nevező gyöke (`A(s) = 0`), ott W(s) végtelen. Mindig az egyszerűsített alakból határozd meg őket!\n- Gyökkeresés: ál-másodfokú `as² + bs = s(as + b)` → kiemelés; másodfokú → megoldóképlet; ál-harmadfokú `as³ + bs² + cs = s(as² + bs + c)` → kiemelés + megoldóképlet.\n- Ha a számláló konstans (pl. 1/(s² + 7s + 6)), nincs zérus.\n\nVizsgálójelek – a kimenet mindig `Y(s) = X(s)·W(s)`:\n\n- egységugrás 1(t) („bekapcsolás”): `X(s) = 1/s` → `Y(s) = W(s)/s`;\n- Dirac-impulzus δ(t) („pingelés”): `X(s) = 1` → `Y(s) = W(s)`, a kimenet maga az impulzusválasz (súlyfüggvény).\n\nVégérték: a tranziens tagok `e^(p·t)` alakúak, negatív pólusnál 0-hoz tartanak, így csak a p = 0 pólushoz tartozó állandó marad meg. Gyors képlet (beálló kimenetre): `y(∞) = lim(s→0) s·Y(s)`. Egységugrásnál ez `W(0)`; Dirac-impulzusnál csak akkor nem 0, ha W-nek van pólusa 0-ban.\n\nPéldák: a mintán `W(0) = 98/96 ≈ 1,0208`; a WHZ lap `(s² + 12s)/(s² + 17s + 66)` rendszerénél egységugrásra `W(0) = 0`."
+        },
+        {
+          "type": "concept",
+          "title": "Heaviside-féle kifejtés (inverz Laplace)",
+          "body": "Ha `Y(s) = B(s)/A(s)`, és A(s) gyökei (a p_i pólusok) különbözők és egyszeresek, akkor\n\n`Y(s) = ∑ [B(p_i)/A'(p_i)]·1/(s − p_i)`, és visszatranszformálva `y(t) = ∑ [B(p_i)/A'(p_i)]·e^(p_i·t)`.\n\n- A'(s) a nevező s szerinti deriváltja – Y(s) nevezőjéé, nem W(s)-é! Egységugrásnál ebben már benne van az 1/s-ből jövő s szorzó is.\n- A tesztlapon a „sablon” a `B(s)/A'(s)` tört.\n- Visszatranszformálás: `1/(s − p) → e^(p·t)`, `1/s → 1(t)`, vagyis p = 0-hoz konstans tag tartozik.\n\nMiért működik? Egyszeres gyöknél az `1/(s − p_i)` résztört együtthatója éppen B(p_i)/A'(p_i). Többszörös pólusnál nem alkalmazható (ott a klasszikus résztörtekre bontás kell, ezt Irányítástechnikából veszik) – a PSZ2 tesztlapjain minden pólus egyszeres volt.\n\nGyors ellenőrzés: `y(0+) = lim(s→∞) s·Y(s)`. Ha W(s) számlálójának foka kisebb a nevezőénél, egységugrásra y(0) = 0 – pl. a mintánál 1,0208 − 1,0682 + 0,0473 ≈ 0."
+        },
+        {
+          "type": "concept",
+          "title": "Komplex frekvenciafüggvény: s → jω",
+          "body": "Az `s → jω` („nemtriviális helyettesítés”) W(s)-ből a szinuszos jelekre vonatkozó komplex átviteli függvényt adja – ugyanazt, amit PSZ1-ben ā(ω)-nak hívtunk.\n\n- Helyettesítés: `s → jω`, `s² → −ω²`, `s³ → −jω³`.\n- Számlálót és nevezőt rendezd valós + j·képzetes alakra.\n- `W(jω) = √(Re_sz² + Im_sz²)/√(Re_n² + Im_n²) · e^(j(arctg(Im_sz/Re_sz) − arctg(Im_n/Re_n)))` (sz = számláló, n = nevező).\n\nPélda (minta): `W(jω) = (98 + j2ω)/((96 − 2ω²) + j52ω)` → `|W| = √(98² + (2ω)²)/√((96 − 2ω²)² + (52ω)²)`, `φ = arctg(2ω/98) − arctg(52ω/(96 − 2ω²))`.\n\nTipikus hibás opciók a tesztlapokon: hiányzó gyökjel, felcserélt arctg-tagok (előjelhiba), `66 + ω²` a helyes `66 − ω²` helyett, megfordított tört az arctg-ben.\n\nFigyelem (bizonytalan pont a hivatalos alakban): az arctg csak −90° és +90° közti szöget ad. Ha a valós rész negatív (pl. 96 − 2ω² < 0, azaz ω > √48 ≈ 6,93 rad/s), a pontos fázishoz ±180°-os korrekció kell – a gyakorlat 14. diája ezt külön kiemeli. A feleletválasztós lapokon a képlet ilyen korrekció nélkül szerepel, ott a formailag helyes kifejezést kell kiválasztani. Pl. ω = 100 rad/s-on a valódi fázis ≈ −101,5°, a korrekció nélküli képlet +78,5°-ot adna."
+        },
+        {
+          "type": "code",
+          "title": "PSZ2 lépésről lépésre (2.a–2.h)",
+          "body": "A tesztlapok kérdései mindig ebben a sorrendben követik egymást; ha egy lépés megvan, a következő szinte mechanikusan jön.",
+          "language": "text",
+          "code": "Adott: a·ÿ + b·ẏ + c·y = d·ẋ + e·x,  bemenet: 1(t) vagy δ(t)\n\n2.a  W(s) = (d·s + e)/(a·s² + b·s + c)      → egyszerűsíts, ha lehet!\n2.b  zérus:  d·s + e = 0  →  z = −e/d        (konstans számláló → nincs)\n2.c  pólusok: a·s² + b·s + c = 0 → p₁, p₂    (megoldóképlet)\n2.d  Y(s) = X(s)·W(s)\n       1(t): X = 1/s  →  Y = (d·s + e)/(a·s³ + b·s² + c·s)\n       δ(t): X = 1    →  Y = W(s)\n2.e  sablon: B(s)/A'(s), ahol Y = B/A\n       pl. A = a·s³ + b·s² + c·s  →  A' = 3a·s² + 2b·s + c\n2.f  y(t) = Σ B(pᵢ)/A'(pᵢ) · e^(pᵢ·t)     (Y összes pólusán, a 0-t is!)\n2.g  y(∞) = a p = 0 pólushoz tartozó konstans (ha nincs ilyen: 0)\n2.h  s → jω, valós/képzetes szétválasztás, |W| és φ",
+          "notes": [
+            "Pontok a tesztlapokon: 4 + 3 + 3 + 2 + 3 + 10 + 2 + 8 = 35 p; a 2.f (tranziens) ér a legtöbbet.",
+            "A válaszok között mindig van egységugrás- és Dirac-változat is: olvasd el, melyik a vizsgálójel!",
+            "A lapokon szereplő rendszerek pólusai 0 vagy negatívak voltak; ha pozitív pólus jön ki, keress előjelhibát."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PSZ2 – kidolgozott feladatok",
+      "items": [
+        {
+          "type": "task",
+          "title": "Hivatalos PSZ2-minta: 2ÿ + 52ẏ + 96y = 2ẋ + 98x, egységugrás",
+          "body": "Határozza meg: (1) a rendszer átviteli függvényét (4 p); (2) zérusát (3 p); (3) pólusait (3 p); (4) a komplex frekvenciafüggvényt (8 p); (5) a kimenetet az operátortartományban 1(t) bemenetre (3 p); (6) a kimenet időfüggvényét (10 p); (7) a végértéket (4 p).",
+          "solution": "1. `(2s² + 52s + 96)·Y(s) = (2s + 98)·X(s)` → `W(s) = (2s + 98)/(2s² + 52s + 96)`. Közös gyöktényező nincs; 2-vel egyszerűsítve `(s + 49)/(s² + 26s + 48)`.\n\n2. Zérus: `2s + 98 = 0` → `z = −49`.\n\n3. Pólusok: `s² + 26s + 48 = 0` → `s = (−26 ± √(676 − 192))/2 = (−26 ± 22)/2` → `p₁ = −2`, `p₂ = −24`.\n\n4. `s → jω`: `W(jω) = (98 + j2ω)/((96 − 2ω²) + j52ω)`, tehát `W(jω) = √(98² + (2ω)²)/√((96 − 2ω²)² + (52ω)²) · e^(j(arctg(2ω/98) − arctg(52ω/(96 − 2ω²))))`. (ω > √48 felett a második arctg-hez 180°-os korrekció kellene, lásd fent.)\n\n5. `Y(s) = (1/s)·W(s) = (2s + 98)/(2s³ + 52s² + 96s)`.\n\n6. Heaviside: `B(s) = 2s + 98`, `A(s) = 2s³ + 52s² + 96s`, `A'(s) = 6s² + 104s + 96`; Y pólusai: 0, −2, −24.\n\n- p = 0: `98/96 = 1,0208333`\n- p = −2: `(−4 + 98)/(24 − 208 + 96) = 94/(−88) = −1,0681818`\n- p = −24: `(−48 + 98)/(3456 − 2496 + 96) = 50/1056 = 0,0473485`\n\n`y(t) = 1,0208333 − 1,0681818·e^(−2t) + 0,0473485·e^(−24t)` – egyezik a hivatalos megoldással. Ellenőrzés: y(0) = 1,0208 − 1,0682 + 0,0473 ≈ 0.\n\n7. t → ∞ esetén az exponenciális tagok eltűnnek: `y(∞) = 1,0208333` (= W(0) = 98/96).",
+          "figure": {
+            "src": "/gamf/jelek/psz2-minta-ugrasvalasz.svg",
+            "alt": "Az y(t) = 1,0208 − 1,0682·e^(−2t) + 0,0473·e^(−24t) egységugrás-válasz grafikonja 0 és 3,2 s között: a görbe 0-ból indul, monoton nő, és a szaggatott vonallal jelölt y(∞) = 98/96 ≈ 1,0208 végértékhez tart.",
+            "width": 480,
+            "height": 236,
+            "caption": "A minta kimenete egységugrásra: y(0) = 0, a végérték W(0) = 98/96"
+          }
+        },
+        {
+          "type": "task",
+          "title": "WHZ tesztlap: ÿ + 17ẏ + 66y = ẍ + 12ẋ, egységugrás",
+          "body": "A 2.a–2.h feleletválasztós kérdések erre a rendszerre, egységugrás bemenettel. Hivatalos kulcs: H, A, A, H, E, D, C, E.",
+          "solution": "- 2.a `W(s) = (s² + 12s)/(s² + 17s + 66)` (H). A nevezőnek nincs s tényezője, így nem egyszerűsíthető.\n- 2.b Zérusok: `s(s + 12) = 0` → 0 és −12; a felkínáltak közül −12 (A).\n- 2.c Pólusok: `s² + 17s + 66 = (s + 6)(s + 11)` → −6, −11; a listában −6 (A).\n- 2.d `Y(s) = W(s)/s = (s + 12)/(s² + 17s + 66)` – az s itt kiesik (H).\n- 2.e `B(s) = s + 12`, `A(s) = s² + 17s + 66`, `A'(s) = 2s + 17` → sablon `(s + 12)/(2s + 17)` (E).\n- 2.f p = −6: `6/5`; p = −11: `1/(−5) = −1/5` → `y(t) = (6/5)·e^(−6t) − (1/5)·e^(−11t)` (D). Nincs konstans tag, mert Y-nak nincs pólusa 0-ban.\n- 2.g `y(∞) = 0` (C): W(0) = 0, a rendszer deriváló jellegű, az állandó bemenetet nem engedi át.\n- 2.h `W(jω) = (−ω² + j12ω)/((66 − ω²) + j17ω)` → `√((−ω²)² + (12ω)²)/√((66 − ω²)² + (17ω)²) · e^(j(arctg(12ω/(−ω²)) − arctg(17ω/(66 − ω²))))` (E). Az A opcióban fel vannak cserélve az arctg-tagok, a B-ből hiányzik a nevező gyökjele, a D-ben `66 + ω²` áll.\n\nÉrdekesség: itt a számláló és a nevező foka egyenlő, ezért y(0) = 6/5 − 1/5 = 1 (nem 0) – ez megegyezik `lim(s→∞) s·Y(s) = 1` értékével."
+        },
+        {
+          "type": "task",
+          "title": "WMU tesztlap (fotóról): y‴ + 12ÿ + 35ẏ = ẋ + 13x, Dirac-impulzus",
+          "body": "Harmadrendű rendszer Dirac-delta bemenettel, 2.a–2.h kérdések. A kitöltött lap fotóján több bekarikázott válasz hibás (2.c, 2.d, 2.f). Hivatalos kulcs ehhez a laphoz nincs a mappában; a válaszok saját, ellenőrzött számolásból vannak.",
+          "solution": "- 2.a `W(s) = (s + 13)/(s³ + 12s² + 35s)` (I). Nem egyszerűsíthető, mert a számlálóban nincs s tényező.\n- 2.b Zérus: `s + 13 = 0` → −13 (H).\n- 2.c Pólusok: `s(s² + 12s + 35) = s(s + 5)(s + 7)` → 0, −5, −7; a listából −7 (A). A fotón bekarikázott −8 rossz.\n- 2.d Dirac-bemenet: `X(s) = 1`, így `Y(s) = W(s) = (s + 13)/(s³ + 12s² + 35s)` (J). A fotón bekarikázott `(s + 13)/(s⁴ + 12s³ + 35s²)` az egységugrás-válasz lenne.\n- 2.e `A'(s) = 3s² + 24s + 35` → sablon `(s + 13)/(3s² + 24s + 35)` (H).\n- 2.f p = 0: `13/35`; p = −5: `8/(75 − 120 + 35) = 8/(−10) = −4/5`; p = −7: `6/(147 − 168 + 35) = 6/14 = 3/7`. Tehát `y(t) = 13/35 − (4/5)·e^(−5t) + (3/7)·e^(−7t)` (E). Ellenőrzés: y(0) = (13 − 28 + 15)/35 = 0.\n- 2.g `y(∞) = 13/35 ≈ 0,3714` (E). Dirac-bemenetre is nem nulla a végérték, mert W-nek pólusa van 0-ban (integráló jelleg).\n- 2.h `s³ → −jω³`, `s² → −ω²`: a nevező `−12ω² + j(35ω − ω³)`, a számláló `13 + jω` → `W(jω) = √(13² + ω²)/√((−12ω²)² + (35ω − ω³)²) · e^(j(arctg(ω/13) − arctg((35ω − ω³)/(−12ω²))))` (F)."
+        },
+        {
+          "type": "task",
+          "title": "EYJ tesztlap (fotóról): y‴ + 7ÿ + 6ẏ = ẋ, Dirac-impulzus – egyszerűsítés",
+          "body": "Ennél a lapnál a kulcs a „legegyszerűbb” átviteli függvény: a számlálóban és a nevezőben is van s. A fotón a 2.d bekarikázott válasza hibás. Hivatalos kulcs nincs a mappában; saját, ellenőrzött számolás.",
+          "solution": "- 2.a `W(s) = s/(s³ + 7s² + 6s) = 1/(s² + 7s + 6)` (C) – s-sel egyszerűsítettünk.\n- 2.b A számláló konstans → nincs zérus (J: „Nincs”).\n- 2.c `s² + 7s + 6 = (s + 1)(s + 6)` → −1, −6; a listában −1 (D).\n- 2.d Dirac: `Y(s) = W(s) = 1/(s² + 7s + 6)` (D). A fotón bekarikázott `1/(s³ + 7s² + 6s)` az egységugrás-válasz – rossz.\n- 2.e `A'(s) = 2s + 7` → sablon `1/(2s + 7)` (J).\n- 2.f p = −1: `1/5`; p = −6: `1/(−5) = −1/5` → `y(t) = (1/5)·e^(−t) − (1/5)·e^(−6t)` (E).\n- 2.g `y(∞) = 0` (F) – nincs 0-beli pólus, az impulzus hatása lecseng.\n- 2.h `W(jω) = 1/((6 − ω²) + j7ω) = 1/√((6 − ω²)² + (7ω)²) · e^(j(0° − arctg(7ω/(6 − ω²))))` (A)."
+        }
+      ]
+    },
+    {
+      "title": "PSZ2 – ellenőrizd magad",
+      "items": [
+        {
+          "type": "quiz",
+          "question": "W(s) = 1/(s + 2), a bemenet egységugrás. Mi a kimenet Laplace-transzformáltja?",
+          "options": [
+            {
+              "text": "1/(s·(s + 2))",
+              "correct": true
+            },
+            {
+              "text": "1/(s + 2)",
+              "correct": false
+            },
+            {
+              "text": "s/(s + 2)",
+              "correct": false
+            },
+            {
+              "text": "1/(s + 2)²",
+              "correct": false
+            }
+          ],
+          "explanation": "`Y(s) = X(s)·W(s)`, és egységugrásnál `X(s) = 1/s`, így `Y(s) = 1/(s·(s + 2))`. Az 1/(s + 2) a Dirac-impulzusra adott válasz lenne."
+        },
+        {
+          "type": "quiz",
+          "question": "W(s) = (s + 3)/(s² + 5s + 4). Melyek a pólusok és a zérus?",
+          "options": [
+            {
+              "text": "Pólusok: −1 és −4; zérus: −3",
+              "correct": true
+            },
+            {
+              "text": "Pólusok: 1 és 4; zérus: 3",
+              "correct": false
+            },
+            {
+              "text": "Pólus: −3; zérusok: −1 és −4",
+              "correct": false
+            },
+            {
+              "text": "Pólusok: −1, −4 és 0; zérus: −3",
+              "correct": false
+            }
+          ],
+          "explanation": "`s² + 5s + 4 = (s + 1)(s + 4)` → pólusok −1 és −4 (a nevező gyökei); a számláló gyöke −3 a zérus. A 0 csak Y(s) pólusa lenne egységugrás-bemenetnél, a rendszeré nem."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik vizsgálójel esetén igaz, hogy a kimenet Laplace-transzformáltja maga az átviteli függvény (Y(s) = W(s))?",
+          "options": [
+            {
+              "text": "Dirac-impulzus δ(t)",
+              "correct": true
+            },
+            {
+              "text": "Egységugrás 1(t)",
+              "correct": false
+            },
+            {
+              "text": "Szinuszos jel",
+              "correct": false
+            },
+            {
+              "text": "Bármely bemenetre",
+              "correct": false
+            }
+          ],
+          "explanation": "δ(t) Laplace-transzformáltja 1, így `Y(s) = 1·W(s)`. Ezért a Dirac-impulzusra adott válasz (impulzusválasz, súlyfüggvény) a rendszer időtartománybeli „ujjlenyomata”."
+        },
+        {
+          "type": "quiz",
+          "question": "W(s) = (s + 10)/(s² + 7s + 10), a bemenet egységugrás. Milyen értéken állapodik meg a kimenet?",
+          "options": [
+            {
+              "text": "1",
+              "correct": true
+            },
+            {
+              "text": "0",
+              "correct": false
+            },
+            {
+              "text": "10",
+              "correct": false
+            },
+            {
+              "text": "0,1",
+              "correct": false
+            }
+          ],
+          "explanation": "Egységugrásnál `y(∞) = W(0) = 10/10 = 1`. Heaviside-dal ellenőrizve (pólusok 0, −2, −5; A' = 3s² + 14s + 10): `y(t) = 1 − (4/3)·e^(−2t) + (1/3)·e^(−5t)`, ami t → ∞ esetén 1-hez tart, és y(0) = 0."
+        }
+      ]
+    },
+    {
+      "title": "PSZ3 – alapok: diagramok olvasása",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Jelalak leolvasása: amplitúdó, periódus, fázistolás",
+          "body": "Két egymásra rajzolt szinuszról (bemenet és kimenet) ezeket olvassuk le:\n\n- Csúcsérték Û: a görbe legnagyobb kitérése a 0 vonaltól (nem csúcstól csúcsig!).\n- Effektív érték: `U = Û/√2` (a lapokon a kalap nélküli U). Pl. 3 V → 2,121 V.\n- Átvitel nagysága: `a = Û_ki/Û_be` (mértékegység nélküli); dB-ben `20·lg a`.\n- Periódusidő T: két szomszédos, azonos fázisú pont (két csúcs vagy két felfelé menő nullátmenet) távolsága. Pontosabb, ha több periódust mérsz, és osztasz.\n- `f = 1/T` [Hz], `ω = 2π/T = 2π·f` [rad/s]. A t tengely gyakran ms-ban van – számolás előtt válts s-ra!\n- Fáziseltérés: `Δφ = (Δt/T)·360°`, ahol Δt a két jel azonos pontjainak (pl. csúcsainak) időkülönbsége.\n\nElőjel: ha a kimenet később éri el a csúcsát (késik), Δφ negatív; ha korábban (siet), pozitív. A legközelebbi csúcspárt nézd, hogy |Δφ| ≤ 180° legyen. Ha a bemenet csúcsánál a kimenetnek völgye van, Δφ = ±180°, és a komplex átvitel `a·e^(j180°)` – ez egy negatív szorzó (invertálás)."
+        },
+        {
+          "type": "concept",
+          "title": "Bode-diagram leolvasása összetett (kompozit) jelre",
+          "body": "Lineáris rendszerre érvényes a szuperpozíció: a bemenetet komponensekre bontjuk, mindegyiket külön visszük át, és a kimeneteket összeadjuk.\n\nKomponensenként:\n\n- Megkeresed az ω-t a logaritmikus vízszintes tengelyen. A DC (állandó) tag ω = 0-nak felel meg: a diagram bal szélének értékét használd.\n- Leolvasod `a_dB`-t és φ-t, majd átváltasz: `a = 10^(a_dB/20)`. Pl. 10 dB → 3,162; 0 dB → 1; −1 dB → 0,891; −30 dB → 0,0316; −65 dB → 0,00056.\n- Kimeneti amplitúdó: `Û_ki = a·Û_be`; kimeneti fázis: `φ_ki = φ_be + φ(ω)`.\n- Ha a fázis ω → 0 felé ±180°, a DC tag előjelet vált; 0° esetén megmarad.\n\nLogaritmikus tengely: egy dekádon belül a beosztás nem egyenletes; 2·10^k a dekád kb. 30%-ánál, 5·10^k kb. 70%-ánál van (lg 2 ≈ 0,301, lg 5 ≈ 0,699). Pl. 8000 rad/s: lg 8000 ≈ 3,9, közvetlenül 10⁴ előtt.\n\nA leolvasás pontatlansága miatt a válaszok közül a legközelebbit válaszd; a hivatalos minta is több elfogadható eredményt ad meg."
+        }
+      ]
+    },
+    {
+      "title": "PSZ3 – kidolgozott feladatok",
+      "items": [
+        {
+          "type": "task",
+          "title": "Hivatalos PSZ3-minta, 1. rész: két jelalak leolvasása",
+          "body": "Két ábra, mindkettőn bemenet (szürke, csúcsérték 3 V) és kimenet (fekete, csúcsérték 2 V), a t tengely 0,42–0,54 s. Az első ábránál: Û_out, ω, Δφ, ā(ω); a másodiknál: U_in, f, a(ω), Δφ. Hivatalos megoldás: 2 V; ≈142 rad/s; 180°; (2/3)·e^(j180°), illetve 2,12 V; ≈16 Hz; 0,666; ≈−45°.",
+          "solution": "1. ábra:\n\n- `Û_out = 2 V` (a fekete görbe csúcsa).\n- Periódus: a bemenet csúcsai kb. 0,457 s és 0,501 s-nál vannak → `T ≈ 0,044 s`, `ω = 2π/T ≈ 2π/0,044 ≈ 143 rad/s` (a hivatalos ≈142 a leolvasási pontosságon belül egyezik).\n- Ahol a bemenetnek csúcsa van, ott a kimenetnek völgye: ellentétes fázis, `Δφ = 180°`.\n- `ā(ω) = (2/3)·e^(j180°)`: nagysága 2/3, szöge 180°, vagyis `ā = −0,667`.\n\n2. ábra:\n\n- `U_in` kalap nélkül az effektív érték: `3/√2 ≈ 2,12 V`.\n- A bemenet felfelé menő nullátmenetei kb. 0,440 s és 0,5025 s → `T ≈ 0,0625 s`, `f = 1/T ≈ 16 Hz`.\n- `a(ω) = 2/3 ≈ 0,667`.\n- A kimenet felfelé menő nullátmenete kb. 0,448 s, azaz Δt ≈ 0,008 s-mal később: `Δφ ≈ −(0,008/0,0625)·360° ≈ −46° ≈ −45°` (a kimenet késik, ezért negatív)."
+        },
+        {
+          "type": "task",
+          "title": "Hivatalos PSZ3-minta, 2. rész: kompozit jel egy lyukszűrőn",
+          "body": "Bemenet: `U_in(t) = 1 + 4·sin(1000t) + sin(100t)` V. A Bode-diagram egy lyukszűrőé (notch): az amplitúdó mindenhol kb. 0 dB, kivéve egy éles bemélyedést ω = 10³ rad/s-nál (kb. −65 dB); a fázis 0°-ról ω = 10³ felé −90°-ig csökken, ott +90°-ra ugrik, majd visszatér 0°-ra. Adja meg U_out(t)-t.",
+          "solution": "Szuperpozíció, három komponens:\n\n- DC tag (ω = 0): a diagram bal szélén 0 dB és 0° → a = 1, a kimeneten is 1 V.\n- `4·sin(1000t)`: pontosan a lyuk frekvenciáján. Kb. −65 dB → `a = 10^(−65/20) ≈ 5,6·10⁻⁴`, így `4·5,6·10⁻⁴ ≈ 0,0022 V`. A fázis itt az ugrás helye, −90° és +90° között bizonytalan; a hivatalos megoldás 0°-ot vesz, és ekkora amplitúdónál ez gyakorlatilag mindegy.\n- `sin(100t)`: ω = 10²-n kb. −1…0 dB és kb. −23° (−22…−25°) → `a = 10^(−1/20) ≈ 0,89` (vagy ≈ 1).\n\nEredmény: `U_out(t) ≈ 1 + 0,0022·sin(1000t) + 0,89·sin(100t − 23°)` V; a hivatalos megoldás az `1·sin(100t − 23°)` változatot is elfogadja.\n\nLényeg: a lyukszűrő az 1000 rad/s-os komponenst gyakorlatilag kiszűri, a többit kis fázistolással átengedi."
+        },
+        {
+          "type": "task",
+          "title": "LTQ tesztlap: jelalak leolvasása ms-os tengelyen",
+          "body": "A t tengely 0–110 ms. Bemenet (szaggatott): csúcs kb. 50 ms-nál, völgyek kb. 14 és 86 ms-nál, csúcsérték 3 V. Kimenet (folytonos): csúcsok kb. 28 és 100 ms-nál, csúcsérték kb. 2,4 V. Kérdések: 3.a a bemenet csúcsértéke [V]; 3.b az átvitel nagysága; 3.c a kimenet periódusideje [ms]; 3.d a kimenet körfrekvenciája [rad/s]; 3.e a kimenet fáziseltérése a bemenethez képest [°]. Hivatalos kulcs: E, E, B, D, G.",
+          "solution": "- 3.a `Û_be = 3 V` (E).\n- 3.b `a = 2,4/3 = 0,8` (E).\n- 3.c A kimenet két csúcsa 28 ms és 100 ms → `T = 72 ms` (B).\n- 3.d `ω = 2π/0,072 s ≈ 87,27 rad/s` (D). Csapda: a lehetőségek között ott van a 13,89 is – ez f Hz-ben (1/0,072 s), nem ω.\n- 3.e A kimenet csúcsa (28 ms) 22 ms-mal a bemenet csúcsa (50 ms) előtt van, tehát a kimenet siet: `Δφ = +(22/72)·360° = +110°` (G). A következő bemeneti csúcshoz mérve −250°-ot kapnál – ez ugyanaz a helyzet, de a ±180°-on belüli értéket kell megadni.",
+          "figure": {
+            "src": "/gamf/jelek/ltq-jelalak.svg",
+            "alt": "Két szinuszos jel 0 és 110 ms között. A bemenet (szaggatott) csúcsértéke 3 V, csúcsa 50 ms-nál, völgyei 14 és 86 ms-nál. A kimenet (folytonos) csúcsértéke 2,4 V, csúcsai 28 és 100 ms-nál. Bejelölve a T = 100 − 28 = 72 ms periódusidő és a kimenet és a bemenet csúcsa közti Δt = 22 ms, amiből Δφ = +110°.",
+            "width": 480,
+            "height": 296,
+            "caption": "A kimenet 22 ms-mal korábban éri el a csúcsát: Δφ = +(22/72)·360° = +110°"
+          }
+        },
+        {
+          "type": "task",
+          "title": "OUG tesztlap: háromkomponensű jel és Bode-diagram",
+          "body": "`u_in(t) = 2,5 + 2,9·cos(70t + 50°) + 2,0·cos(8000t + 105°)` V. A Bode-amplitúdómenet kis frekvencián 10 dB; ω ≈ 130 rad/s körül bemélyedés (≈ −9 dB), ω ≈ 220 körül éles csúcs (≈ +21 dB), utána −20 dB/dekáddal csökken (10³-nál ≈ −12 dB, 10⁴-nél ≈ −32 dB). A fázis 0°-ról ω ≈ 70 körül ≈ −55°-os minimumig megy, egy csúcs után nagy frekvencián −90°. Kérdések: 3.a a kimenet DC komponense; 3.b–3.c a 2. komponens csúcsértéke és fázisa; 3.d–3.e a 3. komponens csúcsértéke és fázisa. Hivatalos kulcs: F, D, G, H, F.",
+          "solution": "- 3.a DC (ω → 0): 10 dB és 0° → `a = 10^(10/20) ≈ 3,162` → `2,5·3,162 ≈ 7,906 V` (F).\n- 3.b ω = 70 rad/s: itt az amplitúdómenet ≈ 0 dB (a 10 dB-es szintről lefelé haladva éppen itt metszi a 0 dB-t) → `a ≈ 1` → `2,9 V` (D).\n- 3.c A fázis 70 rad/s-on ≈ −55° → `50° + (−55°) = −5°` (G).\n- 3.d ω = 8000: lg 8000 ≈ 3,9, a −20 dB/dekádos egyenesen `≈ −12 − 20·0,9 ≈ −30 dB` → `a ≈ 0,0316` → `2,0·0,0316 ≈ 0,0632 V` (H: 0,06325).\n- 3.e A fázis nagy frekvencián −90° → `105° − 90° = 15°` (F).\n\nA kulcsértékek pontosan 10 dB, 0 dB és −30 dB leolvasásnak felelnek meg – a feladatkészítő ilyen „kerek” értékekre gondolt, ezért bizonytalan leolvasásnál érdemes a legközelebbi kerek dB-értékkel számolni."
+        }
+      ]
+    },
+    {
+      "title": "PSZ3 – ellenőrizd magad",
+      "items": [
+        {
+          "type": "quiz",
+          "question": "A jel periódusideje T = 20 ms, a kimenet 5 ms-mal később éri el a csúcsát, mint a bemenet. Mekkora a fáziseltérés?",
+          "options": [
+            {
+              "text": "−90°",
+              "correct": true
+            },
+            {
+              "text": "+90°",
+              "correct": false
+            },
+            {
+              "text": "−45°",
+              "correct": false
+            },
+            {
+              "text": "−180°",
+              "correct": false
+            }
+          ],
+          "explanation": "`Δφ = (Δt/T)·360° = (5/20)·360° = 90°`, és mivel a kimenet késik, az előjel negatív: −90°."
+        },
+        {
+          "type": "quiz",
+          "question": "A Bode-diagramról egy adott ω-n −20 dB és −45° olvasható le. A bemenet ezen a frekvencián 3·cos(ωt + 30°) V. Mi a kimenet?",
+          "options": [
+            {
+              "text": "0,3·cos(ωt − 15°) V",
+              "correct": true
+            },
+            {
+              "text": "0,3·cos(ωt + 75°) V",
+              "correct": false
+            },
+            {
+              "text": "−60·cos(ωt − 15°) V",
+              "correct": false
+            },
+            {
+              "text": "0,03·cos(ωt − 15°) V",
+              "correct": false
+            }
+          ],
+          "explanation": "`a = 10^(−20/20) = 0,1`, így az amplitúdó `3·0,1 = 0,3 V`; a fázisok összeadódnak: `30° + (−45°) = −15°`. A dB-értéket nem szabad közvetlenül szorzóként használni (−60), és −20 dB nem 0,01 (az −40 dB lenne)."
+        },
+        {
+          "type": "quiz",
+          "question": "Mely állítások igazak a Bode-diagram logaritmikus ω-tengelyére? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "10 és 100 között ugyanakkora a távolság, mint 100 és 1000 között.",
+              "correct": true
+            },
+            {
+              "text": "Az ω = 50 rad/s a 10 és 100 közti szakasz felénél van.",
+              "correct": false
+            },
+            {
+              "text": "Az ω = 0 (DC) nem ábrázolható; a DC-tag átvitelét a diagram bal széléről olvassuk.",
+              "correct": true
+            },
+            {
+              "text": "Egy −20 dB/dekádos szakaszon egy dekád alatt az amplitúdó a tizedére csökken.",
+              "correct": true
+            }
+          ],
+          "explanation": "A tengely lg ω szerint egyenletes, ezért minden dekád egyforma hosszú. A 10–100 szakasz felénél `10^1,5 ≈ 31,6` van, az 50 a szakasz kb. 70%-ánál (lg 50 ≈ 1,7). lg 0 nem létezik, a DC-t a legkisebb ábrázolt frekvencia értékével közelítjük. −20 dB pontosan 0,1-szeres amplitúdót jelent."
+        }
+      ]
+    },
+    {
+      "title": "Tippek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Utolsó tanácsok a dolgozatok előtt",
+          "body": "- Mértékegységek: mH, µF, nF, kΩ, ms → alapegység, mielőtt számolsz. A legtöbb rossz válasz prefixhibából jön (pl. 330 Ω helyett 33 Ω).\n- Számológép: gyakorold a komplex módot (algebrai és exponenciális alak), vagy számolj nagyságokkal: `|Z₁/Z₂| = |Z₁|/|Z₂|`.\n- Feleletválasztásnál a legközelebbi értéket kell beírni; ha az eredményed messze van mindtől, nézd át a szerkezetet (soros vagy párhuzamos?) és a prefixeket.\n- PSZ1 Bode: a levezetés lépései külön pontot érnek – akkor is írd le a feszültségosztót, a normalizált alakot és a két határesetet, ha a rajz bizonytalan.\n- PSZ2: először döntsd el, mi a vizsgálójel (1(t) → 1/s, δ(t) → 1), és egyszerűsítsd W(s)-t. A Heaviside-képletben Y(s) pólusait és Y(s) nevezőjének deriváltját használd.\n- PSZ2 ellenőrzés: a konstans tag a végérték; az y(0) értéke `lim(s→∞) s·Y(s)` (szigorúan valódi W esetén egységugrásra 0).\n- PSZ3: T-t több periódusból mérd; a fázis előjelét az dönti el, melyik jel ér előbb csúcsra.\n- A mappában lévő kitöltött lapok fotóin több bekarikázott válasz hibás (pl. WMU 2.c, 2.d, 2.f; EYJ 2.d; EHY Bode ω₀) – ne azokból tanulj.\n- Gyakorlás: a ZIP-ekben 16 + 4 + 8 tesztlap van megoldókulccsal (_MO.txt). Érdemes 2–3 lapot időre (90 perc) végigszámolni, és csak utána megnézni a kulcsot."
+        }
+      ]
+    }
+  ]
+}

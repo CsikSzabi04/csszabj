@@ -1,0 +1,687 @@
+{
+  "title": "Villamosságtan – vizsgagyakorló",
+  "subjectIds": [
+    "villamossagtan"
+  ],
+  "intro": "Egyenáramú hálózatok számítása a vizsgán kért három módszerrel: Kirchhoff-egyenletek, szuperpozíció és Thevenin-helyettesítőkép. Először a módszerek magyarázata lépésekkel, ábrával és a tipikus hibákkal, utána a három korábbi vizsga mind a 10 feladata az eredeti kapcsolási rajzzal és kidolgozott, ellenőrzött megoldással, a végén önellenőrző kérdések. Próbáld meg előbb önállóan megoldani a feladatot, a megoldást csak ellenőrzésre nyisd ki. Előjelszabály az egész anyagban: a feszültség nyila a + pólustól a − pólus felé mutat (a hazai jegyzetek szokásos jelölése), az áramforrás nyila pedig a forrásáram irányát adja. Ha az órán a forrásfeszültség nyilát fordítva értelmeztétek, nézd meg a megoldások végén a „fordított konvenció” megjegyzést: a csak feszültségforrásos feladatokban ekkor minden áram előjelet vált, a vegyes (áram- és feszültségforrásos) feladatoknál külön megadtam a másik változat eredményét. A végén az elektrosztatikai beugró összes feladattípusa (töltés, térerősség, potenciál, munka, fluxus, kondenzátorok) is ki van dolgozva, utána a vizsgán várható feladatok listája és egy további Kirchhoff-feladat.",
+  "sources": [],
+  "sections": [
+    {
+      "title": "Módszerek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Kirchhoff-egyenletek",
+          "body": "A Kirchhoff-egyenletek módszere a legáltalánosabb: bármilyen lineáris hálózatra működik, cserébe annyi ismeretlen van, ahány ág. Ág: két csomópont közötti, elágazás nélküli szakasz, benne mindenhol ugyanaz az áram folyik. Csomópont: ahol legalább három ág találkozik.\n\n- I. törvény (csomóponti törvény): egy csomópontba befolyó áramok összege egyenlő a kifolyó áramok összegével, `ΣI_be = ΣI_ki`. Oka: a töltés nem halmozódik fel a csomópontban.\n- II. törvény (huroktörvény): bármely zárt hurok mentén körbejárva a feszültségek előjeles összege nulla, `ΣU = 0`. Oka: körbeérve ugyanarra a potenciálra jutunk vissza.\n\nLépések:\n- Számold meg a csomópontokat (cs) és az ágakat (á). Minden ágnak adj ismeretlen áramot (I₁, I₂ …) és felvett irányt. Az irány tetszőleges, a végén az előjel megmondja a valódit.\n- Írj fel cs − 1 csomóponti egyenletet. Az utolsó csomópont egyenlete a többiből következik, ezért nem független.\n- Írj fel á − (cs − 1) független hurokegyenletet. Síkban rajzolt hálózatnál a rajz „ablakai” (azok a hurkok, amelyek belsejében nincs másik ág) mindig függetlenek. Minden hurokhoz válassz körüljárási irányt.\n- Előjelek a hurokban: az ellenállás feszültsége `R·I`, a nyila az áram felvett irányába mutat, így a tag +, ha az áram iránya egyezik a körüljárással, és −, ha ellentétes. A forrásfeszültség +, ha a nyila a körüljárás irányába mutat, és −, ha ellentétes.\n- Oldd meg az á ismeretlenes lineáris egyenletrendszert (behelyettesítés, kiküszöbölés vagy Cramer-szabály).\n- Negatív eredmény: az áram valójában a felvett iránnyal ellentétesen folyik. Nem kell újraszámolni, csak értelmezni.\n\nAz ábrán: a csomópontra `I₁ + I₂ = I₃ + I₄`. A hurokban az óramutató járásával körbejárva az U forráson a nyíllal szemben haladunk (−U), az ellenállásokon az áram irányában (+R₁·I, +R₂·I), így `−U + R₁·I + R₂·I = 0`, vagyis `I = U/(R₁ + R₂)`.\n\nGyors ellenőrzés csomóponti potenciállal: ha a hálózatnak csak két csomópontja van (a vizsgafeladatok többsége ilyen), az alsót vedd 0 V-nak, a felső potenciálja legyen U_AB. Minden ágáram felírható U_AB-vel, például `I₁ = (U₁ − U_AB)/R₁`, és egyetlen csomóponti egyenletből kijön U_AB. Ezzel a Kirchhoff-eredmény pár perc alatt ellenőrizhető.\n\nTipikus hibák: cs darab csomóponti egyenletet felírni (az egyik fölösleges, és hiányozni fog egy hurokegyenlet); egy hurkon belül hol a feszültség-, hol az áramnyíl alapján dönteni az előjelről; ideális áramforrást tartalmazó ágon át hurkot felvenni. Az áramforrás feszültsége ismeretlen, az ágárama viszont ismert (a forrásáram), ezért azt az ágat egyszerűbb ismert áramként kezelni.",
+          "figure": {
+            "src": "/gamf/villanytan/kirchhoff-torvenyek.svg",
+            "alt": "Bal oldalon egy csomópont négy árammal: I₁ és I₂ befolyik, I₃ és I₄ kifolyik. Jobb oldalon egy hurok U feszültségforrással, R₁ és R₂ ellenállással, az óramutató járásával egyező körüljárási nyíllal, valamint az R₁·I és R₂·I feszültségnyilakkal.",
+            "width": 480,
+            "height": 260,
+            "caption": "Csomóponti törvény: I₁ + I₂ = I₃ + I₄. Huroktörvény: az óramutató járásával körbejárva −U + R₁·I + R₂·I = 0."
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Szuperpozíció elve",
+          "body": "Lineáris hálózatban (ideális források és állandó ellenállások) minden ágáram és feszültség az egyes források külön-külön létrehozott hatásainak összege. A több forrásos feladatot így egyforrásos részfeladatokra bontjuk, ezeket pedig már csak soros/párhuzamos összevonással, feszültség- és áramosztóval kell megoldani, egyenletrendszer nélkül.\n\nLépések:\n- Válassz ki egy forrást, a többit kapcsold ki.\n- Kikapcsolt ideális feszültségforrás: U = 0, vagyis a helyére rövidzár (sima vezeték) kerül.\n- Kikapcsolt ideális áramforrás: I = 0, vagyis a helyére szakadás kerül (az ág kimarad).\n- A forrásokkal sorba kötött belső ellenállások a helyükön maradnak, csak az ideális forrás „tűnik el”.\n- Számold ki a keresett áramot ebben a részállapotban (I′), és jelöld a rajzon a tényleges irányát.\n- Ismételd meg a többi forrással (I″, I‴ …).\n- Add össze előjelhelyesen: válassz közös referenciairányt; a vele egyező részáram +, az ellentétes −. Például `I = I′ − I″`, ha I″ a referenciával szemben folyik.\n\nEllenőrzés: a végeredményre minden csomópontban teljesülnie kell a csomóponti törvénynek. Kevés csomópontú hálózatnál egy csomóponti potenciálos számolás néhány sorban visszaigazolja az eredményt.\n\nAz ábrán: az eredeti hálózatban I₂ a keresett áram. Az 1. részállapotban csak U hat (az áramforrás helyén szakadás), a 2.-ban csak I (a feszültségforrás helyén rövidzár), és `I₂ = I₂′ + I₂″`.\n\nTipikus hibák: a szabályt fordítva megjegyezni (áramforrás helyére rövidzár). Emlékeztető: a kikapcsolt forrás „nem csinál semmit”: a feszültségforrás nem tart fenn feszültséget (0 V, tehát vezeték), az áramforrás nem hajt áramot (0 A, tehát szakadás). Másik gyakori hiba a részáramok nagyságát irány nélkül összeadni. Teljesítményt nem szabad szuperponálni: `P = R·I²` nem lineáris, ezért előbb az áramokat kell összegezni, és csak utána számolni teljesítményt.",
+          "figure": {
+            "src": "/gamf/villanytan/szuperpozicio.svg",
+            "alt": "Felül az eredeti hálózat: U feszültségforrás, R₁, a vizsgált R₂ és I áramforrás. Alul a két részállapot: az elsőben csak U hat, az áramforrás helyén szakadás (két nyitott kapocs); a másodikban csak I hat, a feszültségforrás helyén rövidzár.",
+            "width": 480,
+            "height": 288,
+            "caption": "Az eredeti hálózat I₂ árama a két részállapot áramainak előjelhelyes összege."
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Thevenin-helyettesítőkép",
+          "body": "Thevenin tétele: bármely lineáris hálózat két kiválasztott kapocs (A és B) felől nézve helyettesíthető egyetlen ideális feszültségforrással (U₀) és egy vele sorba kötött belső ellenállással (Rb). Ha csak egyetlen ellenállás árama vagy feszültsége a kérdés, a hálózat többi részét így egy egyszerű, egyhurkos körre cseréljük.\n\nLépések:\n- Vedd ki a vizsgált R ellenállást: a két kapcsa lesz az A és a B pont.\n- U₀ (üresjárási feszültség): az A–B pontok közti feszültség, amikor R nincs bekötve. Rendszerint egy terheletlen feszültségosztóval kijön. Hasznos: ha egy ellenálláson nem folyik áram (mert az egyik vége „lóg”), azon nincs feszültség, a két vége azonos potenciálon van.\n- Rb (belső ellenállás): kapcsold ki a forrásokat (feszültségforrás helyére rövidzár, áramforrás helyére szakadás), és számold ki az A–B kapcsok felől látott eredő ellenállást.\n- Kösd vissza R-t a helyettesítő körre: `I = U₀/(Rb + R)` és `U_R = I·R = U₀·R/(Rb + R)` – ez maga is egy feszültségosztó.\n\nEllenőrzés: U_R mindig kisebb U₀-nál. Egyforrású hálózatnál a teljes kör soros/párhuzamos összevonással közvetlenül is gyorsan végigszámolható. A kapcsok rövidzárási árama `I_z = U₀/Rb`; ez a Norton-helyettesítés forrásárama.\n\nTipikus hibák: U₀ számolásakor bent hagyni a vizsgált ellenállást; Rb-nél a források kikapcsolása után rosszul látni, mi mivel párhuzamos. Segít, ha a forrásmentes hálózatot átrajzolod úgy, hogy A felül, B alul legyen, és A-ból indulva követed az utakat B-ig. A rövidzárrá tett feszültségforrás két oldala egyetlen csomópont lesz.",
+          "figure": {
+            "src": "/gamf/villanytan/thevenin-helyettesites.svg",
+            "alt": "Bal oldalon egy lineáris hálózatot jelképező doboz A és B kapoccsal, köztük az U₀ üresjárási feszültség nyila. Nyíl mutat a jobb oldali helyettesítő körre: U₀ feszültségforrás, vele sorban Rb, majd az A–B kapcsokra kötött R terhelés, I árammal és U_R feszültséggel.",
+            "width": 480,
+            "height": 262,
+            "caption": "Bal oldalt a hálózat a vizsgált R nélkül: A–B kapcsain U₀ mérhető. Jobb oldalt az U₀ forrásból és Rb-ből álló helyettesítő kör a visszakötött R terheléssel."
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Soros és párhuzamos eredő, feszültségosztó, áramosztó",
+          "body": "Ezek mindhárom módszerben előkerülnek: a szuperpozíció és a Thevenin-módszer részfeladatai szinte csak ezekből állnak.\n\n- Soros kapcsolás (ugyanaz az áram folyik át rajtuk): `Re = R₁ + R₂ + …`. A soros eredő nagyobb bármelyik tagnál.\n- Párhuzamos kapcsolás (ugyanaz a feszültség jut rájuk): `1/Re = 1/R₁ + 1/R₂ + …`, két ellenállásra `Re = R₁·R₂/(R₁ + R₂)`. Rövid jelölése a „replusz”: `R₁ × R₂`. A párhuzamos eredő kisebb a legkisebb tagnál; n darab egyforma R párhuzamosan `R/n`.\n- Feszültségosztó (terheletlen, sorba kötött R₁ és R₂ az U feszültségen): `U₂ = U·R₂/(R₁ + R₂)`. A feszültség az ellenállások arányában oszlik meg, a nagyobb ellenállásra jut a nagyobb feszültség.\n- Áramosztó (két párhuzamos ág, I az összáram): `I₁ = I·R₂/(R₁ + R₂)`. A számlálóban a másik ág ellenállása áll, mert a kisebb ellenálláson folyik a nagyobb áram. Több ágra vezetésekkel: `I₁ = I·G₁/(G₁ + G₂ + …)`, ahol `G = 1/R`.\n\nMi mivel soros vagy párhuzamos? Két elem soros, ha a közös pontjukhoz más nem csatlakozik. Párhuzamos, ha mindkét végük ugyanahhoz a két csomóponthoz kötődik. Az ellenállás nélküli vezetékkel összekötött pontok egyetlen csomópontot alkotnak, ezért a rövidzárrá tett feszültségforrás két oldala is egy pont lesz.\n\nPélda (a 2. vizsga 3. feladatából): R₁ = R₂ = 20 Ω és U = 80 V esetén a terheletlen osztó `U₂ = 80·20/40 = 40 V`, és `R₁ × R₂ = 20·20/40 = 10 Ω`.\n\nTipikus hiba: a feszültségosztó képletét terhelt osztóra alkalmazni. Ha R₂-vel párhuzamosan még más ág is lóg, előbb azzal össze kell vonni R₂-t, és az eredővel kell osztani.",
+          "figure": {
+            "src": "/gamf/villanytan/feszultseg-es-aramoszto.svg",
+            "alt": "Bal oldalon U feszültségforrás sorba kötött R₁ és R₂ ellenállással, mellettük az U₁ és U₂ feszültségnyíl, alatta az U₂ = U·R₂/(R₁ + R₂) képlet. Jobb oldalon I áramforrás két párhuzamos ellenállásra (R₁, R₂) dolgozik I₁ és I₂ ágárammal, alatta az I₁ = I·R₂/(R₁ + R₂) képlet.",
+            "width": 480,
+            "height": 266,
+            "caption": "Bal oldalt a soros R₁–R₂ a feszültséget osztja meg, jobb oldalt a párhuzamos R₁–R₂ az áramot (a számlálóban a másik ág ellenállása áll)."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Az 1. vizsga feladatai",
+      "items": [
+        {
+          "type": "task",
+          "title": "1. feladat · 30 pont – Kirchhoff-egyenletek",
+          "body": "Számítsuk ki az ábrán látható hálózat ágáramait a Kirchhoff-egyenletek módszerével!\n\nAdatok: U₁ = 7 V, U₂ = 10 V, Rb1 = 5 Ω, Rb2 = 1 Ω, R = 4 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v1-1.png",
+            "alt": "Kapcsolási rajz: két csomópont között három párhuzamos ág. Bal oldalt az U₁ forrás és alatta Rb1, középen Rb2 és alatta az U₂ forrás, jobb oldalt az R ellenállás. Mindkét forrásfeszültség nyila lefelé mutat.",
+            "width": 222,
+            "height": 211,
+            "caption": "1. vizsga, 1. feladat: két valós feszültséggenerátor (U₁, Rb1 és U₂, Rb2) közös R terhelésen."
+          },
+          "solution": "Előjelszabály: a feszültségnyíl a + pólustól a − felé mutat, így mindkét forrás felső kapcsa a +. Csomópontok: felső A és alsó B (cs = 2); ágak: bal (U₁, Rb1), középső (Rb2, U₂) és R (á = 3). Kell 1 csomóponti és 2 hurokegyenlet.\n\nFelvett irányok: I₁ a bal ágban felfelé (B → A), I₂ a középső ágban felfelé, I₃ az R-en lefelé.\n\n- A csomópont: `I₁ + I₂ = I₃`\n- bal hurok (bal és középső ág, óramutató járásával – fel a bal ágon, le a középsőn): `Rb1·I₁ − U₁ + U₂ − Rb2·I₂ = 0`, számokkal `5·I₁ − I₂ = −3`\n- jobb hurok (középső ág és R, óramutató járásával – fel a középső ágon, le R-en): `−U₂ + Rb2·I₂ + R·I₃ = 0`, számokkal `I₂ + 4·I₃ = 10`\n\nMegoldás: a jobb hurokból `I₂ = 10 − 4·I₃`, a csomópontból `I₁ = I₃ − I₂ = 5·I₃ − 10`. Ezeket a bal hurokba írva `5·(5·I₃ − 10) − (10 − 4·I₃) = −3`, vagyis `29·I₃ = 57`.\n\n- `I₃ = 57/29 ≈ 1,966 A`: R-en lefelé folyik\n- `I₂ = 10 − 4·57/29 = 62/29 ≈ 2,138 A`: felfelé, U₂ a + kapcsán adja le\n- `I₁ = 57/29 − 62/29 = −5/29 ≈ −0,172 A`: a negatív előjel szerint a bal ágban 0,172 A folyik lefelé, vagyis a nagyobb U₂ „tölti” az U₁ generátort\n\nEllenőrzés csomóponti potenciállal: B = 0 V, `U_AB = R·I₃ = 4·57/29 ≈ 7,862 V`. Ebből `I₁ = (U₁ − U_AB)/Rb1 = (7 − 7,862)/5 ≈ −0,172 A` és `I₂ = (U₂ − U_AB)/Rb2 = 10 − 7,862 ≈ 2,138 A` – egyezik. Egyetlen egyenletként: `(7 − U)/5 + (10 − U)/1 = U/4`, ebből `U = 228/29 V`.\n\nFordított konvenció (nyíl a − pólustól a + felé): mindkét forrás polaritása megfordul, így minden áram előjelet vált, a nagyságok változatlanok."
+        },
+        {
+          "type": "task",
+          "title": "2. feladat · 30 pont – szuperpozíció",
+          "body": "Számítsuk ki az ábrán látható hálózat ágáramait a szuperpozíció elv módszerével!\n\nAdatok: I = 4 A, U = 5 V, R₁ = 1 Ω, R₂ = 2 Ω, R₃ = 3 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v1-2.png",
+            "alt": "Kapcsolási rajz: bal oldalt az I áramforrás (nyila lefelé), felette R₁ a felső középső csomópontig; középen R₃ a felső és az alsó csomópont között; jobb oldalt R₂ és az U feszültségforrás (nyila lefelé) sorosan.",
+            "width": 323,
+            "height": 144,
+            "caption": "1. vizsga, 2. feladat: áramforrás és feszültségforrás, közös R₃ ággal."
+          },
+          "solution": "Jelölés: N a felső középső csomópont, az alsó vezeték 0 V. Előjelszabály: U nyila lefelé mutat, tehát a forrás felső kapcsa (R₂ felé) a +. Az áramforrás nyila lefelé mutat: a saját ágában lefelé hajtja a 4 A-t.\n\nRögtön látszik: R₁ az áramforrással sorba van kötve, ezért rajta mindig a forrásáram folyik: `I_R1 = 4 A`, N felől a forrás felé (jobbról balra).\n\n1. részállapot – csak I hat (U helyén rövidzár):\n- R₂ és R₃ párhuzamosan kapcsolódik N és az alsó vezeték közé; a 4 A az alsó vezetékből ezeken át jut fel N-be\n- áramosztóval R₃-on felfelé: `I_R3′ = 4·R₂/(R₂ + R₃) = 4·2/5 = 1,6 A`\n- R₂-n jobbról balra (N felé): `I_R2′ = 4·R₃/(R₂ + R₃) = 4·3/5 = 2,4 A`\n\n2. részállapot – csak U hat (I helyén szakadás):\n- az R₁ ágban nem folyik áram, U az R₂–R₃ soros körre dolgozik\n- `I″ = U/(R₂ + R₃) = 5/5 = 1 A`, a + kapocsból R₂-n jobbról balra, R₃-on lefelé folyik\n\nÖsszegzés (referencia: R₂-n jobbról balra, R₃-on lefelé):\n- `I_R2 = 2,4 + 1 = 3,4 A` jobbról balra; ennyit ad le U is a + kapcsán\n- `I_R3 = −1,6 + 1 = −0,6 A`, vagyis R₃-on 0,6 A folyik felfelé\n- `I_R1 = 4 + 0 = 4 A` jobbról balra, a forrás felé\n\nEllenőrzés: N-be befolyik `3,4 + 0,6 = 4 A`, és R₁ felé kifolyik 4 A. Csomóponti potenciállal: `U_N = R₃·I_R3 = 3·(−0,6) = −1,8 V`, és `I_R2 = (5 − (−1,8))/2 = 3,4 A` – egyezik.\n\nFordított konvenció (U nyila a − pólustól a + felé, vagyis a + kapocs alul): csak a 2. részállapot fordul meg. Ekkor `I_R2 = 2,4 − 1 = 1,4 A` jobbról balra, R₃-on `1,6 + 1 = 2,6 A` folyik felfelé, `I_R1 = 4 A` változatlan."
+        },
+        {
+          "type": "task",
+          "title": "3. feladat · 30 pont – Thevenin-helyettesítőkép",
+          "body": "Számítsuk ki az ábrán látható hálózatban az R₄ ellenállásra eső feszültséget a Thevenin-helyettesítőkép módszerével!\n\nAdatok: U = 150 V, R_i = (i + 1) Ω, vagyis R₁ = 2 Ω, R₂ = 3 Ω, R₃ = 4 Ω, R₄ = 5 Ω, R₅ = 6 Ω, R₆ = 7 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v1-3.png",
+            "alt": "Kapcsolási rajz: a bal ágban R₂, az U feszültségforrás (nyila lefelé) és R₁ sorosan a felső és az alsó csomópont között; jobbra felül R₃ és R₄ a felső csomópontból egy középső csomópontba, alul R₅ és R₆ a középső csomópontból az alsóba. A középső pontokat vízszintes vezeték köti össze.",
+            "width": 219,
+            "height": 259,
+            "caption": "1. vizsga, 3. feladat: a középső vízszintes vezeték miatt R₃ és R₄, illetve R₅ és R₆ párhuzamos."
+          },
+          "solution": "Csomópontok: F (felső), K (középső: a vízszintes vezeték egyetlen pont), A (alsó). A vízszintes vezeték miatt R₃ és R₄ is F és K közé kapcsolódik, R₅ és R₆ pedig K és A közé. A bal ág (R₂, U, R₁) F és A között van, ellenállása `R₁ + R₂ = 5 Ω`.\n\n1. A vizsgált R₄-et kivesszük: a kapcsok F és K.\n\n2. Üresjárási feszültség: R₄ nélkül egyetlen kör marad: U → R₂ → R₃ → (R₅ × R₆) → R₁.\n- `R₅ × R₆ = 6·7/13 = 42/13 ≈ 3,231 Ω`\n- a kör ellenállása: `R₁ + R₂ + R₃ + R₅ × R₆ = 2 + 3 + 4 + 3,231 = 12,231 Ω`\n- köráram: `I = 150/12,231 ≈ 12,264 A`\n- `U₀ = U_FK = R₃·I = 4·12,264 ≈ 49,06 V`\n\n3. Belső ellenállás: U helyére rövidzár. F és K között R₃ párhuzamos a „hosszú” úttal: F → R₂ → (rövidzár) → R₁ → A → R₅ × R₆ → K.\n- `R_út = R₂ + R₁ + R₅ × R₆ = 5 + 3,231 = 8,231 Ω`\n- `Rb = R₃ × R_út = 4·8,231/(4 + 8,231) ≈ 2,692 Ω`\n\n4. R₄ visszakötése:\n- `I₄ = U₀/(Rb + R₄) = 49,06/(2,692 + 5) ≈ 6,378 A`\n- `U_R4 = R₄·I₄ = 5·6,378 ≈ 31,9 V`\n\nPontos törtekkel: `U₀ = 7800/159 V`, `Rb = 428/159 Ω`, `U_R4 = 39 000/1223 ≈ 31,89 V`.\n\nEllenőrzés közvetlenül: `R₃ × R₄ = 20/9 ≈ 2,222 Ω`, a teljes kör `5 + 2,222 + 3,231 = 10,453 Ω`, `I = 150/10,453 ≈ 14,35 A`, és `U_FK = 14,35·2,222 ≈ 31,9 V` – egyezik.\n\nIrány: a forrás + kapcsa felül van (a nyíl lefelé mutat), ezért F a magasabb potenciálú pont, U_R4 F-ből K felé mutat. Egyetlen forrás van, így a 31,9 V nagysága a konvenciótól független."
+        },
+        {
+          "type": "task",
+          "title": "4. feladat · 10 pont – Kirchhoff-egyenletek felírása",
+          "body": "Írjuk fel az ábrán látható hálózat Kirchhoff-egyenleteit!\n\nAdatok: U₁ = 25 V, U₂ = 45 V, U₃ = 70 V, R₁ = 15 Ω, R₂ = 30 Ω, R₃ = R₄ = 20 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v1-4.png",
+            "alt": "Kapcsolási rajz: két csomópont között három ág. Bal oldalt az U₁ forrás és alatta R₁, középen az U₂ forrás és alatta R₂ (mindkét feszültségnyíl lefelé mutat); jobb oldalt a felső csomópontból jobbra az U₃ forrás (nyila jobbra) és R₃, majd lefelé R₄ az alsó vezetékig.",
+            "width": 312,
+            "height": 228,
+            "caption": "1. vizsga, 4. feladat. Ugyanez a kapcsolás szerepel a 2. vizsga 1. feladatában is, más értékekkel."
+          },
+          "solution": "Előjelszabály: a nyíl a + pólustól a − felé mutat, tehát U₁ és U₂ felső kapcsa, valamint U₃ bal kapcsa a +. Csomópontok: felső A (a középső ág tetején lévő pont) és alsó B, cs = 2. Ágak: bal (U₁, R₁), középső (U₂, R₂), jobb (U₃, R₃, R₄), á = 3. Tehát 1 csomóponti és 2 hurokegyenlet kell.\n\nFelvett irányok: I₁ a bal ágban felfelé, I₂ a középsőben felfelé, I₃ A-ból jobbra (U₃-on és R₃-on át, majd R₄-en lefelé B-be).\n\n- A csomópont: `I₁ + I₂ − I₃ = 0`\n- I. hurok (bal ablak, óramutató járásával – fel a bal ágon, le a középsőn): `R₁·I₁ − U₁ + U₂ − R₂·I₂ = 0`, számokkal `15·I₁ − 30·I₂ = −20`\n- II. hurok (jobb ablak, óramutató járásával – fel a középső ágon, jobbra U₃-on és R₃-on, le R₄-en): `R₂·I₂ − U₂ + U₃ + (R₃ + R₄)·I₃ = 0`, számokkal `30·I₂ + 40·I₃ = −25`\n\nEzzel a 10 pontos feladat kész. Gyakorlásnak a megoldás csomóponti potenciállal (B = 0 V): `(25 − U)/15 + (45 − U)/30 = (U − 70)/40`, ebből `U_AB = 118/3 ≈ 39,33 V`, és\n- `I₁ = (25 − 39,33)/15 = −43/45 ≈ −0,956 A`: valójában lefelé folyik\n- `I₂ = (45 − 39,33)/30 = 17/90 ≈ 0,189 A`: felfelé\n- `I₃ = (39,33 − 70)/40 = −23/30 ≈ −0,767 A`: valójában B-ből R₄-en fel, R₃-on és U₃-on át A felé folyik\n\nVisszahelyettesítve: `15·(−0,956) − 30·0,189 = −20` és `30·0,189 + 40·(−0,767) = −25`, mindkét hurokegyenlet teljesül.\n\nFordított konvenció (nyíl a − pólustól a + felé): mindhárom forrásfeszültség előjelet vált, így a hurokegyenletek jobb oldala (+20 és +25) és minden áram előjele megfordul, a nagyságok maradnak."
+        }
+      ]
+    },
+    {
+      "title": "A 2. vizsga feladatai",
+      "items": [
+        {
+          "type": "task",
+          "title": "1. feladat · 34 pont – Kirchhoff-egyenletek",
+          "body": "Számítsuk ki az ábrán látható hálózat ágáramait a Kirchhoff-egyenletek módszerével!\n\nAdatok: U₁ = 50 V, U₂ = 25 V, U₃ = 75 V, R₁ = 10 Ω, R₂ = 5 Ω, R₃ = 15 Ω, R₄ = 5 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v2-1.png",
+            "alt": "Kapcsolási rajz: két csomópont között három ág. Bal oldalt az U₁ forrás és alatta R₁, középen az U₂ forrás és alatta R₂ (mindkét feszültségnyíl lefelé mutat); jobb oldalt a felső csomópontból jobbra az U₃ forrás (nyila jobbra) és R₃, majd lefelé R₄ az alsó vezetékig.",
+            "width": 312,
+            "height": 228,
+            "caption": "2. vizsga, 1. feladat: ugyanaz a kapcsolás, mint az 1. vizsga 4. feladatában."
+          },
+          "solution": "A kapcsolás azonos az 1. vizsga 4. feladatáéval, ezért ugyanazok az egyenletek, csak más számokkal. Előjelszabály: a nyíl a + pólustól a − felé mutat, tehát U₁ és U₂ felső, U₃ bal kapcsa a +. Csomópontok: A (felső) és B (alsó), 3 ág, így 1 csomóponti és 2 hurokegyenlet kell. Felvett irányok: I₁ a bal ágban felfelé, I₂ a középsőben felfelé, I₃ A-ból jobbra U₃-on, R₃-on és R₄-en át B-be.\n\n- A csomópont: `I₁ + I₂ = I₃`\n- I. hurok (bal ablak, óramutató járásával): `R₁·I₁ − U₁ + U₂ − R₂·I₂ = 0`, számokkal `10·I₁ − 5·I₂ = 25`\n- II. hurok (jobb ablak, óramutató járásával): `R₂·I₂ − U₂ + U₃ + (R₃ + R₄)·I₃ = 0`, számokkal `5·I₂ + 20·I₃ = −50`\n\nMegoldás: `I₃ = I₁ + I₂`-t a II. hurokba írva `5·I₂ + 20·I₁ + 20·I₂ = −50`, vagyis `4·I₁ + 5·I₂ = −10`. Ezt az I. hurokkal (`10·I₁ − 5·I₂ = 25`) összeadva `14·I₁ = 15`.\n\n- `I₁ = 15/14 ≈ 1,071 A`: felfelé, U₁ a + kapcsán adja le\n- `I₂ = (10·I₁ − 25)/5 = −20/7 ≈ −2,857 A`: a középső ágban valójában 2,857 A folyik lefelé (U₂-t a másik két forrás „tölti”)\n- `I₃ = I₁ + I₂ = −25/14 ≈ −1,786 A`: valójában B-ből R₄-en fel, R₃-on és U₃-on át balra, A-ba folyik (U₃ hajtja)\n\nEllenőrzés csomóponti potenciállal (B = 0 V): `(50 − U)/10 + (25 − U)/5 = (U − 75)/20`, ebből `7·U = 275`, `U_AB = 275/7 ≈ 39,29 V`. Így `I₁ = (50 − 39,29)/10 ≈ 1,071 A`, `I₂ = (25 − 39,29)/5 ≈ −2,857 A`, `I₃ = (39,29 − 75)/20 ≈ −1,786 A` – egyezik.\n\nFordított konvenció (nyíl a − pólustól a + felé): minden áram előjelet vált, a nagyságok változatlanok."
+        },
+        {
+          "type": "task",
+          "title": "2. feladat · 33 pont – szuperpozíció",
+          "body": "Számítsuk ki az ábrán látható hálózat egyes ellenállásán folyó áramot a szuperpozíció elv módszerével!\n\nAdatok: I = 5 A, U = 10 V, R₁ = 1 Ω, R₂ = 2 Ω, R₃ = 6 Ω, R₄ = 2 Ω, R₅ = 5 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v2-2.png",
+            "alt": "Kapcsolási rajz: bal oldalt az I áramforrás (nyila felfelé) és vele párhuzamosan R₁; felül R₂ vezet a jobb oldali felső csomóponthoz; onnan három ág megy le az alsó vezetékhez: R₃ és alatta az U feszültségforrás (nyila lefelé), R₄, valamint R₅.",
+            "width": 325,
+            "height": 165,
+            "caption": "2. vizsga, 2. feladat. Ugyanez a kapcsolás szerepel a 3. vizsga 2. feladatában is."
+          },
+          "solution": "Jelölés: P a bal felső csomópont (R₁ teteje), Q a jobb felső (R₂ jobb vége, R₃, R₄ és R₅ teteje), az alsó vezeték 0 V. Előjelszabály: U nyila lefelé mutat, így a forrás felső kapcsa (R₃ felé) a +. Az áramforrás felfelé, P-be hajt 5 A-t. Referenciairányok: R₁, R₃, R₄ és R₅ árama lefelé, R₂ árama P → Q (balról jobbra).\n\n1. részállapot – csak I hat (U helyén rövidzár):\n- Q és az alsó vezeték között R₃, R₄ és R₅ párhuzamos: `1/(1/6 + 1/2 + 1/5) = 15/13 ≈ 1,154 Ω`\n- ezzel sorosan R₂: `2 + 1,154 = 3,154 Ω`; ez az ág párhuzamos R₁-gyel\n- áramosztó: `I_R1′ = 5·3,154/(1 + 3,154) ≈ 3,796 A`, `I_R2′ = 5·1/(1 + 3,154) ≈ 1,204 A`\n- Q potenciálja `U_Q′ = 1,204·1,154 ≈ 1,389 V`, ebből lefelé `I_R3′ = 1,389/6 ≈ 0,231 A`, `I_R4′ = 1,389/2 ≈ 0,694 A`, `I_R5′ = 1,389/5 ≈ 0,278 A`\n\n2. részállapot – csak U hat (I helyén szakadás):\n- R₁ és R₂ sorba kerül (Q → R₂ → P → R₁ → alsó vezeték): 3 Ω; ez párhuzamos R₄-gyel és R₅-tel: `1/(1/3 + 1/2 + 1/5) = 30/31 ≈ 0,968 Ω`\n- U-ra R₃ és ez a 0,968 Ω kapcsolódik sorosan: `I_U = 10/(6 + 0,968) ≈ 1,435 A`, amely a + kapocsból felfelé, R₃-on át Q-ba folyik, tehát `I_R3″ ≈ −1,435 A`\n- `U_Q″ = 1,435·0,968 ≈ 1,389 V`, ebből lefelé `I_R4″ ≈ 0,694 A` és `I_R5″ ≈ 0,278 A`\n- az R₂–R₁ úton `1,389/3 ≈ 0,463 A` folyik Q → P → le, tehát `I_R2″ ≈ −0,463 A` és `I_R1″ ≈ +0,463 A`\n\nÖsszegzés (a referenciairányokban):\n- `I_R1 = 3,796 + 0,463 ≈ 4,259 A` lefelé\n- `I_R2 = 1,204 − 0,463 ≈ 0,741 A` P → Q\n- `I_R3 = 0,231 − 1,435 ≈ −1,204 A`, vagyis R₃-on 1,204 A folyik felfelé: U a + kapcsán adja le\n- `I_R4 = 0,694 + 0,694 ≈ 1,389 A` lefelé\n- `I_R5 = 0,278 + 0,278 ≈ 0,556 A` lefelé\n\nPontos értékek: `I_R1 = 115/27 A`, `I_R2 = 20/27 A`, `I_R3 = −65/54 A`, `I_R4 = 25/18 A`, `I_R5 = 5/9 A`.\n\nEllenőrzés: P-ben `5 = 4,259 + 0,741`; Q-ba befolyik `0,741 + 1,204 ≈ 1,944 A`, kifolyik `1,389 + 0,556 ≈ 1,944 A`.\n\nFordított konvenció (U nyila a − pólustól a + felé, a + kapocs alul): a 2. részállapot minden árama előjelet vált. Ekkor `I_R1 = 10/3 ≈ 3,333 A`, `I_R2 = 5/3 ≈ 1,667 A`, R₃-on `5/3 ≈ 1,667 A` folyik lefelé, és `I_R4 = I_R5 = 0`, mert a két részállapot Q-ban éppen kioltja egymást. Ez a feltűnően kerek eredmény arra utalhat, hogy a feladat készítője ezt a jelölést használta, ezért nézd meg a jegyzetedben, merre mutat a forrásfeszültség nyila!"
+        },
+        {
+          "type": "task",
+          "title": "3. feladat · 33 pont – Thevenin-helyettesítőkép",
+          "body": "Számítsuk ki az ábrán látható hálózat négyes ellenállására eső feszültséget a Thevenin-helyettesítőkép módszerével!\n\nAdatok: U = 80 V, R₁ = 20 Ω, R₂ = 20 Ω, R₃ = 30 Ω, R₄ = 10 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v2-3.png",
+            "alt": "Kapcsolási rajz: bal oldalt az U feszültségforrás (nyila felfelé), felül R₁ egy csomópontig; onnan R₂ megy le az alsó vezetékhez, valamint R₃ jobbra, majd R₄ lefelé az alsó vezetékhez.",
+            "width": 231,
+            "height": 131,
+            "caption": "2. vizsga, 3. feladat. Ugyanez a kapcsolás szerepel a 3. vizsga 3. feladatában is (ott R₃ a kérdés)."
+          },
+          "solution": "Jelölés: N a felső középső csomópont (R₁, R₂ és R₃ közös pontja), C az R₃ és R₄ közötti pont, az alsó vezeték 0 V.\n\n1. R₄-et kivesszük: a kapcsok C és az alsó vezeték.\n\n2. Üresjárási feszültség: R₄ nélkül R₃ egyik vége „lóg”, nem folyik rajta áram, így nincs rajta feszültség, C potenciálja megegyezik N-ével. N-et a terheletlen R₁–R₂ feszültségosztó adja: `U₀ = U·R₂/(R₁ + R₂) = 80·20/40 = 40 V`.\n\n3. Belső ellenállás: U helyére rövidzár, így R₁ bal vége is az alsó vezetékre kerül, R₁ és R₂ párhuzamos. C felől nézve R₃ ezzel sorban van: `Rb = R₃ + R₁ × R₂ = 30 + 10 = 40 Ω`.\n\n4. R₄ visszakötése:\n- `I₄ = U₀/(Rb + R₄) = 40/(40 + 10) = 0,8 A`\n- `U_R4 = R₄·I₄ = 10·0,8 = 8 V`\n\nEllenőrzés közvetlenül: `(R₃ + R₄) × R₂ = 40 × 20 ≈ 13,33 Ω`, a forrás árama `80/(20 + 13,33) = 2,4 A`, `U_N = 2,4·13,33 = 32 V`, az R₃–R₄ ágban `32/40 = 0,8 A` folyik, így `U_R4 = 8 V` – egyezik.\n\nEgyetlen forrás van, ezért a 8 V nagysága a konvenciótól független, csak az iránya függ a forrás polaritásától."
+        }
+      ]
+    },
+    {
+      "title": "A 3. vizsga feladatai",
+      "items": [
+        {
+          "type": "task",
+          "title": "1. feladat · 34 pont – Kirchhoff-egyenletek",
+          "body": "Számítsuk ki az ábrán látható hálózat ágáramait a Kirchhoff-egyenletek módszerével!\n\nAdatok: U₁ = 50 V, U₂ = 25 V, U₃ = 75 V, R₁ = 10 Ω, R₂ = 5 Ω, R₃ = 15 Ω, R₄ = 5 Ω, R₅ = 5 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v3-1.png",
+            "alt": "Kapcsolási rajz: jobb oldalt két csomópont (felső A, alsó B) között R₄; tőle jobbra az U₃ forrás (nyila felfelé) és alatta R₃; bal oldalt egy hosszú ág: A-ból balra R₁ és az U₁ forrás (nyila balra), lefelé R₂ és az U₂ forrás (nyila felfelé), majd R₅-ön át vissza B-be.",
+            "width": 324,
+            "height": 204,
+            "caption": "3. vizsga, 1. feladat: sok elem, de csak két csomópont és három ág."
+          },
+          "solution": "Felismerés: bár sok elem van, csak két csomópont van, A (R₄ teteje) és B (R₄ alja), és három ág: a bal oldali hosszú ág (R₁, U₁, R₂, U₂, R₅ sorosan, közös árammal), R₄, valamint a jobb oldali U₃–R₃ ág. Tehát 1 csomóponti és 2 hurokegyenlet kell.\n\nElőjelszabály: a nyíl a + pólustól a − felé mutat, így U₁ jobb kapcsa (R₁ felé), U₂ alsó kapcsa és U₃ alsó kapcsa (R₃ felé) a +. Felvett irányok: I₁ a bal ágban B-ből A felé (R₅-ön balra, fel a bal oldalon, R₁-en jobbra), I₄ R₄-en lefelé, I₃ a jobb ágban B-ből A felé (R₃-on és U₃-on felfelé).\n\n- A csomópont: `I₁ + I₃ = I₄`\n- bal hurok (bal ág és R₄, óramutató járásával): R₅, U₂ (a nyíl irányában, +U₂), R₂, U₁ (a nyíllal szemben, −U₁), R₁, majd le R₄-en: `(R₁ + R₂ + R₅)·I₁ + U₂ − U₁ + R₄·I₄ = 0`, számokkal `20·I₁ + 5·I₄ = 25`\n- jobb hurok (R₄ és a jobb ág, óramutató járásával): fel R₄-en (I₄-gyel szemben), le U₃-on (a nyíllal szemben) és R₃-on (I₃-mal szemben): `−R₄·I₄ − U₃ − R₃·I₃ = 0`, számokkal `15·I₃ + 5·I₄ = −75`\n\nMegoldás: `I₄ = I₁ + I₃` behelyettesítésével `25·I₁ + 5·I₃ = 25`, vagyis `5·I₁ + I₃ = 5`, és `5·I₁ + 20·I₃ = −75`, vagyis `I₁ + 4·I₃ = −15`. Az elsőből `I₃ = 5 − 5·I₁`, a másodikba írva `I₁ + 20 − 20·I₁ = −15`, tehát `19·I₁ = 35`.\n\n- `I₁ = 35/19 ≈ 1,842 A`: a felvett irányban, R₁-en balról jobbra, A felé\n- `I₃ = 5 − 5·35/19 = −80/19 ≈ −4,211 A`: valójában A-ból lefelé, U₃-on és R₃-on át B-be folyik (U₃ az alsó, + kapcsán adja le)\n- `I₄ = I₁ + I₃ = −45/19 ≈ −2,368 A`: R₄-en valójában felfelé (B → A) folyik\n\nEllenőrzés csomóponti potenciállal: `U_AB = R₄·I₄ = 5·(−45/19) ≈ −11,84 V`. A bal ágból `U_AB = U₁ − U₂ − 20·I₁ = 25 − 36,84 = −11,84 V`, a jobb ágból `U_AB = −U₃ − R₃·I₃ = −75 + 63,16 = −11,84 V` – egyezik.\n\nFordított konvenció (nyíl a − pólustól a + felé): minden áram előjelet vált, a nagyságok változatlanok."
+        },
+        {
+          "type": "task",
+          "title": "2. feladat · 33 pont – szuperpozíció",
+          "body": "Számítsuk ki az ábrán látható hálózat kettes ellenállásán folyó áramot a szuperpozíció elv módszerével!\n\nAdatok: I = 5 A, U = 10 V, R₁ = 1 Ω, R₂ = 2 Ω, R₃ = 6 Ω, R₄ = 2 Ω, R₅ = 5 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v3-2.png",
+            "alt": "Kapcsolási rajz: bal oldalt az I áramforrás (nyila felfelé) és vele párhuzamosan R₁; felül R₂ vezet a jobb oldali felső csomóponthoz; onnan három ág megy le az alsó vezetékhez: R₃ és alatta az U feszültségforrás (nyila lefelé), R₄, valamint R₅.",
+            "width": 325,
+            "height": 165,
+            "caption": "3. vizsga, 2. feladat: ugyanaz a kapcsolás és ugyanazok az értékek, mint a 2. vizsga 2. feladatában; itt csak R₂ árama a kérdés."
+          },
+          "solution": "A kapcsolás és az adatok megegyeznek a 2. vizsga 2. feladatáéval, itt csak R₂ áramát kell megadni. Jelölés: P a bal felső csomópont, Q a jobb felső, az alsó vezeték 0 V; I_R2 referenciairánya P → Q. Előjelszabály: U nyila lefelé mutat, tehát a forrás felső kapcsa (R₃ felé) a +.\n\n1. részállapot – csak I hat (U helyén rövidzár):\n- `R₃ × R₄ × R₅ = 1/(1/6 + 1/2 + 1/5) = 15/13 ≈ 1,154 Ω`\n- az R₂-es ág ellenállása `2 + 1,154 = 3,154 Ω`, ez párhuzamos R₁-gyel (1 Ω)\n- áramosztó: `I_R2′ = I·R₁/(R₁ + 3,154) = 5·1/4,154 = 65/54 ≈ 1,204 A`, P → Q irányban\n\n2. részállapot – csak U hat (I helyén szakadás):\n- R₁ + R₂ = 3 Ω sorosan, ez párhuzamos R₄-gyel és R₅-tel: `30/31 ≈ 0,968 Ω`\n- a forrás árama `10/(6 + 0,968) = 155/108 ≈ 1,435 A`, Q potenciálja `1,435·0,968 = 25/18 ≈ 1,389 V`\n- R₂-n át `1,389/(R₁ + R₂) = 1,389/3 = 25/54 ≈ 0,463 A` folyik Q → P irányban, tehát `I_R2″ ≈ −0,463 A`\n\nEredmény: `I_R2 = I_R2′ + I_R2″ = 65/54 − 25/54 = 20/27 ≈ 0,741 A`, P → Q irányban (balról jobbra).\n\nEllenőrzés csomóponti potenciálokkal: P-re `5 = U_P/1 + (U_P − U_Q)/2`, Q-ra `(U_P − U_Q)/2 = (U_Q − 10)/6 + U_Q/2 + U_Q/5`. Ebből `U_P = 115/27 V`, `U_Q = 25/9 V`, és `I_R2 = (U_P − U_Q)/2 = 20/27 A` – egyezik.\n\nFordított konvenció (U nyila a − pólustól a + felé): a 2. részállapot iránya megfordul, ekkor `I_R2 = 65/54 + 25/54 = 5/3 ≈ 1,667 A` (P → Q). Lásd a 2. vizsga 2. feladatánál írt megjegyzést."
+        },
+        {
+          "type": "task",
+          "title": "3. feladat · 33 pont – Thevenin-helyettesítőkép",
+          "body": "Számítsuk ki az ábrán látható hálózat hármas ellenállására eső feszültséget a Thevenin-helyettesítőkép módszerével!\n\nAdatok: U = 80 V, R₁ = 20 Ω, R₂ = 20 Ω, R₃ = 30 Ω, R₄ = 10 Ω.",
+          "figure": {
+            "src": "/gamf/villanytan/v3-3.png",
+            "alt": "Kapcsolási rajz: bal oldalt az U feszültségforrás (nyila felfelé), felül R₁ egy csomópontig; onnan R₂ megy le az alsó vezetékhez, valamint R₃ jobbra, majd R₄ lefelé az alsó vezetékhez.",
+            "width": 231,
+            "height": 131,
+            "caption": "3. vizsga, 3. feladat: ugyanaz a kapcsolás, mint a 2. vizsga 3. feladatában, de itt R₃ feszültsége a kérdés."
+          },
+          "solution": "Jelölés: N a felső középső csomópont (R₁, R₂ és R₃ közös pontja), C az R₃ és R₄ közötti pont, az alsó vezeték 0 V.\n\n1. R₃-at kivesszük: a kapcsok N és C.\n\n2. Üresjárási feszültség: R₃ nélkül R₄ egyik vége „lóg”, nem folyik rajta áram, ezért C az alsó vezeték potenciálján (0 V) van. N-et a terheletlen R₁–R₂ osztó adja: `U₀ = U_NC = 80·20/(20 + 20) − 0 = 40 V`.\n\n3. Belső ellenállás: U helyére rövidzár. N és az alsó vezeték között `R₁ × R₂ = 10 Ω`, az alsó vezeték és C között R₄ = 10 Ω, ezek sorosan: `Rb = R₁ × R₂ + R₄ = 10 + 10 = 20 Ω`.\n\n4. R₃ visszakötése:\n- `I₃ = U₀/(Rb + R₃) = 40/(20 + 30) = 0,8 A`\n- `U_R3 = R₃·I₃ = 30·0,8 = 24 V`\n\nEllenőrzés: a közvetlen számolás szerint (lásd a 2. vizsga 3. feladatát) az R₃–R₄ ágban 0,8 A folyik, így `U_R3 = 30·0,8 = 24 V`, `U_R4 = 8 V`, és `24 + 8 = 32 V = U_N` – egyezik.\n\nTanulság: ugyanabban a kapcsolásban más kapocspárról nézve Rb is más (40 Ω helyett 20 Ω); U₀ itt csak véletlenül ugyanannyi (40 V). A 24 V nagysága a konvenciótól független."
+        }
+      ]
+    },
+    {
+      "title": "Ellenőrizd magad",
+      "items": [
+        {
+          "type": "quiz",
+          "question": "A szuperpozíció módszerénél mivel helyettesítjük a kikapcsolt ideális feszültségforrást?",
+          "options": [
+            {
+              "text": "Rövidzárral (vezetékkel)",
+              "correct": true
+            },
+            {
+              "text": "Szakadással",
+              "correct": false
+            },
+            {
+              "text": "Egy U/I nagyságú ellenállással",
+              "correct": false
+            },
+            {
+              "text": "Egy ugyanakkora, ellentétes irányú forrással",
+              "correct": false
+            }
+          ],
+          "explanation": "A kikapcsolt feszültségforrás feszültsége 0, a 0 V feszültségű elem pedig a vezeték, vagyis rövidzár. A forrással sorba kötött belső ellenállás (például Rb1) a helyén marad."
+        },
+        {
+          "type": "quiz",
+          "question": "És mivel helyettesítjük a kikapcsolt ideális áramforrást?",
+          "options": [
+            {
+              "text": "Rövidzárral",
+              "correct": false
+            },
+            {
+              "text": "Szakadással (az ág kimarad)",
+              "correct": true
+            },
+            {
+              "text": "Egy 1 Ω-os ellenállással",
+              "correct": false
+            },
+            {
+              "text": "A vele párhuzamos ellenállással",
+              "correct": false
+            }
+          ],
+          "explanation": "A kikapcsolt áramforrás árama 0, és 0 A csak szakadáson folyik biztosan. Az áramforrás ága a részállapotban kiesik, a vele sorba kötött ellenálláson sem folyik áram."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy hálózatban 4 csomópont és 6 ág van. Hány független csomóponti egyenletet írhatunk fel?",
+          "options": [
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": true
+            },
+            {
+              "text": "6",
+              "correct": false
+            },
+            {
+              "text": "2",
+              "correct": false
+            }
+          ],
+          "explanation": "`cs − 1 = 3`. A negyedik csomópont egyenlete a másik három összegéből adódik, ezért nem hordoz új információt."
+        },
+        {
+          "type": "quiz",
+          "question": "Ugyanebben a hálózatban (4 csomópont, 6 ág) hány független hurokegyenlet kell?",
+          "options": [
+            {
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": true
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "6",
+              "correct": false
+            }
+          ],
+          "explanation": "`á − (cs − 1) = 6 − 3 = 3`. A 3 csomóponti és a 3 hurokegyenlet együtt éppen a 6 ismeretlen ágáramhoz elég. Síkban rajzolt hálózatnál ennyi „ablak” van."
+        },
+        {
+          "type": "quiz",
+          "question": "Hogyan számoljuk ki a Thevenin-helyettesítő kép Rb belső ellenállását?",
+          "options": [
+            {
+              "text": "A forrásokat kikapcsolva (feszültségforrás → rövidzár, áramforrás → szakadás) az A–B kapcsok felől látott eredő ellenállásként",
+              "correct": true
+            },
+            {
+              "text": "A vizsgált ellenállással együtt mért eredő ellenállásként",
+              "correct": false
+            },
+            {
+              "text": "A forrásokat a helyükön hagyva, az összes ellenállás soros eredőjeként",
+              "correct": false
+            },
+            {
+              "text": "U₀ és a visszakötött ellenállás áramának hányadosaként",
+              "correct": false
+            }
+          ],
+          "explanation": "Rb a forrásmentes hálózat eredője az A–B kapcsok felől, a vizsgált ellenállás nélkül. U₀ osztva a rövidzárási árammal szintén Rb-t adja, de a terhelt ellenállás árama nem rövidzárási áram."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a Thevenin-módszerben az U₀ üresjárási feszültség?",
+          "options": [
+            {
+              "text": "Az A–B kapcsok közötti feszültség, amikor a vizsgált ellenállás nincs bekötve",
+              "correct": true
+            },
+            {
+              "text": "A vizsgált ellenálláson eső feszültség",
+              "correct": false
+            },
+            {
+              "text": "A hálózat legnagyobb forrásfeszültsége",
+              "correct": false
+            },
+            {
+              "text": "A forrásfeszültségek összege",
+              "correct": false
+            }
+          ],
+          "explanation": "Üresjárás: a kapcsok nincsenek terhelve. Ha R-t visszakötjük, a rajta eső feszültség `U₀·R/(Rb + R)`, ami mindig kisebb U₀-nál."
+        },
+        {
+          "type": "quiz",
+          "question": "Sorba kötött R₁ = 30 Ω és R₂ = 10 Ω 80 V-ra kapcsolódik. Mekkora feszültség jut R₂-re?",
+          "options": [
+            {
+              "text": "20 V",
+              "correct": true
+            },
+            {
+              "text": "60 V",
+              "correct": false
+            },
+            {
+              "text": "40 V",
+              "correct": false
+            },
+            {
+              "text": "26,7 V",
+              "correct": false
+            }
+          ],
+          "explanation": "Feszültségosztó: `U₂ = 80·10/(30 + 10) = 20 V`. A nagyobb ellenállásra jut a nagyobb feszültség: R₁-re 60 V."
+        },
+        {
+          "type": "quiz",
+          "question": "Két párhuzamos ág: R₁ = 2 Ω és R₂ = 6 Ω, az összáram 8 A. Mekkora az R₁ árama?",
+          "options": [
+            {
+              "text": "2 A",
+              "correct": false
+            },
+            {
+              "text": "6 A",
+              "correct": true
+            },
+            {
+              "text": "4 A",
+              "correct": false
+            },
+            {
+              "text": "2,67 A",
+              "correct": false
+            }
+          ],
+          "explanation": "Áramosztó: `I₁ = I·R₂/(R₁ + R₂) = 8·6/8 = 6 A`, a számlálóban a másik ág ellenállása áll. A kisebb ellenálláson folyik a nagyobb áram; R₂-n 2 A."
+        },
+        {
+          "type": "quiz",
+          "question": "A Kirchhoff-egyenletekből I₂ = −1,5 A jött ki. Mit jelent ez?",
+          "options": [
+            {
+              "text": "Az ágban 1,5 A folyik, a felvett iránnyal ellentétesen",
+              "correct": true
+            },
+            {
+              "text": "Elszámoltuk, mert áram nem lehet negatív",
+              "correct": false
+            },
+            {
+              "text": "Az ágban nem folyik áram",
+              "correct": false
+            },
+            {
+              "text": "Az ágban 1,5 A folyik a felvett irányban, a mínusz csak a forrás polaritására utal",
+              "correct": false
+            }
+          ],
+          "explanation": "A felvett irány csak referencia. A negatív előjel azt jelenti, hogy a valódi áram ezzel ellentétes; nem kell újraszámolni, csak az eredményben jelezni a tényleges irányt."
+        },
+        {
+          "type": "quiz",
+          "question": "Hurokegyenlet felírásakor egy R ellenálláson az áram felvett iránya ellentétes a körüljárási iránnyal. Milyen taggal szerepel az ellenállás?",
+          "options": [
+            {
+              "text": "−R·I",
+              "correct": true
+            },
+            {
+              "text": "+R·I",
+              "correct": false
+            },
+            {
+              "text": "0 (kimarad)",
+              "correct": false
+            },
+            {
+              "text": "+R/I",
+              "correct": false
+            }
+          ],
+          "explanation": "Az ellenállás feszültségnyila az áram irányába mutat (`U = R·I`). Ha ez a körüljárással szemben áll, a tag negatív. A forrásfeszültségre ugyanez a szabály: a nyíl iránya dönt."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit nem szabad a szuperpozíció elvével közvetlenül, a részállapotok eredményeinek összegeként kiszámítani?",
+          "options": [
+            {
+              "text": "Egy ellenállás teljesítményét",
+              "correct": true
+            },
+            {
+              "text": "Egy ágáramot",
+              "correct": false
+            },
+            {
+              "text": "Egy ellenállás feszültségét",
+              "correct": false
+            },
+            {
+              "text": "Egy csomópont potenciálját",
+              "correct": false
+            }
+          ],
+          "explanation": "A teljesítmény az áram négyzetével arányos (`P = R·I²`), ez nem lineáris: `(I′ + I″)² ≠ I′² + I″²`. Előbb az áramokat kell összegezni, utána számolható a teljesítmény."
+        },
+        {
+          "type": "quiz",
+          "question": "Thevenin-helyettesítés után U₀ = 40 V és Rb = 40 Ω. Mekkora feszültség esik a visszakötött R = 10 Ω-os ellenálláson?",
+          "options": [
+            {
+              "text": "8 V",
+              "correct": true
+            },
+            {
+              "text": "10 V",
+              "correct": false
+            },
+            {
+              "text": "32 V",
+              "correct": false
+            },
+            {
+              "text": "40 V",
+              "correct": false
+            }
+          ],
+          "explanation": "`I = U₀/(Rb + R) = 40/50 = 0,8 A`, `U_R = 0,8·10 = 8 V`. Ez a 2. vizsga 3. feladatának végeredménye. A 32 V az Rb-n eső feszültség lenne."
+        }
+      ]
+    },
+    {
+      "title": "Elektrosztatika: képletek és mértékegységek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Mértékegységek átváltása: itt csúszik el a legtöbb pont",
+          "body": "- Töltés: 1 nC = 10⁻⁹ C, 1 µC = 10⁻⁶ C, 1 mC = 10⁻³ C. Például 65 nC = 6,5·10⁻⁸ C (és nem 0,065 C, az 0,065 µC volna).\n- Kapacitás: 1 pF = 10⁻¹² F, 1 nF = 10⁻⁹ F, 1 µF = 10⁻⁶ F.\n- Hossz: cm → m: ÷100, dm → m: ÷10, mm → m: ÷1000.\n- Terület: 1 cm² = 10⁻⁴ m², 1 dm² = 10⁻² m², 1 mm² = 10⁻⁶ m².\n- Eredmények: 1 µN = 10⁻⁶ N, 1 mN = 10⁻³ N, 1 kV = 10³ V, 1 MN/C = 10⁶ N/C, 1 mJ = 10⁻³ J.\n- k = 1/(4π·ε0) = 9·10⁹ N·m²/C².\n\nSzámolj végig SI-ben, és csak a végén válts arra az egységre, amelyet a kérdés kér (a zárójeles egység, pl. „F (µN) = ?”). Menet közben ne kerekíts (lásd a 3. oldal 1. feladatát)."
+        },
+        {
+          "type": "concept",
+          "title": "Képletek: ponttöltés, homogén mező, kondenzátor",
+          "body": "Ponttöltés:\n- Coulomb-erő: F = k·|q1·q2|/r²\n- Térerősség: E = F/q; ponttöltés körül E = k·|q|/r²\n- Potenciál: U = k·q/r. Előjeles skalár: negatív töltésnél negatív.\n\nTöbb töltés (szuperpozíció):\n- A térerősség vektor, irány szerint kell összeadni. Egymásra merőleges összetevőknél E = √(E1² + E2²); két egyforma, 60°-ot bezáró vektornál E = 2·E1·cos 30°.\n- A potenciál skalár, előjelesen egyszerűen összeadódik. A feszültség két pont között U_AB = U_A − U_B.\n\nHomogén mező:\n- F = q·E, U = E·d, W = q·U = q·E·d.\n- Egyenletes mozgatásnál (a = 0) a külső erő egyenlő az elektromos erővel: F = q·E.\n- Gyorsított töltés (elektron): q·U = ½·m·v², tehát v = √(2·q·U/m), ahol mₑ = 9,11·10⁻³¹ kg és e = 1,6·10⁻¹⁹ C.\n- Fluxus merőleges felületen: Ψ = E·A (egysége V·m = N·m²/C). Síkkondenzátorban E = U/d, tehát Ψ = U·A/d.\n\nKondenzátor:\n- C = Q/U.\n- Párhuzamos kapcsolás: közös U, Ce = C1 + C2, Q = Q1 + Q2.\n- Soros kapcsolás: közös Q, 1/Ce = 1/C1 + 1/C2, azaz Ce = C1·C2/(C1 + C2), és U = U1 + U2.\n- Feltöltött kondenzátorok párhuzamos összekötése azonos polaritással: a töltés megmarad, U = (C1·U1 + C2·U2)/(C1 + C2)."
+        }
+      ]
+    },
+    {
+      "title": "Elektrosztatika: a beugró és a hat oldal kidolgozva",
+      "items": [
+        {
+          "type": "task",
+          "title": "Beugró (5 × 2 pont)",
+          "body": "- 1. Homogén mezőben E = 3071 N/C, a töltés q = 65 nC. Mekkora erő hat rá? F (µN) = ?\n- 2. Ponttöltés: q = 14,3 µC. Mekkora a térerősség r = 7,59 cm távolságban? E (MN/C) = ?\n- 3. Ponttöltés: q = 58 nC. Milyen távolságban 7128,9 V a potenciál? r (cm) = ?\n- 4. Homogén mező, E = 7587,8 N/C. Mekkora munkát végez a mező a q = 4,6 µC töltésen d = 22,81 dm úton? W (mJ) = ?\n- 5. Két kondenzátor sorosan: C1 = 197 nF, az eredő 19 nF. C2 (nF) = ?",
+          "solution": "- 1. F = q·E = 65·10⁻⁹ C · 3071 N/C = 1,996·10⁻⁴ N = `199,6 µN`. (A lapon „0,065” szerepel, ez a 65 nC µC-ban; C-ben 6,5·10⁻⁸.)\n- 2. E = k·q/r² = 9·10⁹ · 14,3·10⁻⁶ / 0,0759² = 128 700 / 0,005761 = 2,234·10⁷ N/C = `22,34 MN/C`.\n- 3. U = k·q/r, ebből r = k·q/U = 9·10⁹ · 58·10⁻⁹ / 7128,9 = 522 / 7128,9 = 0,0732 m = `7,32 cm`.\n- 4. U = E·d = 7587,8 · 2,281 = 17 307,8 V; W = q·U = 4,6·10⁻⁶ · 17 307,8 = 0,0796 J = `79,6 mJ`.\n- 5. Sorosan 1/Ce = 1/C1 + 1/C2, ebből C2 = C1·Ce/(C1 − Ce) = 197 · 19 / (197 − 19) = 3743/178 = `21,03 nF`. Ellenőrzés: 197 · 21,03/(197 + 21,03) = 19,0 nF ✓"
+        },
+        {
+          "type": "task",
+          "title": "1. oldal (3 + 7 + 6 pont)",
+          "body": "- 1. A térerősség E(x, y, z) = (x²·y − 3y; y³ + x²; x·y·z + 2x + 1,34) N/C. Mekkora a nagysága az origóban? (3 pont)\n- 2. n = 10 egyforma, egyenként q = 199,32 nC nagyságú töltés mind ugyanakkora r távolságra van egy ponttól (pl. egy szabályos tízszög csúcsain, a pont a középpont). A pontban a potenciál 1692,71 V. r (cm) = ? (7 pont)\n- 3. A C1 kondenzátort U1 = 242,78 V-ra, a C2 = 41 nF-osat U2 = 137,88 V-ra töltjük, majd párhuzamosan összekötjük őket; a közös feszültség 154,6 V. C1 (nF) = ? (6 pont)",
+          "solution": "- 1. Behelyettesítve x = y = z = 0: E = (0 − 0; 0 + 0; 0 + 0 + 1,34) = (0; 0; 1,34), tehát |E| = √(0² + 0² + 1,34²) = `1,34 N/C`.\n- 2. A potenciál skalár, ezért a 10 töltés járuléka egyszerűen összeadódik: U = n·k·q/r, ebből r = n·k·q/U = 10 · 9·10⁹ · 199,32·10⁻⁹ / 1692,71 = 17 938,8 / 1692,71 = 10,598 m = `1059,8 cm`.\n- 3. Töltésmegmaradás: C1·U1 + C2·U2 = (C1 + C2)·U. Átrendezve C1·(U1 − U) = C2·(U − U2), ebből C1 = C2·(U − U2)/(U1 − U) = 41 · (154,6 − 137,88)/(242,78 − 154,6) = 41 · 16,72/88,18 = `7,77 nF`.\n\nFigyelem: a kidolgozott lapon 7,27 nF áll, de a képletbe helyettesítve 7,77 nF jön ki. Ha a válaszlehetőségek között van 7,77, az a jó; ha nincs, nézd meg újra az adatokat. Ellenőrzés: (7,77 · 242,78 + 41 · 137,88)/(7,77 + 41) = (1886,4 + 5653,1)/48,77 = 154,6 V ✓"
+        },
+        {
+          "type": "task",
+          "title": "2. oldal (6 + 6 + 4 pont)",
+          "body": "- 1. q1 = 76,4 nC a (0; 0,23 m), q2 = 44,2 nC a (0,58 m; 0) pontban van. Mekkora a térerősség az origóban? E (kN/C) = ? (6 pont)\n- 2. Egy +q = 17,2 µC és egy −q töltés, L = 5,55 cm. Az A pont a +q-tól L, a −q-tól √(L² + (2L)²) = √5·L távolságra van; a B pont ennek tükörképe (a −q-tól L, a +q-tól √5·L). U_AB (kV) = ? (6 pont)\n- 3. Sorosan kapcsolt C1 = 4,58 µF és C2 = 8,36 µF kondenzátoron Q = 15,41 µC töltés van. U (V) = ? (4 pont)",
+          "solution": "- 1. Mindkét töltés pozitív, ezért a térerősség-vektorok az origóban a töltésektől elfelé mutatnak: E1 a −y, E2 a −x irányba, egymásra merőlegesen. E1 = k·q1/r1² = 9·10⁹ · 76,4·10⁻⁹ / 0,23² = 687,6/0,0529 = 12 998 N/C; E2 = 9·10⁹ · 44,2·10⁻⁹ / 0,58² = 397,8/0,3364 = 1182,5 N/C. Az eredő E = √(E1² + E2²) = √(12 998² + 1182,5²) = 13 052 N/C = `13,05 kN/C`.\n- 2. A potenciál előjeles skalár: U_A = k·q/L + k·(−q)/(√5·L) = (k·q/L)·(1 − 1/√5). Itt k·q/L = 9·10⁹ · 17,2·10⁻⁶ / 0,0555 = 2 789 189 V, így U_A = 2 789 189 · 0,5528 = 1 541 826 V. A szimmetria miatt U_B = −U_A, ezért U_AB = U_A − U_B = 2·U_A = 3 083 652 V = `3083,65 kV`.\n- 3. Soros kapcsolásnál a töltés közös: Ce = C1·C2/(C1 + C2) = 4,58 · 8,36/12,94 = 2,959 µF, és U = Q/Ce = 15,41/2,959 = `5,21 V`. (A lapon 2,96-ra kerekítve 5,206 V.)"
+        },
+        {
+          "type": "task",
+          "title": "3. oldal (7 + 5 + 5 pont)",
+          "body": "- 1. Két pozitív töltés, q1 = 5,4 µC és q2 = 34,5 µC, d = 56,58 cm-re van egymástól. Hol nulla a térerősség (a q1-től mért távolság cm-ben)? (7 pont)\n- 2. q = 54,5 µC ponttöltés. Az A pont a töltéstől L = 29,15 cm-re van, a C pont 2√2·L távolságra (egy 2L oldalú négyzet átlójának végén). U_AC (kV) = ? (5 pont)\n- 3. C1 = 4,4 µF-ot U1 = 266,77 V-ra, C2 = 1,78 µF-ot U2 = 397,13 V-ra töltünk, majd párhuzamosan összekötjük őket. U (V) = ? (5 pont)",
+          "solution": "- 1. A két töltés között van az a pont, ahol a két ellentétes irányú térerősség egyforma nagy: k·q1/x² = k·q2/(d − x)². Gyököt vonva (d − x)/x = √(q2/q1), ebből x = d/(1 + √(q2/q1)) = 0,5658/(1 + √6,389) = 0,5658/3,5276 = 0,1604 m = `16,04 cm`.\n\nA lapon 16,15 cm áll („kerekítési hiba”): a másodfokú egyenletet x² + 0,21x − 0,06 = 0 alakra kerekítve (pontosan −0,0594 volna) jön ki a 0,1615. A gyökvonásos képlet rövidebb, és nem kell közben kerekíteni. Ha a válaszok között csak 16,15 szerepel, azt jelöld, de tudd, honnan jön a különbség.\n- 2. U_A = k·q/L = 9·10⁹ · 54,5·10⁻⁶ / 0,2915 = 1 682 676 V; U_C = k·q/(2√2·L) = U_A/(2√2) = 594 916 V. U_AC = U_A − U_C = 1 087 760 V = `1087,76 kV`.\n- 3. Töltésmegmaradás: U = (C1·U1 + C2·U2)/(C1 + C2) = (4,4 · 266,77 + 1,78 · 397,13)/(4,4 + 1,78) = (1173,8 + 706,9)/6,18 = `304,32 V`."
+        },
+        {
+          "type": "task",
+          "title": "4. oldal (7 + 4 + 4 pont)",
+          "body": "- 1. Egy d = 1,19 m oldalú négyzet három csúcsán q1 = 44 nC töltés van, a negyediken q2. Mekkora q2, ha a vele átellenes q1-re ható eredő erő nulla? q2 (nC) = ? (7 pont)\n- 2. Egy nyugvó elektront U = 5232,38 V feszültség gyorsít. v (km/s) = ? (4 pont)\n- 3. Homogén mező, E = 19 798,29 N/C. Két pont a térerősség irányában d1 = 27,85 cm és d2 = 16,23 cm távolságra van a kiindulóponttól. U (kV) = ? (4 pont)",
+          "solution": "- 1. A vizsgált q1-re a két szomszédos q1 egyenként F = k·q1²/d² taszítóerőt fejt ki, egymásra merőlegesen, így az eredőjük √2·k·q1²/d², az átló mentén kifelé. Ezt a q2-nek vonzással kell kiegyenlítenie (tehát q2 negatív); az átló hossza √2·d: k·q1·|q2|/(2d²) = √2·k·q1²/d². Ebből |q2| = 2√2·q1 = 2√2 · 44 = 124,45 nC, tehát `q2 = −124,45 nC`. A d értéke kiesik.\n- 2. q·U = ½·m·v², ebből v = √(2·q·U/m) = √(2 · 1,6·10⁻¹⁹ · 5232,38 / 9,11·10⁻³¹) = √(1,838·10¹⁵) = 4,287·10⁷ m/s = `42 871 km/s`.\n- 3. U1 = E·d1 = 19 798,29 · 0,2785 = 5513,82 V; U2 = E·d2 = 19 798,29 · 0,1623 = 3213,26 V; U = U2 − U1 = −2300,56 V = `−2,30 kV`. Az előjel attól függ, melyik pontból melyikbe kérdezik a feszültséget, ezt olvasd el pontosan."
+        },
+        {
+          "type": "task",
+          "title": "5. oldal (4 + 6 + 5 pont)",
+          "body": "- 1. Egy q = 52,3 nC ponttöltéstől d = 30,43 cm-re egy A = 96,89 cm² felület áll, merőlegesen a térerősségre. Ψ = ? (4 pont)\n- 2. Homogén mezőben egy q = 0,02 C töltést egyenletesen mozgatunk F = 5,68 N erővel d = 29,85 cm úton. U_AB (V) = ? (6 pont)\n- 3. Síkkondenzátor: d = 1,12 cm, U = 438,62 V, A = 1969,53 cm². Ψ = ? (5 pont)",
+          "solution": "- 1. E = k·q/d² = 9·10⁹ · 52,3·10⁻⁹ / 0,3043² = 470,7/0,0926 = 5083,3 N/C; Ψ = E·A = 5083,3 · 96,89·10⁻⁴ = `49,25 V·m`.\n- 2. Egyenletes mozgásnál a = 0, tehát a külső erő éppen az elektromos erő: F = q·E, ebből E = F/q = 5,68/0,02 = 284 V/m. U = E·d = 284 · 0,2985 = `84,77 V`.\n- 3. E = U/d = 438,62/0,0112 = 39 162,5 V/m; Ψ = E·A = 39 162,5 · 0,196953 = `7713,2 V·m`."
+        },
+        {
+          "type": "task",
+          "title": "6. oldal (6 + 4 + 5 pont)",
+          "body": "- 1. Egy d = 0,13 m oldalú egyenlő oldalú háromszög két csúcsán q1 = 51,4 nC, a harmadikon q2 = 5,5 nC töltés van. Mekkora erő hat a q2-re? F (µN) = ? (6 pont)\n- 2. Homogén mező, E = 404 723,65 N/C. A mező a q = 75,43 µC töltésen W = 10,39 J munkát végez. Mekkora utat tett meg a töltés a térerősség irányában? d (cm) = ? (4 pont)\n- 3. Síkkondenzátor: A = 7,75 dm², d = 4 mm, a fluxus Ψ = 46 490 V·m. U (kV) = ? (5 pont)",
+          "solution": "- 1. Mindkét q1 a harmadik csúcsban E1 = k·q1/d² = 9·10⁹ · 51,4·10⁻⁹ / 0,13² = 462,6/0,0169 = 27 372,8 N/C nagyságú térerősséget kelt, és a két vektor 60°-ot zár be. Az eredő a szögfelezőbe esik: E = 2·E1·cos 30° = 2 · 27 372,8 · 0,866 = 47 411 N/C. F = q2·E = 5,5·10⁻⁹ · 47 411 = 2,608·10⁻⁴ N = `260,76 µN`.\n- 2. U = W/q = 10,39/(75,43·10⁻⁶) = 137 743,6 V; d = U/E = 137 743,6/404 723,65 = 0,3403 m = `34,03 cm`.\n- 3. Ψ = E·A = (U/d)·A, ebből U = Ψ·d/A = 46 490 · 0,004/0,0775 = 2399,5 V ≈ `2,4 kV`."
+        }
+      ]
+    },
+    {
+      "title": "Vizsgára: várható feladatok és még egy Kirchhoff-feladat",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Mi várható a vizsgán (évfolyam-összesítő)",
+          "body": "Egy évfolyamtárs összesítése szerint, a feladatgyűjtemény számozásával:\n\n- 5 beugró: a 13/8, a 12/1, a 12/5 és a 12/3 feladat, valamint egy kérdés arról, hány független Kirchhoff-egyenlet írható fel (a 7/2-höz hasonló; ott 6 volt: 3 hurok- és 4 − 1 = 3 csomóponti egyenlet).\n- 1. nagy feladat, Kirchhoff vagy Thevenin. Thevenin: a 13/6. Kirchhoff: a 7/13, a) a három ágáram közepe, b) eredő ellenállás a Kirchhoff-egyenletekből.\n- 2. nagy feladat, szuperpozíció: a 13/3, a) mekkora áram folyik az egyik generátoron, b) mekkora a másikon.\n\nKözép: az összesítőben „mértani közép (I1 + I2 + I3)/3” szerepel, de ez a számtani közép. A mértani közép ∛(I1·I2·I3), az áramok nagyságával számolva. Ha a feladat szövege nem egyértelmű, írd fel mindkettőt.\n\nHány független egyenlet kell? Ahány ág (b), annyi ismeretlen áram, tehát annyi egyenlet: n csomópontnál n − 1 csomóponti és b − n + 1 hurokegyenlet. Síkban rajzolt hálózatnál a független hurkok száma a „ablakok” száma."
+        },
+        {
+          "type": "task",
+          "title": "Kirchhoff-feladat: három ág, három forrás, U_R4 = ?",
+          "body": "A hálózatnak két csomópontja van (A fent, egy lent) és három ága:\n- bal ág: U1 forrás, R2, U2 forrás, R1 és R5 sorosan; árama I1, az A csomópont felé;\n- középső ág: R4; árama I4, A-ból lefelé;\n- jobb ág: U3 forrás és R3; árama I3, A-ból lefelé.\n\nAdatok: U1 = 24,4 V, U2 = 24 V, U3 = 3 V, R3 = 1 Ω, R4 = 12 Ω, R1 + R2 + R5 = 2 + 5 + 4 = 11 Ω. Mekkora feszültség esik az R4-en? (A források előjelei a kézzel kidolgozott megoldás körüljárása szerint szerepelnek.)",
+          "solution": "1. Egyenletek. Három ismeretlen van (I1, I3, I4), tehát 1 csomóponti és 2 hurokegyenlet kell:\n- (I) A csomópont: I1 = I4 + I3.\n- (II) bal hurok (U1, R2, U2, R1, R5, R4): −U2 − R5·I1 − R4·I4 − R1·I1 + U1 − R2·I1 = 0, azaz U1 − U2 = I1·(R1 + R2 + R5) + I4·R4.\n- (III) jobb hurok (R4, U3, R3): U3 + R4·I4 − R3·I3 = 0, azaz U3 = I3·R3 − I4·R4.\n\n2. Kiküszöbölés. A (III)-ból I3 = (U3 + I4·R4)/R3. Ezt az (I)-be írva I1 = I4·(1 + R4/R3) + U3/R3. Ezt a (II)-be írva és rendezve:\nI4 = (U1 − U2 − U3·(R1 + R2 + R5)/R3) / ((1 + R4/R3)·(R1 + R2 + R5) + R4).\n\n3. Számok: a számláló 24,4 − 24 − 3 · 11/1 = 0,4 − 33 = −32,6; a nevező (1 + 12) · 11 + 12 = 155. I4 = −32,6/155 = −0,2103 A. A negatív előjel azt jelenti, hogy az áram a felvett iránnyal szemben, felfelé folyik.\n\n4. A többi áram: I3 = (3 + 12 · (−0,2103))/1 = 0,4761 A, és I1 = I4 + I3 = 0,2658 A.\n\n5. Az R4 feszültsége: U_R4 = R4·|I4| = 12 · 0,2103 = `2,52 V`.\n\nEllenőrzés a (II)-vel: 11 · 0,2658 + 12 · (−0,2103) = 2,924 − 2,524 = 0,40 V = U1 − U2 ✓\n\nHa a 7/13-hoz hasonlóan az ágáramok közepét kérdezik: a számtani közép (|I1| + |I3| + |I4|)/3 = (0,2658 + 0,4761 + 0,2103)/3 = 0,317 A, a mértani ∛(0,2658 · 0,4761 · 0,2103) = 0,299 A."
+        }
+      ]
+    },
+    {
+      "title": "Elektrosztatika: ellenőrizd magad",
+      "items": [
+        {
+          "type": "quiz",
+          "question": "Két kondenzátort sorba kötünk és feltöltünk. Melyik mennyiség közös?",
+          "options": [
+            {
+              "text": "A töltés (Q)",
+              "correct": true
+            },
+            {
+              "text": "A feszültség (U)",
+              "correct": false
+            },
+            {
+              "text": "A kapacitás (C)",
+              "correct": false
+            },
+            {
+              "text": "A tárolt energia",
+              "correct": false
+            }
+          ],
+          "explanation": "Soros kapcsolásnál ugyanaz a töltés halad át mindkét kondenzátoron, ezért Q közös, a feszültségek összeadódnak (U = U1 + U2). Párhuzamos kapcsolásnál fordítva: az U közös, a töltések adódnak össze."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítás igaz két ponttöltés terének szuperpozíciójára? (Több jó válasz is lehet.)",
+          "options": [
+            {
+              "text": "A térerősségeket vektorosan kell összeadni",
+              "correct": true
+            },
+            {
+              "text": "A potenciálokat előjelesen, skalárként kell összeadni",
+              "correct": true
+            },
+            {
+              "text": "A térerősségek nagyságát mindig egyszerűen összeadjuk",
+              "correct": false
+            },
+            {
+              "text": "Negatív töltés potenciálja is pozitív, mert a nevezőben r² áll",
+              "correct": false
+            }
+          ],
+          "explanation": "A térerősség vektor: merőleges összetevőknél Pitagorasz-tétellel, 60°-nál 2·E·cos 30°-kal kell számolni. A potenciál U = k·q/r (r és nem r²), előjeles skalár, ezért negatív töltésnél negatív, és egyszerűen összeadódik."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi az (I1 + I2 + I3)/3 kifejezés?",
+          "options": [
+            {
+              "text": "Számtani közép",
+              "correct": true
+            },
+            {
+              "text": "Mértani közép",
+              "correct": false
+            },
+            {
+              "text": "Harmonikus közép",
+              "correct": false
+            },
+            {
+              "text": "Négyzetes közép",
+              "correct": false
+            }
+          ],
+          "explanation": "Az összeg harmada a számtani közép. A mértani közép ∛(I1·I2·I3), a harmonikus 3/(1/I1 + 1/I2 + 1/I3), a négyzetes √((I1² + I2² + I3²)/3)."
+        },
+        {
+          "type": "quiz",
+          "question": "Mennyi 65 nC SI-mértékegységben?",
+          "options": [
+            {
+              "text": "6,5·10⁻⁸ C",
+              "correct": true
+            },
+            {
+              "text": "0,065 C",
+              "correct": false
+            },
+            {
+              "text": "6,5·10⁻⁶ C",
+              "correct": false
+            },
+            {
+              "text": "65·10⁻⁶ C",
+              "correct": false
+            }
+          ],
+          "explanation": "1 nC = 10⁻⁹ C, tehát 65 nC = 65·10⁻⁹ C = 6,5·10⁻⁸ C. A 0,065 a µC-ban kifejezett érték (65 nC = 0,065 µC)."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy q töltést homogén mezőben egyenletesen mozgatunk F erővel d úton. Mekkora a feszültség a két pont között?",
+          "options": [
+            {
+              "text": "U = F·d/q",
+              "correct": true
+            },
+            {
+              "text": "U = F·q·d",
+              "correct": false
+            },
+            {
+              "text": "U = F/(q·d)",
+              "correct": false
+            },
+            {
+              "text": "U = q·d/F",
+              "correct": false
+            }
+          ],
+          "explanation": "Egyenletes mozgásnál a külső erő egyenlő az elektromos erővel: F = q·E, így E = F/q, és U = E·d = F·d/q. Az 5. oldal 2. feladata: 5,68 · 0,2985/0,02 = 84,77 V."
+        }
+      ]
+    }
+  ]
+}

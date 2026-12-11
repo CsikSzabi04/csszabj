@@ -1,0 +1,577 @@
+{
+  "slug": "valszeg",
+  "title": "Valószínűségszámítás és statisztika – gyakorló",
+  "subjectIds": [
+    "valoszinusegszamitas-es-statisztika"
+  ],
+  "intro": "Gyakorló oldal a Valószínűségszámítás és statisztika tárgyhoz, a 2. beadandó kérdéssorára és a szóbeli védésre hangolva. Elöl a valószínűségszámítási és statisztikai alapok képletekkel és kis számpéldákkal, utána a kérdéssor kidolgozott megoldásai a csapat saját kérdőíves adataival (74 kitöltő), majd a védéshez szükséges magyarázatok és várható kérdések. A végén gyakorló feladatok és önellenőrző kvíz: először próbáld magad megoldani, csak utána nézd meg a megoldást.",
+  "sources": [],
+  "sections": [
+    {
+      "title": "1. Valószínűségszámítási alapok",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Események, valószínűség, feltételes valószínűség, Bayes-tétel",
+          "body": "A valószínűség egy esemény bekövetkezésének esélyét méri 0 és 1 között. Klasszikus modellben (véges sok, egyformán valószínű kimenetel): `P(A) = kedvező esetek száma / összes eset száma`. Például kockadobásnál P(páros) = 3/6 = 0,5.\n\nAlapszabályok (A, B események, Ā az A ellentettje):\n- Komplementer: `P(Ā) = 1 − P(A)`. Akkor hasznos, ha a „legalább egy” esemény ellentettje („egy sem”) könnyebben számolható.\n- Összeadás: `P(A ∪ B) = P(A) + P(B) − P(A ∩ B)`; egymást kizáró eseményeknél a metszet valószínűsége 0.\n- Feltételes valószínűség: `P(A|B) = P(A ∩ B) / P(B)`, azaz A esélye, ha tudjuk, hogy B bekövetkezett.\n- Függetlenség: A és B független, ha `P(A ∩ B) = P(A) · P(B)`, vagyis B ismerete nem változtat A esélyén: `P(A|B) = P(A)`.\n- Teljes valószínűség tétele: ha B₁, …, Bₙ teljes eseményrendszer (páronként kizárók, együtt lefedik az egészet), akkor `P(A) = ∑ P(A|Bᵢ) · P(Bᵢ)`.\n- Bayes-tétel: `P(Bᵢ|A) = P(A|Bᵢ) · P(Bᵢ) / P(A)`; „visszafelé” következtet a megfigyelt A-ból az okra.\n\nPélda: egy alkatrész 60%-át az 1. gép gyártja 2% selejttel, 40%-át a 2. gép 5% selejttel. A selejt valószínűsége (teljes valószínűség): `P(S) = 0,6 · 0,02 + 0,4 · 0,05 = 0,012 + 0,020 = 0,032`. Ha egy kivett darab selejt, annak esélye, hogy az 1. gép gyártotta (Bayes): `P(G₁|S) = 0,012 / 0,032 = 0,375`. Hiába gyárt több darabot az 1. gép, a selejtek többsége (62,5%) a 2. gépről jön, mert ott nagyobb a selejtarány.",
+          "figure": {
+            "src": "/gamf/valszeg/bayes-fa-selejt.svg",
+            "alt": "Valószínűségi fa. Első elágazás: 1. gép (0,6) és 2. gép (0,4). Második elágazás: selejt (S) vagy jó darab (S felülvonással); az 1. gépnél 0,02 és 0,98, a 2. gépnél 0,05 és 0,95. Az ágak szorzatai: 0,012; 0,588; 0,020; 0,380. Alul: P(S) = 0,012 + 0,020 = 0,032 (teljes valószínűség) és P(G₁|S) = 0,012/0,032 = 0,375 (Bayes-tétel).",
+            "width": 480,
+            "height": 288,
+            "caption": "A selejtes ágak összege P(S), ebből az 1. gépé P(G₁|S)"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Valószínűségi változó, várható érték, szórás; binomiális és Poisson-eloszlás",
+          "body": "A valószínűségi változó (X) a véletlen kísérlet kimeneteleihez számot rendel. Diszkrét X-nél az eloszlást a `P(X = xᵢ) = pᵢ` értékek adják (összegük 1).\n\n- Várható érték: `E(X) = μ = ∑ xᵢ · pᵢ` – a hosszú távú átlag.\n- Szórásnégyzet (variancia): `D²(X) = σ² = E[(X − μ)²] = E(X²) − μ²`.\n- Szórás: `σ = √D²(X)`; ugyanabban a mértékegységben van, mint X, ezért ezt értelmezzük.\n- Szabályok: `E(aX + b) = a·E(X) + b`, `D²(aX + b) = a²·D²(X)`; független változókra `D²(X + Y) = D²(X) + D²(Y)`.\n\nPélda (szabályos kocka): `E(X) = (1 + 2 + … + 6)/6 = 3,5`; `D²(X) = ∑(xᵢ − 3,5)²/6 = 17,5/6 ≈ 2,917`; `σ ≈ 1,708`.\n\nBinomiális eloszlás: n független kísérlet, mindegyikben p a „siker” esélye, X = a sikerek száma. `P(X = k) = C(n,k) · pᵏ · (1 − p)ⁿ⁻ᵏ`, ahol `C(n,k) = n! / (k!·(n − k)!)`; `E(X) = n·p`, `D²(X) = n·p·(1 − p)`.\nPélda: 10 alkatrész, mindegyik 0,1 eséllyel hibás. `P(X = 0) = 0,9¹⁰ ≈ 0,349`; `P(X = 1) = 10 · 0,1 · 0,9⁹ ≈ 0,387`; legalább egy hibás: `1 − 0,349 = 0,651`. Várhatóan `10 · 0,1 = 1` hibás darab van.\n\nPoisson-eloszlás: ritka események száma egy időszakban, λ = az átlagos darabszám. `P(X = k) = λᵏ · exp(−λ) / k!`; `E(X) = D²(X) = λ`.\nPélda: óránként átlagosan 3 hiba (λ = 3): `P(X = 0) = exp(−3) ≈ 0,050`, `P(X = 2) = 3² · exp(−3) / 2! ≈ 0,224`.",
+          "figure": {
+            "src": "/gamf/valszeg/binomialis-poisson.svg",
+            "alt": "Két oszlopdiagram. Balra a binomiális eloszlás n = 10, p = 0,1 paraméterekkel k = 0…6-ra; kiemelve P(X = 0) = 0,349 és P(X = 1) = 0,387, a várható érték np = 1. Jobbra a Poisson-eloszlás λ = 3-mal k = 0…9-re; kiemelve P(X = 0) = 0,050 és P(X = 2) = 0,224, a várható érték és a szórásnégyzet is 3.",
+            "width": 480,
+            "height": 250,
+            "caption": "Binomiális (n = 10, p = 0,1) és Poisson- (λ = 3) eloszlás"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Folytonos eloszlások: exponenciális és normális, standardizálás",
+          "body": "Folytonos X-nél egyetlen érték valószínűsége 0, ezért intervallumokra számolunk. Az eloszlásfüggvény `F(x) = P(X < x)`; a sűrűségfüggvény (f) görbe alatti területe adja a valószínűséget: `P(a < X < b) = F(b) − F(a)`.\n\nExponenciális eloszlás (élettartam, várakozási idő; „örökifjú”, nem öregszik): `F(x) = 1 − exp(−λx)` (x ≥ 0), `E(X) = σ = 1/λ`. Példa: átlagos élettartam 1000 óra, tehát λ = 1/1000; `P(X > 500) = exp(−0,5) ≈ 0,607`.\n\nNormális eloszlás, N(μ; σ): haranggörbe, szimmetrikus μ körül. μ = várható érték (a csúcs helye), σ = szórás (a görbe szélessége). Kb. 68,3% esik a μ ± σ, 95,4% a μ ± 2σ, 99,7% a μ ± 3σ sávba.\n\nStandardizálás: `Z = (X − μ) / σ` standard normális, N(0; 1) eloszlású. Ennek eloszlásfüggvénye Φ (táblázatból vagy Excelből: NORM.S.DIST(z; TRUE)). Így `P(X < x) = Φ((x − μ)/σ)`, és a szimmetria miatt `Φ(−z) = 1 − Φ(z)`.\n\nPélda: X ~ N(1170; 100) óra (az 1. kérdés alkatrésze):\n- `P(X < 1000) = Φ((1000 − 1170)/100) = Φ(−1,7) = 1 − Φ(1,7) = 1 − 0,9554 ≈ 0,0446`, kb. 4,5%.\n- `P(1070 < X < 1270) = Φ(1) − Φ(−1) = 2·Φ(1) − 1 = 2 · 0,8413 − 1 ≈ 0,683`.\n\nFordított feladat (kvantilis): adott valószínűséghez keressük az x értéket: `x = μ + z · σ`, ahol z a standard normális megfelelő kvantilise (Excel: NORM.S.INV(p)). Az 1. (beugró) kérdés pontosan ilyen.",
+          "figure": {
+            "src": "/gamf/valszeg/normalis-szigma-szabaly.svg",
+            "alt": "A normális eloszlás haranggörbéje, a vízszintes tengelyen μ − 3σ-tól μ + 3σ-ig. Satírozva a μ ± σ és a μ ± 2σ sáv; alattuk nyilak jelzik, hogy a μ ± σ sávba kb. 68,3%, a μ ± 2σ sávba 95,4%, a μ ± 3σ sávba 99,7% esik.",
+            "width": 480,
+            "height": 276,
+            "caption": "Ennyi esik a μ ± σ, μ ± 2σ és μ ± 3σ sávba"
+          }
+        },
+        {
+          "type": "concept",
+          "title": "Centrális határeloszlás-tétel: milyen eloszlású a mintaátlag, a mintaszórás és a mintaarány?",
+          "body": "Ez a becslés és a hipotézisvizsgálat elméleti alapja, és a szóbelin gyakori kérdés.\n\nMintaátlag: ha X₁, …, Xₙ független, azonos eloszlású, μ várható értékkel és σ szórással, akkor x̄ várható értéke μ, szórása `σ/√n` (ez a standard hiba). Ha X normális, x̄ pontosan normális; ha nem, a centrális határeloszlás-tétel (CHT) szerint nagy n-re (ökölszabály: n > 30) közelítőleg normális. Ezért lehet nem normális változó átlagára is intervallumot adni nagy mintán.\n\nHa σ ismeretlen, és a mintából becsült s-sel standardizálunk: `t = (x̄ − μ) / (s/√n)` – ez n − 1 szabadságfokú t-eloszlású (normális sokaságnál pontosan, nagy mintán közelítőleg). A t-eloszlás a normálisnál vastagabb farkú, mert s becslése plusz bizonytalanságot visz be; nagy szabadságfoknál a t gyakorlatilag a standard normális (z).\n\nMintaszórás: normális sokaságnál `(n − 1)·s² / σ²` χ²-eloszlású n − 1 szabadságfokkal. Ez az állítás érzékeny a normalitásra, és a CHT itt nem segít.\n\nMintaarány: `p̂ = k/n` közelítőleg normális, várható értéke p, szórása `√(p(1 − p)/n)`, ha n·p és n·(1 − p) elég nagy (ökölszabály: legalább 5, szigorúbban legalább 10).\n\nSzámpélda: az alvásidő mintaszórása s = 1,182 óra, n = 74, így a mintaátlag standard hibája `1,182/√74 ≈ 0,137` óra. Az egyes hallgatók alvása kb. 1,2 órát szóródik, az átlag viszont csak kb. 0,14 órát – ezért lehet az átlagot ilyen szűk intervallummal becsülni."
+        }
+      ]
+    },
+    {
+      "title": "2. Statisztikai alapfogalmak és becslés",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Mérési skálák: ez dönti el a módszert",
+          "body": "- Nominális: kategóriák sorrend nélkül (nem, lakhely, dohányzik-e). Gyakoriság, arány, módusz számolható.\n- Ordinális: sorba rendezhető kategóriák, de a különbségük nem mérhető (energiaital-fogyasztás: soha < havonta < … < naponta). Medián, rangsor értelmes, átlag nem igazán.\n- Intervallum: szám, a különbség értelmes, de nincs természetes nulla (hőmérséklet °C-ban).\n- Arány: valódi mennyiség természetes nullával (alvás órában, napi koffeines italok száma, élettartam). Átlag, szórás, hányados is értelmes.\n\nMelyik módszer kell?\n- Egy arányskálájú változó átlaga, illetve szórása → konfidenciaintervallum t-, illetve χ²-eloszlással.\n- Egy kategória aránya → az arány konfidenciaintervalluma (normális közelítéssel).\n- Arányskálájú változó két csoportban (a csoportokat egy nominális változó adja) → kétmintás t-próba, előtte F-próba.\n- Két minőségi (nominális/ordinális) változó → kereszttábla, χ²-próba függetlenségvizsgálatra.\n- Két arányskálájú változó → korreláció, lineáris regresszió.\n\nA szóbelin a „miért ezt a módszert választottátok?” kérdésre a válasz szinte mindig a skálával kezdődik."
+        },
+        {
+          "type": "concept",
+          "title": "Mintajellemzők: átlag, szórás, medián – és miért n − 1?",
+          "body": "Jelölések: n = mintaelemszám, xᵢ = az i-edik megfigyelés.\n- Mintaátlag: `x̄ = ∑xᵢ / n`.\n- Korrigált (tapasztalati) szórásnégyzet: `s² = ∑(xᵢ − x̄)² / (n − 1)`; korrigált szórás: `s = √s²` (Excel: VAR.S, STDEV.S).\n- Medián: a nagyság szerint rendezett minta középső eleme (páros n-nél a két középső átlaga).\n- Ferdeség: 0 körül szimmetrikus; negatív = balra ferde (hosszú farok a kis értékek felé), pozitív = jobbra ferde.\n\nMiért n − 1? Az eltéréseket a mintából számolt x̄-tól mérjük, ami „közelebb van” a mintához, mint a valódi μ, ezért n-nel osztva a szórásnégyzetet átlagosan alulbecsülnénk. Az n − 1-es osztó torzítatlanná teszi s²-et. Az n − 1 a szabadságfok: az n eltérés összege mindig 0, így közülük csak n − 1 „szabad”.\n\nPélda: 4, 6, 7, 7, 8 óra alvás. `x̄ = 32/5 = 6,4`. Eltérések: −2,4; −0,4; 0,6; 0,6; 1,6; négyzetösszegük 5,76 + 0,16 + 0,36 + 0,36 + 2,56 = 9,2. `s² = 9,2/4 = 2,3`, `s ≈ 1,517` óra. Medián = 7."
+        },
+        {
+          "type": "concept",
+          "title": "A konfidenciaintervallum logikája és értelmezése",
+          "body": "A pontbecslés (x̄, s, p̂) mintáról mintára ingadozik, ezért egy tartományt adunk meg, amely adott megbízhatósággal (1 − α, pl. 99%) tartalmazza az ismeretlen sokasági értéket.\n\nKözös szerkezet (átlagra és arányra): `pontbecslés ± kritikus érték · standard hiba`. A „±” utáni rész a hibahatár (maximális hiba, E).\n\nHelyes értelmezés: ha ugyanígy nagyon sok mintát vennénk, és mindegyikből intervallumot számolnánk, az intervallumok kb. 99%-a tartalmazná a valódi μ-t. A szóbelin elfogadott rövid forma: „99% megbízhatósággal a sokasági átlag … és … között van.” Kerüld az olyat, hogy „az egyének 99%-a ennyit alszik” – az intervallum az átlagról szól, nem az egyes emberekről.\n\nMitől függ a szélesség?\n- Megbízhatóság ↑ → kritikus érték ↑ → szélesebb intervallum. Saját adatokon: 95%-on az átlagos alvás [6,39; 6,94] óra (a 7 óra kívül esik), 99%-on [6,30; 7,03] óra (a 7 óra belefér).\n- n ↑ → a standard hiba 1/√n arányban csökken → keskenyebb; négyszeres minta → fele olyan széles intervallum.\n- Nagyobb szórás → szélesebb.\n\nSzükséges mintanagyság arányra: `n = z² · p(1 − p) / E²`. Például 90%-os megbízhatóság és ±5 százalékpont mellett, p ≈ 0,5-tel: `n = 1,645² · 0,25 / 0,05² ≈ 270,6`, tehát legalább 271 fő kellene.",
+          "figure": {
+            "src": "/gamf/valszeg/konfidencia-alvas.svg",
+            "alt": "Két vízszintes intervallum az alvásidő tengelyén (6,2–7,2 óra), középen a 6,662 órás mintaátlag. A 95%-os intervallum [6,39; 6,94] óra, a 99%-os szélesebb: [6,30; 7,03] óra. A 7 órát piros szaggatott vonal jelöli: a 95%-os intervallumon kívül, a 99%-oson belül esik.",
+            "width": 480,
+            "height": 206,
+            "caption": "Nagyobb megbízhatóság, szélesebb intervallum: a 7 óra csak a 99%-osba fér bele"
+          }
+        },
+        {
+          "type": "code",
+          "title": "Képletlap: konfidenciaintervallumok, kritikus értékek, Excel-függvények",
+          "body": "Az alábbi képletekben α = 1 − megbízhatóság, n a mintaelemszám, s a korrigált szórás, p̂ a mintaarány. A függvények az angol Excel nevei (a magyar Excelben más a nevük, ugyanazt számolják).",
+          "language": "text",
+          "code": "ÁTLAG (μ), σ ismert vagy nagy minta – z-eloszlás:\n  x̄ ± z · σ/√n              z = NORM.S.INV(1 − α/2)\n\nÁTLAG (μ), σ ismeretlen – t-eloszlás, df = n − 1:\n  x̄ ± t · s/√n              t = T.INV.2T(α; n − 1)\n\nSZÓRÁS (σ), normális sokaság – χ²-eloszlás, df = n − 1:\n  √((n−1)·s² / χ²felső)  ≤  σ  ≤  √((n−1)·s² / χ²alsó)\n  χ²alsó  = CHISQ.INV(α/2; n − 1)\n  χ²felső = CHISQ.INV(1 − α/2; n − 1)\n\nARÁNY (p), ha n·p̂ ≥ 10 és n·(1 − p̂) ≥ 10:\n  p̂ ± z · √(p̂·(1 − p̂)/n)   z = NORM.S.INV(1 − α/2)\n\nGyakori kritikus értékek (kétoldali)\n  megbízhatóság     90%      95%      99%\n  z                 1,645    1,960    2,576\n  t (df = 30)       1,697    2,042    2,750\n  t (df = 73)       1,666    1,993    2,645\n\nHasznos még: AVERAGE, STDEV.S, VAR.S, COUNTIFS,\nNORM.DIST / NORM.INV (nem standard normális),\nT.TEST, F.TEST, CHISQ.TEST, CHISQ.INV.RT,\nCORREL, SLOPE, INTERCEPT, RSQ, STEYX",
+          "notes": [
+            "A χ²-intervallum nem szimmetrikus s körül, mert a χ²-eloszlás jobbra ferde; a nagyobb χ²-érték adja az alsó határt.",
+            "A szórás intervallumát úgy is kaphatod, hogy előbb a variancia (s²) intervallumát számolod, majd mindkét határból gyököt vonsz.",
+            "Nagy szabadságfoknál t ≈ z: df = 73-nál 2,645 a 2,576 helyett (99%), ezért n = 74-nél a z- és a t-intervallum alig tér el.",
+            "Az arány feltételénél a tankönyvek 5-öt vagy 10-et írnak; a saját beadandóban a szigorúbb 10-et ellenőriztétek."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Hipotézisvizsgálat, kapcsolatok vizsgálata",
+      "items": [
+        {
+          "type": "concept",
+          "title": "A hipotézisvizsgálat menete, p-érték, hibafajták",
+          "body": "Lépések:\n- 1. Hipotézisek: H₀ (nullhipotézis) az „egyenlőség / nincs hatás / függetlenség” állítás; H₁ (ellenhipotézis) ennek tagadása. Kétoldali H₁: ≠; egyoldali: < vagy >.\n- 2. Szignifikanciaszint, α (pl. 0,05 vagy 0,1): ekkora esélyt engedünk meg arra, hogy egy igaz H₀-t tévesen elutasítsunk.\n- 3. Feltételek ellenőrzése (skála, függetlenség, normalitás vagy nagy minta, szórások egyezése, elvárt gyakoriságok).\n- 4. Próbastatisztika kiszámítása (t, F, χ² …); ennek eloszlása H₀ igaz volta esetén ismert.\n- 5. Döntés: ha a próbastatisztika a kritikus (elutasítási) tartományba esik, vagy ezzel egyenértékűen p < α, H₀-t elutasítjuk; különben megtartjuk.\n- 6. Értelmezés szavakban, a feladat nyelvén.\n\np-érték: annak valószínűsége, hogy H₀ fennállása esetén a kapotthoz legalább ennyire szélsőséges próbastatisztikát kapunk. Kis p → az adat H₀ mellett meglepő → elutasítjuk. A p nem annak a valószínűsége, hogy H₀ igaz.\n\nHibafajták:\n- Elsőfajú hiba: H₀ igaz, mégis elutasítjuk; valószínűsége α.\n- Másodfajú hiba: H₀ hamis, mégis megtartjuk; valószínűsége β. A próba ereje 1 − β, nagyobb mintával nő.\n\nH₀ megtartása nem bizonyítja H₀-t, csak azt jelenti, hogy nincs elég bizonyíték ellene. Ezért mondjuk: „nem tér el szignifikánsan”, és nem azt, hogy „bizonyítottan egyenlő”.\n\nKapcsolat a konfidenciaintervallummal: kétoldali próbánál α szinten pontosan akkor utasítjuk el a H₀: μ = μ₀ hipotézist, ha μ₀ kívül esik az 1 − α megbízhatóságú intervallumon."
+        },
+        {
+          "type": "concept",
+          "title": "Két csoport átlagának összehasonlítása: F-próba, kétmintás t-próba, Welch, Mann–Whitney",
+          "body": "Helyzet: arányskálájú változó (pl. alvás), két független csoport (pl. férfiak és nők). Jelölések: n₁, n₂ a csoportlétszámok, x̄₁, x̄₂ a csoportátlagok, s₁², s₂² a korrigált szórásnégyzetek.\n\nFeltételek:\n- Független minták (mindenki csak egy csoportban van). Ha ugyanazokat mérjük kétszer (előtte–utána), az párosított t-próba, nem ez.\n- Normalitás mindkét csoportban, vagy elég nagy csoportok (CHT). Ellenőrzés: Shapiro–Wilk teszt (H₀: normális eloszlás), illetve hisztogram, ferdeség, csúcsosság.\n- A szórások egyenlősége – F-próbával.\n\nF-próba: H₀: σ₁² = σ₂². `F = s₁² / s₂²`, (n₁ − 1; n₂ − 1) szabadságfokú F-eloszlású. Ha F az elfogadási tartományban van (az α/2 és 1 − α/2 kvantilisek között), a szórások egyenlőnek tekinthetők.\n\nKétmintás t-próba egyenlő szórásokkal, H₀: μ₁ = μ₂:\n- Egyesített (pooled) szórásnégyzet: `s_p² = ((n₁ − 1)·s₁² + (n₂ − 1)·s₂²) / (n₁ + n₂ − 2)`.\n- Standard hiba: `SE = s_p · √(1/n₁ + 1/n₂)`.\n- Próbastatisztika: `t = (x̄₁ − x̄₂) / SE`, df = n₁ + n₂ − 2.\n- Elutasítás, ha `|t| > t(1 − α/2; df)`.\n\nHa a szórások eltérnek: Welch-próba (külön szórásokkal, `SE = √(s₁²/n₁ + s₂²/n₂)`, módosított szabadságfokkal). Ha a normalitás súlyosan sérül és kicsi a minta: Mann–Whitney-próba (rangokon alapuló, nemparaméteres).\n\nHatásméret (Cohen-féle d): `d = |x̄₁ − x̄₂| / s_p`; kb. 0,2 kicsi, 0,5 közepes, 0,8 nagy. Azt mutatja, hogy a különbség gyakorlatilag is számít-e."
+        },
+        {
+          "type": "concept",
+          "title": "χ²-próba függetlenségvizsgálatra (kereszttábla)",
+          "body": "Helyzet: két minőségi (nominális vagy ordinális) változó, a kérdés az, hogy függetlenek-e. A kereszttábla celláiban az Oᵢⱼ megfigyelt gyakoriságok állnak (i = sor, j = oszlop), n = az összes megfigyelés.\n\n- H₀: a két változó független; H₁: összefüggenek.\n- Elvárt gyakoriság függetlenség esetén: `Eᵢⱼ = (i-edik sorösszeg · j-edik oszlopösszeg) / n`. Logika: függetlenségnél `P(sor ∩ oszlop) = P(sor) · P(oszlop)`, és ezt szorozzuk n-nel.\n- Próbastatisztika: `χ² = ∑ (Oᵢⱼ − Eᵢⱼ)² / Eᵢⱼ`, az összes cellára összegezve.\n- Szabadságfok: `df = (r − 1)·(c − 1)`, ahol r a sorok, c az oszlopok száma.\n- Döntés: ha χ² > χ²-kritikus (Excel: CHISQ.INV.RT(α; df)), vagy p < α, H₀-t elutasítjuk.\n- Feltétel: minden elvárt gyakoriság legalább 5. Ha nem teljesül: szomszédos kategóriák összevonása, kis 2×2-es táblánál Fisher-féle egzakt próba.\n- A kapcsolat erőssége: Cramér-féle `V = √(χ² / (n · min(r − 1; c − 1)))`, 0 (függetlenség) és 1 (tökéletes kapcsolat) között.\n\nMiért négyzet, és miért osztunk E-vel? A négyzetre emelés miatt a pozitív és a negatív eltérések nem oltják ki egymást; az E-vel osztás relatívvá teszi az eltérést (5 fő eltérés egy 8-as cellában sokat számít, egy 500-asban keveset).\n\nA χ²-próba csak összefüggést mutat ki, ok-okozatot nem, és az ordinális változó sorrendjét nem használja ki."
+        },
+        {
+          "type": "concept",
+          "title": "Korreláció és lineáris regresszió: képletek és jelentésük",
+          "body": "Helyzet: két arányskálájú változó; x = magyarázó (független) változó, y = magyarázott (függő) változó, n adatpár.\n\nSegédmennyiségek: `Sxx = ∑(xᵢ − x̄)²`, `Syy = ∑(yᵢ − ȳ)²`, `Sxy = ∑(xᵢ − x̄)(yᵢ − ȳ)`.\n\n- Pearson-féle korrelációs együttható: `r = Sxy / √(Sxx · Syy)`, −1 ≤ r ≤ 1. Előjele az irány, abszolút értéke a lineáris kapcsolat erőssége (ökölszabály: |r| < 0,3 gyenge, 0,3–0,7 közepes, > 0,7 erős; a határok tankönyvenként kicsit eltérnek). r = 0 csak azt jelenti, hogy nincs lineáris kapcsolat – nemlineáris lehet.\n- Regressziós egyenes (legkisebb négyzetek módszere): `ŷ = a + b·x`, ahol `b = Sxy / Sxx` a meredekség és `a = ȳ − b·x̄` a tengelymetszet. Azt az egyenest választjuk, amelyre a maradékok (`eᵢ = yᵢ − ŷᵢ`) négyzetösszege minimális.\n- Meredekség: x egységnyi növekedése átlagosan b egységnyi változással jár y-ban.\n- Tengelymetszet: x = 0-nál a becsült y; csak akkor értelmes, ha x = 0 előfordul az adatok között.\n- Determinációs együttható: `R² = r²` (egy magyarázó változónál) = `1 − SSE/Syy`, ahol `SSE = ∑eᵢ²`. Az y szóródásának a modell által magyarázott hányada.\n- Abszolút hiba (reziduális szórás, a becslés standard hibája): `sₑ = √(SSE / (n − 2))` (Excel: STEYX); y mértékegységében mutatja, mennyit téved a modell jellemzően.\n- Relatív hiba: `sₑ / ȳ`, százalékban.\n- Szignifikancia (H₀: nincs lineáris kapcsolat, a meredekség 0): `t = r·√(n − 2) / √(1 − r²)`, df = n − 2.\n\nFeltételek: lineáris kapcsolat (pontdiagramon ellenőrizd), független megfigyelések, közel normális és állandó szórású maradékok. Az egyenest csak a megfigyelt x-tartományon belül használd becslésre (extrapolálni veszélyes). Korreláció ≠ ok-okozat."
+        }
+      ]
+    },
+    {
+      "title": "4. A 2. beadandó kérdései – kidolgozott megoldások",
+      "items": [
+        {
+          "type": "task",
+          "title": "1. kérdés (beugró): garancia normális eloszlású élettartamra",
+          "body": "Egy alkatrész élettartama normális eloszlású, μ = 1170 óra várható értékkel és σ = 100 óra szórással. Ha az alkatrész a garanciaidő előtt meghibásodik, a gyár kicseréli. Hány órára szóljon a garancia, ha a gyár legfeljebb 5% garanciaigényt akar kielégíteni?\n\nFigyelem: a szóbelin a csapatnak ugyanezt más számokkal kell megoldania – a 6. szakaszban vannak variánsok.",
+          "solution": "Jelölés: X = élettartam, X ~ N(1170; 100); g = a keresett garanciaidő.\n\n1. Mit keresünk? A garancia előtt meghibásodók aránya legfeljebb 5% lehet: `P(X < g) ≤ 0,05`. A leghosszabb ilyen garanciát keressük, tehát `P(X < g) = 0,05`.\n\n2. Standardizálás: `P(X < g) = Φ((g − 1170)/100) = 0,05`.\n\n3. A standard normális 5%-os kvantilise: `Φ(z) = 0,05 → z = −1,645` (táblázatból Φ(1,645) = 0,95, a szimmetria miatt Φ(−1,645) = 0,05; Excel: NORM.S.INV(0,05)). Azért negatív, mert az 5% a bal farokban, az átlag alatt van.\n\n4. Visszaalakítás: `(g − 1170)/100 = −1,645 → g = 1170 − 1,645 · 100 = 1005,5` óra (Excel egy lépésben: NORM.INV(0,05; 1170; 100)).\n\nVálasz: a garancia kb. 1005 órára szóljon. Lefelé kerekíts: felfelé kerekítve a garanciaigények aránya kicsit 5% fölé menne.\n\nEllenőrzés: `P(X < 1005) = Φ(−1,65) ≈ 0,0495 ≤ 0,05`.\n\nRecept más számokra: `g = μ + z · σ`, ahol z a megengedett arányhoz tartozó (negatív) kvantilis: 10% → −1,282; 5% → −1,645; 2,5% → −1,960; 2% → −2,054; 1% → −2,326. Tipikus hiba a −1,96 használata 5%-nál: az a kétoldali 5%-hoz tartozik, itt viszont csak az egyik farok számít.",
+          "figure": {
+            "src": "/gamf/valszeg/garancia-normalis.svg",
+            "alt": "Az élettartam N(1170; 100) sűrűségfüggvénye. A g = 1005,5 óra alatti bal farok satírozva, területe 5%, a többi 95%. A tengely alatt két sor: az x értékek (1005,5; 1070; 1170; 1270; 1370 óra) és a hozzájuk tartozó z értékek (−1,645; −1; 0; 1; 2). Fent a számolás: P(X < g) = 0,05 → z = −1,645, g = 1170 − 1,645 · 100 ≈ 1005,5 óra.",
+            "width": 480,
+            "height": 272,
+            "caption": "A garanciaidő az 5%-os bal farok határa: g = μ + z·σ ≈ 1005,5 óra"
+          }
+        },
+        {
+          "type": "task",
+          "title": "2. (a) kérdés: 99%-os konfidenciaintervallum az átlagos alvásra",
+          "body": "Adjunk 0,99 megbízhatósági szintű konfidenciaintervallumot egy arányskálán mért változó várható értékére, értelmezzük az eredményt, és indokoljuk az eljárás helyességét!\n\nSaját adat: éjszakai alvás órában (a kérdőív N oszlopa), n = 74, x̄ = 6,662 óra, s = 1,182 óra.",
+          "solution": "1. Eljárás: arányskálájú változó, a sokasági σ ismeretlen (csak a mintából becsült s van) → t-eloszlású konfidenciaintervallum a várható értékre, df = n − 1 = 73.\n\n2. Kritikus érték: `t(0,995; 73) = 2,645` (Excel: T.INV.2T(0,01; 73)). Azért 0,995-ös kvantilis, mert kétoldali: mindkét farokba α/2 = 0,005 jut.\n\n3. Standard hiba: `s/√n = 1,182/√74 = 1,182/8,602 ≈ 0,1374` óra.\n\n4. Hibahatár: `E = 2,645 · 0,1374 ≈ 0,364` óra.\n\n5. Intervallum: `6,662 ± 0,364 → [6,299; 7,026]` óra.\n\nÉrtelmezés: 99% megbízhatósággal a hallgatók átlagos éjszakai alvása 6,30 és 7,03 óra között van. A 7 óra benne van az intervallumban, tehát 99%-os szinten nem zárható ki, hogy az átlag 7 óra (95%-on viszont már igen, lásd a 6. szakasz egymintás t-próbáját).\n\nAz eljárás helyessége:\n- σ ismeretlen → t és nem z. (z-vel [6,308; 7,016] jönne ki – n = 74-nél alig tér el, mert a 73 szabadságfokú t már közel van a standard normálishoz.)\n- Maga a változó nem pontosan normális (Shapiro–Wilk p ≈ 0,0002, enyhén balra ferde, ferdeség ≈ −0,55), de az intervallumhoz a mintaátlag eloszlásának kell közel normálisnak lennie, és ezt n = 74 > 30 mellett a centrális határeloszlás-tétel biztosítja.\n- A minta önkéntes kitöltésből jött, nem véletlen mintavétel, ezért a teljes hallgatói sokaságra óvatosan általánosítunk."
+        },
+        {
+          "type": "task",
+          "title": "2. (b) kérdés: 95%-os konfidenciaintervallum a szórásra",
+          "body": "Adjunk 0,95 megbízhatósági szintű konfidenciaintervallumot egy normális eloszlású, arányskálán mért változó szórására, és értelmezzük!\n\nSaját adat: alvás, n = 74, s = 1,182 óra (s² ≈ 1,398).",
+          "solution": "1. Eljárás: normális sokaságnál `(n − 1)·s²/σ²` χ²-eloszlású n − 1 szabadságfokkal, ezért χ²-eloszlással dolgozunk, df = 73.\n\n2. Kritikus értékek: `χ²alsó = 51,265` (0,025-ös kvantilis) és `χ²felső = 98,516` (0,975-ös kvantilis); Excel: CHISQ.INV(0,025; 73) és CHISQ.INV(0,975; 73).\n\n3. A variancia intervalluma: `(n − 1)·s² = 73 · 1,398 ≈ 102,05`;\n- alsó határ: `102,05 / 98,516 ≈ 1,036` óra²,\n- felső határ: `102,05 / 51,265 ≈ 1,991` óra².\n\n4. Gyökvonással a szórásé: `σ ∈ [√1,036; √1,991] = [1,018; 1,411]` óra. Rövidebben: `1,182 · √(73/98,516) ≈ 1,018` és `1,182 · √(73/51,265) ≈ 1,411`.\n\nFigyeld meg: a nagyobb χ²-érték adja az alsó határt (mert a nevezőben van), és az intervallum nem szimmetrikus az s = 1,182 körül, mert a χ²-eloszlás jobbra ferde.\n\nÉrtelmezés: 95% megbízhatósággal az alvásidő sokasági szórása 1,02 és 1,41 óra között van; a hallgatók alvása jellemzően ennyivel tér el az átlagtól.\n\nKritika (érdemes magadtól elmondani): ez az eljárás – az átlaggal ellentétben – nagy mintán sem robusztus a normalitás sérülésére. A Shapiro–Wilk teszt (p ≈ 0,0002) a normalitást elutasítja, ezért az eredmény tájékoztató jellegű. Pontosabb lehetőség például a bootstrap-intervallum."
+        },
+        {
+          "type": "task",
+          "title": "2. (c) kérdés: 90%-os konfidenciaintervallum egy arányra",
+          "body": "Adjunk 0,90 megbízhatósági szintű konfidenciaintervallumot egy változóval kapcsolatos valószínűség (arány) értékére, és értelmezzük!\n\nSaját adat: dohányzás (J oszlop) – a 74 kitöltőből 41 használ valamilyen formában nikotint (cigaretta, e-cigaretta, snüssz).",
+          "solution": "1. Pontbecslés: `p̂ = 41/74 ≈ 0,554` (55,4%).\n\n2. Feltétel (normális közelítés): `n·p̂ = 41 ≥ 10` és `n·(1 − p̂) = 33 ≥ 10` – teljesül.\n\n3. Kritikus érték: 90% → mindkét farokba 5% → `z = 1,645` (Excel: NORM.S.INV(0,95)).\n\n4. Standard hiba: `√(p̂·(1 − p̂)/n) = √(0,554 · 0,446 / 74) ≈ 0,0578`.\n\n5. Hibahatár: `1,645 · 0,0578 ≈ 0,095`.\n\n6. Intervallum: `0,554 ± 0,095 → [0,459; 0,649]`, azaz 45,9% – 64,9%.\n\nÉrtelmezés: 90% megbízhatósággal a hallgatók 45,9–64,9%-a használ valamilyen nikotinterméket. Mivel az 50% az intervallumon belül van, ezen a szinten nem állítható, hogy a hallgatók többsége dohányzik – hiába 55% a mintában.\n\nMegjegyzés: a „dohányzik” itt nikotinhasználatot jelent (a vape és a snüssz is benne van). Két kitöltő a „Nem dohányzom” mellett más formát is bejelölt; őket dohányzónak vettétek. Ha nem dohányzónak vennénk őket, `p̂ = 39/74 ≈ 0,527` és az intervallum [43,2%; 62,2%] lenne – a következtetés nem változik."
+        },
+        {
+          "type": "task",
+          "title": "3. kérdés: megegyezik-e a két csoport átlaga? (kétmintás t-próba, α = 0,05)",
+          "body": "Egy arányskálájú változót bontsunk két csoportra egy nominális változó szerint, és vizsgáljuk a két csoport várható értékének egyenlőségét! Ellenőrizzük a feltételeket, α = 0,05.\n\nSaját adat: alvás (N) a nem (G) szerint.\n- Férfiak: n₁ = 47, x̄₁ = 6,521 óra, s₁ = 1,225 (s₁² = 1,4995).\n- Nők: n₂ = 27, x̄₂ = 6,907 óra, s₂ = 1,083 (s₂² = 1,1738).",
+          "solution": "Hipotézisek: H₀: μ₁ = μ₂ (a két nem átlagos alvása egyenlő), H₁: μ₁ ≠ μ₂ (kétoldali), α = 0,05.\n\nFeltételek:\n- Arányskálájú változó, két független csoport (mindenki pontosan egy csoportban van) – teljesül.\n- Normalitás: Shapiro–Wilk a férfiaknál p = 0,0016 (sérül), a nőknél p = 0,111 (rendben). A csoportok elég nagyok (47 és 27), a t-próba erre robusztus, és ellenőrzésként nemparaméteres próba is készült.\n- Szórások egyenlősége, F-próba: `F = s₁²/s₂² = 1,4995/1,1738 ≈ 1,278`, df = (46; 26). Az elfogadási tartomány α = 0,05-nél [0,517; 2,067]; F benne van (p = 0,509) → a szórások egyenlőnek tekinthetők → egyenlő szórású t-próba.\n\nSzámolás:\n- `s_p² = (46 · 1,4995 + 26 · 1,1738) / 72 = (68,98 + 30,52) / 72 ≈ 1,382`, tehát `s_p ≈ 1,176`.\n- `SE = 1,176 · √(1/47 + 1/27) = 1,176 · 0,2415 ≈ 0,2839`.\n- `t = (6,521 − 6,907) / 0,2839 ≈ −1,360`, df = 47 + 27 − 2 = 72.\n- Kritikus érték: `t(0,975; 72) = 1,993`; |t| = 1,36 < 1,993, illetve p = 0,178 > 0,05.\n\nDöntés: H₀-t megtartjuk.\n\nÉrtelmezés: 5%-os szignifikanciaszinten a férfiak és a nők átlagos alvása nem tér el szignifikánsan. A mintában a nők kb. 0,39 órával (≈ 23 perccel) többet alszanak, de ez belefér a véletlen ingadozásba; a hatásméret is kicsi (Cohen-féle d ≈ 0,33).\n\nEllenőrzés más próbákkal: Welch-próba p = 0,165, Mann–Whitney-próba p = 0,274 – ugyanaz a döntés, tehát az eredmény nem a feltételek kisebb sérülésén múlik.",
+          "figure": {
+            "src": "/gamf/valszeg/t-proba-ket-csoport.svg",
+            "alt": "A 72 szabadságfokú t-eloszlás sűrűségfüggvénye. A két szélén a ±1,993-on túli elutasítási tartomány pirossal satírozva, mindkét farok területe α/2 = 0,025. A számolt t = (6,521 − 6,907)/0,2839 ≈ −1,36 lila vonallal jelölve, az elfogadási tartományon belül. Fent: |t| = 1,36 < 1,993, p = 0,178 > 0,05, tehát H₀ marad.",
+            "width": 480,
+            "height": 252,
+            "caption": "t = −1,36 az elfogadási tartományba esik: H₀-t megtartjuk"
+          }
+        },
+        {
+          "type": "task",
+          "title": "4. kérdés: függetlenek-e? (χ²-próba kereszttáblával, α = 0,1)",
+          "body": "Elemezzük két minőségi változó kapcsolatát kereszttáblával, ellenőrizzük a próba feltételeit, α = 0,1!\n\nSaját adat: dohányzás (J: dohányzik / nem dohányzik) × energiaital-fogyasztás gyakorisága (K, 5 kategória). Megfigyelt gyakoriságok – oszlopok: Soha | Havonta 1× v. ritkábban | Havonta többször | Hetente többször | Naponta | Összesen:\n- Dohányzik: 5 | 5 | 10 | 8 | 13 | 41\n- Nem dohányzik: 10 | 10 | 5 | 7 | 1 | 33\n- Összesen: 15 | 15 | 15 | 15 | 14 | 74",
+          "solution": "Hipotézisek: H₀: a dohányzás és az energiaital-fogyasztás gyakorisága független; H₁: összefüggenek. α = 0,1.\n\n1. Elvárt gyakoriságok, `E = sorösszeg · oszlopösszeg / n`:\n- Dohányzik sor: `41 · 15 / 74 ≈ 8,31` (az első négy oszlopban), `41 · 14 / 74 ≈ 7,76` (Naponta).\n- Nem dohányzik sor: `33 · 15 / 74 ≈ 6,69`, illetve `33 · 14 / 74 ≈ 6,24`.\n\n2. Feltétel: a legkisebb elvárt gyakoriság 6,24 ≥ 5, tehát a χ²-próba alkalmazható. (A megfigyelt 1-es cella nem baj: a feltétel az elvárt gyakoriságokra vonatkozik.)\n\n3. Cellánkénti hozzájárulások, `(O − E)²/E`:\n- Dohányzik: 1,319 | 1,319 | 0,343 | 0,012 | 3,544\n- Nem dohányzik: 1,639 | 1,639 | 0,427 | 0,014 | 4,403\n\nÖsszegük: `χ² ≈ 14,659`. Egy cella kiszámítva (Dohányzik–Naponta): `(13 − 7,757)² / 7,757 ≈ 3,544`.\n\n4. Szabadságfok: `df = (2 − 1)·(5 − 1) = 4`. Kritikus érték α = 0,1-nél: `χ²(0,9; 4) = 7,779` (Excel: CHISQ.INV.RT(0,1; 4)).\n\n5. Döntés: 14,66 > 7,779, illetve p = 0,0055 < 0,1 → H₀-t elutasítjuk.\n\n6. A kapcsolat erőssége: `V = √(14,659 / (74 · 1)) ≈ 0,445` (itt min(r − 1; c − 1) = 1) → közepesen erős kapcsolat.\n\nÉrtelmezés: a dohányzás és az energiaital-fogyasztás gyakorisága nem független. A legnagyobb eltérés a „Naponta” oszlopban van: a dohányzók 31,7%-a (13/41) iszik naponta energiaitalt, a nem dohányzóknak csak 3,0%-a (1/33); függetlenség esetén 7,76, illetve 6,24 főt várnánk. Ez összefüggés, nem ok-okozat (lehet közös háttér, pl. életmód, stressz).",
+          "figure": {
+            "src": "/gamf/valszeg/kereszttabla-dohanyzas.svg",
+            "alt": "Csoportosított oszlopdiagram az energiaital-fogyasztás öt kategóriájára (Soha; Havonta 1× v. ritkábban; Havonta többször; Hetente többször; Naponta). Dohányzók: 5, 5, 10, 8, 13 fő; nem dohányzók: 10, 10, 5, 7, 1 fő. Szaggatott vonal jelzi a függetlenség esetén elvárt gyakoriságot (8,31 és 6,69, a Naponta oszlopban 7,76 és 6,24). Alul: χ² ≈ 14,66 > 7,779 (df = 4, α = 0,1), tehát nem függetlenek.",
+            "width": 480,
+            "height": 292,
+            "caption": "Megfigyelt és elvárt gyakoriságok: a legnagyobb eltérés a „Naponta” oszlopban van"
+          }
+        },
+        {
+          "type": "task",
+          "title": "5. kérdés: van-e lineáris kapcsolat a két mennyiség között? (korreláció, regresszió)",
+          "body": "Két arányskálájú változó kapcsolatát elemezzük lineáris regresszióval: (a) ábra, (b) korreláció, (c) az egyenes egyenlete, (d) a meredekség és a tengelymetszet értelmezése, (e) determinációs együttható, (f) abszolút és relatív hiba.\n\nSaját adat: x = napi koffeines italok száma (L), y = éjszakai alvás órában (N), n = 74; x̄ = 1,608, ȳ = 6,662; Sxx = 117,14, Syy = 102,05, Sxy = −55,05.",
+          "solution": "(a) Ábra: pontdiagram (x a vízszintes, y a függőleges tengelyen) a regressziós egyenessel. A pontfelhő lefelé dől. Mivel sokan ugyanazt az értékpárt jelölték, a 74 kitöltőből csak 35 különböző pont látszik.\n\n(b) Korreláció: `r = Sxy / √(Sxx · Syy) = −55,05 / √(117,14 · 102,05) ≈ −55,05 / 109,34 ≈ −0,503`. Közepes erősségű, negatív lineáris kapcsolat: több koffein – kevesebb alvás. Szignifikáns is: `t = r·√(n − 2) / √(1 − r²) = −0,503 · √72 / √(1 − 0,253) ≈ −4,94`, df = 72, p < 0,0001.\n\n(c) Egyenes: `b = Sxy/Sxx = −55,05/117,14 ≈ −0,470`; `a = ȳ − b·x̄ = 6,662 + 0,470 · 1,608 ≈ 7,418`. Tehát `ŷ = 7,418 − 0,470·x` (Excel: SLOPE és INTERCEPT, vagy trendvonal a diagramon).\n\n(d) Értelmezés:\n- Meredekség: minden további napi koffeines ital átlagosan 0,47 órával (≈ 28 perccel) kevesebb alvással jár.\n- Tengelymetszet: koffeines ital nélkül (x = 0) a becsült alvás 7,42 óra. Itt értelmezhető, mert x = 0 előfordul (8 kitöltő nem fogyaszt koffeint).\n- Becslés: napi 3 italnál `ŷ = 7,418 − 0,470 · 3 ≈ 6,01` óra. Csak a megfigyelt 0–5 ital/nap tartományon belül használd.\n\n(e) Determinációs együttható: `R² = r² = (−0,503)² ≈ 0,2535`. A koffeinfogyasztás az alvás szóródásának kb. 25%-át magyarázza, a többi kb. 75% más tényezőkön múlik (órarend, munka, stressz …). A modell magyarázó ereje mérsékelt.\n\n(f) Hiba:\n- Abszolút hiba (reziduális szórás): `SSE = Syy · (1 − r²) = 102,05 · 0,7465 ≈ 76,18`; `sₑ = √(76,18 / 72) ≈ 1,029` óra (Excel: STEYX). A modell becslése jellemzően kb. 1 órát téved.\n- Relatív hiba: `sₑ / ȳ = 1,029 / 6,662 ≈ 15,4%`.\n\nBizonytalan: a tanár definíciójától függ, hogy az abszolút hibánál n − 2-vel (STEYX: 1,029 óra) vagy n-nel osztunk (négyzetes középhiba: √(SSE/n) ≈ 1,015 óra). A korábbi, Census at School adatokon készült változatban az n-es képletet használtátok. Nagy mintán a különbség elhanyagolható, de tudd megmondani, melyiket választottad és miért."
+        }
+      ]
+    },
+    {
+      "title": "5. A saját 2. beadandó védése (szóbeli)",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Az adatok és az előkészítés – mit és miért",
+          "body": "A „Mivel éli túl a hallgató a félévet?” kérdőívet 74 egyetemi hallgató töltötte ki anonim módon (47 férfi, 27 nő), hiányzó érték nem volt. A feladatokhoz öt oszlopot használtatok:\n- G – nem: nominális → a 3. kérdés csoportjai.\n- J – dohányzás (és formája): nominális, kétértékűvé alakítva → 2(c) és 4. kérdés.\n- K – energiaital-fogyasztás gyakorisága: ordinális, 5 kategória → 4. kérdés.\n- L – napi koffeines italok száma: arányskála → 5. kérdés (x).\n- N – alvás óra/éjszaka: arányskála → 2(a), 2(b), 3. és 5. kérdés (y).\n\nTisztítási döntések, amelyekre rákérdezhetnek:\n- Több bejelölt érték (pl. „6;7;”): a jelölt értékek átlagát vettétek (6,5 óra). Az L oszlopban 15, az N-ben 20 ilyen válasz volt. Indok: a kitöltő egy tartományt jelzett, ennek közepe a legjobb pontbecslés; a kizárás csökkentette volna a mintát.\n- Dohányzás: csak a tisztán „Nem dohányzom” válasz számít nem dohányzónak (33 fő), minden más dohányzónak (41 fő). Indok: a sokféle forma (cigaretta, vape, snüssz és ezek kombinációi) sok kis cellát adna a kereszttáblában, ami sértené az „elvárt gyakoriság ≥ 5” feltételt.\n\nKorlát: önkéntes, nem véletlen minta, ezért a sokaságra vonatkozó következtetések csak fenntartással általánosíthatók."
+        },
+        {
+          "type": "concept",
+          "title": "Szereposztás és pontozás – mire figyelj",
+          "body": "Szereposztás a „ki mit mondjon” jegyzet alapján: 1–2. dia bevezetés és adatok; 3–4. dia a 2. kérdés (konfidenciaintervallumok – ez a te részed); 5–6. dia a 3. kérdés (t-próba); 7–8. dia a 4. kérdés (χ²-próba); 9–10. dia az 5. kérdés (regresszió); 11. dia összegzés. A többi részt csapattársak mondják, de a tanár bárkitől bármit kérdezhet, ezért mindegyik módszer nevét és lényegét tudd.\n\nPontozás (szempontonként 2 pont): a feladat és a változók ismertetése; a módszer kiválasztása és a feltételek ellenőrzése; a módszer lépései (hipotézis, próbastatisztika, p-érték, döntés, kapcsolat erőssége); az eredmény értelmezése; önálló válaszok a kérdésekre.\n\nA legfontosabb csapda: 0 pont jár, ha nem tudod megnevezni az eljárást, vagy nem tudod értelmezni a saját eredményedet. Ezért minden eredményt egy mondatban, szavakkal is mondj ki.\n\nEgymondatos „ezt tudd” a 2. kérdéshez: átlag → konfidenciaintervallum a várható értékre t-eloszlással (σ ismeretlen); szórás → χ²-eloszlással (normalitás kell); arány → normális közelítéssel (n·p̂ és n·(1 − p̂) legalább 10). Közös képlet: becslés ± kritikus érték · standard hiba.\n\nAz 1. (beugró) feladatot a csapatnak a beszámolón kell megoldania, más számokkal: gyakorold a `g = μ + z·σ` receptet."
+        },
+        {
+          "type": "concept",
+          "title": "Várható kérdések a konfidenciaintervallumokhoz – rövid válaszokkal",
+          "body": "- Milyen eloszlású a mintaátlag? – Várható értéke μ, szórása σ/√n; normális változónál normális, nagy mintán a CHT miatt közel normális. σ helyett s-sel standardizálva n − 1 szabadságfokú t-eloszlású.\n- Milyen eloszlású a mintaszórás? – Normális sokaságnál (n − 1)·s²/σ² χ²-eloszlású n − 1 szabadságfokkal; ezért χ² a szórás intervallumánál.\n- Milyen eloszlású a mintaarány? – Közelítőleg normális, várható értéke p, szórása √(p(1 − p)/n), ha n·p és n·(1 − p) elég nagy (nálunk 41 és 33).\n- Miért t és miért nem z? – Mert σ-t nem ismerjük, a mintából becsüljük; a t vastagabb farka ezt a plusz bizonytalanságot fedezi. n = 74-nél a különbség kicsi (2,645 a 2,576 helyett).\n- Mi az eljárás ötlete? – Pontbecslés ± hibahatár, ahol hibahatár = kritikus érték · standard hiba. A 99% az eljárásra vonatkozik: sok ismétlésnél az intervallumok 99%-a tartalmazná a valódi értéket.\n- Mi történik, ha nő a mintaméret? – Szűkül az intervallum (1/√n arányban); négyszeres minta → fele szélesség.\n- Mi történik, ha nő a megbízhatósági szint? – Szélesedik (nagyobb a kritikus érték). Nálunk 95%-on [6,39; 6,94], 99%-on [6,30; 7,03] óra.\n- Miért nem baj, hogy az alvás nem normális? – Az átlagnál a mintaátlag eloszlása számít, ami n = 74-nél a CHT miatt közel normális. A szórásnál viszont baj: ott az eredmény csak tájékoztató.\n- Mit tennétek, ha a feltételek nem teljesülnek? – Nagyobb minta, bootstrap vagy nemparaméteres módszer; aránynál kis mintán egzakt (Clopper–Pearson) intervallum.\n- Miért nem mondható, hogy a hallgatók többsége dohányzik? – Mert az 50% beleesik a [45,9%; 64,9%] intervallumba."
+        },
+        {
+          "type": "concept",
+          "title": "Várható kérdések a többi részhez (t-próba, χ², regresszió)",
+          "body": "t-próba (3. kérdés):\n- Milyen eloszlású a próbastatisztika H₀ mellett? – t-eloszlású, df = n₁ + n₂ − 2 = 72.\n- Mit jelent a p = 0,178? – Ha a két nem átlaga valóban egyenlő, kb. 17,8% eséllyel kapnánk legalább ekkora eltérést a mintaátlagok között; ez nem ritka, ezért H₀ marad.\n- Miért nem párosított próba? – Két különböző személycsoport, a megfigyelések függetlenek.\n- Miért kellett az F-próba? – Az egyenlő szórású t-próba egyesített szórást használ, ami csak egyenlő szórásoknál jogos. Eltérő szórásoknál Welch-próba kellett volna (p = 0,165, ugyanaz a döntés).\n\nχ²-próba (4. kérdés):\n- Mi a próba ötlete? – A megfigyelt gyakoriságokat a függetlenség esetén várt gyakoriságokkal hasonlítja össze; nagy eltérés → nagy χ² → elutasítás.\n- Mi van, ha egy elvárt gyakoriság 5 alatt van? – Kategóriák összevonása, Fisher-féle egzakt próba, vagy több adat.\n- Miért χ² és nem t-próba? – Mindkét változó minőségi, nincs átlaguk.\n- Mit jelent a p = 0,0055? – Függetlenség esetén csak 0,55% eséllyel kapnánk ilyen vagy ennél nagyobb eltérést.\n\nRegresszió (5. kérdés):\n- Mi a különbség r és R² között? – r az irány és az erősség (−1 és 1 között), R² = r² a magyarázott szóródás hányada (25,3%).\n- Milyen eloszlású a próbastatisztika? – A meredekség (és r) tesztjénél t-eloszlású, df = n − 2 = 72.\n- Mi a regresszió feltétele? – Lineáris kapcsolat, független megfigyelések, közel normális és állandó szórású maradékok. A koffein kevés különböző értéket vesz fel, ezért ez csak korlátozottan ellenőrizhető.\n- Mit tennétek, ha nem teljesül? – Spearman-féle rangkorreláció (ezeken az adatokon ρ ≈ −0,44, szintén szignifikáns), transzformáció vagy nemlineáris modell.\n- Okozza a koffein a kevesebb alvást? – A modell ezt nem bizonyítja; lehet fordított irány is (aki keveset alszik, több kávét iszik)."
+        },
+        {
+          "type": "concept",
+          "title": "Gyenge pontok – jobb, ha te mondod ki előbb",
+          "body": "A tanár értékeli, ha a hallgató maga látja a módszer korlátait. A saját beadandó kritikus pontjai, mindegyikre van jó válasz:\n- Nem véletlen minta: önkéntes kitöltés. → „Az eredményeket ezzel a fenntartással általánosítjuk.”\n- A szórás χ²-intervalluma normalitást kíván, ez sérül (Shapiro–Wilk p ≈ 0,0002). → „Tájékoztató jellegű; itt a nagy minta sem segít, bootstrap lenne a pontosabb.”\n- A férfiak alvása sem normális (p = 0,0016). → „47 fős csoportnál a t-próba robusztus, és a Mann–Whitney-próba ugyanazt adta.”\n- A több bejelölt érték átlagolása és a dohányzás kétértékűvé alakítása a csapat döntése volt. → Indokold (lásd az adatelőkészítést), és mondd el, hogy az aránynál a következtetés nem múlik rajta (39/74 esetén is benne van az 50% az intervallumban).\n- A koffein diszkrét, kevés értéket felvevő változó (0–5, sok átfedő pont), ezért a regresszió feltételei csak korlátozottan ellenőrizhetők.\n- Korreláció és χ²-összefüggés ≠ ok-okozat.\n- t vagy z az átlagnál? A korábbi, Census at School adatokon készült változatban n = 113 mellett z-vel számoltatok, itt t-vel. Nagy mintán mindkettő védhető, de ha σ ismeretlen, a t a pontosabb. Ha rákérdeznek: „σ-t a mintából becsültük, ezért t; nagy n-nél a kettő gyakorlatilag egyezik.”"
+        }
+      ]
+    },
+    {
+      "title": "6. Gyakorló feladatok",
+      "items": [
+        {
+          "type": "task",
+          "title": "Garancia más számokkal (a beugró kérdés variánsai)",
+          "body": "Egy alkatrész élettartama normális eloszlású.\n- a) μ = 800 óra, σ = 50 óra, legfeljebb 3% garanciaigény. Hány órás legyen a garancia?\n- b) μ = 1170 óra, σ = 100 óra, a garancia 1000 óra. A termékek hány százaléka hibásodik meg a garanciaidőn belül?\n- c) σ = 100 óra; a gyár 1100 órás garanciát akar adni úgy, hogy legfeljebb 5% legyen a garanciaigény. Mekkora várható élettartamot kell elérnie?",
+          "solution": "a) `z = Φ⁻¹(0,03) ≈ −1,881` (Excel: NORM.S.INV(0,03)). `g = μ + z·σ = 800 − 1,881 · 50 ≈ 705,96` → 705 óra (lefelé kerekítve, hogy ne lépjük túl a 3%-ot; ellenőrzés: `Φ((705 − 800)/50) = Φ(−1,9) ≈ 0,029`).\n\nb) `P(X < 1000) = Φ((1000 − 1170)/100) = Φ(−1,7) = 1 − Φ(1,7) = 1 − 0,9554 ≈ 0,0446` → kb. 4,5% kér garanciát.\n\nc) Most μ az ismeretlen: `P(X < 1100) = 0,05 → (1100 − μ)/100 = −1,645 → μ = 1100 + 164,5 = 1264,5` óra.\n\nTanulság: a `z = (x − μ)/σ` összefüggésben négy mennyiség van (x, μ, σ és a valószínűséghez tartozó z); bármelyik hármat ismerve a negyedik kifejezhető. Mindig rajzolj haranggörbét, és döntsd el, melyik farok kell."
+        },
+        {
+          "type": "task",
+          "title": "Egymintás t-próba: igaz-e, hogy a hallgatók átlagosan 7 órát alszanak?",
+          "body": "Saját adat: n = 74, x̄ = 6,662 óra, s = 1,182 óra. Vizsgáld a H₀: μ = 7 hipotézist kétoldali ellenhipotézissel α = 0,05 és α = 0,01 szinten! Hogyan kapcsolódik az eredmény a konfidenciaintervallumokhoz?",
+          "solution": "H₀: μ = 7, H₁: μ ≠ 7. σ ismeretlen → egymintás t-próba, df = 73.\n\n`t = (x̄ − μ₀) / (s/√n) = (6,662 − 7) / 0,1374 ≈ −2,46`; a kétoldali p ≈ 0,016.\n\n- α = 0,05: kritikus érték 1,993; |t| = 2,46 > 1,993 → H₀-t elutasítjuk: 5%-os szinten az átlagos alvás szignifikánsan kevesebb 7 óránál.\n- α = 0,01: kritikus érték 2,645; |t| = 2,46 < 2,645 → H₀-t megtartjuk.\n\nKapcsolat: a 95%-os intervallum [6,39; 6,94] nem tartalmazza a 7-et (→ 5%-on elutasítás), a 99%-os [6,30; 7,03] tartalmazza (→ 1%-on megtartás). A kétoldali próba és a megfelelő konfidenciaintervallum mindig ugyanarra a döntésre jut. Ez jó válasz arra is, hogy mit jelent: „a 7 óra is belefér az intervallumba”."
+        },
+        {
+          "type": "task",
+          "title": "Konfidenciaintervallum összesített adatokból: z vagy t?",
+          "body": "Egy másik adatbázisban (Census at School, 113 diák) az iskolába jutás ideje: n = 113, x̄ = 34,73 perc, s = 29,03 perc; a változó erősen jobbra ferde (ferdeség ≈ 1,3). Adj 99%-os konfidenciaintervallumot az átlagra z- és t-eloszlással is! Szabad-e ezt egyáltalán, ha a változó ennyire ferde?",
+          "solution": "Standard hiba: `s/√n = 29,03/√113 = 29,03/10,63 ≈ 2,731` perc.\n\nz-vel: `z = 2,576`, hibahatár `2,576 · 2,731 ≈ 7,04` → [27,70; 41,77] perc.\n\nt-vel: `t(0,995; 112) ≈ 2,620`, hibahatár `2,620 · 2,731 ≈ 7,16` → [27,58; 41,89] perc.\n\nA különbség kicsi; a t-s intervallum kicsit szélesebb (óvatosabb). Mivel σ ismeretlen, elvileg a t a pontos, nagy n-nél a z-közelítés is elfogadott.\n\nA ferdeség nem akadály, mert nem a változónak, hanem a mintaátlagnak kell közel normálisnak lennie, és n = 113-nál ezt a CHT biztosítja. Az intervallum azért széles, mert nagy a szórás (az utazási idők nagyon eltérők).\n\nÉrtelmezés: 99% megbízhatósággal a diákok átlagos iskolába jutási ideje kb. 27,7 és 41,8 perc között van."
+        },
+        {
+          "type": "task",
+          "title": "χ²-próba 2×2-es kereszttáblán, kézzel",
+          "body": "113 diák válasza arról, fontosnak tartja-e a matematikát, illetve a fizikát (4–5-ös értékelés = fontos). Megfigyelt gyakoriságok:\n- Matek fontos: fizika fontos 37, fizika kevésbé fontos 55 (összesen 92)\n- Matek kevésbé fontos: fizika fontos 1, fizika kevésbé fontos 20 (összesen 21)\n- Oszlopösszegek: 38 és 75 (n = 113)\n\nFüggetlen-e a két megítélés α = 0,1 szinten? Mekkora a kapcsolat erőssége?",
+          "solution": "H₀: a két megítélés független, H₁: összefüggenek.\n\nElvárt gyakoriságok: `92 · 38/113 ≈ 30,94`, `92 · 75/113 ≈ 61,06`, `21 · 38/113 ≈ 7,06`, `21 · 75/113 ≈ 13,94`. Mindegyik ≥ 5, a próba alkalmazható (a megfigyelt 1-es cella nem számít, csak az elvárt).\n\nHozzájárulások: 2×2-es táblában minden cellában ugyanakkora az |O − E| eltérés (itt ≈ 6,06), mert a sor- és oszlopösszegek kötöttek:\n- `6,06²/30,94 ≈ 1,188`; `6,06²/61,06 ≈ 0,602`; `6,06²/7,06 ≈ 5,204`; `6,06²/13,94 ≈ 2,637`\n- összesen `χ² ≈ 9,63`\n\ndf = (2 − 1)·(2 − 1) = 1; kritikus érték α = 0,1-nél `χ²(0,9; 1) = 2,706`. 9,63 > 2,706 (p ≈ 0,0019) → H₀-t elutasítjuk.\n\nErősség: `V = √(9,63/113) ≈ 0,29` – gyenge–közepes kapcsolat.\n\nÉrtelmezés: a két megítélés nem független: a matekot fontosnak tartók 40%-a (37/92) a fizikát is fontosnak tartja, a többieknek csak kb. 5%-a (1/21)."
+        },
+        {
+          "type": "task",
+          "title": "Lineáris regresszió kézzel, öt pontból",
+          "body": "Öt hallgató heti tanulási ideje (x, óra) és zh-pontszáma (y, 10 pontos skálán): (1; 2), (2; 4), (3; 5), (4; 4), (5; 5). Számítsd ki r-t, a regressziós egyenest, R²-et, az abszolút és a relatív hibát!",
+          "solution": "Átlagok: `x̄ = 15/5 = 3`, `ȳ = 20/5 = 4`.\n\nEltérések: x − x̄ = −2, −1, 0, 1, 2; y − ȳ = −2, 0, 1, 0, 1.\n- `Sxx = 4 + 1 + 0 + 1 + 4 = 10`\n- `Syy = 4 + 0 + 1 + 0 + 1 = 6`\n- `Sxy = (−2)(−2) + (−1)·0 + 0·1 + 1·0 + 2·1 = 6`\n\nKorreláció: `r = 6 / √(10 · 6) = 6/√60 ≈ 0,775` – erős pozitív kapcsolat.\n\nEgyenes: `b = 6/10 = 0,6`; `a = 4 − 0,6 · 3 = 2,2` → `ŷ = 2,2 + 0,6·x`. Minden további tanulási óra átlagosan 0,6 ponttal több zh-pontot jelent.\n\n`R² = 0,775² = 0,6`: a pontszám szóródásának 60%-át magyarázza a tanulási idő.\n\nBecsült értékek: 2,8; 3,4; 4,0; 4,6; 5,2. Maradékok: −0,8; 0,6; 1,0; −0,6; −0,2. `SSE = 0,64 + 0,36 + 1 + 0,36 + 0,04 = 2,4` (ellenőrzés: `Syy · (1 − r²) = 6 · 0,4 = 2,4`).\n\nAbszolút hiba: `sₑ = √(2,4 / (5 − 2)) = √0,8 ≈ 0,894` pont. Relatív hiba: `0,894 / 4 ≈ 22,4%`.\n\nMegjegyzés: ilyen kis mintán a kapcsolat 5%-on nem is szignifikáns (`t = 0,775 · √3 / √0,4 ≈ 2,12 < t(0,975; 3) = 3,182`) – a feladat csak a számolás gyakorlására jó.",
+          "figure": {
+            "src": "/gamf/valszeg/regresszio-ot-pont.svg",
+            "alt": "Pontdiagram öt ponttal: (1; 2), (2; 4), (3; 5), (4; 4), (5; 5), rajta az ŷ = 2,2 + 0,6·x regressziós egyenes, amely átmegy az (x̄; ȳ) = (3; 4) ponton. Szaggatott piros szakaszok mutatják a maradékokat: −0,8; +0,6; +1,0; −0,6; −0,2. Mellette: r ≈ 0,775, R² = 0,6.",
+            "width": 480,
+            "height": 262,
+            "caption": "A maradékok négyzetösszege itt SSE = 2,4 – ennél kisebb egyetlen egyenesre sem jön ki"
+          }
+        }
+      ]
+    },
+    {
+      "title": "7. Ellenőrizd magad",
+      "items": [
+        {
+          "type": "quiz",
+          "question": "Az alvásidő átlagára 99%-os konfidenciaintervallumot számolunk; a sokasági szórás ismeretlen, n = 74. Melyik eloszlás kritikus értékét használja a pontos eljárás?",
+          "options": [
+            {
+              "text": "t-eloszlás, 73 szabadságfokkal",
+              "correct": true
+            },
+            {
+              "text": "t-eloszlás, 74 szabadságfokkal",
+              "correct": false
+            },
+            {
+              "text": "χ²-eloszlás, 73 szabadságfokkal",
+              "correct": false
+            },
+            {
+              "text": "F-eloszlás",
+              "correct": false
+            }
+          ],
+          "explanation": "σ ismeretlen, a mintából becsült s-sel standardizálunk, ezért t-eloszlás, df = n − 1 = 73 (t = 2,645). A χ² a szórás intervallumához kell. Nagy mintán a z (2,576) is jó közelítés lenne, de a pontos eljárás a t."
+        },
+        {
+          "type": "quiz",
+          "question": "A kétmintás t-próbánál p = 0,178, α = 0,05. Melyik állítás helyes?",
+          "options": [
+            {
+              "text": "H₀-t megtartjuk: a két csoport átlaga nem tér el szignifikánsan",
+              "correct": true
+            },
+            {
+              "text": "Bebizonyítottuk, hogy a két csoport átlaga egyenlő",
+              "correct": false
+            },
+            {
+              "text": "17,8% annak a valószínűsége, hogy H₀ igaz",
+              "correct": false
+            },
+            {
+              "text": "H₀-t elutasítjuk, mert p > α",
+              "correct": false
+            }
+          ],
+          "explanation": "p > α, ezért H₀ marad. Ez nem bizonyítja H₀-t, csak azt, hogy nincs elég bizonyíték ellene. A p-érték azt adja meg, hogy H₀ mellett mekkora eséllyel kapnánk legalább ekkora eltérést – nem H₀ valószínűségét."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy kereszttábla egyik cellájában a sorösszeg 41, az oszlopösszeg 14, n = 74. Mennyi az elvárt gyakoriság függetlenség esetén?",
+          "options": [
+            {
+              "text": "41 · 14 / 74 ≈ 7,76",
+              "correct": true
+            },
+            {
+              "text": "41 / 14 ≈ 2,93",
+              "correct": false
+            },
+            {
+              "text": "(41 + 14) / 74 ≈ 0,74",
+              "correct": false
+            },
+            {
+              "text": "14 / 74 ≈ 0,19",
+              "correct": false
+            }
+          ],
+          "explanation": "E = sorösszeg · oszlopösszeg / n. Függetlenségnél P(sor ∩ oszlop) = P(sor) · P(oszlop) = (41/74)·(14/74), és ezt szorozzuk n = 74-gyel."
+        },
+        {
+          "type": "quiz",
+          "question": "Hány szabadságfoka van a χ²-függetlenségvizsgálatnak egy 2 × 5-ös kereszttáblán?",
+          "options": [
+            {
+              "text": "4",
+              "correct": true
+            },
+            {
+              "text": "10",
+              "correct": false
+            },
+            {
+              "text": "9",
+              "correct": false
+            },
+            {
+              "text": "7",
+              "correct": false
+            }
+          ],
+          "explanation": "df = (sorok − 1)·(oszlopok − 1) = (2 − 1)·(5 − 1) = 4. Ezért volt a kritikus érték α = 0,1-nél 7,779."
+        },
+        {
+          "type": "quiz",
+          "question": "A regressziónál R² = 0,2535. Mit jelent ez?",
+          "options": [
+            {
+              "text": "Az alvás szóródásának kb. 25%-át magyarázza a koffeinfogyasztásra épülő lineáris modell",
+              "correct": true
+            },
+            {
+              "text": "A becslések 25%-a hibás",
+              "correct": false
+            },
+            {
+              "text": "Egy koffeines ital 25%-kal csökkenti az alvást",
+              "correct": false
+            },
+            {
+              "text": "A korrelációs együttható 0,25",
+              "correct": false
+            }
+          ],
+          "explanation": "R² a magyarázott szóródás hányada. Egy magyarázó változónál R² = r², itt r = −0,503, tehát a korreláció nem 0,25. A csökkenés mértékét a meredekség adja (−0,47 óra/ital)."
+        },
+        {
+          "type": "quiz",
+          "question": "Ha a mintaelemszámot a négyszeresére növeljük (minden más változatlan), a konfidenciaintervallum szélessége…",
+          "options": [
+            {
+              "text": "a felére csökken",
+              "correct": true
+            },
+            {
+              "text": "a negyedére csökken",
+              "correct": false
+            },
+            {
+              "text": "a kétszeresére nő",
+              "correct": false
+            },
+            {
+              "text": "nem változik",
+              "correct": false
+            }
+          ],
+          "explanation": "A standard hiba s/√n, és √4 = 2, ezért a hibahatár és így a szélesség is a felére csökken."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyek a χ²-függetlenségvizsgálat alkalmazhatósági feltételei? (Több helyes válasz is lehet.)",
+          "options": [
+            {
+              "text": "Minden elvárt gyakoriság legalább 5",
+              "correct": true
+            },
+            {
+              "text": "A megfigyelések függetlenek (minden kitöltő egyszer szerepel)",
+              "correct": true
+            },
+            {
+              "text": "Minden megfigyelt gyakoriság legalább 5",
+              "correct": false
+            },
+            {
+              "text": "Mindkét változó normális eloszlású",
+              "correct": false
+            }
+          ],
+          "explanation": "A feltétel az elvárt (E) gyakoriságokra vonatkozik, nem a megfigyeltekre – a saját táblában a megfigyelt 1-es cella sem volt gond, mert a legkisebb E = 6,24. Normalitás nem kell, a változók minőségiek."
+        },
+        {
+          "type": "quiz",
+          "question": "A regressziós egyenes ŷ = 7,418 − 0,470·x (x = napi koffeines italok száma, y = alvás órában). Melyik értelmezés helyes? (Több helyes válasz is lehet.)",
+          "options": [
+            {
+              "text": "Egy további napi ital átlagosan kb. 28 perccel kevesebb alvással jár",
+              "correct": true
+            },
+            {
+              "text": "Koffein nélkül a becsült alvás kb. 7,4 óra",
+              "correct": true
+            },
+            {
+              "text": "Napi 10 italnál a becsült 2,7 óra alvás megbízható becslés",
+              "correct": false
+            },
+            {
+              "text": "A koffein bizonyítottan okozza az alvás csökkenését",
+              "correct": false
+            }
+          ],
+          "explanation": "0,470 · 60 ≈ 28 perc; x = 0-nál ŷ = 7,418, és ez értelmezhető, mert van 0 koffeint fogyasztó kitöltő. A 10 ital kívül esik a megfigyelt 0–5 tartományon (extrapoláció), és a regresszió nem bizonyít ok-okozatot."
+        },
+        {
+          "type": "quiz",
+          "question": "Milyen mérési skálájú az energiaital-fogyasztás gyakorisága (soha, havonta egyszer vagy ritkábban, …, naponta)?",
+          "options": [
+            {
+              "text": "Ordinális",
+              "correct": true
+            },
+            {
+              "text": "Nominális",
+              "correct": false
+            },
+            {
+              "text": "Arányskála",
+              "correct": false
+            },
+            {
+              "text": "Intervallumskála",
+              "correct": false
+            }
+          ],
+          "explanation": "A kategóriák sorba rendezhetők, de a köztük lévő „távolság” nem mérhető, ezért ordinális. Ezért kereszttáblás χ²-próbával vizsgáltátok, nem átlaggal."
+        },
+        {
+          "type": "quiz",
+          "question": "μ = 1170 óra, σ = 100 óra, a garanciaigény legfeljebb 5% lehet. Melyik számítás adja a garanciaidőt?",
+          "options": [
+            {
+              "text": "1170 − 1,645 · 100 ≈ 1005,5 óra",
+              "correct": true
+            },
+            {
+              "text": "1170 − 1,96 · 100 = 974 óra",
+              "correct": false
+            },
+            {
+              "text": "1170 + 1,645 · 100 = 1334,5 óra",
+              "correct": false
+            },
+            {
+              "text": "1170 − 0,05 · 100 = 1165 óra",
+              "correct": false
+            }
+          ],
+          "explanation": "P(X < g) = 0,05 → z = −1,645 (egyoldali, bal farok) → g = μ + z·σ. Az 1,96 a kétoldali 5%-hoz tartozna (mindkét farokba 2,5%), a + előjel a jobb farkat adná."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit jelent az elsőfajú hiba?",
+          "options": [
+            {
+              "text": "Igaz H₀-t elutasítunk; valószínűsége α",
+              "correct": true
+            },
+            {
+              "text": "Hamis H₀-t megtartunk; valószínűsége β",
+              "correct": false
+            },
+            {
+              "text": "A minta nem reprezentatív",
+              "correct": false
+            },
+            {
+              "text": "Számolási hiba a próbastatisztikában",
+              "correct": false
+            }
+          ],
+          "explanation": "Elsőfajú hiba: H₀ igaz, mégis elutasítjuk – ennek esélyét szabályozza α. A hamis H₀ megtartása a másodfajú hiba (β)."
+        },
+        {
+          "type": "quiz",
+          "question": "A szórás 95%-os intervallumánál a χ²-kritikus értékek 51,265 és 98,516 (df = 73), s = 1,182. Melyik kritikus értékből kapjuk a szórás alsó határát?",
+          "options": [
+            {
+              "text": "A nagyobból: s · √(73/98,516) ≈ 1,018",
+              "correct": true
+            },
+            {
+              "text": "A kisebből: s · √(73/51,265) ≈ 1,411",
+              "correct": false
+            },
+            {
+              "text": "A két kritikus érték átlagából",
+              "correct": false
+            }
+          ],
+          "explanation": "A χ²-érték a nevezőben van, ezért a nagyobb χ² adja a kisebb (alsó) határt. Az 1,411 a felső határ."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítás igaz a Pearson-féle korrelációs együtthatóra? (Több helyes válasz is lehet.)",
+          "options": [
+            {
+              "text": "Értéke −1 és 1 közé esik",
+              "correct": true
+            },
+            {
+              "text": "r = 0 mellett is lehet erős, de nemlineáris kapcsolat",
+              "correct": true
+            },
+            {
+              "text": "r = −0,5 gyengébb kapcsolatot jelent, mint r = 0,3",
+              "correct": false
+            },
+            {
+              "text": "Ha r szignifikáns, akkor x okozza y változását",
+              "correct": false
+            }
+          ],
+          "explanation": "Az erősséget |r| méri: |−0,5| > 0,3, tehát a −0,5 az erősebb, csak negatív irányú. r csak lineáris kapcsolatot mér, és ok-okozatot nem bizonyít."
+        }
+      ]
+    },
+    {
+      "title": "Tippek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Tippek a szóbelire",
+          "body": "- Minden eredményt három részben mondj: módszer neve + szám + értelmezés szavakkal („χ²-próba, p = 0,0055 < 0,1, tehát a dohányzás és az energiaital-fogyasztás összefügg”).\n- A „miért ezt a módszert?” kérdésre a sorrend: skála → módszer → feltételek.\n- Ha elakadsz, mondd el a módszer ötletét (becslés ± hibahatár; megfigyelt vs. elvárt gyakoriság; egyenes illesztése) – ez is pontot ér.\n- H₀ megtartásakor: „nem tér el szignifikánsan”, soha ne „bizonyítottan egyenlő”.\n- A p-t mindig a saját α-jával hasonlítsd: a 3. kérdésben α = 0,05, a 4. kérdésben α = 0,1.\n- Fejből: z(90%) = 1,645, z(95%) = 1,96, z(99%) = 2,576; egyoldali 5% → 1,645.\n- A beugróhoz: rajzolj haranggörbét, satírozd a bal farkat, z negatív, g = μ + z·σ, és kerekíts lefelé."
+        },
+        {
+          "type": "concept",
+          "title": "Tippek számoláshoz és ellenőrzéshez",
+          "body": "- Közben vigyél 3–4 tizedest (főleg a standard hibánál), és csak a végén kerekíts.\n- Józan ész ellenőrzés: az átlag intervalluma tartalmazza x̄-ot; a szórásé s-t, de nem szimmetrikusan; az arányé 0 és 1 között van.\n- χ²-nél az elvárt gyakoriságok sor- és oszlopösszegei megegyeznek a megfigyeltekével – ha nem, elszámoltad.\n- Regressziónál r és b előjele mindig azonos, és R² = r².\n- Excel: STDEV.S (n − 1-es osztó), nem STDEV.P; a T.INV.2T kétoldali α-t vár; a CHISQ.INV bal oldali, a CHISQ.INV.RT jobb oldali kvantilist ad."
+        }
+      ]
+    }
+  ]
+}

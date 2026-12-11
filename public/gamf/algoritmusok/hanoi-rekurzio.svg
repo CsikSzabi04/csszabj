@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="294" viewBox="0 0 480 294">
+<defs><marker id="ah-p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#7c3aed"/></marker><marker id="ah-o" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#c2410c"/></marker></defs>
+<g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<text x="12" y="18" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">Kiindulás</tspan></text>
+<line x1="14" y1="100" x2="228" y2="100" fill="none" stroke="#24212f" stroke-width="2"/>
+<line x1="50" y1="64" x2="50" y2="46" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="50" y="116" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">1</text>
+<line x1="121" y1="100" x2="121" y2="46" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="121" y="116" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">2</text>
+<line x1="192" y1="100" x2="192" y2="46" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="192" y="116" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">3</text>
+<rect x="20" y="88" width="60" height="12" rx="3" fill="#c2410c" fill-opacity="0.18" stroke="#c2410c" stroke-width="1.5"/>
+<rect x="29" y="76" width="42" height="12" rx="3" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="37" y="64" width="26" height="12" rx="3" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="250" y="18" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">1. </tspan>n − 1 korong: 1 → 2</text>
+<line x1="252" y1="100" x2="466" y2="100" fill="none" stroke="#24212f" stroke-width="2"/>
+<line x1="288" y1="88" x2="288" y2="46" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="288" y="116" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">1</text>
+<line x1="359" y1="76" x2="359" y2="46" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="359" y="116" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">2</text>
+<line x1="430" y1="100" x2="430" y2="46" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="430" y="116" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">3</text>
+<rect x="258" y="88" width="60" height="12" rx="3" fill="#c2410c" fill-opacity="0.18" stroke="#c2410c" stroke-width="1.5"/>
+<rect x="338" y="88" width="42" height="12" rx="3" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="346" y="76" width="26" height="12" rx="3" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M294,40 C306,24 341,24 351.2,37.6" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-p)"/>
+<text x="12" y="146" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">2. </tspan>legnagyobb korong: 1 → 3</text>
+<line x1="14" y1="228" x2="228" y2="228" fill="none" stroke="#24212f" stroke-width="2"/>
+<line x1="50" y1="228" x2="50" y2="174" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="50" y="244" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">1</text>
+<line x1="121" y1="204" x2="121" y2="174" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="121" y="244" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">2</text>
+<line x1="192" y1="216" x2="192" y2="174" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="192" y="244" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">3</text>
+<rect x="100" y="216" width="42" height="12" rx="3" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="108" y="204" width="26" height="12" rx="3" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="162" y="216" width="60" height="12" rx="3" fill="#c2410c" fill-opacity="0.18" stroke="#c2410c" stroke-width="1.5"/>
+<path d="M56,168 C68,152 174,152 184.2,165.6" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-o)"/>
+<text x="250" y="146" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">3. </tspan>n − 1 korong: 2 → 3</text>
+<line x1="252" y1="228" x2="466" y2="228" fill="none" stroke="#24212f" stroke-width="2"/>
+<line x1="288" y1="228" x2="288" y2="174" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="288" y="244" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">1</text>
+<line x1="359" y1="228" x2="359" y2="174" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="359" y="244" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">2</text>
+<line x1="430" y1="192" x2="430" y2="174" fill="none" stroke="#24212f" stroke-width="2.4"/>
+<text x="430" y="244" xml:space="preserve" font-size="13" font-weight="bold" fill="#24212f" text-anchor="middle">3</text>
+<rect x="400" y="216" width="60" height="12" rx="3" fill="#c2410c" fill-opacity="0.18" stroke="#c2410c" stroke-width="1.5"/>
+<rect x="409" y="204" width="42" height="12" rx="3" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="417" y="192" width="26" height="12" rx="3" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M365,168 C377,152 412,152 422.2,165.6" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-p)"/>
+<text x="10" y="270" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold">1</tspan> = honnan,  <tspan font-weight="bold">2</tspan> = segédrúd,  <tspan font-weight="bold">3</tspan> = hova</text>
+<text x="10" y="289" xml:space="preserve" font-size="13" fill="#24212f"><tspan font-weight="bold" fill="#7c3aed">lila</tspan>: az n − 1 = 2 korong (rekurzív hívás),  <tspan font-weight="bold" fill="#c2410c">narancs</tspan>: az n. korong</text>
+</g>
+</svg>

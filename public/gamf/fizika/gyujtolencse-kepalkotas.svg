@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480" height="300" viewBox="0 0 480 300" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+<defs>
+<marker id="a-ink" viewBox="0 0 12 10" refX="9" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.8 L12 5 L0 9.2 Z" fill="#24212f"/></marker>
+<marker id="a-pur" viewBox="0 0 12 10" refX="9" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.8 L12 5 L0 9.2 Z" fill="#7c3aed"/></marker>
+</defs>
+<text x="10" y="18" font-size="14" text-anchor="start" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">t</tspan> = 40 cm = 2<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">f</tspan>:  <tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">k</tspan> = 40 cm, <tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">N</tspan> = −1 (valós, fordított)</text>
+<line x1="10" y1="80" x2="470" y2="80" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 30 Q254 80 240 130 Q226 80 240 30 Z" fill="#1d4ed8" fill-opacity="0.12" stroke="#1d4ed8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="40" y1="76" x2="40" y2="84" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="99" font-size="14" text-anchor="middle" fill="#24212f">2<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">F</tspan></text>
+<line x1="140" y1="76" x2="140" y2="84" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140" y="99" font-size="14" text-anchor="middle" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">F</tspan></text>
+<line x1="340" y1="76" x2="340" y2="84" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="71" font-size="14" text-anchor="middle" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">F</tspan></text>
+<line x1="440" y1="76" x2="440" y2="84" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="440" y="71" font-size="14" text-anchor="middle" fill="#24212f">2<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">F</tspan></text>
+<path d="M40 48 L240 48 L465 120" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="40" y1="48" x2="465" y2="116" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 48 L240 112 L465 112" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="40" y1="80" x2="40" y2="51" stroke="#24212f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-ink)"/>
+<line x1="440" y1="80" x2="440" y2="109" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-pur)"/>
+<text x="46" y="44" font-size="13" text-anchor="start" fill="#24212f">tárgy</text>
+<text x="432" y="128" font-size="13" text-anchor="end" fill="#7c3aed">kép</text>
+<line x1="10" y1="150" x2="470" y2="150" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="10" y="176" font-size="14" text-anchor="start" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">t</tspan> = 10 cm &lt; <tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">f</tspan>:  <tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">k</tspan> = −20 cm, <tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">N</tspan> = +2 (virtuális, egyenes)</text>
+<line x1="10" y1="252" x2="470" y2="252" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 210 Q314 252 300 294 Q286 252 300 210 Z" fill="#1d4ed8" fill-opacity="0.12" stroke="#1d4ed8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="100" y1="248" x2="100" y2="256" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="271" font-size="14" text-anchor="middle" fill="#24212f">2<tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">F</tspan></text>
+<line x1="200" y1="248" x2="200" y2="256" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200" y="271" font-size="14" text-anchor="middle" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">F</tspan></text>
+<line x1="400" y1="248" x2="400" y2="256" stroke="#24212f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="400" y="271" font-size="14" text-anchor="middle" fill="#24212f"><tspan font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="15">F</tspan></text>
+<path d="M250 227 L300 227 L465 268.25" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="250" y1="227" x2="350" y2="277" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="300" y1="227" x2="200" y2="202" stroke="#c2410c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="250" y1="227" x2="200" y2="202" stroke="#c2410c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="250" y1="252" x2="250" y2="230" stroke="#24212f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-ink)"/>
+<line x1="200" y1="252" x2="200" y2="205" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#a-pur)"/>
+<text x="244" y="244" font-size="13" text-anchor="end" fill="#24212f">tárgy</text>
+<text x="192" y="208" font-size="13" text-anchor="end" fill="#7c3aed">virtuális kép</text>
+</svg>

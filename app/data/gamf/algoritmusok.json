@@ -1,0 +1,661 @@
+{
+  "slug": "algoritmusok",
+  "title": "Algoritmusok és adatstruktúrák – C++ gyakorlatok magyarázattal",
+  "subjectIds": [
+    "algoritmusok-es-adatstrukturak"
+  ],
+  "intro": "Ez az oldal az Algoritmusok és adatstruktúrák gyakorlatainak C++ feladatait dolgozza fel: a programozási tételeket (összegzés, megszámlálás, eldöntés, kiválasztás, keresés, maximumkiválasztás, kiválogatás, halmazműveletek), a rendezéseket, a rekurziót és a verem/sor/lista adatszerkezeteket, mindegyiket a repóban lévő megoldással és lépésenkénti magyarázattal. ZH előtt először a pszeudokódot és a „miért így” részt olvasd el, próbáld meg fejből megírni a kódot, és csak utána nézd meg a mintát. A kvízek a tipikus csapdákra kérdeznek rá, a „Figyelem” jelzésű részek pedig a kódokban talált valódi hibákat mutatják. A Gyak_xx mappák kódja megegyezik a gyakorlati feladatlapokon közölt megoldásokkal; a T_xx mappák, valamint a sad.cpp, az 1t_1.cpp és a „2” mappa fájljai saját megoldások.",
+  "sources": [
+    {
+      "label": "GitHub: CsikSzabi04/algoritmusok-adatstrukturak",
+      "href": "https://github.com/CsikSzabi04/algoritmusok-adatstrukturak"
+    },
+    {
+      "label": "GitHub: CsikSzabi04/C-",
+      "href": "https://github.com/CsikSzabi04/C-"
+    }
+  ],
+  "sections": [
+    {
+      "title": "1. Alapok: algoritmusleírás, tételtérkép, adatbeolvasás",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Algoritmusleíró eszközök és a pszeudokód jelölései",
+          "body": "Az 1. gyakorlat ugyanazt az algoritmust (a pontok.txt átlagpontszámát) háromféle leírással mutatja be, és az elméleti ZH-n bármelyiket kérhetik:\n\n- Folyamatábra: grafikus szimbólumok. Ovális: START/STOP, paralelogramma: bemenet/kimenet, téglalap: művelet, rombusz: döntés (Igen/Nem kimenettel), nyíl: a végrehajtás iránya, kör: csatlakozási pont.\n- Struktogram: szigorúan blokkos leírás, három elemmel. Szekvencia (egymás alatti utasítások), elágazás (feltétel, Igaz/Hamis ág, S1/S2 szekvencia), ciklus (feltétel + ciklusmag). Ugrás nincs benne, ezért mindig strukturált programot ad.\n- Leírónyelv (pszeudokód): köznapi nyelvű, de szigorú szintaxisú leírás, a behúzás jelöli, mi mihez tartozik.\n\nA pszeudokód jelölései a diák szerint: `:=` értékadás, `=` logikai egyenlőség (összehasonlítás), `<>` nem egyenlő, `//` megjegyzés, `[]` tömbindex, `:` több utasítás egy sorban. A pszeudokódban a tömbök általában 1-től indexelődnek (A[1..N]), a C++-ban 0-tól. Ezért látod a kódokban sokszor az `i + 1`-et, amikor „sorszámot” kell kiírni.\n\nMiért fontos: a C++-ban `=` az értékadás és `==` az összehasonlítás, a pszeudokódban `:=` és `=`. Ha a ZH-n pszeudokódot írsz, ne keverd a kettőt."
+        },
+        {
+          "type": "concept",
+          "title": "A programozási tételek térképe: melyiket mikor?",
+          "body": "A programozási tétel egy gyakran előforduló feladattípus általános, helyesnek bizonyított megoldási sémája. A gyakorlati ZH szinte minden részkérdése egy tételre vezethető vissza, ezért a legfontosabb a felismerés: a kérdés megfogalmazásából kell látni, melyik tétel kell.\n\n- Összegzés: „mennyi összesen”, „átlag”. Egy gyűjtőváltozóba adunk össze. Eredmény: egy érték.\n- Megszámlálás: „hány olyan van, ami…”. Feltételes számlálás. Eredmény: darabszám.\n- Eldöntés: „volt-e”, „van-e olyan”. Az első találatnál megállunk. Eredmény: igaz/hamis.\n- Kiválasztás: „tudjuk, hogy van; hányadik?”. Nincs határ-ellenőrzés, mert a találat biztos. Eredmény: index.\n- Lineáris keresés: „ha van, hányadik?”. Eldöntés és kiválasztás egyben. Eredmény: van-e + index.\n- Maximum/minimumkiválasztás: „legtöbb”, „legkevesebb”, „ki volt a legjobb”. Az eddigi legjobb indexét tartjuk. Eredmény: index (abból érték és név is).\n- Kiválogatás: „válogassa ki”, „gyűjtse egy új tömbbe”, „írja ki azokat, akik…”. Eredmény: új tömb + elemszám.\n- Logaritmikus (bináris) keresés: keresés RENDEZETT tömbben, O(log n) idő alatt.\n- Halmazműveletek (metszet, unió), ismétlődések kiszűrése: kiválogatás, amelynek a feltétele egy eldöntés.\n- Rendezések: közvetlen kiválasztás, minimumkiválasztás, buborék, beszúró.\n\nJó ökölszabály: ha a válasz egy szám vagy egy igen/nem, akkor egy ciklus és néhány változó elég. Ha a válasz „azok, akik…”, akkor kiválogatás kell. Ha „sorrendben”, akkor rendezés."
+        },
+        {
+          "type": "code",
+          "title": "Adatbeolvasás fájlból struktúratömbbe: három minta a repóból",
+          "body": "Szinte minden gyakorlati feladat így kezdődik: egy szöveges fájl soraiban szóközzel elválasztott adatok vannak, ezeket egy struktúratömbbe kell olvasni, és meg kell számolni a rekordokat. A fájlban „legfeljebb N” sor lehet, ezért a tömb N méretű, a tényleges darabszámot a beolvasás adja meg.\n\n1. minta, `while (!be.eof())` (Gyak_01, Gyak_02 kosár, Gyak_03 szótár): addig olvas, amíg el nem éri a fájl végét. Figyelem: az eof csak akkor lesz igaz, ha egy olvasás már a fájl végén túl próbált olvasni. Ha az utolsó sor után van még egy sortörés, a ciklus még egyszer lefut, és egy üres vagy hibás rekordot is beszámol, vagyis a darabszám eggyel nagyobb lesz. A repóban az eof-os ciklussal olvasott adatfájlok végén nincs sortörés, ezért ott működik, de ez szerencse, nem garancia.\n\n2. minta, `while (be >> a >> b >> c)` (Gyak_06, Gyak_07, Gyak_08, Gyak_10): maga a beolvasás a ciklusfeltétel. Ha bármelyik mező beolvasása sikertelen (fájl vége vagy rossz adat), a feltétel hamis, és a hibás rekord nem számít bele. Ez a biztonságosabb, ZH-ra ezt érdemes megszokni.\n\n3. minta, `getline` + `istringstream` + `vector` (a saját 1t_1.cpp és T_08.cpp): soronként olvas, a sort egy string-streamből bontja mezőkre, és a rekordot `push_back`-kel fűzi a vektor végére. Akkor hasznos, ha a sorok szerkezete eltérő lehet (a vetélkedőnél egy sorban egy egész csapat áll). A darabszám a vektor `size()`-a.\n\nA `getline(be, csapat[i].nev)` (Gyak_04 jegyzőkönyv) akkor kell, ha a név szóközt tartalmaz („Kiss Pal”): a `>>` a szóköznél megállna, és csak a vezetéknevet olvasná be.",
+          "language": "cpp",
+          "code": "// 1. minta – Gyak_01/1_feladat_osszegzes.cpp\nstruct adat { string nev; int pont; };\nadat csoport[20];\nint i = 0;\nifstream be(\"pontok.txt\");\nif (be.fail()) { cout << \"Hiba a file beolvasasnal.\"; system(\"pause\"); exit(1); }\nwhile (!be.eof())\n{\n    be >> csoport[i].nev;\n    be >> csoport[i].pont;\n    i++;\n}\nbe.close();\n\n// 2. minta – Gyak_08/3_jegyek_függvényekkel.cpp\nint Adatbe(tanulo* oszt, string fnev)\n{\n    ifstream be(fnev);\n    int i = 0;\n    if (be.fail()) { cout << \"hiba\"; system(\"pause\"); exit(1); }\n    while (be >> oszt[i].mv >> oszt[i].nev >> oszt[i].hf)\n    {\n        cout << oszt[i].mv << \" \" << oszt[i].nev << \" \" << oszt[i].hf << endl;\n        i++;\n    }\n    be.close();\n    return i;                   // a beolvasott rekordok száma\n}\n\n// 3. minta – C-/1t_1.cpp (saját kód)\nfstream file(\"merkozes.txt\");\nif (!file.is_open()) { cout << \"Nem nyílik meg\\n\"; return 1; }\nstring sor;\nvector<A> list;\nwhile (getline(file, sor)) {\n    istringstream iss(sor);\n    A s;\n    iss >> s.p0 >> s.p1 >> s.v0 >> s.v1;\n    list.push_back(s);\n}\ncout << \"\\nÖsszesen \" << list.size() << \" mérkőzés volt\\n\";",
+          "notes": [
+            "A beolvasó függvény visszatérési értéke a darabszám; ezt adod át minden további függvénynek `db` paraméterként.",
+            "A `while (be >> ...)` nem számol be hibás utolsó rekordot, az eof-os ciklus igen, ha a fájl sortöréssel végződik.",
+            "Tömb paraméter: `kosar* tmb` és `kosar tmb[]` ugyanazt jelenti; a függvény az eredeti tömböt látja és módosíthatja.",
+            "Fájlba írás: `ofstream ki(\"nev.txt\");`, utána `ki << ...` pontosan úgy, mint a `cout`.",
+            "Figyelem (1t_1.cpp): a sárga lapokat `rand()`-dal generálja, de `srand` nélkül, így minden futás ugyanazokat a számokat adja."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. Elemi programozási tételek",
+      "items": [
+        {
+          "type": "code",
+          "title": "Összegzés tétele: átlagpontszám a pontok.txt-ből",
+          "body": "Feladat (Gyak_01): a pontok.txt egy 20 fős csoport keresztneveit és bónuszpontjait tartalmazza. Számítsuk ki az átlagpontszámot, majd ugyanezt egy `Osszegez()` függvénnyel is.\n\nPszeudokód (a dia szerint):\nÖsszeg := 0\nCiklus i := 1-től N-ig\n    Összeg := Összeg + A[i]\nCiklus vége\n\nLépésenként:\n- Az `ossz` változót a ciklus ELŐTT 0-ra kell állítani; ez az összeadás semleges eleme (szorzatnál 1 lenne). Inicializálás nélkül memóriaszemét lenne benne.\n- A ciklus minden elemet pontosan egyszer ad hozzá: `ossz += csoport[i].pont`.\n- Az átlagnál a `(float)ossz / 20` kasztolás a lényeg: két int osztása egész osztás lenne (1059 / 20 = 52), kasztolással 52.95.\n- A saját függvényes változatod (`sad.cpp`) a tömböt ÉS az elemszámot is átveszi (`Osszegez(adat csoport[], int n)`), így nem csak fix 20 elemre működik. A tanári változat (`2_feladat_osszegzes_fvg.cpp`) fix 20-szal dolgozik, és a függvényt kétszer hívja (összeghez és átlaghoz), vagyis kétszer járja be a tömböt; jobb egyszer kiszámolni és változóba tenni.\n\nA repó pontok.txt fájljával: 20 rekord, összeg 1059, átlag 52.95.\n\nIdőigény: O(n), minden elemet egyszer érintünk.",
+          "language": "cpp",
+          "code": "// Gyak_01/1_feladat_osszegzes.cpp – a tétel maga\nint ossz = 0;\nfor (i = 0; i < 20; i++)\n{\n    ossz += csoport[i].pont;\n}\ncout << \"Az atlag bonuszpontszam: \" << (float)ossz / 20 << endl;\n\n// C-/sad.cpp – saját, általánosított függvényes változat\nint Osszegez(adat csoport[], int n) {\n    int ossz = 0;\n    for (int i = 0; i < n; i++) ossz += csoport[i].pont;\n    return ossz;\n}\n// main-ben:\nwhile (!be.eof() && i < 20) {\n    be >> csoport[i].nev;\n    be >> csoport[i].pont;\n    i++;\n}\nint osszpont = Osszegez(csoport, i);   // i = a ténylegesen beolvasott darabszám\nfloat atlag = (float)osszpont / i;",
+          "notes": [
+            "Összegzés = gyűjtőváltozó + ciklus; a gyűjtőt a ciklus előtt nullázd.",
+            "Átlagnál mindig kasztolj: `(float)ossz / db` vagy `(double)ossz / db`.",
+            "A sad.cpp `i < 20` feltétele megakadályozza, hogy a beolvasás túlírja a tömböt; ezt érdemes minden beolvasásba betenni.",
+            "Figyelem (sad.cpp): fájlhiba esetén csak hibaüzenetet ír, de nem lép ki. A hibás streamnél az eof nem áll be, így a ciklus 20-szor lefut, és inicializálatlan adatokat összegez. A tanári változat ezért lép ki `exit(1)`-gyel."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Megszámlálás tétele: hányan feleltek meg?",
+          "body": "Feladat (Gyak_02/1): egy 15 elemű tömb vizsgapontszámokat tartalmaz. Hányan feleltek meg (pont > 50)? Ugyanez a minta a tesztversenyben (hány versenyző kapott 7-nél kevesebb pontot), a Helsinki-feladatban (hány első hely) és a jegyzőkönyvben (hányan dobtak 6 gól felett).\n\nPszeudokód:\nDb := 0\nCiklus i := 1-től N-ig\n    Ha T(A[i]) akkor Db := Db + 1\nCiklus vége\n\nMiért így: a megszámlálás az összegzés speciális esete, minden elem 1-et vagy 0-t ad hozzá attól függően, hogy teljesül-e rá a T tulajdonság. Itt sem szabad megállni, mert minden elemet meg kell vizsgálni.\n\nTöbb kategória egyszerre (Gyak_08/2 kockadobás, Gyak_10 érmek): ha a kategória egy kis egész szám, nem kell hat `if`, hanem magát a számot használjuk indexként egy számlálótömbben: `ered[Kocka[i] - 1]++`. A −1 azért kell, mert a dobás 1–6, az index 0–5. A gyakorlat ezt mutatja be a hat egymás utáni `if`-nél és a `switch`-nél hatékonyabb megoldásként: elemenként egyetlen művelet, összehasonlítás nélkül. A Helsinki-feladat ugyanígy számolja az érmeket (`gold[a[i].hely - 1]++`), de csak ha `hely < 4`, különben túlindexelné a 3 elemű tömböt.\n\nA repó tömbjével (1, 34, 56, 4, 57, 45, 67, 6, 43, 32, 33, 99, 33, 100, 1) a megfeleltek száma 5 (56, 57, 67, 99, 100).",
+          "language": "cpp",
+          "code": "// Gyak_02/1 – egyszerű megszámlálás\nint db50 = 0;\nfor (i = 0; i < 15; i++)\n{\n    if (tomb[i] > 50) db50++;\n}\ncout << \"A megfeleltek szama: \" << db50 << endl;\n\n// Gyak_09/6 – ugyanez függvényben, struktúratömbön\nint Hetalatt(Teszt* tmb, int db)\n{\n    int hetalatt = 0;\n    for (int i = 0; i < db; i++)\n    {\n        if (tmb[i].pont < 7) hetalatt++;\n    }\n    return hetalatt;\n}\n\n// Gyak_08/2 – megszámlálás kategóriánként, számlálótömbbel\nint ered[6] = {0};                 // mind a hat számláló 0-ról indul\nfor (i = 0; i < 100; i++)\n    Kocka[i] = rand() % 6 + 1;     // 1..6\nfor (i = 0; i < 100; i++)\n    ered[Kocka[i] - 1]++;          // az érték maga az index\nfor (i = 0; i < 6; i++)\n    cout << \"\\nAz \" << i + 1 << \"-es dobasok szama :\" << ered[i];",
+          "notes": [
+            "A számlálót 0-ra inicializáld; tömbnél az `int ered[6] = {0};` mind a hat elemet nullázza.",
+            "Számlálótömb akkor jó, ha a kategória kicsi, ismert tartományú egész szám (vagy arra leképezhető).",
+            "Figyelem (Gyak_08/2): a fájlban az 1. (hat `if`-es) és a 3. (indexes) megoldás is aktív, csak a `switch`-es van kommentben. Így minden dobást kétszer számol, és a kiírt darabszámok összege 200 lesz 100 helyett. Egyszerre csak egy megoldás maradjon bent.",
+            "A valaszok.txt adataival a 7 pont alattiak száma 213 (303 versenyzőből).",
+            "Időigény: O(n)."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Eldöntés tétele: volt-e 100 pontos dolgozat?",
+          "body": "Feladat (Gyak_02/1): döntsük el, volt-e maximális (100) pontszám. Ugyanez a minta: volt-e 30 pont feletti kosaras, volt-e döntetlen, volt-e bukás, volt-e 14 pontos versenyző, prím-e egy szám.\n\nPszeudokód:\ni := 1\nCiklus amíg i <= N és nem T(A[i])\n    i := i + 1\nCiklus vége\nVan := (i <= N)\n\nLépésenként, és hogy miért így:\n- `for` helyett `while` kell, mert az első találatnál meg kell állni, felesleges tovább keresni.\n- A feltétel sorrendje kötelező: előbb `i < 15`, utána `tomb[i] != 100`. A C++ `&&` rövidzáras: ha a bal oldal hamis, a jobb oldalt ki sem értékeli, így soha nem olvasunk a tömb vége után (`tomb[15]` már nem létezik).\n- A ciklus után az index alapján döntünk: ha `i < 15`, találat miatt álltunk meg; ha `i == 15`, végigértünk találat nélkül.\n- Összetett feltételnél (Gyak_08/3, `Volt_bukas`) a „nem T” tagadást De Morgan-azonossággal írjuk fel. „Volt-e 1-es bármelyik félévben?”: a ciklus addig megy, amíg `mv != 1 && hf != 1`.\n\nFigyelem, tipikus hiba a saját korábbi kódodban (T_02.cpp, T_03.cpp): `for (int b : p) if (b == 100) {…; break;} else {…; break;}`. Ez az else ágban is kilép, tehát csak az ELSŐ elemet vizsgálja. A T_03-ban ráadásul a range-based for a teljes 15 elemű tömbön végigmegy, akkor is, ha csak `lsz` elem kapott értéket. Helyesen a döntést csak a ciklus UTÁN szabad kimondani, vagy egy `bool` jelzővel kell dolgozni, ahogy a T_05.cpp helyesen csinálja: `if (t[i].fizika == 1) { buk = true; break; }`.",
+          "language": "cpp",
+          "code": "// Gyak_02/1 – eldöntés tömbön\ni = 0;\nwhile (i < 15 && tomb[i] != 100)\n{\n    i++;\n}\nif (i < 15) cout << \"Volt 100 pontos dolgozat.\" << endl;\nelse cout << \"Nem volt 100 pontos dolgozat.\" << endl;\n\n// Gyak_02/2 – függvényként, bool visszatérési értékkel\nbool Harminc_pont_felett(kosar* tmb, int db)\n{\n    int i = 0;\n    while (i < db && tmb[i].pont <= 30)   // a T tagadása: pont <= 30\n    {\n        i++;\n    }\n    if (i < db) return true;\n    else return false;                    // röviden: return i < db;\n}\n\n// Gyak_08/3 – összetett feltétel (De Morgan)\nbool Volt_bukas(tanulo* oszt, int letszam)\n{\n    int i = 0;\n    while ((i < letszam) && (oszt[i].mv != 1) && (oszt[i].hf != 1))\n        i++;\n    if (i < letszam) return true;\n    else return false;\n}\n\n// C-/T_05.cpp – jelzőváltozós (flag) változat, saját kód\nbool buk = false;\nfor (int i = 0; i < lsz; i++) if (t[i].fizika == 1) { buk = true; break; }",
+          "notes": [
+            "Az index-határ mindig az `&&` bal oldalán álljon.",
+            "A ciklusfeltételbe a tulajdonság TAGADÁSA kerül (amíg NEM találtuk meg).",
+            "Legrosszabb esetben O(n), de gyakran hamarabb megáll.",
+            "A repó adataival: van 100 pontos dolgozat (a 14. tanulóé), és a kosarlabda.txt-ben Csasztuska 34 pontot dobott, tehát a válasz „VOLT”."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Kiválasztás és lineáris keresés: hányadik tanuló kapott 57 pontot?",
+          "body": "Feladat (Gyak_02/1, 3–4. rész): (a) tudjuk, hogy volt 57 pontos dolgozat, hányadik tanulóé? (b) kérjünk be egy pontszámot, és ha van ilyen, adjuk meg a sorszámát.\n\nA kettő között egyetlen különbség van, és ezt a ZH-n szeretik kérdezni:\n- Kiválasztás: a feladat GARANTÁLJA, hogy az elem benne van. Ezért a ciklusfeltételből elhagyható az `i < N` határ, a ciklus biztosan megáll a találatnál.\n- Lineáris keresés: nem tudjuk, benne van-e. Ezért kell az `i < N` határ, és a ciklus után el kell dönteni, találtunk-e. Ez valójában eldöntés és kiválasztás egyben.\n\nPszeudokód (lineáris keresés):\ni := 1\nCiklus amíg i <= N és A[i] <> X\n    i := i + 1\nCiklus vége\nVan := (i <= N)\nHa Van akkor Sorszám := i\n\nVisszatérési érték függvénynél: a keresőfüggvénynek valahogy jeleznie kell a „nincs” esetet. A repóban kétféle megoldás van. A `Jatszott()` −1-et ad vissza, mert pontszám nem lehet negatív, így a −1 biztosan nem valódi érték. A `Linearis()` 0-t ad vissza, mert sorszámot (index + 1) ad, és a sorszám legalább 1. Az ilyen „lehetetlen” értéket jelzőértéknek (őrszemnek) hívjuk.\n\nFigyelem, a saját átírt változatodban (2/3.cpp) két hiba van. A `string Nev;` után hiányzik a `cin >> Nev;`, így mindig üres stringre keres. A feltétel pedig `> 0` a helyes `>= 0` helyett, ezért egy 0 pontos, de pályára lépett játékosról (pl. Struchammerl, 0 pont) azt mondaná, hogy nem játszott. A tanári változat `>= 0`-t használ.",
+          "language": "cpp",
+          "code": "// Kiválasztás – biztosan van 57-es, ezért nincs határ-ellenőrzés\ni = 0;\nwhile (tomb[i] != 57)\n{\n    i++;\n}\ncout << \"A keresett sorszam a \" << i + 1 << endl;   // index + 1 = sorszám\n\n// Lineáris keresés – lehet, hogy nincs\ncin >> szam;\ni = 0;\nwhile (i < 15 && tomb[i] != szam)\n{\n    i++;\n}\nif (i < 15) cout << \" A keresett tanulo sorszama: \" << i + 1 << endl;\nelse cout << \" Nincs a keresett szam a tombben!\" << endl;\n\n// Gyak_02/2 – keresés függvényben, -1 jelenti, hogy \"nincs\"\nint Jatszott(kosar* tmb, int db, string jatekos)\n{\n    int i = 0;\n    while (i < db && tmb[i].nev != jatekos)\n    {\n        i++;\n    }\n    if (i < db) return tmb[i].pont;\n    else return -1;\n}\n// hívás: if (Jatszott(csapat, letszam, Nev) >= 0) ...\n\n// Gyak_04/3 – keresés két mezőben (hazai VAGY vendég csapat)\nint UTE_gol(fordulo* tmb, int n, string nev)\n{\n    int i = 0;\n    while (i < n && !(tmb[i].nev1 == nev || tmb[i].nev2 == nev))\n        i++;\n    if (i == n) return -1;\n    else\n        if (tmb[i].nev1 == nev) return tmb[i].lott;\n        else return tmb[i].kapott;\n}",
+          "notes": [
+            "Kiválasztásnál határ nélkül fut a ciklus; ha mégsem lenne benne az elem, túlolvasna a tömbön (definiálatlan viselkedés).",
+            "A main a `Jatszott()`-ot kétszer hívja (a feltételben és a kiírásban), tehát kétszer keres; jobb egyszer hívni és változóba tenni.",
+            "A repó adataival az 57 pont az 5. tanulóé; az ute a merkozes.txt-ben hazaiként 1 gólt lőtt.",
+            "Időigény: O(n)."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Maximum- és minimumkiválasztás: ki töltötte a legtöbb időt a pályán?",
+          "body": "Feladat (Gyak_02/2, 6. rész): írjuk ki annak a játékosnak a nevét, aki a legtöbb időt töltötte a pályán. Ugyanez a minta: a leggyengebb tanuló (minimum), a legtávolabbi város, a tesztverseny győztese, a legrövidebb gyártás.\n\nPszeudokód:\nMax := 1\nCiklus i := 2-től N-ig\n    Ha A[i] > A[Max] akkor Max := i\nCiklus vége\n\nMiért az INDEXET tároljuk, nem az értéket? Mert az indexből minden kinyerhető: a legnagyobb érték (`tmb[max].ido`), a név (`tmb[max].nev`), a sorszám (`max + 1`). Ha csak az értéket tárolnánk, a név elveszne.\n\nLépésenként:\n- Kezdőérték az első elem indexe (0), így nem kell „nagyon kicsi” kezdőértéket kitalálni.\n- A ciklus 1-től indul, mert a 0. elemet már „megvizsgáltuk”.\n- `>` esetén egyenlőségnél az első marad meg, `>=` esetén az utolsó. Ha a feladat „az elsőt” kéri, `>` kell.\n\nKülönleges eset, amikor egy rekordban két jelölt van (Gyak_04/3, `Legtobb_gol`): egy mérkőzés-sorban a hazai és a vendég gólja is lehet maximum. Ezért itt nem indexet, hanem a csapat nevét és a gólszámot tárolja, `max = -1` kezdőértékkel (minden gólszám legalább 0, így az első összehasonlítás biztosan felülírja).\n\nFigyelem, saját kód, T_05.cpp (legidősebb hallgató): `int min = t[0].szev; string nev1 = \"\";`, és a ciklus 1-től megy. Ha éppen a 0. hallgató a legidősebb, a név üres marad! Ezért jobb az indexet tárolni (`int minIdx = 0;`), ahogy a T_07.cpp már helyesen teszi.",
+          "language": "cpp",
+          "code": "// Gyak_02/2 – maximumkiválasztás függvényben\nstring Legtobb(kosar* tmb, int db)\n{\n    int max = 0;                       // az eddigi legjobb INDEXE\n    for (int i = 1; i < db; i++)\n    {\n        if (tmb[i].ido > tmb[max].ido) max = i;\n    }\n    return tmb[max].nev;\n}\n\n// Gyak_02/1 – minimumkiválasztás, érték és sorszám kiírása\nint min = 0;\nfor (int i = 1; i < 15; i++)\n{\n    if (tomb[i] < tomb[min]) min = i;\n}\ncout << \"A leggyengebb tanulo eredmenye \" << tomb[min]\n     << \" sorszama \" << min + 1 << endl;\n\n// Gyak_04/3 – két jelölt soronként (hazai és vendég)\nstring Legtobb_gol(fordulo* tmb, int n)\n{\n    string maxcsapat = tmb[0].nev1;\n    int max = -1;                      // kisebb minden lehetséges gólszámnál\n    for (int i = 0; i < n; i++)\n    {\n        if (tmb[i].lott > max)   { max = tmb[i].lott;   maxcsapat = tmb[i].nev1; }\n        if (tmb[i].kapott > max) { max = tmb[i].kapott; maxcsapat = tmb[i].nev2; }\n    }\n    return maxcsapat;\n}",
+          "notes": [
+            "Kezdőérték = az első elem indexe, a ciklus a másodiktól indul.",
+            "A repó adataival: legtöbb idő Palpusztay (45 perc); a leggyengebb az 1. tanuló (1 pont; a 15. is 1 pontos, de a `<` miatt az első marad); legtöbb gól: kecskemet (11).",
+            "Üres tömbre (db = 0) a `tmb[0]` értelmetlen; ha ez előfordulhat, külön kezeld.",
+            "Időigény: O(n), pontosan n − 1 összehasonlítás."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Kiválogatás tétele: a 4-est elérők és a 20 percnél többet játszók",
+          "body": "Feladat (Gyak_02/1, 6. rész és Gyak_02/2, 7. rész): válogassuk ki egy új tömbbe a 75 pont feletti tanulók sorszámát, illetve a 20 percnél többet játszó kosarasok nevét.\n\nPszeudokód:\nDb := 0\nCiklus i := 1-től N-ig\n    Ha T(A[i]) akkor Db := Db + 1 : B[Db] := A[i]\nCiklus vége\n\nMiért így:\n- Az új tömb (`c`, `nevek`) legyen legalább akkora, mint az eredeti, mert legrosszabb esetben minden elem megfelel.\n- A `cdb` egyszerre két dolgot jelent: az eddig kiválogatott elemek számát ÉS az első szabad helyet az új tömbben. Ezért működik a `c[cdb++] = i + 1;`: előbb a `cdb` helyre ír, aztán növeli.\n- Kiválogatásnak két kimenete van: a tömb és a darabszám. Függvényben a tömböt paraméterként adjuk át (a függvény feltölti), a darabszám a visszatérési érték. Így működik a `Huszperc()`.\n\nTipp: kiválogatás = megszámlálás + másolás. Ha csak kiírni kell az elemeket („írja ki azokat, akik…”), új tömb sem kell, elég a ciklusban kiírni (lásd a jegyzőkönyv 7. részét).\n\nA repó adataival: 75 pont felett a 12. (99) és a 14. (100) tanuló van; 20 percnél többet játszott Petrovics, Kocsis, Feher, Csasztuska és Palpusztay (Fakezu pontosan 20 percet, ő nem).",
+          "language": "cpp",
+          "code": "// Gyak_02/1 – sorszámok kiválogatása új tömbbe\nint cdb = 0, c[15];\nfor (i = 0; i < 15; i++)\n{\n    if (tomb[i] > 75)\n    {\n        c[cdb++] = i + 1;          // beír, majd cdb nő\n    }\n}\nfor (i = 0; i < cdb; i++) cout << c[i] << \"  \";\n\n// Gyak_02/2 – a függvény feltölti a tömböt, és visszaadja a darabszámot\nint Huszperc(kosar* tmb, int db, string* nevek)\n{\n    int szam = 0;\n    for (int i = 0; i < db; i++)\n    {\n        if (tmb[i].ido > 20)\n        {\n            nevek[szam] = tmb[i].nev;\n            szam++;\n        }\n    }\n    return szam;\n}\n// main:\nstring jatekosok[14];\nfor (int i = 0; i < Huszperc(csapat, letszam, jatekosok); i++)\n    cout << jatekosok[i] << endl;",
+          "notes": [
+            "Az új tömb mérete = az eredeti tömb maximális mérete.",
+            "Figyelem: a main a `Huszperc()`-et a for feltételében hívja, így MINDEN körben újra lefut a teljes kiválogatás. Az eredmény helyes, de O(n) helyett O(n²). Jobb: `int db20 = Huszperc(...);`, és a ciklusban `i < db20`.",
+            "Időigény: O(n)."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik a legmegfelelőbb (legkevesebb munkával járó) tétel erre: „Döntse el, volt-e olyan játékos, aki 30 pontnál többet dobott!”?",
+          "options": [
+            {
+              "text": "Eldöntés: while ciklus, amely megáll az első 30 feletti játékosnál",
+              "correct": true
+            },
+            {
+              "text": "Összegzés: összeadjuk a pontokat, és megnézzük, nagyobb-e 30-nál",
+              "correct": false
+            },
+            {
+              "text": "Kiválogatás: minden 30 feletti nevet új tömbbe gyűjtünk",
+              "correct": false
+            },
+            {
+              "text": "Megszámlálás, majd a darabszám > 0 vizsgálata",
+              "correct": false
+            }
+          ],
+          "explanation": "„Volt-e” kérdés → eldöntés. Az eldöntés az első találatnál megáll, ezért általában kevesebb lépés kell. A megszámlálás + `db > 0` is helyes választ adna, de mindig végigmegy a teljes tömbön; a kiválogatás feleslegesen másol. Az összegzés teljesen mást számol (a csapat összpontszámát)."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi történik, ha az eldöntés ciklusfeltételét így írod: `while (tomb[i] != 100 && i < 15)`, és a tömbben nincs 100-as?",
+          "options": [
+            {
+              "text": "Ugyanúgy működik, az `&&` két oldalának sorrendje mindegy",
+              "correct": false
+            },
+            {
+              "text": "Amikor i = 15, a program még kiolvassa a `tomb[15]` elemet, ami a tömbön kívül van: definiálatlan viselkedés",
+              "correct": true
+            },
+            {
+              "text": "Fordítási hibát kapsz",
+              "correct": false
+            },
+            {
+              "text": "A ciklus biztosan végtelen lesz",
+              "correct": false
+            }
+          ],
+          "explanation": "Az `&&` balról jobbra, rövidzárral értékel: a jobb oldal csak akkor fut le, ha a bal igaz. Ha az index-ellenőrzés áll elöl, i = 15-nél a feltétel már az első tagnál hamis, és a tömböt nem olvassa. Fordított sorrendben előbb a `tomb[15]`-öt olvassa (túlindexelés), és csak utána derül ki, hogy i már túl nagy. Lehet, hogy „működni látszik”, de hibás."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a különbség a kiválasztás és a lineáris keresés között? (Több válasz is helyes lehet.)",
+          "options": [
+            {
+              "text": "Kiválasztásnál tudjuk, hogy a keresett elem biztosan benne van, ezért nem kell index-határt vizsgálni",
+              "correct": true
+            },
+            {
+              "text": "A lineáris keresés rendezett tömböt igényel",
+              "correct": false
+            },
+            {
+              "text": "A lineáris keresés eredménye kettős: van-e ilyen elem, és ha igen, hányadik",
+              "correct": true
+            },
+            {
+              "text": "A kiválasztás O(log n), a lineáris keresés O(n) időigényű",
+              "correct": false
+            }
+          ],
+          "explanation": "A kiválasztás előfeltétele, hogy a keresett tulajdonságú elem létezik, így a ciklus garantáltan megáll (Gyak_02: „Tudjuk, hogy volt 57 pontos dolgozat”). A lineáris keresésnél ez nem garantált, ezért kell az `i < N` feltétel és a ciklus utáni döntés. Rendezettséget egyik sem igényel; O(log n)-es a logaritmikus keresés, ahhoz viszont rendezett tömb kell."
+        }
+      ]
+    },
+    {
+      "title": "3. Logaritmikus (bináris) keresés",
+      "items": [
+        {
+          "type": "code",
+          "title": "Logaritmikus keresés: pontszám keresése rendezett tömbben",
+          "body": "Feladat (Gyak_02/4 és Gyak_03/2): a `Pontszam` tömb 8 pontszámot tartalmaz NÖVEKVŐ sorrendben (2, 67, 78, 89, 90, 92, 95, 100). Döntsük el, benne van-e a bekért pontszám, és ha igen, hányadik indexen.\n\nÖtlet: rendezett tömbben mindig a vizsgált tartomány közepét nézzük. Ha a középső elem kisebb a keresettnél, a keresett csak a jobb felében lehet; ha nagyobb, csak a bal felében. Így minden lépés megfelezi a tartományt.\n\nPszeudokód:\nA := 1 : F := N\nCiklus\n    K := (A + F) div 2\n    Ha X > T[K] akkor A := K + 1\n    Ha X < T[K] akkor F := K − 1\namíg A <= F és T[K] <> X\nVan := (A <= F)\nHa Van akkor Sorszám := K\n\nVégigkövetve a C++ kód 0-tól induló indexeivel, X = 90 keresése:\n- A = 0, F = 7 → K = 3, T[3] = 89 < 90 → A = 4.\n- A = 4, F = 7 → K = 5, T[5] = 92 > 90 → F = 4.\n- A = 4, F = 4 → K = 4, T[4] = 90 = X → egyik ág sem fut, a ciklus kilép, mert megtaláltuk. Mivel A <= F, a 4. indexen van.\n\nX = 91 keresése: ugyanígy jutunk el A = 4, F = 4, K = 4-ig, de T[4] = 90 < 91 → A = 5. Most A > F, a ciklus kilép, és mivel A > F, „nincs a tömbben”.\n\nMiért jó a ciklus utáni `A <= F` döntés? A ciklus csak kétféleképpen állhat meg: találattal (ekkor abban a körben sem A, sem F nem változott, tehát A <= F maradt), vagy úgy, hogy a tartomány elfogyott (A > F).\n\nA Gyak_03/4 `Logaritmikus()` függvénye ugyanezt csinálja stringekkel a szótárban. A `<` és `>` a stringeket karakterkód szerint hasonlítja össze, ezért működik a szotar.txt-n: 123 ékezet nélküli, kisbetűs szó, betűrendben (ezt ellenőriztem). Ékezetes vagy vegyes kis- és nagybetűs szavaknál a karakterkód-sorrend eltérhet a magyar ábécétől, és a keresés hibázhat.\n\nIdőigény: O(log n). 8 elemnél legfeljebb 4, a 123 szavas szótárnál legfeljebb 7 kör (⌊log₂ n⌋ + 1). A lineáris keresés legrosszabb esetben 8, illetve 123 lépés.",
+          "language": "cpp",
+          "code": "// Gyak_02/4 – logaritmikus keresés egész tömbben\nint Pontszam[8] = {2,67,78,89,90,92,95,100,};\nint pont, k, A = 0, F = 7;\ncout << \"Adja meg a keresett pontot!\";\ncin >> pont;\ndo\n{\n    k = (A + F) / 2;\n    if (Pontszam[k] < pont) { A = k + 1; }\n    if (Pontszam[k] > pont) { F = k - 1; }\n}\nwhile (A <= F && Pontszam[k] != pont);\nif (A <= F) cout << \"A keresett pont a Pontszam tomb \" << k << \". indexu eleme\";\nelse cout << \"A keresett pont nincs a Pontszam tombben\";\n\n// Gyak_03/4 – függvényként, stringekre; sorszámot ad vissza (0 = nincs)\nint Logaritmikus(string* tmb, int db, string szo)\n{\n    int kozep, AH = 0, FH = db - 1;\n    do\n    {\n        kozep = (AH + FH) / 2;\n        if (tmb[kozep] < szo) AH = kozep + 1;\n        if (tmb[kozep] > szo) FH = kozep - 1;\n    } while (AH <= FH && tmb[kozep] != szo);\n    if (AH <= FH)\n    {\n        return kozep + 1;\n    }\n    else\n    {\n        return 0;\n    }\n}",
+          "notes": [
+            "Előfeltétel: a tömb rendezett! Rendezetlen tömbön hamis „nincs” választ adhat.",
+            "A main-es változat indexet ír ki (0-tól), a függvényes sorszámot (index + 1) ad vissza; figyeld, mit kér a feladat.",
+            "Saját kódban tipikus hiba a végtelen ciklus: ha `A = k` vagy `F = k` szerepel `k + 1` / `k - 1` helyett."
+          ],
+          "figure": {
+            "src": "/gamf/algoritmusok/logaritmikus-kereses.svg",
+            "alt": "A Pontszam tömb (2, 67, 78, 89, 90, 92, 95, 100) a logaritmikus keresés három körében: kiemelve az aktuális A–F tartomány, narancssárgával a középső K elem. 1. kör: K = 3, T[3] = 89 < 90, ezért A = 4. 2. kör: K = 5, T[5] = 92 > 90, ezért F = 4. 3. kör: K = 4, T[4] = 90, megtaláltuk.",
+            "width": 480,
+            "height": 248,
+            "caption": "X = 90 keresése: minden kör megfelezi az A–F tartományt"
+          }
+        },
+        {
+          "type": "quiz",
+          "question": "Egy 1000 elemű, növekvően rendezett tömbben logaritmikus kereséssel keresünk. Legfeljebb hány kör után dől el, hogy az elem benne van-e?",
+          "options": [
+            {
+              "text": "10",
+              "correct": true
+            },
+            {
+              "text": "500",
+              "correct": false
+            },
+            {
+              "text": "1000",
+              "correct": false
+            },
+            {
+              "text": "32",
+              "correct": false
+            }
+          ],
+          "explanation": "Minden kör (legalább) megfelezi a tartományt: 1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1, ez 10 kör. Képlettel ⌊log₂ 1000⌋ + 1 = 9 + 1 = 10. A lineáris keresés legrosszabb esetben 1000 lépés lenne. A 32 a √1000 közelítése; az a prímtesztnél jön elő, nem itt."
+        }
+      ]
+    },
+    {
+      "title": "4. Összetett feladatok tételekből: ismétlődés-szűrés, halmazműveletek, prímek",
+      "items": [
+        {
+          "type": "code",
+          "title": "Ismétlődések kiszűrése: minden város csak egyszer",
+          "body": "Feladat (Gyak_02/3, Gyak_03/1, saját átírás: 2/4.cpp): egy ügynök 10 városban járt (Vac, Pecs, Szeged, Tata, Vac, Gyor, Pecs, Tata, Vac, Eger). Gyűjtsük a városokat egy új tömbbe úgy, hogy mindegyik csak egyszer szerepeljen.\n\nEz két tétel egymásba ágyazása, ezt kell felismerni:\n- Külső ciklus: kiválogatás (minden várost megvizsgálunk, és némelyiket átmásoljuk).\n- A kiválogatás feltétele egy eldöntés: „benne van-e már az új tömbben?”. Ezt a belső while végzi, de csak az új tömb eddig kitöltött részén (`j < ujdb`).\n\nLépésenként:\n- `ujdb = 0`: az új tömb kezdetben üres.\n- Minden `varosok[i]`-re a belső ciklus végigmegy az `uj[0..ujdb-1]` elemeken, és megáll, ha egyezést talál.\n- Ha `j == ujdb`, végigért egyezés nélkül, tehát a város még nem szerepel: beírjuk az `ujdb` helyre, és növeljük `ujdb`-t.\n\nEredmény: Vac Pecs Szeged Tata Gyor Eger (6 város, az első előfordulás sorrendjében).\n\nUgyanez a minta a Gyak_07 gyerekek-feladatban (különféle nevek), és ugyanígy biztosítja a Gyak_02/5 a 100 KÜLÖNBÖZŐ véletlen számot: az új számot csak akkor tesszük be, ha még nincs az eddigiek között.\n\nIdőigény: legrosszabb esetben O(n²), mert minden elemnél végignézhetjük az eddigi egyedieket.",
+          "language": "cpp",
+          "code": "string varosok[10] = { \"Vac\", \"Pecs\",\"Szeged\", \"Tata\", \"Vac\",\n                       \"Gyor\", \"Pecs\", \"Tata\",\"Vac\", \"Eger\" };\nstring uj[10];\nint ujdb = 0;                          // az új tömb darabszáma, kezdetben üres\nfor (int i = 0; i < 10; i++)           // kiválogatás\n{\n    int j = 0;\n    while (j < ujdb && varosok[i] != uj[j])   // eldöntés: benne van-e már?\n    {\n        j++;\n    }\n    if (j == ujdb)                     // nem találtuk: új város\n    {\n        uj[ujdb] = varosok[i];\n        ujdb++;\n    }\n}\nfor (int i = 0; i < ujdb; i++)\n{\n    cout << uj[i] << \" \";\n}",
+          "notes": [
+            "Felismerési minta: „úgy, hogy mindegyik csak egyszer szerepeljen” = kiválogatás + eldöntés.",
+            "A belső keresés az ÚJ tömbben fut, nem az eredetiben.",
+            "Itt a `j == ujdb` és a `j >= ujdb` ugyanazt jelenti."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Metszet és unió: mely városokban járt mindkét hónapban?",
+          "body": "Feladat (Gyak_04/1 számokkal, Gyak_04/2 városnevekkel és függvényekkel): adott két halmaz tömbben (januári és februári városok). Metszet: melyik szerepel mindkettőben. Unió: melyik szerepel legalább az egyikben.\n\nElőfeltétel: mindkét tömb halmaz, vagyis egyik sem tartalmaz ismétlődést (különben a metszetbe is duplán kerülne).\n\nMetszet = kiválogatás, ahol a feltétel egy eldöntés: A minden elemére eldöntjük, benne van-e B-ben. Ha igen (`j < b`), átmásoljuk.\n\nUnió = másolás + kiválogatás: először A összes elemét átmásoljuk, majd B elemei közül azokat tesszük hozzá, amelyek NINCSENEK benne A-ban (`i == a`).\n\nMéretek: a metszet legfeljebb min(a, b) elemű (itt `Metszet[7]`), az unió legfeljebb a + b elemű (`Unio[17]`).\n\nEredmények a repó adataival:\n- Számok (A = 13, 28, 43, 37, 10, 5, 8, 99, 101, 2; B = 6, 43, 37, 10, 88): metszet 43 37 10; unió A tíz eleme, majd 6 és 88 (12 elem).\n- Városok: metszet Kecskemet, Szeged, Baja, Pecs; unió a 10 januári város, majd Budapest, Esztergom, Salgotarjan (13 város).\n\nIdőigény: mindkettő O(a·b), mert minden elemhez egy lineáris keresés tartozik.",
+          "language": "cpp",
+          "code": "// Gyak_04/2 – metszet függvénnyel; a visszatérési érték a darabszám\nint Metszetkepzes(string* t1, string* t2, string* M, int a, int b)\n{\n    int Mdb = 0;\n    for (int i = 0; i < a; i++)\n    {\n        int j = 0;\n        while (j < b && t1[i] != t2[j])   // benne van-e t1[i] a t2-ben?\n            j++;\n        if (j < b)                        // igen: metszetbe\n        {\n            M[Mdb] = t1[i];\n            Mdb++;\n        }\n    }\n    return Mdb;\n}\n\nint Uniokepzes(string* t1, string* t2, string* U, int a, int b)\n{\n    int Udb = 0;\n    for (int i = 0; i < a; i++)           // 1. t1 teljes átmásolása\n    {\n        U[i] = t1[i];\n    }\n    Udb = a;\n    for (int j = 0; j < b; j++)           // 2. t2-ből, ami nincs t1-ben\n    {\n        int i = 0;\n        while (i < a && t1[i] != t2[j])\n            i++;\n        if (i == a)\n        {\n            U[Udb] = t2[j];\n            Udb++;\n        }\n    }\n    return Udb;\n}\n// main: string Metszet[7], Unio[17];\n//       Metszdb = Metszetkepzes(A, B, Metszet, jdb, fdb);   // jdb = 10, fdb = 7",
+          "notes": [
+            "Metszet: `if (j < b)` (megtaláltuk); az unió második fele: `if (i == a)` (nem találtuk). A kettő pontosan egymás tagadása.",
+            "Az eredménytömböt a hívó hozza létre, a függvény tölti fel, és a darabszámot adja vissza.",
+            "A számos változat (Gyak_04/1) ugyanez a main-ben, `if (i > 9)` feltétellel, ami itt ugyanaz, mint az `i == 10`."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Prímszámok: eldöntés, kiválogatás és összegzés egy feladatban",
+          "body": "Feladat (Gyak_02/5, Gyak_03/3): állítsunk elő 100 KÜLÖNBÖZŐ véletlen számot a [2; 500] zárt intervallumból, válogassuk ki közülük a prímeket, és számoljuk ki a prímek négyzetösszegét.\n\nHárom tétel egy programban:\n- Generálás ismétlődés nélkül: a `rand() % 499 + 2` értéke 0..498 + 2, vagyis 2..500 (499 lehetséges szám). Egy belső eldöntés (`while (k < j && tmb[k] != szam)`) megnézi, szerepelt-e már. Ha nem (`k == j`), eltároljuk, és `j` nő. Ha igen, `j` nem nő, és újra próbálkozik. Ezért `while (j < 100)` a ciklus, és nem `for`.\n- Prímteszt = eldöntés: van-e osztója 2 és √szám között? `while (k <= z && tmb[i] % k != 0) k++;`. Ha a ciklus úgy állt meg, hogy `k > z`, nem talált osztót, tehát prím.\n- Kiválogatás + összegzés: a prímeket kiírja, és a négyzetüket hozzáadja az `ossz`-hoz.\n\nMiért elég √n-ig vizsgálni? Ha n = a·b és a <= b, akkor a <= √n. Ha tehát van valódi osztó, akkor √n-nél nem nagyobb is van.\n\nÁltalános képlet véletlen egészre az [a; b] intervallumból: `a + rand() % (b - a + 1)`. Itt a = 2, b = 500, vagyis `2 + rand() % 499`. A `srand(time(NULL))` a program elején EGYSZER kell, különben minden futás ugyanazt a sorozatot adja.\n\nFigyelem: a fájl a `sqrt`-hoz nem include-olja a `<cmath>`-ot (és a `rand`-hoz a `<cstdlib>`-et). Visual Studióban ez jellemzően lefordul, mert az `<iostream>` közvetve behúzza őket, más fordítónál viszont fordítási hiba lehet; ZH-n mindig írd ki ezeket az include-okat. A `rand() % 499` a maradékképzés miatt nem tökéletesen egyenletes, de ezen a gyakorlaton ez elfogadott.",
+          "language": "cpp",
+          "code": "srand((unsigned int)time(NULL));\nint tmb[100];\nint ossz = 0;\nint j = 0;\nwhile (j < 100)                        // 100 különböző szám\n{\n    int szam = rand() % 499 + 2;       // [2; 500]\n    int k = 0;\n    while (k < j && tmb[k] != szam)    // volt már ilyen?\n    {\n        k++;\n    }\n    if (k == j)                        // nem volt: eltároljuk\n    {\n        tmb[j++] = szam;\n        cout << szam << \" \";\n    }\n}\nfor (int i = 0; i < 100; i++)\n{\n    int k = 2;\n    int z = sqrt(tmb[i]);\n    while (k <= z && tmb[i] % k != 0)  // eldöntés: van-e osztó?\n    {\n        k++;\n    }\n    if (k > z)                         // nincs osztó: prím\n    {\n        cout << tmb[i] << \" \";\n        ossz = ossz + tmb[i] * tmb[i]; // összegzés\n    }\n}\ncout << \"\\nA szamok negyzetosszege :\" << ossz;",
+          "notes": [
+            "A √n-t a ciklus előtt egyszer számold ki (`z`), ne a feltételben minden körben.",
+            "A prímteszt O(√n); a különböző számok generálása a belső kereséssel nagyjából O(n²).",
+            "Itt minden szám legalább 2, ezért az 1 és a 0 problémája (lásd a következő elemet) nem jön elő."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Hatékonyság: hét megoldás a prímtesztre (Gyak_08)",
+          "body": "Feladat (Gyak_08/1): döntsük el egy bekért számról, hogy prím-e. A gyakorlat hét változatot mutat a kevésbé hatékonytól a leghatékonyabbig. Az elméleti ZH-n kérdezhetik, miért jobb az egyik a másiknál.\n\n- 1. változat: osztók számlálása 2-től (`for (i = 2; i < szam-1; i++)`, a felső határ így szam − 2, de ez nem rontja el az eredményt, mert szam − 1 úgysem osztója szam-nak, ha szam > 2). Mindig végigmegy: kb. n lépés.\n- 2. változat: csak `szam/2`-ig, mert n/2-nél nagyobb valódi osztó nincs. Kb. n/2 lépés, ez még mindig O(n).\n- 3. változat: csak `sqrt(szam)`-ig. O(√n), de még mindig végigszámol.\n- 4. változat: a for feltételébe bekerül az `&& osztok == 0`, így az első osztónál megáll.\n- 5. változat: `break` az első osztónál, utána az `i` értékéből dönt.\n- 6. változat: tiszta eldöntés tétel `while`-lal, de a feltételben minden körben újraszámolja a `sqrt`-ot.\n- 7. változat: a gyököt egyszer, a ciklus előtt számolja ki (`int x = sqrt((float)szam);`), így a feltétel csak egész összehasonlítás. Ez a fájlban az aktív kód.\n\nA tanulság: az algoritmus nagyságrendje (O(n) → O(√n)) számít a legtöbbet, utána a korai kilépés (eldöntés tétel), végül az apró optimalizálás (a gyök egyszeri kiszámítása). Például n ≈ 1 000 000 esetén O(n) kb. egymillió, O(√n) kb. ezer lépés.\n\nFigyelem: a 7. változat az 1-et (és a 0-t) prímnek mondja. Ekkor x = 1 (illetve 0), a ciklus le sem fut, `i = 2 > x`, és az else ág „prim”-et ír, pedig az 1 nem prím. Helyesen a `szam < 2` esetet külön kell kezelni, például `if (szam < 2) cout << \"nem prim\";`. Negatív számra a `sqrt` értelmetlen, ezt is ki kell zárni.",
+          "language": "cpp",
+          "code": "// 3. változat – O(√n), de mindig végigszámol\nfor (i = 2; i <= sqrt((float)szam); i++)\n    if (szam % i == 0) osztok++;\nif (osztok == 0) cout << \"prim\";\nelse cout << \"nem prim\";\n\n// 6. változat – eldöntés, de a gyök minden körben újra\ni = 2;\nwhile (i <= sqrt((float)szam) && szam % i != 0)\n    i++;\nif (i <= sqrt((float)szam)) cout << \"nem prim\";\nelse cout << \"prim\";\n\n// 7. változat – a gyök egyszer, a ciklus előtt (ez az aktív kód)\ni = 2;\nint x = sqrt((float)szam);\nwhile (i <= x && szam % i != 0)\n    i++;\nif (i <= x) cout << \"nem prim\";\nelse cout << \"prim\";",
+          "notes": [
+            "Sorrend: nagyságrend > korai kilépés > mikro-optimalizálás.",
+            "Figyelem: a `szam < 2` esetet külön kell kezelni.",
+            "A kockadobás-feladat (Gyak_08/2) ugyanezt a gondolatot mutatja: elágazás-sorozat helyett indexelés (lásd a megszámlálásnál)."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Mit ír ki a Gyak_08/1 végleges (7.) prímteszt-változata, ha a bemenet 1?",
+          "options": [
+            {
+              "text": "„prim”, ami hibás, mert az 1 nem prím",
+              "correct": true
+            },
+            {
+              "text": "„nem prim”",
+              "correct": false
+            },
+            {
+              "text": "Végtelen ciklusba kerül",
+              "correct": false
+            },
+            {
+              "text": "Futási hibával leáll a sqrt miatt",
+              "correct": false
+            }
+          ],
+          "explanation": "x = (int)sqrt(1) = 1 és i = 2. A `while (i <= x && …)` feltétel azonnal hamis, a ciklus nem fut le. Utána az `if (i <= x)` feltétel (2 <= 1) hamis, ezért az else ág fut: „prim”. Prím az a szám, aminek pontosan két pozitív osztója van; az 1-nek csak egy. Ezért kell egy külön `if (szam < 2)` ág."
+        }
+      ]
+    },
+    {
+      "title": "5. Rendezések",
+      "items": [
+        {
+          "type": "concept",
+          "title": "A négy alap rendezés összehasonlítása",
+          "body": "A Gyak_06/1 ugyanazt a 10 elemű tömböt (13, 28, 43, 37, 10, 5, 8, 99, 101, 25) négyféleképpen rendezi növekvő sorrendbe. A fájlban az első három kommentben van, csak a beszúró rendezés aktív; ha a többit ki akarod próbálni, a kommentjeleket kell áthelyezni.\n\n- Közvetlen kiválasztás: minden i-re összehasonlítja A[i]-t az összes utána következővel, és ha A[i] > A[j], azonnal cserél. A külső ciklus i-edik köre után A[i]-n a maradék minimuma áll. Összehasonlítás mindig n(n−1)/2, csere akár ugyanennyi.\n- Minimumkiválasztásos rendezés: ugyanaz a gondolat, de a belső ciklus csak MEGJEGYZI a minimum értékét és helyét, és körönként egyetlen cserét végez. Összehasonlítás n(n−1)/2, csere legfeljebb n − 1. Ezért jobb, ha a csere drága (pl. nagy struktúrák).\n- Buborékrendezés: szomszédos elemeket hasonlít, és ha rossz a sorrendjük, cseréli őket. A repó változata hátulról előre halad, így minden kör a legkisebb elemet „buborékoltatja” a rendezetlen rész elejére. Összehasonlítás n(n−1)/2 (ebben a formában nincs korai kilépés).\n- Beszúró (egyszerű beillesztéses) rendezés: a tömb eleje már rendezett; a következő elemet kiveszi (`seged`), a nála nagyobbakat eggyel jobbra tolja, és a felszabadult helyre beírja. Legjobb eset (már rendezett tömb): n − 1 összehasonlítás, O(n). Legrosszabb eset (fordított sorrend): O(n²).\n\nIdőigény: mind a négy O(n²) legrosszabb esetben. 10 elemnél a két kiválasztásos és a buborék pontosan 45 összehasonlítást végez.\n\nStabilitás (az egyenlő kulcsú elemek eredeti sorrendje megmarad-e): a buborék és a beszúró a szigorú `<` miatt stabil, a két kiválasztásos nem, mert a csere „átugorhat” egy egyenlő elemet. Példa a közvetlen kiválasztásra: (2a, 2b, 1) → az első körben 2a és 1 helyet cserél → (1, 2b, 2a), a két 2-es sorrendje megfordult. Ez akkor számít, ha pl. pontszám szerint rendezel, és az azonos pontúak között meg kell maradnia a beolvasási sorrendnek.\n\nUgyanezek a rendezések bármilyen típusra működnek, amire értelmes a `<` és a `>`: stringekre (betűrend) vagy struktúrákra egy mező szerint. Lásd a következő elemeket."
+        },
+        {
+          "type": "code",
+          "title": "Rendezés közvetlen kiválasztással és minimumkiválasztással",
+          "body": "Feladat (Gyak_06/1): rendezzük az A tömböt növekvő sorrendbe. Végigkövetve egy rövid tömbön (5, 3, 8, 1):\n\nKözvetlen kiválasztás:\n- i = 0: 5↔3 csere (3, 5, 8, 1); 3 és 8 rendben; 3↔1 csere (1, 5, 8, 3). Az első helyen a minimum.\n- i = 1: 5 és 8 rendben; 5↔3 csere (1, 3, 8, 5).\n- i = 2: 8↔5 csere (1, 3, 5, 8). Kész: 6 összehasonlítás, 4 csere.\n\nMinimumkiválasztásos rendezés:\n- i = 0: a belső ciklus megkeresi a minimumot (1, a 3. indexen), majd egyetlen cserével: (1, 3, 8, 5).\n- i = 1: a minimum maga a 3, helyben marad.\n- i = 2: a minimum az 5 (3. index): (1, 3, 5, 8). Ugyanúgy 6 összehasonlítás, de csak 2 valódi csere.\n\nMiért `i < 9` és `j = i + 1`? Az utolsó elemre nem kell külön kör: ha az első 9 helyen a helyes elem áll, a 10. is jó. A belső ciklus csak az i utáni elemeket nézi, mert az i előtti rész már végleges.\n\nA csere mindig három lépés egy segédváltozóval (`seged = A[i]; A[i] = A[j]; A[j] = seged;`); segédváltozó nélkül az egyik érték elveszne. A C++ `swap(A[i], A[j])` ugyanezt csinálja.",
+          "language": "cpp",
+          "code": "// rendezés közvetlen kiválasztással\nfor (int i = 0; i < 9; i++)\n{\n    for (int j = i + 1; j < 10; j++)\n    {\n        if (A[i] > A[j])\n        {\n            seged = A[i];\n            A[i] = A[j];\n            A[j] = seged;\n        }\n    }\n}\n\n// rendezés minimumkiválasztással\nfor (i = 0; i < 9; i++)\n{\n    seged = i;              // a minimum helye (itt INDEX!)\n    ertek = A[i];           // a minimum értéke\n    for (j = i + 1; j < 10; j++)\n    {\n        if (ertek > A[j])\n        {\n            ertek = A[j];\n            seged = j;\n        }\n    }\n    A[seged] = A[i];        // körönként egyetlen csere\n    A[i] = ertek;\n}",
+          "notes": [
+            "Csökkenő sorrendhez csak a reláció fordul meg: `A[i] < A[j]` esetén csere.",
+            "A minimumkiválasztásos változatban a `seged` indexet tárol, nem értéket; a változónév megtévesztő.",
+            "Mindkettő O(n²); 10 elemnél 45 összehasonlítás."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Buborékrendezés és beszúró rendezés",
+          "body": "Feladat: ugyanaz (Gyak_06/1). Végigkövetve az (5, 3, 8, 1) tömbön:\n\nBuborék (a repó változata: j hátulról halad i-ig, szomszédokat hasonlít):\n- i = 1: j = 3: 1 < 8 → csere (5, 3, 1, 8); j = 2: 1 < 3 → csere (5, 1, 3, 8); j = 1: 1 < 5 → csere (1, 5, 3, 8). A legkisebb elem az elejére „buborékolt”.\n- i = 2: j = 3: 8 és 3 rendben; j = 2: 3 < 5 → csere (1, 3, 5, 8).\n- i = 3: j = 3: 8 és 5 rendben. Kész.\n\nBeszúró rendezés:\n- j = 1: `seged` = 3; az 5 nagyobb, egyet jobbra lép; a 3 a 0. helyre kerül: (3, 5, 8, 1).\n- j = 2: `seged` = 8; az 5 nem nagyobb, semmi sem mozdul.\n- j = 3: `seged` = 1; a 8, 5, 3 mind nagyobb, mind jobbra lépnek; az 1 a 0. helyre kerül: (1, 3, 5, 8).\n\nA beszúró rendezés belső ciklusa a jól ismert eldöntés-minta: `while (i >= 0 && seged < A[i])`. Az `i >= 0` áll elöl, hogy ne olvassuk az `A[-1]`-et. A ciklus után `A[i + 1] = seged`, mert az i már eggyel balra lépett a beszúrás helyéről.\n\nMiért jó a beszúró rendezés? Ha a tömb már majdnem rendezett, a belső ciklus szinte azonnal megáll, így közel O(n). Ezért használják kis vagy majdnem rendezett adatokra.",
+          "language": "cpp",
+          "code": "// buborékos rendezés\nfor (i = 1; i < 10; i++)\n{\n    for (j = 9; j >= i; j--)\n    {\n        if (A[j] < A[j - 1])\n        {\n            seged = A[j - 1];\n            A[j - 1] = A[j];\n            A[j] = seged;\n        }\n    }\n}\n\n// egyszerű beillesztéses rendezés (a fájlban ez az aktív)\nfor (j = 1; j < 10; j++)\n{\n    i = j - 1;\n    seged = A[j];                     // a beszúrandó elem\n    while (i >= 0 && seged < A[i])    // a nagyobbakat jobbra toljuk\n    {\n        A[i + 1] = A[i];\n        i--;\n    }\n    A[i + 1] = seged;                 // beírás a felszabadult helyre\n}",
+          "notes": [
+            "Buborék: szomszédcsere; beszúró: tologatás + egyetlen beírás.",
+            "Javított buborék: ha egy körben nem volt csere, a tömb rendezett, ki lehet lépni (a repó változatában ez nincs benne).",
+            "A beszúró rendezés legjobb esetben O(n), legrosszabb esetben O(n²)."
+          ],
+          "figure": {
+            "src": "/gamf/algoritmusok/buborekrendezes.svg",
+            "alt": "Az (5, 3, 8, 1) tömb buborékrendezése a repó változatával. Minden sor egy összehasonlítás: i, j, a vizsgált A[j−1], A[j] pár és az eredmény (csere vagy marad). Az i = 1 kör három cseréje az 1-est az elejére viszi, az i = 2 körben a 3 és az 5 cserél, az i = 3 körben nincs csere. A végleges helyükre került elemek kiemelve.",
+            "width": 480,
+            "height": 276,
+            "caption": "Buborékrendezés lépésenként az (5, 3, 8, 1) tömbön"
+          }
+        },
+        {
+          "type": "code",
+          "title": "Rendezés stringek és struktúrák szerint (városok, csapatok, versenyzők)",
+          "body": "A ZH-feladatokban ritkán kell puszta számtömböt rendezni, inkább neveket betűrendbe vagy rekordokat egy mező szerint. A repó négy változatot mutat:\n\n- Stringtömb betűrendbe (Gyak_06/2): ugyanaz a közvetlen kiválasztás, csak `string` típussal. A `tmb[i] > tmb[j]` karakterkód szerint hasonlít („Ada” < „Cegled” < „Kaposvar” < „Miskolc” < „Pecs” < „Vac”). A nagybetűk a kisbetűk előtt állnak, az ékezetes betűk pedig a magyar ábécétől eltérően sorolódnak; ezért vannak a feladatokban ékezet nélküli nevek.\n- Struktúratömb egy mező szerint (Gyak_06/5, `rendezvekiir`): a feltétel a mezőt nézi (`tmb[i].tav > tmb[j].tav`), de a cserénél a TELJES struktúrát cseréljük (`ugynok seged`). Ha csak a távolságokat cserélnénk, a városnevek elcsúsznának a távolságokhoz képest.\n- Csökkenő sorrend (Gyak_07 és Gyak_09 tesztverseny): `if (tmb[i].pont < tmb[j].pont)`, vagyis a reláció megfordításával a legjobb kerül előre, és utána az első 10 kiírása egy egyszerű ciklus.\n- Nevek összegyűjtése rendezés előtt (Gyak_06/3 csapatok, Gyak_07 gyerekek): egy mérkőzés-sorban két csapatnév van, ezért előbb egy segédtömbbe gyűjti mind a `2*db` nevet, és azt rendezi. A segédtömb mérete 16, mert legfeljebb 8 meccs × 2 csapat.\n\nA repó adataival: a vartav.txt távolság szerinti sorrendje Vac (40), Cegled (70), Kecskemet (80), …, Sopron (300). A Gyak_06 merkozes.txt 12 csapatneve betűrendben: dvsc, dvtk, fradi, ftc, gyor, kecskemet, kispest, paks, pecs, ute, vasas, videoton.",
+          "language": "cpp",
+          "code": "// Gyak_06/5 – struktúratömb rendezése távolság szerint, majd fájlba írás\nvoid rendezvekiir(ugynok* tmb, int db)\n{\n    ugynok seged;                         // egész rekordot cserélünk\n    ofstream ki(\"rendezetttavolsag.txt\");\n    if (ki.fail()) { cerr << \"hiba\"; system(\"pause\"); exit(1); }\n    for (int i = 0; i < db - 1; i++)\n    {\n        for (int j = i + 1; j < db; j++)\n        {\n            if (tmb[i].tav > tmb[j].tav)\n            {\n                seged = tmb[i];\n                tmb[i] = tmb[j];\n                tmb[j] = seged;\n            }\n        }\n    }\n    for (int i = 0; i < db; i++)\n    {\n        cout << tmb[i].varos << \"  \" << tmb[i].tav << endl;\n        ki << tmb[i].varos << \"  \" << tmb[i].tav << endl;\n    }\n    ki.close();\n}\n\n// Gyak_06/3 – a mérkőzések csapatneveinek összegyűjtése és rendezése\nstring seged[16];\nstring temp;\nint j = 0;\nfor (int i = 0; i < db; i++)\n{\n    seged[j] = A[i].nev1;\n    j++;\n    seged[j] = A[i].nev2;\n    j++;\n}\nfor (int i = 0; i < 2 * db - 1; i++)\n{\n    for (j = i + 1; j < 2 * db; j++)\n    {\n        if (seged[i] > seged[j])\n        {\n            temp = seged[i];\n            seged[i] = seged[j];\n            seged[j] = temp;\n        }\n    }\n}",
+          "notes": [
+            "Rekordok rendezésénél a teljes struktúrát cseréld, ne csak a kulcsmezőt.",
+            "Figyelem (tesztverseny, `Elsotiz`): mindig 10 elemet ír ki; ha 10-nél kevesebb versenyző lenne, inicializálatlan elemeket is kiírna. Biztonságosabb: `i < 10 && i < db`.",
+            "Figyelem (Gyak_08/3, `Rendez`): csak a nevek másolatát rendezi és írja ki. A feladatnak ez elég, de az `oszt` tömb sorrendje nem változik."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Hány összehasonlítást végez a Gyak_06/1 közvetlen kiválasztásos rendezése a 10 elemű tömbön?",
+          "options": [
+            {
+              "text": "45",
+              "correct": true
+            },
+            {
+              "text": "100",
+              "correct": false
+            },
+            {
+              "text": "10",
+              "correct": false
+            },
+            {
+              "text": "90",
+              "correct": false
+            }
+          ],
+          "explanation": "A külső ciklus i = 0..8, a belső j = i+1..9, vagyis 9 + 8 + … + 1 = 45 = n(n−1)/2 összehasonlítás, a tömb tartalmától függetlenül. A 90 az n(n−1) lenne (ha minden párt kétszer hasonlítanánk), a 100 az n²."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik állítás igaz a beszúró rendezésre? (Több válasz is helyes lehet.)",
+          "options": [
+            {
+              "text": "Már rendezett tömbön n − 1 összehasonlítást végez, ezért legjobb esetben O(n)",
+              "correct": true
+            },
+            {
+              "text": "Mindig pontosan n(n−1)/2 összehasonlítást végez",
+              "correct": false
+            },
+            {
+              "text": "A belső ciklus feltételében az `i >= 0` azért áll elöl, hogy ne olvassunk az `A[-1]` helyről",
+              "correct": true
+            },
+            {
+              "text": "Csak egész számokra működik, stringekre nem",
+              "correct": false
+            }
+          ],
+          "explanation": "A beszúró rendezés belső while ciklusa azonnal megáll, ha a beszúrandó elem nem kisebb a bal szomszédjánál; rendezett tömbön ez minden körben már az első összehasonlításnál bekövetkezik. A fix n(n−1)/2 a kiválasztásos rendezésekre és az egyszerű buborékra igaz. Bármilyen típusra működik, amire van `<` reláció, stringekre is."
+        }
+      ]
+    },
+    {
+      "title": "6. Struktúratömbök és függvények: teljes gyakorló feladatok",
+      "items": [
+        {
+          "type": "task",
+          "title": "Tétel-felismerés: a kosárlabda- és a mérkőzés-feladat minden részkérdése",
+          "body": "Két gyakorlati feladat (Gyak_02/2 és Gyak_04/3), amelyeket a fenti tételeknél részletben már láttál. Itt az a cél, hogy egyben lásd: egy ZH-feladat minden részkérdése egy tétel. Próbáld meg előbb magad hozzárendelni a tételeket, és csak utána nézd meg a megoldást.\n\nKosárlabda: a kosarlabda.txt egy mérkőzés statisztikája (név, dobott pont, pályán töltött perc), legfeljebb 14 játékos. 1. beolvasás struktúrába; 2. hány játékos volt jelen; 3. átlagosan hány pontot dobtak; 4. volt-e 30 pont feletti játékos; 5. egy bekért névről: játszott-e, és ha igen, hány pontot dobott; 6. ki töltötte a legtöbb időt a pályán; 7. a 20 percnél többet játszók nevei egy új tömbbe. Mindezt függvényekkel.\n\nMérkőzések: egy 16 csapatos bajnokság egy fordulója a merkozes.txt-ben (hazai gól, vendég gól, hazai csapat, vendég csapat; pl. „3 2 ute vac”), elmaradt meccsek miatt lehet 8-nál kevesebb sor. 1. beolvasás és a mérkőzések száma; 2. hány csapat nyert otthon; 3. melyik csapat rúgta a legtöbb gólt; 4. volt-e döntetlen; 5. hány gólt lőtt az ute (nem tudjuk, játszott-e). Függvényekkel.",
+          "solution": "Kosárlabda (`struct kosar { string nev; int pont; int ido; };`, `kosar csapat[14];`):\n- 1–2. Beolvasás; a függvény visszatérési értéke a darabszám. A repó fájljában 13 játékos van.\n- 3. Összegzés, majd osztás a darabszámmal: 134 / 13 ≈ 10.3077.\n- 4. Eldöntés (`while (i < db && pont <= 30)`): VOLT (Csasztuska, 34 pont).\n- 5. Lineáris keresés, −1 jelzi a „nem játszott”-at. Figyelj a `>= 0`-ra, mert 0 pontos játékos is lehet.\n- 6. Maximumkiválasztás indexszel: Palpusztay (45 perc).\n- 7. Kiválogatás: a tömböt paraméterként kapja, a darabszámot visszaadja. Eredmény: Petrovics, Kocsis, Feher, Csasztuska, Palpusztay.\n\nMérkőzések (`struct fordulo { int lott, kapott; string nev1, nev2; };`, `fordulo A[8];`, mert 16 csapat legfeljebb 8 meccset játszik):\n- 1. Beolvasás: a Gyak_04 merkozes.txt-ben 6 mérkőzés van.\n- 2. Megszámlálás (`lott > kapott`): 2 (paks 4–0, kecskemet 11–2).\n- 3. Maximumkiválasztás két jelölttel soronként (hazai és vendég): kecskemet, 11 gól.\n- 4. Eldöntés (`lott == kapott`): volt döntetlen (ftc–pecs 0–0, ute–kispest 1–1).\n- 5. Keresés két mezőben (`nev1 == nev || nev2 == nev`), −1 ha nem játszott: az ute 1 gólt lőtt.\n\nAz eredményeket a repó adatfájljaiból számoltam ki. A fájlban az „ute” és a „kispest” között tabulátor áll; a `>>` a tabulátort is elválasztónak veszi, ezért ez nem okoz gondot."
+        },
+        {
+          "type": "code",
+          "title": "Tesztverseny: pontszámítás karakterenként, utána tételek sorban",
+          "body": "Feladat (Gyak_07/2, Gyak_09/4–6): a valaszok.txt első sora a 14 helyes válasz (BCCCDBBBBCDAAA), a többi sorban egy versenyzőkód és a 14 válasza (X = nem válaszolt), legfeljebb 500 versenyző. Feladatok: beolvasás és pontszámítás (helyes válaszonként 1 pont), versenyzők száma, a legtöbb pontot elért versenyző, volt-e maximális (14) pontos, hányan nem tudtak a kérdések legalább felére válaszolni, rendezés pontszám szerint csökkenően és az első 10 kiírása.\n\nAdatszerkezet: `struct Teszt { string azonosito; string valasz; int pont; };` és `Teszt tmb[500];`. A pontszámot már beolvasáskor kiszámoljuk és eltároljuk, így később minden kérdés egy egyszerű tétel a `pont` mezőn.\n\nBeolvasás lépésenként:\n- Először külön beolvassuk a megoldás-sort: `be >> megoldas;`.\n- Utána `while (be >> tmb[i].azonosito >> tmb[i].valasz)`, soronként kód + válaszsor.\n- A pontszám egy megszámlálás a 14 karakteren: `if (tmb[i].valasz[j] == megoldas[j]) pontsz++;`. A string karaktereit `[j]`-vel lehet indexelni.\n\nUtána: darabszám (a beolvasás visszatérési értéke), maximumkiválasztás, eldöntés (`pont != 14`), megszámlálás (`pont < 7`), csökkenő közvetlen kiválasztásos rendezés és az első 10 kiírása.\n\nA repó valaszok.txt-jéből számolva: 303 versenyző; a legtöbb pontot a JO001 kódú versenyző érte el 14 ponttal (egyedül ő maximális pontos); 213 versenyző kapott 7-nél kevesebb pontot.\n\nFigyelem, értelmezési kérdés: a feladat „nem tudott legalább a kérdések felére válaszolni”-t mond, a kód viszont a 7-nél kevesebb HELYES választ számolja. Szó szerint az X-ek számát kellene nézni (7-nél több X); ezzel az értelmezéssel a repó adataiban csak 2 ilyen versenyző van. ZH-n érdemes rákérdezni; a gyakorlati megoldás a pontszámot használja.\n\nFigyelem: a függvényes változat (Gyak_09/6) `Adatbe(Teszt* tmb, string filenev)` paramétert kap, de mégis a fix \"valaszok.txt\"-t nyitja meg, így a paraméter felesleges. Helyesen `ifstream be(filenev);`. Az `Elsotiz` kapcsos zárójeleit a kivonatban tömörítettem.",
+          "language": "cpp",
+          "code": "struct Teszt\n{\n    string azonosito;\n    string valasz;\n    int pont;\n};\nint Adatbe(Teszt* tmb, string filenev)\n{\n    ifstream be(\"valaszok.txt\");          // figyelem: a paramétert nem használja\n    if (be.fail()) { cout << \"hiba\"; system(\"pause\"); exit(1); }\n    int i = 0;\n    string megoldas;\n    be >> megoldas;                       // 1. sor: a helyes válaszok\n    while (be >> tmb[i].azonosito >> tmb[i].valasz)\n    {\n        int pontsz = 0;\n        for (int j = 0; j < 14; j++)\n        {\n            if (tmb[i].valasz[j] == megoldas[j])\n            {\n                pontsz++;\n            }\n        }\n        tmb[i].pont = pontsz;\n        i++;\n    }\n    be.close();\n    return i;\n}\nbool Voltemax(Teszt* tmb, int db)\n{\n    int i = 0;\n    while (i < db && tmb[i].pont != 14)\n    {\n        i++;\n    }\n    if (i < db) return true;\n    else return false;\n}\nvoid Elsotiz(Teszt* tmb, int db)\n{\n    for (int i = 0; i < db - 1; i++)      // közvetlen kiválasztás, csökkenő\n        for (int j = i + 1; j < db; j++)\n            if (tmb[i].pont < tmb[j].pont)\n            {\n                Teszt seged = tmb[i];\n                tmb[i] = tmb[j];\n                tmb[j] = seged;\n            }\n    for (int i = 0; i < 10; i++)          // első tíz\n        cout << tmb[i].azonosito << \"  \" << tmb[i].pont << endl;\n}",
+          "notes": [
+            "A származtatott értéket (pontszám) beolvasáskor számold ki és tárold; utána minden kérdés egyszerű tétel.",
+            "A `valasz[j] == megoldas[j]` két karaktert hasonlít össze.",
+            "A rendezés 303 rekordon n(n−1)/2 = 45 753 összehasonlítás. Ez O(n²), de ekkora adatra még gyors."
+          ]
+        },
+        {
+          "type": "task",
+          "title": "Helsinki 1952 (Gyak_10): teljes feladat függvényekkel",
+          "body": "A helsinki.txt soronként egy magyar pontszerző helyezést tartalmaz (1–6. hely), szóközzel elválasztva: helyezés, a helyezést elérő sportolók száma, sportág, versenyszám (pl. „3 4 atletika 4x100m_valtofutas”). Legfeljebb 200 sor lehet.\n\n- 2. Olvassa be egy alkalmas adatszerkezetbe!\n- 3. Hány pontszerző helyezést értek el?\n- 4. Hány első helyezés volt?\n- 5. Hány arany-, ezüst- és bronzérmet szereztek?\n- 6. Melyik sportág melyik versenyszámában ért el helyezést a legtöbb sportolónk?\n- 7. Hány olimpiai pontot szereztek (1. hely 7, 2. hely 5, 3. hely 4, 4. hely 3, 5. hely 2, 6. hely 1 pont)?\n- 8. Úszásból vagy tornából szereztek több érmet?\n\n2. feladat: ugyanez megadott függvényfejekkel: `int Adatbeolvas(hell* a, string fnev)`, `int Elsokszama(hell* a, int db)`, `void Ermekszama(hell* a, int db, int* gold)`, `hell Legtöbb(hell* a, int db)`, `int Osszpont(hell* a, int db)`, `string Melyik_tobb(hell* a, int db)`.",
+          "solution": "Adatszerkezet: `struct hell { int hely, csap; string sag, vnev; };` és `hell tmb[200];`. Beolvasás a `while (be >> a[i].hely >> a[i].csap >> a[i].sag >> a[i].vnev)` mintával; a visszatérési érték a darabszám, ez egyben a 3. feladat válasza.\n\nRészfeladatok és tételek:\n- 4. Megszámlálás: `if (a[i].hely == 1) elso++;`\n- 5. Megszámlálás kategóriánként, számlálótömbbel: `int Gold[3] = {0};` a main-ben, és `if (a[i].hely < 4) gold[a[i].hely - 1]++;` a függvényben. A függvény a tömböt paraméterként kapja (`int* gold`), és közvetlenül a hívó tömbjét tölti fel. Ezért lehet a visszatérési érték void, és mégis három eredményt ad vissza.\n- 6. Maximumkiválasztás a `csap` mezőn. A függvény a teljes rekordot (`hell`) adja vissza, így a hívó a helyezést, a sportágat, a versenyszámot és a létszámot is ki tudja írni.\n- 7. Összegzés egy „pontozótáblával”: `int l[6] = {7,5,4,3,2,1};` és `ossz += l[a[i].hely - 1];`. A helyezés − 1 lesz az index, így nem kell hat `if`.\n- 8. Két számláló (`n[0]` úszás, `n[1]` torna), csak az érmes (hely < 4) sorokra, majd háromirányú összehasonlítás (több / egyenlő / kevesebb).\n\nEredmények a repó helsinki.txt-jéből (az adatfájlból számolva):\n- 3. 64 pontszerző helyezés.\n- 4. 16 első hely.\n- 5. Arany 16, ezüst 10, bronz 16, összesen 42 érem.\n- 6. „1 labdarugas ferfi_csapat 15”, vagyis a labdarúgócsapat 15 sportolója a legnagyobb létszám.\n- 7. 269 olimpiai pont.\n- 8. Úszás 7, torna 8 érem, ezért a kimenet: „Torna sportagban szereztek tobb ermet”.\n\nFigyelem:\n- A függvényes `Adatbeolvas` sikertelen fájlnyitáskor `return 1;`-et ad, amit a main úgy értene, mintha 1 rekord lenne. Helyesebb 0-t visszaadni, vagy `exit(1)`-gyel kilépni.\n- Az `l[a[i].hely - 1]` indexelés csak akkor biztonságos, ha a helyezés tényleg 1 és 6 közötti; hibás adat túlindexelést okozna.\n- A `Legtöbb` függvénynév ékezetes. Az MSVC elfogadja, de más fordítón gond lehet; ZH-n használj ékezet nélküli azonosítókat.\n- A `Melyik_tobb` egyik szövegében ékezetes „több” áll, ami a Windows-konzolon rosszul jelenhet meg, a „Torna…” szöveg végén pedig felesleges sortörés van.",
+          "code": "void Ermekszama(hell* a, int db, int* gold)\n{\n    for (int i = 0; i < db; i++)\n    {\n        if (a[i].hely < 4) gold[a[i].hely - 1]++;    // 1..3 -> index 0..2\n    }\n}\nhell Legtöbb(hell* a, int db)\n{\n    int max = 0;\n    for (int i = 1; i < db; i++)\n    {\n        if (a[i].csap > a[max].csap) max = i;\n    }\n    return a[max];                                  // az egész rekord\n}\nint Osszpont(hell* a, int db)\n{\n    int ossz = 0;\n    int l[6] = { 7,5,4,3,2,1 };                     // pontozótábla\n    for (int i = 0; i < db; i++)\n    {\n        ossz = ossz + l[a[i].hely - 1];\n    }\n    return ossz;\n}\nstring Melyik_tobb(hell* a, int db)\n{\n    int n[2] = { 0 };\n    for (int i = 0; i < db; i++)\n    {\n        if (a[i].hely < 4)\n        {\n            if (a[i].sag == \"uszas\") n[0]++;\n            if (a[i].sag == \"torna\") n[1]++;\n        }\n    }\n    if (n[0] > n[1]) return \"Uszas sportagban szereztek több ermet\";\n    else if (n[0] == n[1]) return \"Egyenlo volt az ermek szama\";\n    else return \"Torna sportagban szereztek tobb ermet\\n\";\n}\n// main: int Gold[3] = {0};  Ermekszama(tmb, pontszerzok, Gold);\n//       hell max = Legtöbb(tmb, pontszerzok);",
+          "language": "cpp"
+        },
+        {
+          "type": "code",
+          "title": "Kézilabda-jegyzőkönyv (Gyak_04/4): „a ZH is hasonló lesz”",
+          "body": "A Gyak_04 feladatlapja ennél a feladatnál külön megjegyzi: „a zh is hasonló lesz”. Ezt érdemes fejből tudni.\n\nFeladat: egy 7 fős kézilabdacsapat jegyzőkönyvéből csak a nevek maradtak meg (jegyzokonyv.txt, soronként egy név, pl. „Kiss Pal”). A játékidőt (0–60) és a dobott gólokat (0–12) véletlenszámmal kell előállítani. Utána: táblázatos kiírás, a csapat összes gólja, ki dobta a legtöbb gólt, hányan dobtak 6 gól felett, kik töltöttek legalább 20 percet a pályán, és mentés az uj_jegyzokonyv.txt-be. Házi feladat: ugyanez függvényekkel.\n\nMegoldás lépésenként:\n- Adatszerkezet: `struct jatekos { string nev; int jatekido; int gol; };` és `jatekos csapat[7];`. A létszám ismert, ezért fix 7-es ciklusok.\n- Beolvasás `getline`-nal, mert a név két szóból áll; a `be >> nev` csak a vezetéknevet olvasná.\n- Véletlen értékek: `rand() % 61` → 0..60. A `srand` egyszer, a ciklus előtt.\n- Táblázat: a `cout.setf(ios::left)` balra igazít, a `setw(20)` 20 karakter szélesre tölti a nevet (ehhez `<iomanip>` kell).\n- 4. összegzés, 5. maximumkiválasztás indexszel, 6. megszámlálás (`> 6`), 7. kiválogatás kiírással (`>= 20`, mert „legalább”!), 8. fájlba írás ugyanazzal a formázással, mint a képernyőre (`ki.setf(ios::left)`).\n\nFigyelem, valódi hiba a repó kódjában: a gólokat `rand() % 11` állítja elő, ami 0..10, a feladat viszont 0–12-t kér. Helyesen `rand() % 13`. Általánosan: [a; b] → `a + rand() % (b - a + 1)`.\n\nApróságok: a kód nem ellenőrzi, sikerült-e megnyitni a fájlt (`be.fail()`), és a `letszam` változót deklarálja, de nem használja.",
+          "language": "cpp",
+          "code": "struct jatekos\n{\n    string nev;\n    int jatekido;\n    int gol;\n};\nint main()\n{\n    jatekos csapat[7];\n    ifstream be(\"jegyzokonyv.txt\");\n    srand((unsigned int)time(NULL));\n    for (int i = 0; i < 7; i++)\n    {\n        getline(be, csapat[i].nev);            // a név szóközt tartalmaz\n        csapat[i].jatekido = rand() % 61;      // 0..60\n        csapat[i].gol = rand() % 11;           // HIBA: 0..10; a 0..12-höz rand() % 13 kell\n    }\n    cout.setf(ios::left);\n    for (int i = 0; i < 7; i++)\n        cout << setw(20) << csapat[i].nev << setw(2) << csapat[i].jatekido\n             << \" \" << csapat[i].gol << endl;\n    int ossz = 0;                              // 4. összegzés\n    for (int i = 0; i < 7; i++) ossz = ossz + csapat[i].gol;\n    cout << \"A csapat osszgolszama: \" << ossz << endl;\n    int max = 0;                               // 5. maximumkiválasztás\n    for (int i = 1; i < 7; i++)\n        if (csapat[i].gol > csapat[max].gol) { max = i; }\n    cout << \"A legtobb golt dobo jatekos: \" << csapat[max].nev\n         << \" goljainak szama: \" << csapat[max].gol << endl;\n    int db6 = 0;                               // 6. megszámlálás\n    for (int i = 0; i < 7; i++)\n        if (csapat[i].gol > 6) db6++;\n    cout << \"A hat gol felett dobok szama: \" << db6 << endl;\n    cout << \"A legalabb 20 percet jatszo jatekosok: \" << endl;\n    for (int i = 0; i < 7; i++)                // 7. kiválogatás kiírással\n        if (csapat[i].jatekido >= 20)\n            cout << setw(20) << csapat[i].nev << \" \" << csapat[i].jatekido << endl;\n    ofstream ki(\"uj_jegyzokonyv.txt\");         // 8. mentés fájlba\n    ki.setf(ios::left);\n    for (int i = 0; i < 7; i++)\n        ki << setw(20) << csapat[i].nev << setw(2) << csapat[i].jatekido\n           << \" \" << csapat[i].gol << endl;\n    return 0;\n}",
+          "notes": [
+            "A kivonatban a kapcsos zárójeleket tömörítettem, és a megjegyzéseket én írtam hozzá; a logika a Gyak_04/4_feladat_jegyzőkönyv.cpp-é.",
+            "„Több mint 6” → `> 6`; „legalább 20” → `>= 20`. Ezen a különbségen pont múlhat.",
+            "Házi feladatként írd át függvényekre: `void Feltolt(jatekos* t, int db)`, `int Osszgol(...)`, `int Legjobb(...)`, `int Hatfelett(...)`, `void Kiir(...)`."
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik kifejezés ad véletlen egészt a [10; 100] zárt intervallumból (a gyártás-feladat darabszámához)?",
+          "options": [
+            {
+              "text": "`10 + rand() % 91`",
+              "correct": true
+            },
+            {
+              "text": "`10 + rand() % 90`",
+              "correct": false
+            },
+            {
+              "text": "`rand() % 100 + 10`",
+              "correct": false
+            },
+            {
+              "text": "`rand() % 101`",
+              "correct": false
+            }
+          ],
+          "explanation": "Az [a; b] intervallum b − a + 1 = 91 különböző értéket tartalmaz. A `rand() % 91` 0..90-et ad, ehhez jön a 10, így 10..100. A `% 90` csak 99-ig ér, a `rand() % 100 + 10` 10..109-et ad, a `rand() % 101` pedig 0..100-at. Ugyanez a hiba van a jegyzőkönyvben: a 0–12 gólhoz `rand() % 13` kellene."
+        }
+      ]
+    },
+    {
+      "title": "7. Rekurzió",
+      "items": [
+        {
+          "type": "code",
+          "title": "Rekurzív függvények: faktoriális és tömb összege",
+          "body": "Rekurzív az a függvény, amely önmagát hívja egy kisebb részfeladatra. Két kötelező része van:\n- Alapeset (báziskritérium): olyan bemenet, amelyre rekurzió nélkül tudjuk a választ (0! = 1; üres tömb összege 0). Enélkül a rekurzió sosem áll meg, a verem (stack) betelik, és a program elszáll („stack overflow”).\n- Rekurzív lépés: a feladatot egy kisebb, ugyanilyen feladatra vezetjük vissza (n! = n · (n−1)!), és a bemenet minden hívással közelebb kerül az alapesethez.\n\nFaktoriális (Gyak_09/1) végigkövetve, fakt(4):\n- fakt(4) = 4 · fakt(3)\n- fakt(3) = 3 · fakt(2)\n- fakt(2) = 2 · fakt(1)\n- fakt(1) = 1 · fakt(0)\n- fakt(0) = 1 (alapeset), innen visszafelé: 1 → 1 → 2 → 6 → 24.\n\nMinden hívás a veremben külön keretet kap a saját `x` és `szorzat` változójával; a szorzások a visszatéréskor hajtódnak végre.\n\nMiért double a visszatérési típus? Mert a faktoriális nagyon gyorsan nő: 13! = 6 227 020 800 már nem fér el egy 32 bites int-ben (legfeljebb kb. 2,1 milliárd). A double nagy számokat is ábrázol (pontosan 22!-ig, utána kerekítve).\n\nTömb összege rekurzívan (Gyak_09/2): az n elemű tömb összege = az utolsó elem + az első n − 1 elem összege; alapeset: n == 0 → 0. Ez az összegzés tétele rekurzívan. Futási ideje O(n), de O(n) veremmemóriát is használ (egyszerre n hívás van a veremben), szemben a ciklus O(1) memóriájával.\n\nFigyelem: negatív bemenetre a `fakt` sosem éri el a 0-t (x = −1, −2, …), ez végtelen rekurzió és veremtúlcsordulás. A program kéri, hogy „0-nál nagyobb” számot adj, de nem ellenőrzi.",
+          "language": "cpp",
+          "code": "// Gyak_09/1\ndouble fakt(int x)\n{\n    double szorzat;\n    if (x == 0) szorzat = 1;              // alapeset\n    else szorzat = x * fakt(x - 1);       // rekurzív lépés\n    return szorzat;\n}\n\n// Gyak_09/2\nint osszeg(int* tomb, int n)\n{\n    if (n == 0) return 0;                       // alapeset: üres tömb\n    return tomb[n - 1] + osszeg(tomb, n - 1);   // utolsó + a többi összege\n}\n// int t[] = { 1, 2, 3, 4, 5 };\n// cout << osszeg(t, 5);   // 15",
+          "notes": [
+            "Rekurzió = alapeset + visszavezetés kisebb részfeladatra.",
+            "Minden rekurzív hívás veremkeretet foglal; a túl mély rekurzió veremtúlcsordulást okoz.",
+            "Ami rekurzívan megoldható, az ciklussal is (és fordítva); itt a rekurzív gondolkodást gyakoroljuk."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Legnagyobb közös osztó és Hanoi tornyai rekurzívan",
+          "body": "LNKO (Gyak_09/3), az euklideszi algoritmus kivonásos változata. A gyakorlat pszeudokódja:\nFüggvény lnko(a, b)\n    ha a = b akkor lnko := a\n    ha a < b akkor lnko := lnko(a, b − a)\n    ha a > b akkor lnko := lnko(a − b, b)\nFüggvény vége\n\nMiért helyes? Ha d osztja a-t és b-t, akkor a különbségüket is osztja, tehát lnko(a, b) = lnko(a, b − a). A számok minden lépésben csökkennek, amíg egyenlők nem lesznek; akkor ez a közös érték az lnko. Példa: lnko(12, 18) → lnko(12, 6) → lnko(6, 6) → 6.\n\nFigyelem: csak pozitív egészekre működik. lnko(0, 5) esetén 0 < 5, ezért újra lnko(0, 5) jön, és így tovább: végtelen rekurzió. A maradékos változat (`lnko(b, a % b)`, alapeset: b == 0) ezt kezeli, és gyorsabb is: 1000 és 1 esetén a kivonásos változat 999 lépést tesz.\n\nHanoi tornyai (Gyak_09/5): n korong az 1. rúdon (alul a legnagyobb), át kell vinni a 3. rúdra a 2. segítségével. Egyszerre egy korong mozdulhat, és nagyobb nem kerülhet kisebbre.\n\nA rekurzív ötlet, n korong átvitele:\n- az n − 1 felső korong átvitele a segédrúdra (a célrudat használva segédnek),\n- a legnagyobb (n.) korong átrakása a célrúdra,\n- az n − 1 korong átvitele a segédrúdról a célrúdra.\nAlapeset: n = 0, nincs teendő.\n\nLépésszám: L(n) = 2 · L(n−1) + 1 és L(0) = 0, ebből L(n) = 2ⁿ − 1. 3 korong: 7 lépés, 4 korong: 15 lépés, 64 korong: kb. 1,8 · 10¹⁹. Az időigény O(2ⁿ), exponenciális.\n\nA kód a lépéseket egy `static int db` változóval számolja. A static lokális változó csak egyszer inicializálódik (0-ra), és a hívások között megőrzi az értékét, így minden rekurzív hívás ugyanazt a számlálót növeli. Figyelem: ha a main kétszer hívná a `hanoi`-t, a második hívás az előző értéktől folytatná a számolást.",
+          "language": "cpp",
+          "code": "// Gyak_09/3\nint lnko(int x, int y)\n{\n    int max;\n    if (x == y) return x;                 // alapeset\n    if (x < y) max = lnko(x, y - x);\n    else max = lnko(x - y, y);\n    return max;\n}\n\n// Gyak_09/5\nint hanoi(int n, char honnan, char segedrud, char hova)\n{\n    static int db;    // a hívások között megmarad, kezdetben 0\n    if (n > 0)\n    {\n        hanoi(n - 1, honnan, hova, segedrud);   // n-1 korong a segédrúdra\n        cout << n << \" . korongot tedd a \" << honnan\n             << \"rudrol a \" << hova << \" rudra! \\n\";\n        hanoi(n - 1, segedrud, honnan, hova);   // n-1 korong a célrúdra\n        db++;\n    }\n    return db;\n}\n// main: cout << hanoi(korong, '1', '2', '3') << \"  lepesben lehetett athelyezni a korongokat\\n\";",
+          "notes": [
+            "Hanoi: 2ⁿ − 1 lépés, O(2ⁿ).",
+            "A kivonásos lnko csak pozitív számokra jó; a 0 végtelen rekurziót okoz.",
+            "A `static` lokális változó egyszer inicializálódik, és a hívások között megőrzi az értékét."
+          ],
+          "figure": {
+            "src": "/gamf/algoritmusok/hanoi-rekurzio.svg",
+            "alt": "Hanoi tornyai három koronggal, négy állapotban. Kiindulás: mindhárom korong az 1. rúdon. 1. lépés: a két felső korong (n − 1) rekurzívan az 1. rúdról a 2.-ra kerül. 2. lépés: a legnagyobb korong az 1. rúdról a 3.-ra. 3. lépés: a két korong rekurzívan a 2. rúdról a 3.-ra.",
+            "width": 480,
+            "height": 294,
+            "caption": "A rekurzív ötlet n = 3 koronggal: két rekurzív hívás és egy mozgatás"
+          }
+        },
+        {
+          "type": "quiz",
+          "question": "Hány lépésből áll a Hanoi tornyai megoldása 5 korong esetén (mit ad vissza a `hanoi(5, '1', '2', '3')`)?",
+          "options": [
+            {
+              "text": "31",
+              "correct": true
+            },
+            {
+              "text": "32",
+              "correct": false
+            },
+            {
+              "text": "25",
+              "correct": false
+            },
+            {
+              "text": "10",
+              "correct": false
+            }
+          ],
+          "explanation": "L(n) = 2ⁿ − 1, így L(5) = 32 − 1 = 31. Levezetve: L(1) = 1, L(2) = 3, L(3) = 7, L(4) = 15, L(5) = 2 · 15 + 1 = 31. A `db++` minden olyan hívásban egyszer fut le, ahol n > 0, és pontosan 2ⁿ − 1 ilyen hívás van, mert mindegyik egy korongmozgatás."
+        }
+      ]
+    },
+    {
+      "title": "8. Adatszerkezetek: verem, sor, láncolt lista",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Verem, sor és láncolt lista (a 10. gyakorlat elméleti példái)",
+          "body": "A Gyak_10 elméleti példái (Algori_10_.gyakorlat_elméleti példák.docx) papíron megoldandó feladatok, az elméleti ZH-ra készítenek fel. Három adatszerkezetről szólnak.\n\nVerem (stack), LIFO: Last In, First Out, az utoljára betett elem jön ki elsőként (mint egy tányérhalom).\n- Verembe(x): az elem a verem tetejére kerül.\n- Veremből(x): a legfelső elemet kivesszük, és x-be kerül.\n- Tömbös ábrázolás: egy tömb és egy veremmutató (a legfelső elem indexe). Verembe: a mutató nő, majd beírunk; Veremből: kiolvasunk, majd a mutató csökken. Tele verembe tenni (túlcsordulás) vagy üresből kivenni (alulcsordulás) hiba.\n- Használat: függvényhívások (a rekurzió is veremben tárolja a hívásokat), visszavonás (undo), zárójelek párosságának ellenőrzése.\n\nSor (queue), FIFO: First In, First Out, az elsőként betett elem jön ki elsőként (mint egy pénztári sor).\n- Sorba(x): az elem a sor végére kerül.\n- Sorból(x): a sor elején álló elemet vesszük ki.\n- Tömbös ábrázolás: két index, a sor eleje és vége. Hogy a kivett elemek helye ne vesszen el, gyakran körkörös (ciklikus) tömböt használnak: a tömb vége után az elejére „fordul”.\n- Használat: nyomtatási sor, feladatütemezés, szélességi bejárás.\n\nLáncolt lista: az elemek nem a fizikai sorrendjükben, hanem mutatók szerint követik egymást.\n- Egyirányú lista tömbökkel: `ADAT[1..n]` tárolja az értékeket, `KÖV[1..n]` a következő elem indexét, a `FEJ` változó az első elem indexét. A lista végét `KÖV = 0` (nil) jelzi.\n- Kétirányú lista: plusz egy `ELŐ[1..n]` tömb az előző elem indexével és egy `VÉG` változó az utolsó elemmel, így mindkét irányba bejárható.\n- Előny: beszúrás és törlés adatmozgatás nélkül, néhány mutató átírásával (O(1), ha a hely megvan). Hátrány: nincs közvetlen indexelés, a k-adik elemhez a FEJ-től végig kell lépkedni (O(n)), és bináris keresés sem használható.\n- „Rendezés mutatókkal”: az adatok a helyükön maradnak, csak a KÖV/ELŐ értékeket írjuk be úgy, hogy a lánc bejárva rendezett sorrendet adjon."
+        },
+        {
+          "type": "task",
+          "title": "Verem és sor műveletsor: a tartalom lépésenként",
+          "body": "A 10. gyakorlat elméleti példáiban egy kezdetben üres sorra és egy kezdetben üres veremre kell műveleteket végrehajtani, minden művelet után felrajzolni a tartalmat, és megadni x értékét a harmadik művelet után.\n\nSor: Sorba(10), Sorba(5), Sorból(x), Sorba(7)\nVerem: Verembe(10), Verembe(7), Veremből(x), Verembe(20)\n\nBizonytalan: a feladatlapon a sorrendet egy ábra nyilai adják meg. Ezt a sorrendet a dokumentum ábraelemeinek elhelyezkedéséből rekonstruáltam (mindkét esetben a harmadik művelet a kivétel, ami egyezik a feladat szövegével). Ha a lapon más a sorrend, a módszer ugyanaz.",
+          "solution": "Sor (FIFO: a végére teszünk, az elejéről veszünk; az eleje bal oldalon):\n- Sorba(10): [10]\n- Sorba(5): [10, 5]\n- Sorból(x): a legrégebbi elem jön ki, x = 10, a sor: [5]\n- Sorba(7): [5, 7]\nA harmadik művelet után x = 10.\n\nVerem (LIFO: a tetejére teszünk és a tetejéről veszünk; a teteje jobb oldalon):\n- Verembe(10): [10]\n- Verembe(7): [10, 7]\n- Veremből(x): a legutóbb betett jön ki, x = 7, a verem: [10]\n- Verembe(20): [10, 20]\nA harmadik művelet után x = 7.\n\nUgyanarra a műveletsorra a sor a legrégebbi, a verem a legújabb elemet adja ki. Ha a tömbös ábrázolást is kérik (5 cellás tömb): a sornál a kivétel után az eleje-index az 1. celláról a 2.-ra lép (a 10 helye „felszabadul”), a 7 pedig a 3. cellába kerül. A veremnél a veremmutató a kivételkor 2-ről 1-re csökken, majd a 20 a 2. cellába kerül, a 7 korábbi helyére.",
+          "figure": {
+            "src": "/gamf/algoritmusok/verem-sor.svg",
+            "alt": "A sor és a verem egy-egy 5 cellás tömbben, a négy művelet után. Sor: Sorba(10), Sorba(5), Sorból(x) után x = 10 és az eleje a 2. cellára lép, végül Sorba(7) a 3. cellába. Verem: Verembe(10), Verembe(7), Veremből(x) után x = 7 és a teteje az 1. cella, végül Verembe(20) a 2. cellába.",
+            "width": 480,
+            "height": 252,
+            "caption": "Sor és verem ugyanarra a műveletsorra: x = 10, illetve x = 7"
+          }
+        },
+        {
+          "type": "task",
+          "title": "Láncolt lista rendezése mutatókkal (ADAT, KÖV, ELŐ, FEJ, VÉG)",
+          "body": "A 10. gyakorlat elméleti példája: az ADAT tömbben ADAT[1] = Béla, ADAT[3] = Zoli, ADAT[5] = Lajos, ADAT[6] = Ferenc (a 2. és a 4. hely üres; a feladatlapon „ZOli” áll, ez valószínűleg elírás). Rendezzük a listát névsor szerint növekvő sorrendbe úgy, hogy az adatokat NEM mozgatjuk, csak a KÖV és ELŐ mutatókat, valamint a FEJ és VÉG változót írjuk be (kétirányú lista).",
+          "solution": "1. lépés, a rendezett sorrend: Béla, Ferenc, Lajos, Zoli. Az indexeik ebben a sorrendben: 1 → 6 → 5 → 3.\n\n2. lépés, FEJ és VÉG: a lánc első eleme Béla, tehát FEJ = 1; az utolsó Zoli, tehát VÉG = 3.\n\n3. lépés, KÖV (a következő elem indexe, az utolsónál 0):\n- KÖV[1] = 6 (Béla után Ferenc)\n- KÖV[6] = 5 (Ferenc után Lajos)\n- KÖV[5] = 3 (Lajos után Zoli)\n- KÖV[3] = 0 (Zoli az utolsó)\n\n4. lépés, ELŐ (az előző elem indexe, az elsőnél 0):\n- ELŐ[1] = 0\n- ELŐ[6] = 1\n- ELŐ[5] = 6\n- ELŐ[3] = 5\n\nA 2. és 4. sor üres, ott a KÖV és ELŐ értéke nem számít (gyakran egy szabadhely-listába fűzik őket, de ezt ez a feladat nem kéri).\n\nEllenőrzés: a FEJ-től a KÖV mentén 1 (Béla) → 6 (Ferenc) → 5 (Lajos) → 3 (Zoli) → 0, vége. A VÉG-től az ELŐ mentén 3 → 5 → 6 → 1 → 0, pontosan a fordított sorrend, tehát a két irány összhangban van.\n\nMiért jó ez? Ha később „Csaba”-t kell beszúrni a 2. helyre, semmit sem kell arrébb tolni: ADAT[2] = Csaba, KÖV[2] = 6, ELŐ[2] = 1, KÖV[1] = 2, ELŐ[6] = 2. Összesen négy mutatót kell beírni (kettőt az új elemnél, egyet-egyet a két szomszédnál). Tömbben ugyanehhez az összes utána következő elemet el kellene tolni.",
+          "figure": {
+            "src": "/gamf/algoritmusok/lancolt-lista.svg",
+            "alt": "Az ADAT, KÖV és ELŐ tömb 1–6. indexe táblázatban (a 2. és a 4. hely üres). Felül a KÖV-lánc nyilai a FEJ = 1-től: 1 (Béla) → 6 (Ferenc) → 5 (Lajos) → 3 (Zoli) → 0. Alul az ELŐ-lánc nyilai a VÉG = 3-tól: 3 → 5 → 6 → 1 → 0.",
+            "width": 480,
+            "height": 292,
+            "caption": "Kétirányú lista: az adatok helyben maradnak, a mutatók adják a névsort"
+          }
+        },
+        {
+          "type": "quiz",
+          "question": "Egy kezdetben üres verembe sorban betesszük az 1, 2, 3 számokat, majd kétszer kiveszünk egy elemet. Mi marad a veremben, és mi maradt volna, ha verem helyett sort használunk?",
+          "options": [
+            {
+              "text": "Verem: [1]; sor: [3]",
+              "correct": true
+            },
+            {
+              "text": "Verem: [3]; sor: [1]",
+              "correct": false
+            },
+            {
+              "text": "Mindkét esetben [1]",
+              "correct": false
+            },
+            {
+              "text": "Verem: [1, 2]; sor: [2, 3]",
+              "correct": false
+            }
+          ],
+          "explanation": "A verem LIFO: először a 3, aztán a 2 jön ki, az 1 marad. A sor FIFO: először az 1, aztán a 2 jön ki, a 3 marad. A rekurzió azért „verem-szerű”, mert a legutoljára meghívott függvény tér vissza elsőként."
+        }
+      ]
+    },
+    {
+      "title": "9. Gyakorló ZH-feladatok a C- repóból (saját megoldásokkal)",
+      "items": [
+        {
+          "type": "task",
+          "title": "Gyártás feladat (gyartas_2024j): teljes megoldás a T_07.cpp alapján",
+          "body": "Feladatlap (NJE GAMF Informatika Tanszék, „Programozás feladat-gyártás”): egy járműalkatrész-gyártó sor 15 gyártásának adatait tároljuk: az alkatrész azonosítója (6 féle: `string alkaz[6] = {\"G24\", \"M90\", \"W31\", \"X21\", \"V11\", \"W33\"};`), a legyártott darabszám és egy darab gyártási ideje percben. Egy gyártás alatt csak egyféle alkatrész készül; a gyártás azonosítója „gy” + sorszám (gy1 … gy15).\n\n- 1. Töltse fel a gyártások adatait: (a) az alkatrész-azonosítót véletlenszerűen az alkaz tömbből, (b) a darabszámot [10–100], (c) a darabonkénti gyártási időt [10–20] perc, (d) számolja ki a gyártások időtartamát percben és órában; minden megkezdett óra számít.\n- 2. Írja ki az adatokat táblázatos formában.\n- 3. Számolja ki a gyártási idők átlagát (percben és órában is).\n- 4. Kérjen be egy alkatrész-azonosítót, és írja ki, összesen hány darabot gyártottak belőle.\n- 5. Volt-e 12 óránál hosszabb gyártás? Ha volt (több is lehet), írja ki a gyártás- és alkatrész-azonosítót és az időtartamot percben; ha nem volt, azt is.\n- 6. Írja ki a legrövidebb ideig tartó gyártás adatait (azonosító, időtartam).\n- 7. Melyik alkatrészből gyártottak a legtöbbet?\n- 8. Volt-e olyan termék, amelyikből nem volt gyártás?",
+          "solution": "A T_07.cpp a teljes feladatot megoldja egyetlen main függvényben. Részenként:\n\nAdatszerkezet: `struct Gyartas { string gy_azon; string alk_azon; int db; int ido_perc; int total_perc; int total_ora; };` és `Gyartas gy[15];`. A számított mezőket (összes perc, összes óra) is a struktúrában tárolja, így később minden kérdés egyszerű tétel ezekre a mezőkre.\n\n1. Feltöltés:\n- `\"gy\" + to_string(i + 1)`: a `to_string` számot alakít stringgé, így állnak elő a gy1 … gy15 azonosítók.\n- `alkaz[rand() % 6]`: véletlen index 0..5, vagyis véletlen elem a tömbből.\n- `10 + rand() % (100 - 10 + 1)` → 10..100 és `10 + rand() % (20 - 10 + 1)` → 10..20 (az [a; b] képlet).\n- Megkezdett óra = felfelé kerekítés egész aritmetikával: `(total_perc + 59) / 60`. Például 61 perc → 120 / 60 = 2 óra; 60 perc → 119 / 60 = 1 óra. (Lebegőpontosan `ceil(total_perc / 60.0)` lenne.)\n\n2. Táblázat: az igazítást kézzel számolja (`string(8 - hossz, ' ')` annyi szóközt ad, amennyi a 8 karakteres oszlopból hiányzik). `setw`-vel (`<iomanip>`) egyszerűbb lenne.\n\n3. Összegzés két gyűjtővel, majd `(double)sum_perc / 15.0`; a kasztolás miatt valós osztás.\n\n4. Feltételes összegzés: csak ott adja hozzá a darabszámot, ahol `alk_azon == keres`. Nem létező azonosítóra 0-t ír ki.\n\n5. Kiválogatás kiírással + jelző (`bool volt`): több találat is lehet, ezért nem állhatunk meg az elsőnél (tehát ez nem eldöntés), de a végén tudni kell, volt-e legalább egy. A `total_ora > 12` pontosan akkor igaz, ha `total_perc > 720`, a felfelé kerekítés miatt a kettő egyenértékű.\n\n6. Minimumkiválasztás indexszel (`minIdx`) a `total_perc` mezőn.\n\n7. Két tétel egymásba ágyazva: minden alkatrészre (külső ciklus, 6 kör) egy feltételes összegzés a 15 gyártáson, ezekből pedig maximumkiválasztás (`osszdb > max_db`). Figyelem: a kódban a második `if` ugyanabban a sorban áll, mint a belső `for`, de NEM tartozik a for magjához (az csak az első `if`). A működés helyes, de nehezen olvasható; tegyél kapcsos zárójeleket.\n\n8. Minden alkatrészre egy eldöntés (`voltgy` + `break`); ha nem volt gyártás, kiírja. A külső jelző (`voltnincs`) dönti el, kell-e a „nem volt ilyen alkatrész” üzenet.\n\nIdőigény: a 7. és a 8. rész 6 × 15 lépés, a többi O(n). A feladat jól mutatja, hogy egy ZH-feladat 8 részkérdése 8 tételt jelent; ha a tételeket fejből tudod, a megoldás nagyrészt gépelés.",
+          "code": "struct Gyartas {\n    string gy_azon;\n    string alk_azon;\n    int db;\n    int ido_perc;\n    int total_perc;\n    int total_ora;\n};\nint main() {\n    setlocale(LC_ALL, \"hun\");\n    srand((unsigned int)time(0));\n    string alkaz[6] = { \"G24\", \"M90\", \"W31\", \"X21\", \"V11\", \"W33\" };\n    Gyartas gy[15];\n    for (int i = 0; i < 15; ++i) {                       // 1. feltöltés\n        gy[i].gy_azon = \"gy\" + to_string(i + 1);\n        gy[i].alk_azon = alkaz[rand() % 6];\n        gy[i].db = 10 + rand() % (100 - 10 + 1);\n        gy[i].ido_perc = 10 + rand() % (20 - 10 + 1);\n        gy[i].total_perc = gy[i].db * gy[i].ido_perc;\n        gy[i].total_ora = (gy[i].total_perc + 59) / 60;  // megkezdett óra\n    }\n    // ... 2. táblázatos kiírás kihagyva; a 3., 4., 6., 7. rész eredmény-kiírásait is elhagytam ...\n    int sum_perc = 0;                                    // 3. átlagok\n    int sum_ora = 0;\n    for (int i = 0; i < 15; ++i) { sum_perc += gy[i].total_perc; sum_ora += gy[i].total_ora; }\n    double avg_perc = (double)sum_perc / 15.0;\n    double avg_ora = (double)sum_ora / 15.0;\n\n    string keres;                                        // 4. feltételes összegzés\n    cin >> keres;\n    int total_db = 0;\n    for (int i = 0; i < 15; ++i) {\n        if (gy[i].alk_azon == keres)\n            total_db += gy[i].db;\n    }\n\n    bool volt = false;                                   // 5. kiválogatás + jelző\n    for (int i = 0; i < 15; ++i) {\n        if (gy[i].total_ora > 12) {\n            cout << \"\\t\" << gy[i].gy_azon << \"\\t\" << gy[i].alk_azon << \"\\t\" << gy[i].total_perc << \" perc\\n\";\n            volt = true;\n        }\n    } if (!volt) { cout << \"Nem volt 12 óránál hosszabb gyártás!\\n\"; }\n\n    int minIdx = 0;                                      // 6. minimumkiválasztás\n    for (int i = 1; i < 15; ++i)\n        if (gy[i].total_perc < gy[minIdx].total_perc)\n            minIdx = i;\n\n    int max_db = 0; string max_alk = \"\";                 // 7. összegzés + max\n    for (int i = 0; i < 6; ++i) {\n        int osszdb = 0;\n        for (int j = 0; j < 15; ++j) if (gy[j].alk_azon == alkaz[i]) osszdb += gy[j].db; if (osszdb > max_db) { max_db = osszdb; max_alk = alkaz[i]; }\n    }\n\n    bool voltnincs = false;                              // 8. eldöntés alkatrészenként\n    for (int i = 0; i < 6; ++i) {\n        bool voltgy = false;\n        for (int j = 0; j < 15; ++j) { if (gy[j].alk_azon == alkaz[i]) {voltgy = true; break;}}\n        if (!voltgy) {cout << \"Nem volt gyártás: \" << alkaz[i] << endl; voltnincs = true;}}\n    if (!voltnincs) cout << \"Nem volt olyan alkatrész, amelyikből nem gyártottak\\n\";\n    return 0;\n}",
+          "language": "cpp"
+        },
+        {
+          "type": "task",
+          "title": "Vetélkedő feladat (vetélkedő_2024): a T_08.cpp részmegoldás és ami hiányzik belőle",
+          "body": "Feladatlap: „Vetélkedő (2D tömb)”. Egy tanulmányi verseny döntőjében két csapat (`string csnev[2] = { \"Eminensek\", \"Tudorok\" }`) versenyez, csapatonként 4 fővel. A döntő 3 fordulós, minden fordulóban minden csapattag 0–10 pontot kaphat (egy csapat fordulónként legfeljebb 40 pontot).\n\n- 1. Struktúratömb a versenyzőknek: vezetéknév, születési év, a 3 forduló pontszáma.\n- 2. A vezetéknevek és születési évek beolvasása a vetelked.txt-ből.\n- 3. A fordulónkénti pontszámok előállítása véletlenszámmal.\n- 4. A csapatok összpontszáma és versenyzőnként az egyéni összpontszám.\n- 5. A csapatok fordulónkénti összpontszáma és átlagpontszáma.\n- 6. Kiírás a megadott formátumban.\n- 7. Melyik csapatból melyik csapattag érte el a legtöbb pontot?\n- 8. Volt-e olyan forduló, ahol valamelyik csapat 25-nél több pontot ért el? Ha igen, melyik fordulóban, melyik csapat (ha nem, azt is írja ki)?\n- 9. eletkor.txt: az első csapat versenyzőinek neve, születési éve és összesített pontszáma (képernyőre is).\n\nA vetelked.txt-ben soronként egy csapat áll: 4 × (név, év), például „Kerekes 2002 Nagy 2001 Kiss 2000 Varga 1999”.",
+          "solution": "Amit a T_08.cpp jól csinál:\n- Soronként olvas (`getline`), és egy `istringstream`-ből addig olvas név–év párokat, amíg tud (`while (iss >> nev >> ev)`). Az `s` sorszámláló dönti el, melyik csapat vektorába kerül a versenyző. Ez illeszkedik a fájlformátumhoz (egy sor = egy csapat).\n- A pontokat `rand() % 11` adja (0..10, helyes), az egyéni összeget (`ossz`) a struktúrában tárolja.\n- Fordulónkénti csapatösszegek (`o1, o2, o3`, illetve `o4, o5, o6`) és a csapat összpontszáma összegzéssel; csapatonként maximumkiválasztás a legjobb versenyzőre; a végeredmény háromirányú összehasonlítással.\n\nHibák és hiányok, javítással:\n- Egész osztás: `float atl1 = ossz / p;`. Két int osztása, a törtrész elvész, mielőtt float lenne belőle. Helyesen: `(float)ossz / p`.\n- Az 5. rész fordulónkénti átlagot kér; a kód egyetlen „csapatátlagot” számol (összpont / létszám). Bizonytalan, pontosan milyen átlagra gondol a feladat; a legkézenfekvőbb a fordulónkénti, versenyzőnkénti átlag: `o1 / 4.0`, `o2 / 4.0`, `o3 / 4.0`.\n- A 8. rész „nem volt” ága sosem futhat le: a feltétel `o1 < 25 && … && i == true`, de ha `i` igaz, akkor valamelyik összeg 25 fölött van, így az ÉS-lánc nem lehet igaz. Helyesen elég `if (!i) cout << \"Egyik csapat egyik fordulóban sem ért el 25-nél több pontot\\n\";`, mert a jelző pontosan erre való. (A `< 25` ráadásul a pontosan 25 pontot sem kezelné.)\n- A 7. kérdés egyetlen legjobbat kér a két csapat közül („melyik csapatból, melyik csapattag”); a kód csapatonként ír ki egy legjobbat. A két csapatlegjobb között még egy összehasonlítás kell (`lg` és `lg1`).\n- A 9. rész (eletkor.txt) hiányzik: `ofstream ki(\"eletkor.txt\");`, és egy ciklus az első csapaton, amely nevet, évet és `ossz`-t ír a fájlba és a képernyőre is.\n- A feladat címe „2D tömb”: a várt adatszerkezet `Jatekos cs[2][4];` (sor = csapat, oszlop = csapattag), a csapatnevek a `csnev[2]` tömbben. A két vektor is működik, de így a két csapat kódja kétszer van leírva (o1..o3 és o4..o6). 2D tömbbel egyetlen `for (int c = 0; c < 2; c++)` ciklus kezelné mindkét csapatot, a nevet pedig `csnev[c]` adná.\n- Apróságok: a `time()`-hoz nincs `#include <ctime>`; a range-for ciklusváltozója (`s`) eltakarja a külső `int s` számlálót. Működik, de zavaró.",
+          "code": "struct Jatekos {\n    string nev;\n    int ev;\n    int p1;\n    int p2;\n    int p3;\n    int ossz;\n};\n// main részlet:\nfstream file(\"vetelked.txt\");\nif (!file.is_open()) { cout << \"Nem nyit meg!\\n\"; return 1; }\nstring sor;\nint s = 0;\nvector<Jatekos> csapat1, csapat2;\nwhile (getline(file, sor)) {               // egy sor = egy csapat\n    istringstream iss(sor);\n    string nev;\n    int ev;\n    while (iss >> nev >> ev) {             // 4 név–év pár\n        Jatekos j;\n        j.nev = nev;\n        j.ev = ev;\n        j.p1 = rand() % 11;\n        j.p2 = rand() % 11;\n        j.p3 = rand() % 11;\n        j.ossz = j.p1 + j.p2 + j.p3;\n        if (s == 0) csapat1.push_back(j);\n        if (s == 1) csapat2.push_back(j);\n    }\n    s++;\n}\nint o1 = 0, o2 = 0, o3 = 0, ossz = 0; int p = 0;\nfor (const Jatekos& s : csapat1) { o1 += s.p1; o2 += s.p2; o3 += s.p3; ossz += s.ossz; p++; }\nfloat atl1 = ossz / p;                     // HIBA: egész osztás -> (float)ossz / p\nint lg = 0; string nev1 = \"\";\nfor (const Jatekos& s : csapat1) { if (s.ossz > lg) { lg = s.ossz; nev1 = s.nev; } }\n// ... ugyanez a csapat2-re: o4, o5, o6, ossz1, lg1, nev2 ...\nbool i = false;\nif (o1 > 25) { cout << \"A(z) Eminensek csapat 25-nél több, azaz \" << o1 << \"pontot ért el a(z) 1. fordulóban\\n\"; i = true; }\n// ... o2..o6 ugyanígy ...\nif (o1 < 25 && o2 < 25 && o3 < 25 && o4 < 25 && o5 < 25 && o6 < 25 && i == true) {   // HIBA: sosem igaz\n    cout << \"Egyik csapat egyik fordulóban sem ért el 25-nél több pontot\\n\";\n}",
+          "language": "cpp"
+        }
+      ]
+    },
+    {
+      "title": "10. ZH-tippek",
+      "items": [
+        {
+          "type": "concept",
+          "title": "ZH-tippek és ellenőrzőlista",
+          "body": "Követelmények (az 1. gyakorlat diája szerint, 2026 tavasz): 2 elméleti ZH az előadáson (25–25 pont) és 2 gyakorlati ZH a gyakorlaton, programírással (25–25 pont); elméletből és gyakorlatból is legalább 50% kell. A Gyak_04 jegyzőkönyv-feladatánál a feladatlap külön jelzi, hogy „a zh is hasonló lesz”: fájlból vagy véletlenszámmal feltöltött struktúratömb, utána 5–8 részkérdés, mindegyik egy tétel.\n\nStratégia a gyakorlati ZH-n:\n- Először olvasd végig az összes részkérdést, és mindegyik mellé írd oda a tételt (összegzés, megszámlálás, eldöntés, keresés, max/min, kiválogatás, rendezés). Utána a kód nagyrészt sablon.\n- Adatszerkezet: `struct` a rekordnak, tömb a „legfeljebb N” méretre, és egy `db` változó a tényleges darabszámra. A származtatott értékeket (pontszám, összes perc) számold ki beolvasáskor, és tárold a struktúrában.\n- Ha függvényeket kérnek: `tipus Nev(rekord* tmb, int db, …)`. Egy eredmény: visszatérési érték. Több eredmény: paraméterként átadott tömb. Kiválogatásnál a tömb paraméter, a darabszám a visszatérési érték.\n\nEllenőrzőlista beadás előtt:\n- Fájlnyitás ellenőrizve (`if (be.fail())`), beolvasás `while (be >> …)` mintával, stimmel a darabszám?\n- Minden gyűjtő és számláló 0-ra inicializálva? A max/min kezdőértéke az első elem indexe?\n- Eldöntésnél és keresésnél az index-határ az `&&` BAL oldalán áll?\n- Átlagnál van `(float)` vagy `(double)` kasztolás?\n- „Több mint” → `>`, „legalább” → `>=`.\n- Véletlenszám: `srand(time(NULL))` egyszer a main elején; [a; b] → `a + rand() % (b - a + 1)`.\n- Megkezdett óra: `(perc + 59) / 60`.\n- Sorszám = index + 1, ha a feladat „hányadik”-at kérdez.\n- Rendezésnél a teljes struktúrát cseréld; csökkenő sorrendhez fordítsd meg a relációt.\n- Include-ok: `<iostream>`, `<fstream>`, `<string>`, `<iomanip>` (setw), `<cstdlib>` és `<ctime>` (rand, time), `<cmath>` (sqrt).\n\nAz elméleti ZH-ra: tudd pszeudokódban (és ha kérik, folyamatábrán vagy struktogramon) felírni a tételeket; tudd az időigényeket (lineáris keresés O(n), logaritmikus keresés O(log n), a négy alap rendezés O(n²), Hanoi O(2ⁿ)); és gyakorold a verem/sor műveletsorokat meg a láncolt lista KÖV/ELŐ kitöltését."
+        },
+        {
+          "type": "quiz",
+          "question": "A ZH-feladat így szól: „Írja ki azoknak a nevét, akik legalább 20 percet játszottak!” Melyik feltétel és melyik tétel a helyes?",
+          "options": [
+            {
+              "text": "`ido >= 20`, kiválogatás (itt elég kiírással, új tömb nélkül)",
+              "correct": true
+            },
+            {
+              "text": "`ido > 20`, kiválogatás",
+              "correct": false
+            },
+            {
+              "text": "`ido >= 20`, eldöntés",
+              "correct": false
+            },
+            {
+              "text": "`ido >= 20`, maximumkiválasztás",
+              "correct": false
+            }
+          ],
+          "explanation": "„Legalább 20” = 20 vagy több, tehát `>=`. A „20 percnél többet” lenne `>`: a kosaras feladat így szól, és ott Fakezu pontosan 20 percével nem kerül be. Mivel minden megfelelő nevet ki kell írni, kiválogatás kell; ha csak kiírni kell őket, új tömb sem kell. Az eldöntés csak annyit mondana meg, van-e ilyen játékos."
+        }
+      ]
+    }
+  ]
+}

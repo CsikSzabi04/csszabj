@@ -1,0 +1,55 @@
+[
+  {
+    "title": "1. beadandó – Leíró statisztika: Mivel éli túl a hallgató a félévet?",
+    "kicker": "1. beadandó · csoportmunka",
+    "tags": ["5 előadó", "Saját kérdőív: 43 kitöltő, 8 kérdés", "Leíró statisztika", "Szóbeli bemutató"],
+    "body": "Saját, anonim Microsoft Forms kérdőív (energiaital, koffein, dohányzás, alvás) leíró statisztikai kiértékelése, csoportos szóbeli bemutatóval. A kérdéseket a mérési skálájuk szerint dolgoztuk fel:\n- nominális (nem, lakhely, dohányzás): gyakorisági tábla, diagram, módusz;\n- ordinális (energiaital-gyakoriság, havi költés): kumulált gyakoriságok, medián, kvartilisek;\n- arányskála (életkor, koffein, alvás): középértékek, 5 pontos kimutatás, box plot, szóródási és alakmutatók.\n\nAz én részem a nominális változók voltak (4–8. dia).",
+    "width": 1600,
+    "height": 900,
+    "slides": [
+      { "src": "/gamf/valszeg/b1-01.webp", "alt": "Mivel éli túl a hallgató a félévet? Előadók és munkamegosztás" },
+      { "src": "/gamf/valszeg/b1-02.webp", "alt": "A kérdőív és a kitöltők: 43 hallgató, 8 kérdés és mérési skálájuk" },
+      { "src": "/gamf/valszeg/b1-03.webp", "alt": "Módszertan: három mérési skála, három eszköztár; adattisztítás" },
+      { "src": "/gamf/valszeg/b1-04.webp", "alt": "01 – Nominális változók: nem, lakhely, dohányzás" },
+      { "src": "/gamf/valszeg/b1-05.webp", "alt": "Nem: erősen férfitöbbségű minta (31 férfi, 12 nő)" },
+      { "src": "/gamf/valszeg/b1-06.webp", "alt": "Lakhely: a legtöbben a szüleiknél laknak" },
+      { "src": "/gamf/valszeg/b1-07.webp", "alt": "Dohányzás: minden második hallgató használ nikotint" },
+      { "src": "/gamf/valszeg/b1-08.webp", "alt": "Nominális skálán csak a módusz számolható" },
+      { "src": "/gamf/valszeg/b1-09.webp", "alt": "02 – Ordinális változók: energiaital-fogyasztás, havi költés" },
+      { "src": "/gamf/valszeg/b1-10.webp", "alt": "Energiaital: 46,5% hetente többször iszik" },
+      { "src": "/gamf/valszeg/b1-11.webp", "alt": "Havi költés: a többség legfeljebb 10 000 Ft-ot költ" },
+      { "src": "/gamf/valszeg/b1-12.webp", "alt": "Kvartilisek a kategóriák sorrendjén" },
+      { "src": "/gamf/valszeg/b1-13.webp", "alt": "03 – Arányskálás változók: életkor, koffein, alvás" },
+      { "src": "/gamf/valszeg/b1-14.webp", "alt": "Életkor: a tipikus kitöltő 21 éves" },
+      { "src": "/gamf/valszeg/b1-15.webp", "alt": "Koffein: napi egy koffeines ital a jellemző" },
+      { "src": "/gamf/valszeg/b1-16.webp", "alt": "Alvás: tízből négyen 7 óránál kevesebbet alszanak" },
+      { "src": "/gamf/valszeg/b1-17.webp", "alt": "Középértékek: az átlag és a medián eltérése a ferdeségre utal" },
+      { "src": "/gamf/valszeg/b1-18.webp", "alt": "5 pontos kimutatás: a középső 50% szűk sávban mozog" },
+      { "src": "/gamf/valszeg/b1-19.webp", "alt": "Box plot: a koffeinnél vannak a legmarkánsabb kiugrók" },
+      { "src": "/gamf/valszeg/b1-20.webp", "alt": "Szóródási és alakmutatók: a koffeinfogyasztás szóródik a legjobban" },
+      { "src": "/gamf/valszeg/b1-21.webp", "alt": "Összegzés: így éli túl a hallgató a félévet" },
+      { "src": "/gamf/valszeg/b1-22.webp", "alt": "Köszönjük a figyelmet!" }
+    ]
+  },
+  {
+    "title": "2. beadandó – Becslés és hipotézisvizsgálat",
+    "kicker": "2. beadandó · csoportmunka",
+    "tags": ["4 előadó", "Ugyanaz a kérdőív: 74 kitöltő", "Konfidenciaintervallum", "t-próba", "χ²-próba", "Regresszió"],
+    "body": "Ugyanaz a kérdőív bővebb mintán (74 kitöltő, a Forms Excel-exportjából), ezúttal becsléssel és hipotézisvizsgálattal. A diasor a kérdéssor 2–5. kérdését mutatja be (az 1. a beugró volt):\n- 2. kérdés: konfidenciaintervallum az átlagos alvásra (99%), a szórására (95%) és a dohányzók arányára (90%);\n- 3. kérdés: ugyanannyit alszanak-e a férfiak és a nők? (F-próba, kétmintás t-próba);\n- 4. kérdés: független-e a dohányzás és az energiaital-fogyasztás? (χ²-próba kereszttáblával);\n- 5. kérdés: koffein és alvás, korreláció és lineáris regresszió.\n\nAz én részem a konfidenciaintervallumok voltak (3–4. dia). A kérdések lépésenkénti megoldása és a szóbeli védés várható kérdései fent, a könyvben vannak.",
+    "width": 1600,
+    "height": 900,
+    "slides": [
+      { "src": "/gamf/valszeg/b2-01.webp", "alt": "Becslés és hipotézisvizsgálat, 74 kitöltő: előadók és munkamegosztás" },
+      { "src": "/gamf/valszeg/b2-02.webp", "alt": "Adatforrás és előkészítés: az Excel 74 sorából dolgoztunk" },
+      { "src": "/gamf/valszeg/b2-03.webp", "alt": "2. kérdés: az átlagos alvás 99% biztonsággal 6,30 és 7,03 óra" },
+      { "src": "/gamf/valszeg/b2-04.webp", "alt": "2. kérdés: a szórás 1,02–1,41 óra, a dohányzók aránya 46–65%" },
+      { "src": "/gamf/valszeg/b2-05.webp", "alt": "3. kérdés: férfiak és nők alvása – a próba feltételei" },
+      { "src": "/gamf/valszeg/b2-06.webp", "alt": "3. kérdés: nincs szignifikáns különbség az átlagos alvásban" },
+      { "src": "/gamf/valszeg/b2-07.webp", "alt": "4. kérdés: a dohányzók sokkal gyakrabban isznak napi energiaitalt" },
+      { "src": "/gamf/valszeg/b2-08.webp", "alt": "4. kérdés: a dohányzás és az energiaital-fogyasztás összefügg" },
+      { "src": "/gamf/valszeg/b2-09.webp", "alt": "5. kérdés: több koffein, kevesebb alvás – közepes negatív kapcsolat" },
+      { "src": "/gamf/valszeg/b2-10.webp", "alt": "5. kérdés: egy extra napi ital ≈ 28 perccel kevesebb alvás" },
+      { "src": "/gamf/valszeg/b2-11.webp", "alt": "Összegzés: így éli túl a hallgató a félévet" }
+    ]
+  }
+]
