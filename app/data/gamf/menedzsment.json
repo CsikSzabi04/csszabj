@@ -4,7 +4,7 @@
   "subjectIds": [
     "menedzsment"
   ],
-  "intro": "A Menedzsment tárgy két dolgozatának összes fogalma kifejtve, a Neptunban kiadott témalisták alapján. Az 1–4. szakasz az októberi zárthelyi témái (menedzsment-alapfogalmak, hatékonyság és eredményesség, erőforrások, klasszikus iskola), az 5–14. szakasz a novemberi kérdéslista (humán reláció, személyiség, alkalmazkodás és kontingencia, szervezetelméleti irányzatok, szervezeti struktúra, koordináció, szervezeti formák), a 15. szakasz önellenőrző kvíz és kifejtős kérdések mintaválasszal, a 16. pedig vizsgafelkészítő: a vizsga témakörei, az eddig hiányzó fogalmak (informális kommunikáció, konfliktusok, alkalmazkodás és interakció, innováció), öt esetfeladat megoldással és vizsgateszt a laptopon.\n\nMinden kártya első bekezdése a dolgozatba írható definíció, utána jön a kifejtés, a példa és a kapcsolódó fogalmak. A definíciók a magyar menedzsment- és szervezetelméleti tananyag (pl. Dobák Miklós szervezeti formákról szóló könyve) szokásos megfogalmazását követik. Ahol az órai diák másképp fogalmaznak, azt kövesd.",
+  "intro": "A Menedzsment tárgy két dolgozatának összes fogalma kifejtve, a Neptunban kiadott témalisták alapján. Az 1–4. szakasz az októberi zárthelyi témái (menedzsment-alapfogalmak, hatékonyság és eredményesség, erőforrások, klasszikus iskola), az 5–14. szakasz a novemberi kérdéslista (humán reláció, személyiség, alkalmazkodás és kontingencia, szervezetelméleti irányzatok, szervezeti struktúra, koordináció, szervezeti formák), a 15. szakasz önellenőrző kvíz és kifejtős kérdések mintaválasszal, a 16. pedig vizsgafelkészítő: a vizsga témakörei, az eddig hiányzó fogalmak (a verseny mint a menedzsment funkciója, informális kommunikáció, konfliktusok, alkalmazkodás és interakció, innováció), öt esetfeladat megoldással, és a laptopon egy vizsgateszt, amely a vizsga-összefoglaló minden pontjára kérdez.\n\nMinden kártya első bekezdése a dolgozatba írható definíció, utána jön a kifejtés, a példa és a kapcsolódó fogalmak. A definíciók a magyar menedzsment- és szervezetelméleti tananyag (pl. Dobák Miklós szervezeti formákról szóló könyve) szokásos megfogalmazását követik. Ahol az órai diák másképp fogalmaznak, azt kövesd.",
   "sources": [],
   "sections": [
     {
@@ -1114,6 +1114,11 @@
         },
         {
           "type": "concept",
+          "title": "A verseny mint a menedzsment funkciója",
+          "body": "A menedzsment célja, hogy a szervezet a piacon versenyképes legyen és nyereséget érjen el. A három elem egymásra épül:\n- Versenyképesség: a szervezet jobb, olcsóbb vagy különlegesebb terméket, szolgáltatást nyújt, mint a versenytársai, így meg tud maradni és fejlődni tud a piacon.\n- Versenybe szállás a piacon: a szervezet alkalmazkodik a vevői igényekhez és a környezet változásaihoz.\n- Nyereség: a versenyképesség végső célja, ez biztosítja a fennmaradást és a fejlődést.\n\nAz eredmény a tevékenység pénzügyi következménye, vállalati szinten a profit = bevétel – költségek (ha pozitív, nyereség, ha negatív, veszteség). Ne keverd az eredményességgel, amely azt mutatja, elértük-e a kitűzött célt."
+        },
+        {
+          "type": "concept",
           "title": "Az informális kommunikáció",
           "body": "Az informális kommunikáció a szervezet hivatalos csatornáin (szolgálati út, értekezlet, körlevél) kívül, személyes kapcsolatokon keresztül zajló információcsere. Legismertebb formája a szóbeszéd, a pletyka (angolul grapevine), amely előre nem rögzített útvonalon, emberről emberre terjed.\n\nA formális kommunikációt a szervezet írja elő, és a struktúra vonalain halad:\n- lefelé: utasítás, tájékoztatás a vezetőtől a beosztott felé;\n- felfelé: jelentés, beszámoló, javaslat a beosztottól a vezető felé;\n- vízszintesen (oldalirányban): az azonos szinten lévő egységek egyeztetése, koordináció.\n\nAz informális kommunikáció jellemzői:\n- Spontán: senki nem írja elő, az informális csoportokban és a személyes kapcsolatokban jön létre (ebédnél, a folyosón, csevegőcsoportban).\n- Gyors, minden irányba halad, és átlépi a hierarchiát.\n- Az információ gyakran igaz, de hiányos vagy torzult lehet; bizonytalan helyzetben (átszervezés, leépítés híre) felerősödik, és könnyen rémhír lesz belőle.\n- Kulcsszereplői a véleményvezetők és az informális vezetők, akiken keresztül a hírek a legtöbb emberhez eljutnak.\n\nHatása kettős. Előnye, hogy gyorsan terjeszti az információt, erősíti az összetartozást, pótolja a hivatalos csatornák hiányait, és a vezetőnek visszajelzés a hangulatról. Hátránya a pletyka, a félretájékoztatás, és hogy felerősítheti a változással szembeni ellenállást.\n\nA vezető feladata nem a tiltás (az informális kommunikáció nem szüntethető meg), hanem a kezelése: időben, nyíltan és hitelesen tájékoztasson a formális csatornákon, hogy ne a pletyka töltse ki az információs űrt; figyeljen rá, mert jelzi a hangulatot; és nyerje meg az informális vezetőket. A felismerés a humán reláció iskolához (Hawthorne-kísérletek, informális csoportok) kötődik.\n\nPélda: ha a vezetés hetekig hallgat egy tervezett átszervezésről, a folyosón leépítésről szóló hírek terjednek, és a jó szakemberek állást kezdenek keresni. Egy korai, őszinte tájékoztató értekezlet ezt megelőzi."
         },
@@ -1130,7 +1135,7 @@
         {
           "type": "concept",
           "title": "Az innováció",
-          "body": "Az innováció egy új ötlet, termék, eljárás vagy módszer sikeres gyakorlati, piaci bevezetése. Nem azonos a találmánnyal (invencióval): a találmány az új ötlet vagy megoldás megszületése, innováció akkor lesz belőle, ha a gyakorlatban is alkalmazzák, és értéket teremt (eladható, olcsóbbá vagy jobbá teszi a működést).\n\nJoseph Schumpeter az innovációt „új kombinációnak” nevezte, és öt típusát különböztette meg:\n- új termék vagy egy termék új minősége;\n- új termelési eljárás (technológia);\n- új piac megnyitása;\n- új nyersanyag- vagy beszerzési forrás;\n- új szervezet (pl. egy monopólium létrehozása vagy megtörése).\n\nAz OECD Oslo kézikönyve (2005) szerint az innováció lehet termék-, eljárás-, szervezeti és marketinginnováció. A változás mértéke szerint:\n- fokozatos (inkrementális) innováció: a meglévő termék vagy folyamat kis lépésekben történő javítása (pl. minden évben jobb kamera a telefonban);\n- radikális (ugrásszerű) innováció: alapvetően új megoldás, amely új piacot teremthet vagy régieket szoríthat ki (pl. az okostelefon, a zenei streaming).\n\nAz innováció folyamata: ötlet → kutatás-fejlesztés → prototípus, tesztelés → piaci bevezetés → elterjedés (diffúzió). Az elterjedésben Rogers szerint az újítók és a korai alkalmazók járnak elöl, őket követi a korai, majd a késői többség, végül a lemaradók.\n\nAz innováció és a szervezeti forma:\n- Organikus, decentralizált, nagy autonómiát adó szervezetben jobban születik innováció, mint mechanikus, bürokratikus szervezetben (Burns és Stalker).\n- A funkcionális szervezet rekeszelő hatása fékezi, mert egy új termékhez a fejlesztés, a termelés és az értékesítés együttműködése kell.\n- A divizionális szervezet piacközeli, gyorsan reagál a vevőkre, de a rövid távú nyereségkényszer (profit center) visszafoghatja a kockázatos fejlesztéseket.\n- A mátrix és a projektszervezet a különböző szakterületek embereit egy csapatba hozza, ezért kedvez az innovációnak.\n- A duális szervezet külön stratégiai, innovációs struktúrát működtet a napi működés mellett, hogy a hatékonyság és a megújulás egyszerre érvényesüljön.\n\nKultúra és vezetés is kell hozzá: a hibák tolerálása, kísérletezési szabadság, a jó ötletek elismerése és erőforrás a fejlesztésre. Az innováció egyben az interakció eszköze is: új termékkel a cég a piacát, a környezetét is alakítja."
+          "body": "Az innováció egy új ötlet, termék, eljárás vagy módszer sikeres gyakorlati, piaci bevezetése. Nem azonos a találmánnyal (invencióval): a találmány az új ötlet vagy megoldás megszületése, innováció akkor lesz belőle, ha a gyakorlatban is alkalmazzák, és értéket teremt (eladható, olcsóbbá vagy jobbá teszi a működést).\n\nJoseph Schumpeter az innovációt „új kombinációnak” nevezte, és öt típusát különböztette meg:\n- új termék vagy egy termék új minősége;\n- új termelési eljárás (technológia);\n- új piac megnyitása;\n- új nyersanyag- vagy beszerzési forrás;\n- új szervezet (pl. egy monopólium létrehozása vagy megtörése).\n\nAz OECD Oslo kézikönyve (2005) szerint az innováció lehet termék-, eljárás-, szervezeti és marketinginnováció. A változás mértéke szerint:\n- fokozatos (inkrementális) innováció: a meglévő termék vagy folyamat kis lépésekben történő javítása (pl. minden évben jobb kamera a telefonban);\n- radikális (ugrásszerű) innováció: alapvetően új megoldás, amely új piacot teremthet vagy régieket szoríthat ki (pl. az okostelefon, a zenei streaming).\n\nAz innováció folyamata: ötlet → kutatás-fejlesztés → prototípus, tesztelés → piaci bevezetés → elterjedés (diffúzió). Az elterjedésben Rogers szerint az újítók és a korai alkalmazók járnak elöl, őket követi a korai, majd a késői többség, végül a lemaradók.\n\nAz innováció és a szervezeti forma:\n- Organikus, decentralizált, nagy autonómiát adó szervezetben jobban születik innováció, mint mechanikus, bürokratikus szervezetben (Burns és Stalker).\n- A funkcionális szervezet rekeszelő hatása fékezi, mert egy új termékhez a fejlesztés, a termelés és az értékesítés együttműködése kell.\n- A divizionális szervezet piacközeli, gyorsan reagál a vevőkre, de a rövid távú nyereségkényszer (profit center) visszafoghatja a kockázatos fejlesztéseket.\n- A mátrix és a projektszervezet a különböző szakterületek embereit egy csapatba hozza, ezért kedvez az innovációnak.\n- A duális szervezet külön stratégiai, innovációs struktúrát működtet a napi működés mellett, hogy a hatékonyság és a megújulás egyszerre érvényesüljön.\n\nKultúra és vezetés is kell hozzá: a hibák tolerálása, kísérletezési szabadság, a jó ötletek elismerése és erőforrás a fejlesztésre. Az innováció egyben az interakció eszköze is: új termékkel a cég a piacát, a környezetét is alakítja.\n\nAkadályai: a merev bürokrácia, a változással szembeni ellenállás, a rövid távú szemlélet és a kockázatkerülés."
         },
         {
           "type": "task",
@@ -1253,6 +1258,190 @@
             }
           ],
           "explanation": "Irányítás: cél kitűzése, a működés figyelése és beavatkozás, ha eltér a céltól. Vezetés: az emberek befolyásolása formális hatalommal és személyes hatással, hogy a célok felé dolgozzanak."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik a menedzsment legjobb meghatározása?",
+          "options": [
+            {
+              "text": "Tudatos, célorientált tevékenység, amely a szervezet erőforrásait (emberek, pénz, anyag, információ, tudás) úgy hangolja össze, hogy a célokat hatékonyan és eredményesen érje el.",
+              "correct": true
+            },
+            {
+              "text": "A szervezet tulajdonosainak összessége, akik a nyereség felosztásáról döntenek.",
+              "correct": false
+            },
+            {
+              "text": "A termelő munka közvetlen végrehajtása a lehető legkisebb költséggel.",
+              "correct": false
+            },
+            {
+              "text": "A dolgozók lelkesítése, a feladatok és a folyamatok megtervezése nélkül.",
+              "correct": false
+            }
+          ],
+          "explanation": "A menedzsment lényege az erőforrások céltudatos összehangolása. Mire jó: célokat tűz ki, összehangolja az emberek munkáját, jól használja fel a szűkös erőforrásokat, és segít alkalmazkodni a környezet változásaihoz. Haszna: nagyobb hatékonyság és nyereség, jobb versenyképesség, átláthatóbb működés, világos felelősségek."
+        },
+        {
+          "type": "quiz",
+          "question": "Miben különbözik a menedzsment és a vezetés (leadership) hangsúlya?",
+          "options": [
+            {
+              "text": "A menedzsment inkább a feladatokra és a folyamatokra összpontosít (tervez, szervez, ellenőriz), a vezetés inkább az emberekre: motivál, irányt mutat.",
+              "correct": true
+            },
+            {
+              "text": "A menedzsment csak a felső vezetés munkája, a vezetés csak az alsó szinté.",
+              "correct": false
+            },
+            {
+              "text": "A vezetés a tervezés és az ellenőrzés, a menedzsment a motiválás.",
+              "correct": false
+            },
+            {
+              "text": "Semmiben, a két szó ugyanazt jelenti.",
+              "correct": false
+            }
+          ],
+          "explanation": "A két fogalom átfedi egymást, de más a hangsúly: a menedzsment a folyamatokat és a feladatokat rendezi el, a vezetés az embereket viszi a cél felé."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a menedzsmentfunkciók helyes sorrendje?",
+          "options": [
+            {
+              "text": "Tervezés → szervezés → irányítás → ellenőrzés, majd az ellenőrzés tapasztalataival újra tervezés",
+              "correct": true
+            },
+            {
+              "text": "Szervezés → ellenőrzés → tervezés → irányítás, egyszeri lefutással",
+              "correct": false
+            },
+            {
+              "text": "Irányítás → tervezés → ellenőrzés → szervezés",
+              "correct": false
+            },
+            {
+              "text": "Ellenőrzés → irányítás → szervezés → tervezés, ezzel a folyamat lezárul",
+              "correct": false
+            }
+          ],
+          "explanation": "A funkciók egymásra épülnek, és körforgásszerűen ismétlődnek. Az ellenőrzés összeveti a teljesítményt a tervvel, a szükséges korrekció pedig a következő tervezés kiindulópontja."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik menedzsmentfunkció feladata a feladatok felosztása, a hatáskörök és a felelősségek kijelölése és a struktúra felépítése?",
+          "options": [
+            {
+              "text": "Tervezés",
+              "correct": false
+            },
+            {
+              "text": "Szervezés",
+              "correct": true
+            },
+            {
+              "text": "Irányítás",
+              "correct": false
+            },
+            {
+              "text": "Ellenőrzés",
+              "correct": false
+            }
+          ],
+          "explanation": "Tervezés: a célok és az oda vezető út (mit, mikor, hogyan, milyen erőforrásokkal). Szervezés: a keretek kialakítása (feladatok, hatáskörök, felelősségek, struktúra, erőforrások hozzárendelése). Irányítás: a tagok vezetése, motiválása, a munka összehangolása, döntések a végrehajtás közben. Ellenőrzés: a teljesítmény összevetése a tervvel, szükség esetén korrekció."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit jelent az eredmény vállalati szinten?",
+          "options": [
+            {
+              "text": "A tevékenység pénzügyi következményét: profit = bevétel – költségek (pozitív: nyereség, negatív: veszteség).",
+              "correct": true
+            },
+            {
+              "text": "Azt, hogy a szervezet mennyire érte el a kitűzött céljait.",
+              "correct": false
+            },
+            {
+              "text": "Az output és az input arányát.",
+              "correct": false
+            },
+            {
+              "text": "Az árbevétel és az anyagköltség különbségét.",
+              "correct": false
+            }
+          ],
+          "explanation": "Ne keverd össze a három fogalmat: eredményesség = elértük-e a célt (a jó dolgot csináljuk); hatékonyság = eredmény / ráfordítás (jól csináljuk); eredmény = profit, vagyis bevétel – költségek."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit jelent a versenyképesség?",
+          "options": [
+            {
+              "text": "A szervezet jobb, olcsóbb vagy különlegesebb terméket, szolgáltatást nyújt, mint a versenytársai, ezért meg tud maradni és fejlődni tud a piacon.",
+              "correct": true
+            },
+            {
+              "text": "A szervezet foglalkoztatja a legtöbb dolgozót az iparágban.",
+              "correct": false
+            },
+            {
+              "text": "A szervezet felvásárolja az összes versenytársát.",
+              "correct": false
+            },
+            {
+              "text": "A szervezet egy adott évben több bevételt ér el, mint amennyi a költsége.",
+              "correct": false
+            }
+          ],
+          "explanation": "A verseny három eleme egymásra épül: versenyképesség → versenybe szállás a piacon (alkalmazkodás a vevői igényekhez és a környezet változásaihoz) → nyereség, amely a fennmaradást és a fejlődést biztosítja."
+        },
+        {
+          "type": "quiz",
+          "question": "Egy pékségben ott a sütőkemence, és le van írva, hogyan kell elkészíteni a kenyeret. Melyik mi?",
+          "options": [
+            {
+              "text": "A kemence technika (mivel), a leírt elkészítési mód technológia (hogyan).",
+              "correct": true
+            },
+            {
+              "text": "A kemence technológia, a leírt elkészítési mód technika.",
+              "correct": false
+            },
+            {
+              "text": "Mindkettő technológia.",
+              "correct": false
+            },
+            {
+              "text": "Egyik sem technika vagy technológia, mindkettő a szervezet része.",
+              "correct": false
+            }
+          ],
+          "explanation": "Technika: eszközök, gépek, berendezések összessége („mivel”). Technológia: eljárások, módszerek, szabályok összessége („hogyan”)."
+        },
+        {
+          "type": "quiz",
+          "question": "Miért nyitott rendszer a szervezet?",
+          "options": [
+            {
+              "text": "Mert bárki szabadon beléphet és kiléphet belőle.",
+              "correct": false
+            },
+            {
+              "text": "Mert nincs hierarchiája és szabályzata.",
+              "correct": false
+            },
+            {
+              "text": "Mert a működése független a környezetétől.",
+              "correct": false
+            },
+            {
+              "text": "Mert a környezetéből kapja a bemeneteket, átalakítja őket, és a kimenetet (terméket, szolgáltatást) a környezetnek adja.",
+              "correct": true
+            }
+          ],
+          "explanation": "A szervezet emberek közös cél érdekében, tudatosan összehangolt együttműködése. Bemenet → átalakítás → kimenet, folyamatos kapcsolatban a környezettel. Elemei: emberek, feladatok, struktúra, technika, célok."
         },
         {
           "type": "quiz",
@@ -1417,6 +1606,121 @@
         },
         {
           "type": "quiz",
+          "question": "Mi a különbség a funkcionális (vízszintes) és a hatáskör szerinti (függőleges) munkamegosztás között?",
+          "options": [
+            {
+              "text": "A vízszintes a tevékenységeket funkciók szerint csoportosítja (termelés, értékesítés, pénzügy, HR…), a függőleges vezetési szintekre osztja a döntési jogkört és a felelősséget.",
+              "correct": true
+            },
+            {
+              "text": "A vízszintes vezetési szintekre oszt, a függőleges funkciók szerint csoportosít.",
+              "correct": false
+            },
+            {
+              "text": "A vízszintes földrajzi régiók, a függőleges termékek szerinti felosztás.",
+              "correct": false
+            },
+            {
+              "text": "A vízszintes csak a kis-, a függőleges csak a nagyvállalatokra jellemző.",
+              "correct": false
+            }
+          ],
+          "explanation": "A vízszintes munkamegosztás előnye a specializáció és a hatékonyabb munkavégzés, hátránya, hogy a területek elszigetelődnek. Függőlegesen: felső szint (stratégiai döntések), középső szint (a stratégia átültetése), alsó szint (napi operatív irányítás). A hatáskör és a felelősség legyen egyensúlyban."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik vezetési szint feladata a stratégia átültetése a gyakorlatba?",
+          "options": [
+            {
+              "text": "A felső szinté",
+              "correct": false
+            },
+            {
+              "text": "A középső szinté",
+              "correct": true
+            },
+            {
+              "text": "Az alsó szinté",
+              "correct": false
+            },
+            {
+              "text": "A tulajdonosoké (közgyűlés)",
+              "correct": false
+            }
+          ],
+          "explanation": "Felső szint: stratégiai döntések. Középső szint: a stratégia átültetése. Alsó szint: napi operatív irányítás. Minden szinten egyensúlyban kell lennie a hatáskörnek és a felelősségnek: aki felel valamiért, annak legyen joga dönteni is róla."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a szabványosítás előnye és hátránya?",
+          "options": [
+            {
+              "text": "Előny: nagyobb kreativitás. Hátrány: magasabb költség.",
+              "correct": false
+            },
+            {
+              "text": "Előny: gyorsabb alkalmazkodás a változásokhoz. Hátrány: több hiba.",
+              "correct": false
+            },
+            {
+              "text": "Előny: nincs szükség írott szabályokra. Hátrány: lassabb betanítás.",
+              "correct": false
+            },
+            {
+              "text": "Előny: egységes minőség, kisebb hibaarány, egyszerűbb betanítás, alacsonyabb költség. Hátrány: csökken a rugalmasság és a kreativitás.",
+              "correct": true
+            }
+          ],
+          "explanation": "Szabványosítás: a tevékenységek és folyamatok egységes szabályok szerinti rögzítése (pl. ISO-szabványok, munkafolyamat-leírások)."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi jellemzi a törzskari (staff) szervezetet?",
+          "options": [
+            {
+              "text": "A lineáris szervezetet tanácsadó (törzskari) egységek egészítik ki, amelyeknek nincs utasítási joguk.",
+              "correct": true
+            },
+            {
+              "text": "A beosztottnak szakterületenként több főnöke van.",
+              "correct": false
+            },
+            {
+              "text": "Önálló divíziók működnek termékenként, saját funkciókkal.",
+              "correct": false
+            },
+            {
+              "text": "Két dimenzió érvényesül egyszerre: a funkció és a projekt.",
+              "correct": false
+            }
+          ],
+          "explanation": "Lineáris (egyvonalas): mindenkinek egy közvetlen főnöke van (parancsegység). Törzskari: a lineárishoz utasítási jog nélküli tanácsadó egységek társulnak. Többvonalas: szakterületenként több főnök (Taylor)."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyik szervezeti formában van a beosztottnak szakterületenként több főnöke, és mi ennek a fő hátránya?",
+          "options": [
+            {
+              "text": "A lineáris szervezetben; hátránya, hogy a sok főnök drága.",
+              "correct": false
+            },
+            {
+              "text": "A törzskari szervezetben; hátránya, hogy a tanácsadók felülírják a vezetőt.",
+              "correct": false
+            },
+            {
+              "text": "A divizionális szervezetben; hátránya a funkciók megkettőződése.",
+              "correct": false
+            },
+            {
+              "text": "A többvonalas szervezetben (Taylor); hátránya az ellentmondó utasítások és az elmosódó felelősség.",
+              "correct": true
+            }
+          ],
+          "explanation": "A többvonalas szervezet Taylor funkcionális művezetői rendszeréből ered. Előnye a szakszerű irányítás, hátránya az ellentmondó utasítás és a nehezen tisztázható felelősség."
+        },
+        {
+          "type": "quiz",
           "question": "Melyik fogalom a személyiség erkölcsi-akarati oldala?",
           "options": [
             {
@@ -1463,6 +1767,98 @@
         },
         {
           "type": "quiz",
+          "question": "Melyik iskola tekinti az embert társas lénynek, akinek a teljesítményét a csoport, a figyelem és a légkör is befolyásolja?",
+          "options": [
+            {
+              "text": "A humán reláció iskola (Elton Mayo)",
+              "correct": true
+            },
+            {
+              "text": "A klasszikus iskola (Taylor)",
+              "correct": false
+            },
+            {
+              "text": "A bürokráciaelmélet (Weber)",
+              "correct": false
+            },
+            {
+              "text": "A kontingenciaelmélet (Burns és Stalker)",
+              "correct": false
+            }
+          ],
+          "explanation": "A humán reláció iskola az 1920–30-as években, a klasszikus iskola reakciójaként jött létre. Középpontjában a motiváció, a csoportnormák, a vezetési stílus, az elégedettség és a kommunikáció áll."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a személyiség?",
+          "options": [
+            {
+              "text": "A veleszületett adottságok összessége, amely egész életen át változatlan.",
+              "correct": false
+            },
+            {
+              "text": "A feladat elvégzéséhez szükséges tudás, képesség és attitűd együttese.",
+              "correct": false
+            },
+            {
+              "text": "Egy tárgyhoz, személyhez vagy helyzethez való tartós, értékelő viszonyulás.",
+              "correct": false
+            },
+            {
+              "text": "Az egyén viszonylag tartós, egyedi testi-lelki jellemzőinek összessége, amely meghatározza a viselkedését; örökölt és tanult elemekből áll.",
+              "correct": true
+            }
+          ],
+          "explanation": "A személyiség elemei: jellem, képesség, adottság, vonások, szokások, attitűdök. A „tudás, képesség és attitűd együttese” a kompetencia, a „tartós, értékelő viszonyulás” az attitűd meghatározása."
+        },
+        {
+          "type": "quiz",
+          "question": "Hogyan nevezzük a veleszületett, öröklött biológiai alapot, amely csak lehetőséget ad a képességek kifejlődésére?",
+          "options": [
+            {
+              "text": "Adottság",
+              "correct": true
+            },
+            {
+              "text": "Szokás",
+              "correct": false
+            },
+            {
+              "text": "Vonás",
+              "correct": false
+            },
+            {
+              "text": "Szerzett tulajdonság",
+              "correct": false
+            }
+          ],
+          "explanation": "Adottság: veleszületett alap. Szokás: ismétléssel automatizálódott viselkedésminta, megkönnyíti a rutinmunkát, de nehezíti a változást. Vonás: tartós, más helyzetekben is megjelenő jellemző. Szerzett tulajdonság: tanulással, neveléssel, tapasztalattal alakul ki, fejleszthető."
+        },
+        {
+          "type": "quiz",
+          "question": "Az extraverzió és a lelkiismeretesség a Big Five modell elemei. A személyiség melyik összetevőjéhez tartoznak?",
+          "options": [
+            {
+              "text": "A szokásokhoz",
+              "correct": false
+            },
+            {
+              "text": "A vonásokhoz",
+              "correct": true
+            },
+            {
+              "text": "Az attitűdökhöz",
+              "correct": false
+            },
+            {
+              "text": "Az adottságokhoz",
+              "correct": false
+            }
+          ],
+          "explanation": "A vonások tartós, különböző helyzetekben is megjelenő jellemzők. Legismertebb modelljük a Big Five."
+        },
+        {
+          "type": "quiz",
           "question": "Mi jellemző az informális csoportokra? (Több helyes válasz is lehet.)",
           "options": [
             {
@@ -1483,6 +1879,29 @@
             }
           ],
           "explanation": "Az informális csoportokat barátság, közös érdeklődés vagy érdek tartja össze, nem a szervezeti ábra. A jó vezető nem tiltja őket, hanem a szervezeti célok felé fordítja, pl. megnyeri az informális vezetőt."
+        },
+        {
+          "type": "quiz",
+          "question": "Hogyan hatnak az informális csoportok a szervezeti célokra?",
+          "options": [
+            {
+              "text": "Mindig gátolják őket, ezért fel kell számolni a csoportokat.",
+              "correct": false
+            },
+            {
+              "text": "Semmilyen hatásuk nincs, mert kívül esnek a hivatalos struktúrán.",
+              "correct": false
+            },
+            {
+              "text": "Segíthetik (összetartás, gyors információ), de gátolhatják is őket (pl. teljesítmény-visszatartással).",
+              "correct": true
+            },
+            {
+              "text": "Csak akkor hatnak, ha a vezető hivatalosan is jóváhagyja őket.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az informális csoport a hivatalos struktúrán belül spontán alakul barátság, közös érdek vagy rokonszenv alapján. Saját normái, informális vezetője és kommunikációs csatornái vannak, ezért a szervezeti célok mellé és ellenük is fordulhat."
         },
         {
           "type": "quiz",
@@ -1578,6 +1997,29 @@
         },
         {
           "type": "quiz",
+          "question": "Melyik NEM tipikus oka a szervezeti konfliktusoknak?",
+          "options": [
+            {
+              "text": "A szűkös erőforrások",
+              "correct": false
+            },
+            {
+              "text": "Az eltérő célok és a szerepek összeütközése",
+              "correct": false
+            },
+            {
+              "text": "A kommunikációs hibák és a személyiségkülönbségek",
+              "correct": false
+            },
+            {
+              "text": "A világosan egyeztetett célok és a bőséges erőforrások",
+              "correct": true
+            }
+          ],
+          "explanation": "A konfliktus érdekek, célok, értékek vagy vélemények összeütközése. Okai: szűkös erőforrások, eltérő célok, szerepek összeütközése, kommunikációs hibák, személyiségkülönbségek. Kezelése: elkerülés, alkalmazkodás, versengés, kompromisszum, együttműködés."
+        },
+        {
+          "type": "quiz",
           "question": "Mit jelent a munkavégzés autonómiája?",
           "options": [
             {
@@ -1598,6 +2040,52 @@
             }
           ],
           "explanation": "Az autonómia Hackman és Oldham modelljének egyik munkajellemzője; növeli a felelősségérzetet és a belső motivációt. Feltétele a megfelelő kompetencia és a bizalom, az eredményt pedig továbbra is számon kérik."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a fő haszna, ha a beosztottakat bevonják a döntésekbe (participáció)?",
+          "options": [
+            {
+              "text": "Nő az elkötelezettség és a döntések elfogadottsága, csökken a változással szembeni ellenállás.",
+              "correct": true
+            },
+            {
+              "text": "Gyorsabbak lesznek a döntések, mert kevesebben vesznek részt bennük.",
+              "correct": false
+            },
+            {
+              "text": "Megszűnik a vezetők felelőssége.",
+              "correct": false
+            },
+            {
+              "text": "Csökken a bérköltség.",
+              "correct": false
+            }
+          ],
+          "explanation": "A részvétel a magas autonómiával együtt az Y elmélet szemléletét követi: aki beleszólhat, az jobban magáénak érzi a döntést és a változást."
+        },
+        {
+          "type": "quiz",
+          "question": "Mi a decentralizáció előnye és hátránya?",
+          "options": [
+            {
+              "text": "Előny: egységes irányítás. Hátrány: lassú döntés.",
+              "correct": false
+            },
+            {
+              "text": "Előny: gyorsabb, helyismereten alapuló döntés. Hátrány: nehezebb az egységes irányítás.",
+              "correct": true
+            },
+            {
+              "text": "Előny: kevesebb vezető kell. Hátrány: nő a bürokrácia.",
+              "correct": false
+            },
+            {
+              "text": "Előny: minden döntést a felső vezetés hoz. Hátrány: túlterhelődik a felső vezetés.",
+              "correct": false
+            }
+          ],
+          "explanation": "Decentralizáció: a döntési jogkörök delegálása alacsonyabb szintekre. Ellentéte a centralizáció, amelynek előnye az egységes irányítás, hátránya a lassúság és a túlterhelt felső vezetés."
         },
         {
           "type": "quiz",
@@ -1647,6 +2135,52 @@
         },
         {
           "type": "quiz",
+          "question": "A kontingenciaelmélet szerint milyen dimenziókkal írható le a környezet?",
+          "options": [
+            {
+              "text": "Kicsi ↔ nagy, olcsó ↔ drága, régi ↔ új",
+              "correct": false
+            },
+            {
+              "text": "Állami ↔ magán, hazai ↔ külföldi, ipari ↔ mezőgazdasági",
+              "correct": false
+            },
+            {
+              "text": "Lineáris ↔ mátrix, funkcionális ↔ divizionális",
+              "correct": false
+            },
+            {
+              "text": "Stabil ↔ dinamikus, egyszerű ↔ komplex, bőkezű ↔ szűkös",
+              "correct": true
+            }
+          ],
+          "explanation": "Stabil környezetben a mechanikus, centralizált, dinamikus, bizonytalan környezetben az organikus, decentralizált szerkezet a jó (Burns és Stalker, Lawrence és Lorsch)."
+        },
+        {
+          "type": "quiz",
+          "question": "Woodward kutatásai szerint melyik gyártástípusnál sikeres a mechanikus felépítés?",
+          "options": [
+            {
+              "text": "Az egyedi gyártásnál",
+              "correct": false
+            },
+            {
+              "text": "A tömeggyártásnál",
+              "correct": true
+            },
+            {
+              "text": "A folyamatgyártásnál",
+              "correct": false
+            },
+            {
+              "text": "Mindhárom gyártástípusnál egyformán",
+              "correct": false
+            }
+          ],
+          "explanation": "A technológia mint helyzeti tényező (Woodward, Thompson, Perrow): egyedi és folyamatgyártásnál az organikus, tömeggyártásnál a mechanikus felépítés a sikeres."
+        },
+        {
+          "type": "quiz",
           "question": "Mi a szervezeti alkalmazkodás három fázisának helyes sorrendje?",
           "options": [
             {
@@ -1667,6 +2201,52 @@
             }
           ],
           "explanation": "Először a környezeti változást kell észlelni, aztán kiválasztani a választ, végül bevezetni és rögzíteni (Lewin: kiolvasztás → változtatás → újrafagyasztás). A vészreakció → ellenállás → kimerülés Selye János stressz-modellje, az egyénre vonatkozik."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit fejez ki a Hérakleitosznak tulajdonított „panta rei” a menedzsmentben?",
+          "options": [
+            {
+              "text": "Minden folyik: a változás az állandó, ezért a szervezetnek folyamatosan alkalmazkodnia kell a környezetéhez.",
+              "correct": true
+            },
+            {
+              "text": "A szervezetnek a stabilitásra kell törekednie, mert a környezet nem változik.",
+              "correct": false
+            },
+            {
+              "text": "A nyereség a menedzsment egyetlen célja.",
+              "correct": false
+            },
+            {
+              "text": "Minden szervezetnek ugyanaz a legjobb felépítése.",
+              "correct": false
+            }
+          ],
+          "explanation": "Az adaptáció menedzsmentje: a siker azon múlik, mennyire tud a szervezet alkalmazkodni. A vezetés figyeli a környezetet, és ehhez igazítja a struktúrát és a stratégiát."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit jelent Lewin erőtér-elemzése?",
+          "options": [
+            {
+              "text": "A szervezet fizikai erőforrásainak (gépek, épületek) leltárba vételét.",
+              "correct": false
+            },
+            {
+              "text": "A versenytársak piaci erejének összehasonlítását.",
+              "correct": false
+            },
+            {
+              "text": "A vezető hatalmi forrásainak felsorolását.",
+              "correct": false
+            },
+            {
+              "text": "Fel kell tárni a változást segítő és gátló erőket, és az egyensúlyukat a változás irányába kell eltolni.",
+              "correct": true
+            }
+          ],
+          "explanation": "Lewin változásmodellje: 1. kiolvasztás (a régi állapot megkérdőjelezése), 2. változtatás (az új módszer bevezetése), 3. újrafagyasztás (megszilárdítás). Az erőtér-elemzés ehhez ad eszközt."
         },
         {
           "type": "quiz",
@@ -1739,6 +2319,75 @@
         },
         {
           "type": "quiz",
+          "question": "Mit állít Pfeffer és Salancik erőforrás-függőségi elmélete?",
+          "options": [
+            {
+              "text": "Annak van hatalma, aki a kritikus erőforrásokat birtokolja; a szervezetek a függőségeiket szövetségekkel, beolvasztással, lobbizással kezelik.",
+              "correct": true
+            },
+            {
+              "text": "A környezet szelektálja a szervezeteket, az alkalmazkodás nehéz.",
+              "correct": false
+            },
+            {
+              "text": "A szervezetek a legitimitásért egyre hasonlóbbak lesznek.",
+              "correct": false
+            },
+            {
+              "text": "Nincs egyetlen legjobb szervezeti forma.",
+              "correct": false
+            }
+          ],
+          "explanation": "Ez a politikai gazdaságtan szemlélete. A többi válasz más irányzat: a környezeti szelekció a szervezeti ökológia, a legitimitás miatti hasonulás az intézményi elmélet, a „nincs egyetlen legjobb forma” a kontingenciaelmélet alaptétele."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit állít a szervezeti ökológia (Hannan és Freeman)?",
+          "options": [
+            {
+              "text": "A vezetők szabadon választanak célt, piacot és technológiát.",
+              "correct": false
+            },
+            {
+              "text": "A környezet szelektál (variáció → szelekció → megőrzés), és a szervezetek strukturális tehetetlensége miatt az alkalmazkodás nehéz.",
+              "correct": true
+            },
+            {
+              "text": "A tranzakciós költségek döntik el, mit érdemes kiszervezni.",
+              "correct": false
+            },
+            {
+              "text": "Annak van hatalma, aki a kritikus erőforrásokat birtokolja.",
+              "correct": false
+            }
+          ],
+          "explanation": "A szervezeti ökológia a stratégiai választással (John Child) ellentétes felfogás: nem a szervezet alakítja a környezetet, hanem a környezet válogatja ki a túlélő szervezeteket."
+        },
+        {
+          "type": "quiz",
+          "question": "Mit jelent a centrum és a periféria a szervezet és a környezet viszonyában?",
+          "options": [
+            {
+              "text": "A centrum a vállalat központi épülete, a periféria a telephelyek.",
+              "correct": false
+            },
+            {
+              "text": "A centrum a felső vezetés, a periféria a törzskari egységek.",
+              "correct": false
+            },
+            {
+              "text": "A centrum erős, erőforrásokban gazdag döntéshozó, a periféria függő, kisebb alkupozícióval rendelkező szereplő.",
+              "correct": true
+            },
+            {
+              "text": "A centrum a szervezet formális, a periféria az informális része.",
+              "correct": false
+            }
+          ],
+          "explanation": "A centrum képes a környezetét is formálni (interakció), a periféria inkább alkalmazkodni kényszerül."
+        },
+        {
+          "type": "quiz",
           "question": "Egy vállalat három, egymástól nagyon eltérő termékcsoportot gyárt, mindegyiknek más a vevőköre, és a cég gyorsabb, piacközelibb döntéseket szeretne. Melyik szervezeti forma illik leginkább?",
           "options": [
             {
@@ -1805,6 +2454,29 @@
             }
           ],
           "explanation": "A cost center csak a költségeiért, a profit center a nyereségért, az investment center emellett a befektetett tőke megtérüléséért is felel, és önállóan dönt a beruházásairól."
+        },
+        {
+          "type": "quiz",
+          "question": "Mire felel a cost center típusú divízió?",
+          "options": [
+            {
+              "text": "A bevételéért és a költségéért, vagyis a nyereségért",
+              "correct": false
+            },
+            {
+              "text": "A nyereségért és a befektetett tőkéért",
+              "correct": false
+            },
+            {
+              "text": "Csak az árbevételéért",
+              "correct": false
+            },
+            {
+              "text": "Csak a költségeiért",
+              "correct": true
+            }
+          ],
+          "explanation": "Cost center: a költségekért felel. Profit center: a bevételért és a költségért, vagyis a nyereségért. Investment center: a nyereségért és a befektetett tőkéért, ez a legönállóbb."
         },
         {
           "type": "quiz",
@@ -1969,6 +2641,29 @@
         },
         {
           "type": "quiz",
+          "question": "Egy bank az ügyfélszolgálatát átszervezi: a korábbi osztályok helyett ügyféltípusonként önálló, saját döntési joggal rendelkező csapatok dolgoznak. Milyen innovációról van szó?",
+          "options": [
+            {
+              "text": "Termékinnovációról",
+              "correct": false
+            },
+            {
+              "text": "Szervezeti innovációról",
+              "correct": true
+            },
+            {
+              "text": "Marketinginnovációról",
+              "correct": false
+            },
+            {
+              "text": "Ez nem innováció, csak átszervezés",
+              "correct": false
+            }
+          ],
+          "explanation": "Az innováció fajtái: termék-, eljárás- (technológiai), szervezeti és marketinginnováció. Új szervezeti módszer bevezetése és hasznosítása szervezeti innováció; a termék és a szolgáltatás itt nem változik, csak a működés módja."
+        },
+        {
+          "type": "quiz",
           "question": "Milyen szervezet kedvez leginkább az innovációnak?",
           "options": [
             {
@@ -1989,6 +2684,29 @@
             }
           ],
           "explanation": "Burns és Stalker szerint dinamikus környezetben és innovációhoz az organikus szervezet a sikeres. A mátrix- és projektcsapatok a különböző szakterületek tudását kapcsolják össze."
+        },
+        {
+          "type": "quiz",
+          "question": "Melyek az innováció tipikus akadályai? (Több helyes válasz is lehet.)",
+          "options": [
+            {
+              "text": "A kudarc tűrése és az ösztönző kultúra",
+              "correct": false
+            },
+            {
+              "text": "A merev bürokrácia és a változással szembeni ellenállás",
+              "correct": true
+            },
+            {
+              "text": "A decentralizált, projektszerű működés",
+              "correct": false
+            },
+            {
+              "text": "A rövid távú szemlélet és a kockázatkerülés",
+              "correct": true
+            }
+          ],
+          "explanation": "A kudarc tűrése, az ösztönző kultúra és a decentralizált, projektszerű működés az innováció feltétele, nem akadálya. Az innováció rugalmas, organikus, decentralizált működésben, projekt- és mátrixszerű megoldásokkal, K+F egységekkel és a kudarcot tűrő kultúrában születik."
         },
         {
           "type": "quiz",
