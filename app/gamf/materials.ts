@@ -1,7 +1,7 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
-import type { Assignment, Figure, Material, MaterialItem, Slide } from "./types";
+import type { Assignment, EssayConcept, Figure, Material, MaterialItem, Slide } from "./types";
 
 /*
  * Study material pages (/gamf/<slug>): one JSON file per subject in app/data/gamf/<slug>.json.
@@ -39,9 +39,23 @@ function isItem(item: unknown): item is MaterialItem {
       return typeof i.title === "string" && typeof i.body === "string" && typeof i.solution === "string";
     case "quiz":
       return typeof i.question === "string" && Array.isArray(i.options) && i.options.length > 1 && typeof i.explanation === "string";
+    case "open":
+      return typeof i.question === "string" && typeof i.answer === "string" && cleanConcepts(i.concepts).length > 0;
     default:
       return false;
   }
+}
+
+/** Essay concepts: a label and at least one synonym; weight 1–3 (default 1). Malformed ones are dropped. */
+function cleanConcepts(value: unknown): EssayConcept[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((c): EssayConcept[] => {
+    if (!c || typeof c !== "object" || typeof c.label !== "string" || !Array.isArray(c.synonyms)) return [];
+    const synonyms = c.synonyms.filter((s: unknown): s is string => typeof s === "string" && s.trim() !== "");
+    if (!synonyms.length) return [];
+    const weight = typeof c.weight === "number" && c.weight > 0 ? Math.min(3, c.weight) : 1;
+    return [{ label: c.label, weight, synonyms }];
+  });
 }
 
 // Only our own files under public/gamf/<folder>/ can be referenced.
@@ -64,6 +78,10 @@ function cleanFigure(value: unknown): Figure | undefined {
 }
 
 function cleanItem(item: MaterialItem): MaterialItem {
+  if (item.type === "open") {
+    const { question, answer, explanation } = item;
+    return { type: "open", question, answer, concepts: cleanConcepts(item.concepts), explanation: typeof explanation === "string" ? explanation : undefined };
+  }
   if (item.type === "quiz" || !("figure" in item)) return item;
   const figure = cleanFigure(item.figure);
   return figure ? { ...item, figure } : { ...item, figure: undefined };

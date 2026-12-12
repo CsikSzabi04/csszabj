@@ -39,6 +39,7 @@ export function buildMaterial(material: Material): { book: BookData; tests: Test
   const tests: Test[] = [];
   const allQuestions: Question[] = [];
   let figures = 0;
+  let essayCount = 0;
 
   const chapters: Chapter[] = material.sections.map((section, ci) => {
     const blocks: Block[] = [];
@@ -46,6 +47,19 @@ export function buildMaterial(material: Material): { book: BookData; tests: Test
     let chapterFigures = 0;
 
     section.items.forEach((item, ii) => {
+      if (item.type === "open") {
+        // The model answer sits in options[0], where the self-graded text questions keep theirs.
+        questions.push({
+          id: `${ci}-${ii}`,
+          source: section.title,
+          text: item.question,
+          options: [{ key: "A", text: item.answer, correct: true }],
+          explanation: item.explanation ?? "",
+          type: "text",
+          concepts: item.concepts,
+        });
+        return;
+      }
       if (item.type === "quiz") {
         const correct = item.options.filter((o) => o.correct).length;
         questions.push({
@@ -81,21 +95,28 @@ export function buildMaterial(material: Material): { book: BookData; tests: Test
     });
 
     let test: string | undefined;
+    const essays = questions.filter((q) => q.concepts);
     if (questions.length && blocks.length === 0) {
       // A chapter of questions only: list them (without answers) so the page isn't empty.
       blocks.push({ k: "p", text: "A fejezet kérdései. Gondold végig mindet, aztán a laptopon ellenőrizd a válaszaidat:" });
       questions.forEach((q, qi) => blocks.push({ k: "li", text: `${qi + 1}. ${q.text}`, last: qi === questions.length - 1 }));
+    } else if (essays.length) {
+      // Essay questions are listed after the chapter's text too: they are what to prepare for.
+      blocks.push({ k: "p", text: "A kérdések (a válaszokat a laptopon írod meg):" });
+      essays.forEach((q, qi) => blocks.push({ k: "li", text: `${qi + 1}. ${q.text}`, last: qi === essays.length - 1 }));
     }
     if (questions.length) {
       test = `c${ci}`;
-      tests.push({ id: test, title: section.title, subtitle: `${ci + 1}. fejezet`, questions });
-      allQuestions.push(...questions);
+      tests.push({ id: test, title: section.title, subtitle: essays.length ? `${ci + 1}. fejezet · kifejtős, %-os értékelés` : `${ci + 1}. fejezet`, questions });
+      // Essays stay in their own test: the mixed test is a quick multiple-choice round.
+      allQuestions.push(...questions.filter((q) => !q.concepts));
+      essayCount += essays.length;
       blocks.push({ k: "quiz", test, count: questions.length });
     }
     return { title: section.title, blocks, test };
   });
 
-  if (tests.length > 1) {
+  if (tests.length > 1 && allQuestions.length) {
     tests.unshift({
       id: "mind",
       title: "Vegyes teszt",
@@ -104,9 +125,9 @@ export function buildMaterial(material: Material): { book: BookData; tests: Test
       random: allQuestions.length,
       featured: true,
     });
-  } else if (tests.length === 1) tests[0].featured = true;
+  } else if (tests.length) tests[0].featured = true;
 
-  const items = material.sections.reduce((n, s) => n + s.items.filter((i) => i.type !== "quiz").length, 0);
+  const items = material.sections.reduce((n, s) => n + s.items.filter((i) => i.type !== "quiz" && i.type !== "open").length, 0);
   return {
     book: {
       slug: material.slug,
@@ -119,6 +140,7 @@ export function buildMaterial(material: Material): { book: BookData; tests: Test
         `${items} lecke és feladat`,
         figures ? `${figures} ábra` : "",
         allQuestions.length ? `${allQuestions.length} kvízkérdés a laptopon` : "",
+        essayCount ? `${essayCount} kifejtős kérdés %-os értékeléssel` : "",
       ].filter(Boolean),
       chapters,
       solutions,
@@ -146,6 +168,7 @@ const withIds = (section: BankSection, index: number, label: string): Question[]
     options: q.options.map((o) => ({ ...o, key: o.key.toUpperCase() })),
     id: `${index}-${i}`,
     source: label,
+    letterRefs: true,
   }));
 
 /** Lecture N + practice N become one "N. gyak/elmélet" test; the summaries, the ZH and the exams stay separate. */

@@ -4,7 +4,7 @@
   "subjectIds": [
     "menedzsment"
   ],
-  "intro": "A Menedzsment tárgy két dolgozatának összes fogalma kifejtve, a Neptunban kiadott témalisták alapján. Az 1–4. szakasz az októberi zárthelyi témái (menedzsment-alapfogalmak, hatékonyság és eredményesség, erőforrások, klasszikus iskola), az 5–14. szakasz a novemberi kérdéslista (humán reláció, személyiség, alkalmazkodás és kontingencia, szervezetelméleti irányzatok, szervezeti struktúra, koordináció, szervezeti formák), a 15. szakasz önellenőrző kvíz és kifejtős kérdések mintaválasszal, a 16. pedig vizsgafelkészítő: a vizsga témakörei, az eddig hiányzó fogalmak (a verseny mint a menedzsment funkciója, informális kommunikáció, konfliktusok, alkalmazkodás és interakció, innováció), öt esetfeladat megoldással, és a laptopon egy vizsgateszt, amely a vizsga-összefoglaló minden pontjára kérdez.\n\nMinden kártya első bekezdése a dolgozatba írható definíció, utána jön a kifejtés, a példa és a kapcsolódó fogalmak. A definíciók a magyar menedzsment- és szervezetelméleti tananyag (pl. Dobák Miklós szervezeti formákról szóló könyve) szokásos megfogalmazását követik. Ahol az órai diák másképp fogalmaznak, azt kövesd.",
+  "intro": "A Menedzsment tárgy két dolgozatának összes fogalma kifejtve, a Neptunban kiadott témalisták alapján. Az 1–4. szakasz az októberi zárthelyi témái (menedzsment-alapfogalmak, hatékonyság és eredményesség, erőforrások, klasszikus iskola), az 5–14. szakasz a novemberi kérdéslista (humán reláció, személyiség, alkalmazkodás és kontingencia, szervezetelméleti irányzatok, szervezeti struktúra, koordináció, szervezeti formák), a 15. szakasz önellenőrző kvíz és kifejtős kérdések mintaválasszal, a 16. pedig vizsgafelkészítő: a vizsga témakörei, az eddig hiányzó fogalmak (a verseny mint a menedzsment funkciója, informális kommunikáció, konfliktusok, alkalmazkodás és interakció, innováció), öt esetfeladat megoldással, és a laptopon egy vizsgateszt, amely a vizsga-összefoglaló minden pontjára kérdez. A 17. szakasz kifejtős teszt: a vizsgatémák kérdéseire a laptopon te írod be a választ, és a gép a kulcsfogalmak és szinonimáik alapján százalékban értékeli.\n\nMinden kártya első bekezdése a dolgozatba írható definíció, utána jön a kifejtés, a példa és a kapcsolódó fogalmak. A definíciók a magyar menedzsment- és szervezetelméleti tananyag (pl. Dobák Miklós szervezeti formákról szóló könyve) szokásos megfogalmazását követik. Ahol az órai diák másképp fogalmaznak, azt kövesd.",
   "sources": [],
   "sections": [
     {
@@ -2108,7 +2108,7 @@
               "correct": true
             }
           ],
-          "explanation": "„It depends”: nincs egyetlen legjobb megoldás. A második állítás a stratégiai választás túlzása, a harmadik a szervezeti ökológiáé."
+          "explanation": "„It depends”: nincs egyetlen legjobb megoldás. A „környezettől teljesen független” alakítás a stratégiai választás túlzása, a „környezet választja ki a túlélőket” a szervezeti ökológiáé."
         },
         {
           "type": "quiz",
@@ -2730,6 +2730,1616 @@
             }
           ],
           "explanation": "A duális szervezetben az operatív alapszervezet mellett egy stratégiai vagy innovációs struktúra működik, így a hatékonyság és a megújulás egyszerre érvényesül."
+        }
+      ]
+    },
+    {
+      "title": "Kifejtős teszt: írd le a választ",
+      "items": [
+        {
+          "type": "concept",
+          "title": "Így működik a kifejtős teszt",
+          "body": "A laptopon a kérdésekre te írod be a választ, ahogy a vizsgán is írnád. A gép minden kérdésnél 3–6 kulcsfogalmat keres a válaszodban, mindegyiket több szinonimával: ragozva, ékezet nélkül és egy elütéssel is felismeri őket. A megtalált fogalmak súlya adja a százalékot; a fontosabb fogalmak kétszeresen számítanak. 50%-tól számít jónak a válasz, a teszt eredménye pedig a válaszaid átlagos pontossága.\n\nPélda: „Mit jelent a racionális munkamegosztás a klasszikus iskolában?”\n- „A munkafolyamat egyszerű és ismétlődő feladatokra bomlik, és az erre szakosodottak végzik.” → 100%\n- „Egyszerű és ismétlődő munkafolyamat.” → 60%, mert hiányzik a szakosodás, ami kétszeresen számít.\n\nEllenőrzés után látod, melyik fogalom volt meg és melyik hiányzott, a válaszodban kiemelve a megtalált szavakat, és alatta a mintaválaszt.\n\nA gép nem érti a mondatot, csak a fogalmakat keresi: a felsorolt kulcsszavak összefüggés nélkül is pontot érnek. A vizsgán ezért egész mondatokban írj, és magyarázd meg az összefüggéseket is. A kérdések a vizsga-összefoglaló témáit követik (lásd az előző fejezet első kártyáját)."
+        },
+        {
+          "type": "open",
+          "question": "Mi a menedzsment?",
+          "answer": "A menedzsment a szervezet céljainak elérését szolgáló tevékenység: az erőforrások (ember, anyag, eszköz, pénz, információ) tervezése, szervezése, irányítása, vezetése és ellenőrzése úgy, hogy a szervezet hatékonyan és eredményesen működjön.",
+          "concepts": [
+            {
+              "label": "a szervezet céljainak elérése",
+              "weight": 1,
+              "synonyms": [
+                "=cél",
+                "célj",
+                "célo",
+                "célt",
+                "célk",
+                "célr"
+              ]
+            },
+            {
+              "label": "az erőforrások felhasználása, összehangolása (ember, anyag, pénz, információ)",
+              "weight": 1,
+              "synonyms": [
+                "*erőforrás",
+                "ember anyag",
+                "emberek",
+                "pénz",
+                "eszköz",
+                "információ"
+              ]
+            },
+            {
+              "label": "tevékenységei: tervezés, szervezés, irányítás, vezetés, ellenőrzés",
+              "weight": 1,
+              "synonyms": [
+                "tervez",
+                "szervezés",
+                "szervezi",
+                "megszervez",
+                "irányít",
+                "ellenőr",
+                "koordin",
+                "összehangol"
+              ]
+            },
+            {
+              "label": "hatékonyan és eredményesen",
+              "weight": 1,
+              "synonyms": [
+                "hatékony",
+                "eredményes"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Milyen részei (funkciói) vannak a menedzsmentnek? Röviden mit jelent mindegyik?",
+          "answer": "Tervezés: a célok és az elérésükhöz vezető út kijelölése. Szervezés: a munkamegosztás, a struktúra és az erőforrások elrendezése. Irányítás: döntés, utasítás, a végrehajtás összehangolása. Vezetés: az emberek motiválása, befolyásolása. Ellenőrzés: az eredmény összevetése a tervvel, visszacsatolás. (Fayolnál: előrelátás, szervezés, utasítás, koordinálás, ellenőrzés.)",
+          "concepts": [
+            {
+              "label": "tervezés (előrelátás)",
+              "weight": 1,
+              "synonyms": [
+                "tervez",
+                "előrelát",
+                "terv"
+              ]
+            },
+            {
+              "label": "szervezés",
+              "weight": 1,
+              "synonyms": [
+                "szervezés",
+                "szervezni",
+                "szervezi",
+                "megszervez"
+              ]
+            },
+            {
+              "label": "irányítás (utasítás, koordinálás)",
+              "weight": 1,
+              "synonyms": [
+                "irányít",
+                "utasít",
+                "koordin",
+                "rendelkez"
+              ]
+            },
+            {
+              "label": "vezetés (motiválás, befolyásolás)",
+              "weight": 1,
+              "synonyms": [
+                "vezetés",
+                "=vezet",
+                "vezetni",
+                "motivál",
+                "befolyásol",
+                "ösztönz"
+              ]
+            },
+            {
+              "label": "ellenőrzés (visszacsatolás)",
+              "weight": 1,
+              "synonyms": [
+                "ellenőr",
+                "kontroll",
+                "visszacsatol",
+                "számonkér"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi a különbség a hatékonyság és az eredményesség között?",
+          "answer": "A hatékonyság az elért eredmény (output) és a ráfordítás (input) aránya: mennyi eredményt érünk el egységnyi erőforrással, vagyis jól, takarékosan csináljuk-e a dolgokat (efficiency). Az eredményesség a kitűzött célok elérésének mértéke: a jó dolgot csináljuk-e (effectiveness). A sikeres szervezet egyszerre hatékony és eredményes.",
+          "concepts": [
+            {
+              "label": "hatékonyság: az eredmény és a ráfordítás aránya (output / input)",
+              "weight": 2,
+              "synonyms": [
+                "ráfordít",
+                "input",
+                "output",
+                "=arány",
+                "aránya",
+                "arányát",
+                "hányados",
+                "eredmény erőforrás",
+                "eredmény költség",
+                "takarékos",
+                "egységnyi",
+                "efficien",
+                "jól csinál"
+              ]
+            },
+            {
+              "label": "eredményesség: a kitűzött célok elérése",
+              "weight": 2,
+              "synonyms": [
+                "=cél",
+                "célj",
+                "célo",
+                "célt",
+                "célk",
+                "célr",
+                "kitűzött",
+                "effectiv",
+                "jó dolg"
+              ]
+            },
+            {
+              "label": "a sikerhez a kettő együtt kell",
+              "weight": 1,
+              "synonyms": [
+                "siker",
+                "egyszerre",
+                "mindkett",
+                "mindkét",
+                "együtt"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Milyen tényezők kényszerítik ki a hatékonyságot egy szervezetben?",
+          "answer": "A piaci verseny (a versenytárs olcsóbban vagy jobban kínál, a vevő máshoz mehet), az erőforrások szűkössége és drágasága, a tulajdonosok megtérülési (nyereség-) elvárása, a vevők elvárásai (jobb minőség alacsonyabb áron), a technológiai fejlődés, az állami szabályozás és a globalizáció. A legerősebb a verseny; ahol nincs (monopólium, puha költségvetési korlát), ott pazarlás lesz.",
+          "concepts": [
+            {
+              "label": "a verseny",
+              "weight": 2,
+              "synonyms": [
+                "verseny",
+                "konkurenc",
+                "rivális"
+              ]
+            },
+            {
+              "label": "az erőforrások szűkössége, drágasága",
+              "weight": 2,
+              "synonyms": [
+                "szűkös",
+                "korlátoz",
+                "drág",
+                "kevés",
+                "hiány",
+                "véges",
+                "limitál"
+              ]
+            },
+            {
+              "label": "a tulajdonosok és a vevők elvárásai",
+              "weight": 1,
+              "synonyms": [
+                "tulajdonos",
+                "befektet",
+                "részvényes",
+                "vevő",
+                "vásárl",
+                "ügyfél",
+                "fogyaszt"
+              ]
+            },
+            {
+              "label": "technológiai fejlődés, állami szabályozás, globalizáció",
+              "weight": 1,
+              "synonyms": [
+                "technológ",
+                "fejlőd",
+                "állam",
+                "szabályoz",
+                "=adó",
+                "adók",
+                "globaliz",
+                "jogszabály",
+                "törvény"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi a menedzsment funkciója a versenyben?",
+          "answer": "Az, hogy a szervezet versenyképes legyen: jobb, olcsóbb vagy különlegesebb terméket, szolgáltatást nyújtson, mint a versenytársai, alkalmazkodjon a vevői igényekhez és a környezet változásaihoz, és így nyereséget érjen el. A nyereség biztosítja a fennmaradást és a fejlődést.",
+          "concepts": [
+            {
+              "label": "versenyképesség: jobb, olcsóbb vagy különlegesebb termék, mint a versenytársaké",
+              "weight": 2,
+              "synonyms": [
+                "versenyképes",
+                "versenyelőny",
+                "versenytárs",
+                "jobb",
+                "olcsóbb",
+                "különleges",
+                "konkurenc"
+              ]
+            },
+            {
+              "label": "alkalmazkodás a vevői igényekhez",
+              "weight": 1,
+              "synonyms": [
+                "vevő",
+                "igény",
+                "fogyaszt",
+                "ügyfél",
+                "vásárl",
+                "kereslet"
+              ]
+            },
+            {
+              "label": "nyereség (profit)",
+              "weight": 2,
+              "synonyms": [
+                "nyereség",
+                "profit",
+                "=haszon",
+                "hasznot",
+                "haszna"
+              ]
+            },
+            {
+              "label": "fennmaradás és fejlődés",
+              "weight": 1,
+              "synonyms": [
+                "fennmarad",
+                "túlél",
+                "megmarad",
+                "fejlőd",
+                "növeked"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi a kompetencia, és mik az összetevői?",
+          "answer": "A kompetencia a tudás, a képesség (készség) és az attitűd (hozzáállás) együttese, amely egy feladat vagy munkakör eredményes ellátásához szükséges. Másik jelentése a hatáskör, az illetékesség („ez nem az ő kompetenciája”).",
+          "concepts": [
+            {
+              "label": "tudás",
+              "weight": 1,
+              "synonyms": [
+                "tudás",
+                "tudása",
+                "tudást",
+                "ismeret",
+                "=tud",
+                "tudja"
+              ]
+            },
+            {
+              "label": "képesség, készség",
+              "weight": 1,
+              "synonyms": [
+                "képesség",
+                "készség",
+                "=képes",
+                "jártas",
+                "skill"
+              ]
+            },
+            {
+              "label": "attitűd, hozzáállás",
+              "weight": 1,
+              "synonyms": [
+                "attitűd",
+                "hozzáállás",
+                "viselked",
+                "beállítód"
+              ]
+            },
+            {
+              "label": "egy feladat, munkakör eredményes ellátásához kell",
+              "weight": 1,
+              "synonyms": [
+                "feladat",
+                "munkakör",
+                "ellát",
+                "alkalmas",
+                "munkához",
+                "munkát"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mit jelent a racionális munkamegosztás a klasszikus iskolában?",
+          "answer": "A munkafolyamatot egyszerű, ismétlődő részműveletekre bontják, és mindegyiket az arra szakosodott (betanított) munkás végzi. Taylor a tervezést (vezetés) és a végrehajtást (munkás) is szétválasztotta. Célja a termelékenység, a hatékonyság növelése.",
+          "concepts": [
+            {
+              "label": "a munkafolyamat részekre bontása",
+              "weight": 1,
+              "synonyms": [
+                "munkafolyamat",
+                "*folyamat",
+                "részfeladat",
+                "részművelet",
+                "felbont",
+                "lebont",
+                "feloszt",
+                "részekre",
+                "szétbont",
+                "szétválaszt"
+              ]
+            },
+            {
+              "label": "egyszerű műveletek",
+              "weight": 1,
+              "synonyms": [
+                "egyszerű",
+                "elemi",
+                "könnyű"
+              ]
+            },
+            {
+              "label": "ismétlődő, rutinszerű munka",
+              "weight": 1,
+              "synonyms": [
+                "ismétlőd",
+                "ismétel",
+                "rutin",
+                "monoton",
+                "repetitív",
+                "újra és újra"
+              ]
+            },
+            {
+              "label": "szakosodás: az arra szakosodott ember végzi",
+              "weight": 2,
+              "synonyms": [
+                "szakosod",
+                "specializ",
+                "betanított",
+                "szakember",
+                "*szakért",
+                "egy feladatra",
+                "egy műveletre",
+                "csak azt"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi a bürokrácia, és melyek az ismérvei Max Weber szerint?",
+          "answer": "Weber szerint a legracionálisabb, kiszámítható szervezeti forma. Ismérvei: írott szabályok és rögzített hatáskörök, hivatali hierarchia (alá-fölérendeltség), írásbeliség (iratok), személytelenség és tárgyilagosság, szakképzettség (igazolt tudás) alapján történő kiválasztás és előléptetés, fix fizetés.",
+          "concepts": [
+            {
+              "label": "szabályok, rögzített hatáskörök",
+              "weight": 1,
+              "synonyms": [
+                "szabály",
+                "előír",
+                "rögzít",
+                "hatáskör",
+                "=norma",
+                "normák"
+              ]
+            },
+            {
+              "label": "hierarchia (alá-fölérendeltség)",
+              "weight": 1,
+              "synonyms": [
+                "hierarch",
+                "fölérendel",
+                "alárendel",
+                "*rendeltség",
+                "szolgálati út",
+                "felettes",
+                "rangsor"
+              ]
+            },
+            {
+              "label": "írásbeliség",
+              "weight": 1,
+              "synonyms": [
+                "írásbel",
+                "írásos",
+                "írott",
+                "irat",
+                "dokument",
+                "akta",
+                "papír",
+                "leír"
+              ]
+            },
+            {
+              "label": "személytelenség, tárgyilagosság",
+              "weight": 1,
+              "synonyms": [
+                "személytelen",
+                "tárgyilagos",
+                "objektív",
+                "egyformán",
+                "egyenlő",
+                "pártatlan"
+              ]
+            },
+            {
+              "label": "szakképzettség (igazolt tudás) alapján kiválasztás, előléptetés",
+              "weight": 1,
+              "synonyms": [
+                "szakképzett",
+                "képzett",
+                "igazolt tudás",
+                "végzettség",
+                "diploma",
+                "oklevél",
+                "szakértel",
+                "szaktudás",
+                "kompetens"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mit jelent, hogy a klasszikus menedzsment merev, szabályozott (mechanikus) rendszer? Mikor működik jól?",
+          "answer": "A szervezet gépként működik: pontosan körülírt, specializált feladatok, sok előírás és szabály, szigorú hierarchia, felülről lefelé haladó utasítások, centralizált döntés, kevés önállóság. Stabil, kiszámítható környezetben hatékony, de rugalmatlan, lassan alkalmazkodik a változáshoz, és figyelmen kívül hagyja az ember társas szükségleteit. Ellentéte az organikus rendszer.",
+          "concepts": [
+            {
+              "label": "sok szabály, előírás, szabványosítás",
+              "weight": 1,
+              "synonyms": [
+                "=szabály",
+                "szabályok",
+                "szabályt",
+                "szabályz",
+                "szabálykövet",
+                "előír",
+                "szabvány",
+                "standard",
+                "=norma",
+                "normák"
+              ]
+            },
+            {
+              "label": "szigorú hierarchia, utasítások, centralizált döntés",
+              "weight": 1,
+              "synonyms": [
+                "hierarch",
+                "utasít",
+                "centraliz",
+                "felülről",
+                "parancs",
+                "fölérendel",
+                "alárendel"
+              ]
+            },
+            {
+              "label": "stabil, kiszámítható környezetben működik jól",
+              "weight": 2,
+              "synonyms": [
+                "stabil",
+                "kiszámíthat",
+                "állandó",
+                "változatlan",
+                "nyugodt"
+              ]
+            },
+            {
+              "label": "rugalmatlan, lassan alkalmazkodik",
+              "weight": 1,
+              "synonyms": [
+                "rugalmatlan",
+                "nem rugalmas",
+                "lassú",
+                "lassan",
+                "nehezen"
+              ]
+            },
+            {
+              "label": "gépszerű; ellentéte az organikus rendszer",
+              "weight": 1,
+              "synonyms": [
+                "gépszer",
+                "gépies",
+                "gépként",
+                "=gép",
+                "organikus",
+                "élő szervezet"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Milyen a klasszikus iskola emberképe, és mi a fő kritikája?",
+          "answer": "Az embert „gazdasági embernek” (homo oeconomicus) tekinti, akit főleg a pénz (teljesítménybér) motivál, és akit szigorúan ellenőrizni kell (McGregor X elmélete). Kritikája, hogy figyelmen kívül hagyja az ember társas szükségleteit, érzelmeit és az informális csoportokat; erre reagált a humán reláció iskola.",
+          "concepts": [
+            {
+              "label": "„gazdasági ember” (homo oeconomicus)",
+              "weight": 1,
+              "synonyms": [
+                "gazdasági ember",
+                "homo",
+                "oeconom",
+                "ökonóm",
+                "racionális ember"
+              ]
+            },
+            {
+              "label": "a pénz motiválja",
+              "weight": 2,
+              "synonyms": [
+                "pénz",
+                "=bér",
+                "béré",
+                "bérrel",
+                "fizetés",
+                "anyagi",
+                "kereset",
+                "teljesítménybér"
+              ]
+            },
+            {
+              "label": "szigorú ellenőrzés kell (X elmélet)",
+              "weight": 1,
+              "synonyms": [
+                "ellenőr",
+                "=x",
+                "lusta",
+                "kényszer",
+                "felügyel"
+              ]
+            },
+            {
+              "label": "kritika: figyelmen kívül hagyja a társas szükségleteket",
+              "weight": 2,
+              "synonyms": [
+                "társas",
+                "szociális",
+                "közösség",
+                "érzelm",
+                "informális",
+                "csoport",
+                "emberi kapcsolat"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Önt megkérte a cég vezetősége, hogy vezesse be a klasszikus menedzsment modelljét egy gyártó cégnél. Mit tenne?",
+          "answer": "Taylor elvei szerint: a munkafolyamatot egyszerű, ismétlődő részműveletekre bontanám, és mindegyikre szakosodott, betanított munkást állítanék; idő- és mozdulatelemzéssel kidolgoznám és szabványosítanám a legjobb munkamódszert és a normákat; a munkásokat tudományosan kiválasztanám és betanítanám; teljesítménybért vezetnék be; szétválasztanám a tervezést és a végrehajtást; egyértelmű hierarchiát és írott szabályokat alakítanék ki. Stabil környezetben, tömeggyártásnál működik jól; hátránya a monoton munka és a rugalmatlanság.",
+          "concepts": [
+            {
+              "label": "munkamegosztás, szakosodás",
+              "weight": 1,
+              "synonyms": [
+                "szakosod",
+                "specializ",
+                "részművelet",
+                "részfeladat",
+                "felbont",
+                "munkamegosztás",
+                "betanított"
+              ]
+            },
+            {
+              "label": "szabványosítás, idő- és mozdulatelemzés",
+              "weight": 1,
+              "synonyms": [
+                "szabvány",
+                "standard",
+                "=norma",
+                "normák",
+                "normát",
+                "időmér",
+                "mozdulat",
+                "egységes"
+              ]
+            },
+            {
+              "label": "a munkások kiválasztása és betanítása",
+              "weight": 1,
+              "synonyms": [
+                "kiválaszt",
+                "betanít",
+                "képzés",
+                "képez",
+                "oktat"
+              ]
+            },
+            {
+              "label": "teljesítménybér",
+              "weight": 1,
+              "synonyms": [
+                "teljesítménybér",
+                "darabbér",
+                "bérez",
+                "prémium",
+                "ösztönz",
+                "teljesítmény szerint"
+              ]
+            },
+            {
+              "label": "hierarchia, szabályok, ellenőrzés",
+              "weight": 1,
+              "synonyms": [
+                "hierarch",
+                "szabály",
+                "utasít",
+                "ellenőr",
+                "bürokr"
+              ]
+            },
+            {
+              "label": "hátránya: monoton, rugalmatlan (stabil környezetben jó)",
+              "weight": 1,
+              "synonyms": [
+                "monoton",
+                "egyhangú",
+                "rugalmatlan",
+                "nem rugalmas",
+                "elidegen",
+                "stabil"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi az emberközpontú (humán reláció) menedzsment lényege?",
+          "answer": "Az 1920–30-as években, a klasszikus iskola reakciójaként jött létre (Elton Mayo, Hawthorne-kísérletek). Az ember társas lény: a teljesítményét nemcsak a pénz, hanem a csoport, a munkahelyi légkör, a figyelem és a megbecsülés is befolyásolja. Fontosak az informális csoportok, a részvétel a döntésekben, a kommunikáció és a vezetési stílus.",
+          "concepts": [
+            {
+              "label": "az ember társas lény",
+              "weight": 2,
+              "synonyms": [
+                "társas",
+                "szociális",
+                "közösség",
+                "csoport",
+                "kapcsolat"
+              ]
+            },
+            {
+              "label": "nem csak a pénz motivál: légkör, figyelem, megbecsülés",
+              "weight": 1,
+              "synonyms": [
+                "megbecsül",
+                "elismer",
+                "figyelem",
+                "légkör",
+                "hangulat",
+                "nemcsak",
+                "nem csak",
+                "nem a pénz",
+                "nem pénz"
+              ]
+            },
+            {
+              "label": "Hawthorne-kísérletek, Elton Mayo",
+              "weight": 1,
+              "synonyms": [
+                "hawthorne",
+                "mayo"
+              ]
+            },
+            {
+              "label": "informális csoportok, részvétel, kommunikáció",
+              "weight": 1,
+              "synonyms": [
+                "informális",
+                "részvétel",
+                "bevon",
+                "participáció",
+                "kommunikáció",
+                "vezetési stílus"
+              ]
+            },
+            {
+              "label": "a klasszikus iskola reakciójaként jött létre",
+              "weight": 1,
+              "synonyms": [
+                "klasszikus",
+                "taylor",
+                "reakci",
+                "kritik"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi a személyiség, és milyen elemei vannak?",
+          "answer": "A személyiség az egyén viszonylag tartós és egyedi testi, lelki és társas jellemzőinek egységes rendszere, amely meghatározza, hogyan észlel, gondolkodik, érez és viselkedik. Elemei: jellem, képesség, adottság, szokások, vonások, szerzett tulajdonságok, attitűd. Az öröklés és a környezet együtt alakítja.",
+          "concepts": [
+            {
+              "label": "viszonylag tartós",
+              "weight": 1,
+              "synonyms": [
+                "tartós",
+                "állandó",
+                "stabil"
+              ]
+            },
+            {
+              "label": "egyedi",
+              "weight": 1,
+              "synonyms": [
+                "egyedi",
+                "megismételhetetlen",
+                "egyedülálló",
+                "egyéni"
+              ]
+            },
+            {
+              "label": "a jellemzők, tulajdonságok egységes rendszere",
+              "weight": 1,
+              "synonyms": [
+                "rendszer",
+                "egység",
+                "összesség",
+                "jellemző",
+                "tulajdonság"
+              ]
+            },
+            {
+              "label": "meghatározza a viselkedést, gondolkodást",
+              "weight": 1,
+              "synonyms": [
+                "viselked",
+                "gondolkod",
+                "cselekv",
+                "reagál",
+                "=érez"
+              ]
+            },
+            {
+              "label": "elemei: jellem, képesség, adottság, szokások, vonások, attitűd",
+              "weight": 2,
+              "synonyms": [
+                "=jellem",
+                "jelleme",
+                "képesség",
+                "adottság",
+                "szokás",
+                "=vonás",
+                "vonások",
+                "vonásai",
+                "attitűd",
+                "temperamentum",
+                "szerzett tulajdonság"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi a jellem?",
+          "answer": "A jellem (karakter) a személyiség erkölcsi-akarati oldala: az egyén értékrendjének, meggyőződéseinek, akaratának és cselekvési elveinek viszonylag állandó rendszere. Megmutatja, hogyan viszonyul a világhoz, más emberekhez, a munkához és önmagához. Főleg neveléssel, tapasztalattal alakul ki.",
+          "concepts": [
+            {
+              "label": "erkölcsi oldal, értékrend",
+              "weight": 2,
+              "synonyms": [
+                "erkölc",
+                "morál",
+                "etik",
+                "becsület",
+                "értékrend",
+                "=érték",
+                "értékek",
+                "értékei",
+                "értékeket"
+              ]
+            },
+            {
+              "label": "akarati oldal (kitartás, önfegyelem)",
+              "weight": 1,
+              "synonyms": [
+                "akarat",
+                "kitartás",
+                "önfegyel",
+                "önuralom",
+                "határozott"
+              ]
+            },
+            {
+              "label": "viszonyulás a világhoz, másokhoz, a munkához, önmagához",
+              "weight": 1,
+              "synonyms": [
+                "viszonyul",
+                "hozzáállás",
+                "másokhoz",
+                "munkához",
+                "önmagához",
+                "világhoz",
+                "emberekhez"
+              ]
+            },
+            {
+              "label": "a személyiség viszonylag állandó része",
+              "weight": 1,
+              "synonyms": [
+                "személyiség",
+                "tartós",
+                "állandó",
+                "karakter"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi az attitűd?",
+          "answer": "Az attitűd egy tárgyhoz, személyhez, csoporthoz, eszméhez vagy helyzethez való viszonylag tartós, értékelő (pozitív vagy negatív) viszonyulás, amely egy bizonyos viselkedésre hajlamosít. Összetevői: kognitív (ismeretek), affektív (érzelmi) és konatív (viselkedési). Tanult, lassan változtatható.",
+          "concepts": [
+            {
+              "label": "viszonyulás, hozzáállás valamihez",
+              "weight": 1,
+              "synonyms": [
+                "viszonyul",
+                "hozzáállás",
+                "beállítód",
+                "álláspont",
+                "vélemény"
+              ]
+            },
+            {
+              "label": "értékelő: pozitív vagy negatív",
+              "weight": 1,
+              "synonyms": [
+                "pozitív",
+                "negatív",
+                "értékel",
+                "kedvező",
+                "kedvezőtlen",
+                "tetsz"
+              ]
+            },
+            {
+              "label": "viszonylag tartós",
+              "weight": 1,
+              "synonyms": [
+                "tartós",
+                "állandó",
+                "stabil"
+              ]
+            },
+            {
+              "label": "viselkedésre hajlamosít",
+              "weight": 1,
+              "synonyms": [
+                "viselked",
+                "cselekv",
+                "hajlamosít",
+                "reakció",
+                "reagál"
+              ]
+            },
+            {
+              "label": "összetevői: kognitív, affektív, konatív",
+              "weight": 1,
+              "synonyms": [
+                "kognitív",
+                "affektív",
+                "konatív",
+                "érzelm",
+                "értelmi",
+                "megismerő"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mik az informális csoportok, és hogyan hatnak a szervezetre?",
+          "answer": "A hivatalos (formális) struktúrán belül, spontán, személyes kapcsolatok (barátság, közös érdeklődés, rokonszenv) alapján kialakuló csoportok. Saját normáik, informális vezetőjük és kommunikációjuk (pletyka) van. Hathatnak pozitívan (összetartás, gyors információ, segítség) és negatívan (teljesítmény-visszatartás, ellenállás a változással szemben). A Hawthorne-kísérletek fedezték fel őket; a jó vezető nem tiltja, hanem megnyeri őket.",
+          "concepts": [
+            {
+              "label": "spontán jönnek létre, nem a szervezet írja elő",
+              "weight": 2,
+              "synonyms": [
+                "spontán",
+                "magukt",
+                "önként",
+                "nem hivatalos",
+                "hivatalos",
+                "nem formális",
+                "formális",
+                "nem előírt",
+                "kötetlen"
+              ]
+            },
+            {
+              "label": "személyes kapcsolatok, barátság, közös érdeklődés",
+              "weight": 1,
+              "synonyms": [
+                "személyes",
+                "barát",
+                "rokonszenv",
+                "szimpát",
+                "érdeklőd",
+                "=érdek",
+                "haver"
+              ]
+            },
+            {
+              "label": "saját normák, informális vezető",
+              "weight": 1,
+              "synonyms": [
+                "norma",
+                "íratlan",
+                "vezető",
+                "véleményvezér"
+              ]
+            },
+            {
+              "label": "pozitív és negatív hatás",
+              "weight": 1,
+              "synonyms": [
+                "pozitív",
+                "negatív",
+                "előny",
+                "hátrány",
+                "segít",
+                "ellenáll",
+                "összetart",
+                "visszatart"
+              ]
+            },
+            {
+              "label": "Hawthorne-kísérletek",
+              "weight": 1,
+              "synonyms": [
+                "hawthorne",
+                "mayo",
+                "humán reláció"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi az informális kommunikáció, és mit tegyen vele a vezető?",
+          "answer": "A hivatalos csatornákon (szolgálati út, értekezlet, körlevél) kívül, személyes kapcsolatokon keresztül zajló információcsere; legismertebb formája a pletyka, a szóbeszéd. Spontán, gyors, átlépi a hierarchiát, de torzulhat (rémhír). Megszüntetni nem lehet: a vezető időben, nyíltan és hitelesen tájékoztasson a formális csatornákon, figyeljen rá, és nyerje meg az informális vezetőket.",
+          "concepts": [
+            {
+              "label": "a hivatalos csatornákon kívül",
+              "weight": 1,
+              "synonyms": [
+                "hivatalos",
+                "formális csatorn",
+                "szolgálati út",
+                "kívül"
+              ]
+            },
+            {
+              "label": "személyes kapcsolatokon keresztül",
+              "weight": 1,
+              "synonyms": [
+                "személyes",
+                "barát",
+                "folyosó",
+                "ebéd",
+                "szóban"
+              ]
+            },
+            {
+              "label": "pletyka, szóbeszéd",
+              "weight": 2,
+              "synonyms": [
+                "pletyk",
+                "szóbeszéd",
+                "grapevine",
+                "rémhír",
+                "=hír",
+                "hírek",
+                "fáma"
+              ]
+            },
+            {
+              "label": "gyors, de torzulhat",
+              "weight": 1,
+              "synonyms": [
+                "gyors",
+                "torz",
+                "hiányos",
+                "félretájékoz",
+                "pontatlan",
+                "valótlan"
+              ]
+            },
+            {
+              "label": "a vezető nyíltan, időben tájékoztasson (nem tiltja)",
+              "weight": 2,
+              "synonyms": [
+                "tájékoztat",
+                "nyílt",
+                "őszint",
+                "hiteles",
+                "időben",
+                "átlátható",
+                "megnyer",
+                "nem tilt",
+                "nem lehet megszüntet"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mik a konfliktusok forrásai a szervezetben, és hogyan lehet kezelni őket?",
+          "answer": "Konfliktus akkor van, ha a felek céljai, érdekei vagy nézetei összeegyeztethetetlennek tűnnek. Forrásai: a szűkös erőforrások elosztása, eltérő egységcélok (rekeszelő hatás, divízió-egoizmus), tisztázatlan hatáskörök, kettős alárendeltség, kommunikációs zavarok, személyiségbeli különbségek, változás. Kezelési módjai (Thomas–Kilmann): versengés, alkalmazkodás, elkerülés, kompromisszum, együttműködés. A mérsékelt, feladatról szóló konfliktus építő is lehet.",
+          "concepts": [
+            {
+              "label": "ellentétes célok, érdekek",
+              "weight": 1,
+              "synonyms": [
+                "=érdek",
+                "érdeke",
+                "ellentét",
+                "összeegyeztethetetlen",
+                "nézeteltérés",
+                "ütköz",
+                "=cél",
+                "célj",
+                "célo",
+                "célt",
+                "célk",
+                "célr"
+              ]
+            },
+            {
+              "label": "forrás: szűkös erőforrások elosztása",
+              "weight": 1,
+              "synonyms": [
+                "erőforrás",
+                "szűkös",
+                "pénz",
+                "költségkeret",
+                "létszám",
+                "eloszt"
+              ]
+            },
+            {
+              "label": "forrás: hatáskörök, kommunikáció, személyiség, változás",
+              "weight": 1,
+              "synonyms": [
+                "hatáskör",
+                "felelősség",
+                "kommunikáció",
+                "félreért",
+                "személyiség",
+                "kettős alárendel",
+                "egoizmus",
+                "rekesz",
+                "változás",
+                "átszervez"
+              ]
+            },
+            {
+              "label": "kezelés: versengés, alkalmazkodás, elkerülés, kompromisszum, együttműködés",
+              "weight": 2,
+              "synonyms": [
+                "kompromisszum",
+                "együttműköd",
+                "elkerül",
+                "versengés",
+                "alkalmazkod",
+                "tárgyal",
+                "problémamegold",
+                "közvetít",
+                "mediáci"
+              ]
+            },
+            {
+              "label": "építő (funkcionális) is lehet",
+              "weight": 1,
+              "synonyms": [
+                "építő",
+                "funkcionális",
+                "hasznos",
+                "pozitív",
+                "új ötlet"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mit jelent az autonóm munkavégzés, és milyen hatása van?",
+          "answer": "Az autonómia a dolgozó önállósága: maga dönti el, hogyan, milyen sorrendben, ütemben és módszerrel végzi a munkáját; csak a célt és a határidőt kérik számon. Növeli a felelősségérzetet, a belső motivációt, a kreativitást és az elégedettséget, de feltétele a kompetencia és a bizalom. Ellentéte a szabványosított, előírt (taylori) munka.",
+          "concepts": [
+            {
+              "label": "önállóság: maga dönt",
+              "weight": 2,
+              "synonyms": [
+                "önáll",
+                "maga dönt",
+                "saját maga",
+                "szabadság",
+                "mérlegel",
+                "független",
+                "maga oszt",
+                "maga határoz"
+              ]
+            },
+            {
+              "label": "hogyan, milyen sorrendben, ütemben, módszerrel",
+              "weight": 1,
+              "synonyms": [
+                "hogyan",
+                "sorrend",
+                "ütem",
+                "módszer",
+                "beoszt",
+                "mikor"
+              ]
+            },
+            {
+              "label": "felelősségérzet, motiváció, kreativitás, elégedettség",
+              "weight": 2,
+              "synonyms": [
+                "felelősség",
+                "motivál",
+                "kreatív",
+                "elégedett",
+                "elkötelez"
+              ]
+            },
+            {
+              "label": "feltétele a kompetencia és a bizalom",
+              "weight": 1,
+              "synonyms": [
+                "bizalom",
+                "bízik",
+                "megbíz",
+                "kompeten",
+                "tudás",
+                "felkészült"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi az alkalmazkodás (adaptáció) menedzsmentje, és melyek az alkalmazkodás fázisai?",
+          "answer": "A szervezet sikere azon múlik, mennyire tud alkalmazkodni a környezetéhez: a vezetés figyeli a környezetet, és hozzáigazítja a stratégiát, a struktúrát, a technológiát és az embereket. A hatás iránya: környezet → szervezet. Fázisai: 1. érzékelés (a változás felismerése), 2. döntés (a válasz kidolgozása), 3. végrehajtás és megszilárdítás. Lehet reaktív vagy proaktív.",
+          "concepts": [
+            {
+              "label": "a szervezet a környezetéhez igazodik",
+              "weight": 2,
+              "synonyms": [
+                "igazod",
+                "igazít",
+                "hozzáigaz",
+                "környezethez",
+                "környezetéhez",
+                "környezet változás",
+                "követi a környezet"
+              ]
+            },
+            {
+              "label": "1. érzékelés, felismerés",
+              "weight": 1,
+              "synonyms": [
+                "érzékel",
+                "felismer",
+                "észlel",
+                "megfigyel",
+                "=figyeli",
+                "figyelés",
+                "figyelése",
+                "figyelni",
+                "monitoroz"
+              ]
+            },
+            {
+              "label": "2. döntés a válaszról",
+              "weight": 1,
+              "synonyms": [
+                "dönt",
+                "választ",
+                "kidolgoz",
+                "reakci"
+              ]
+            },
+            {
+              "label": "3. végrehajtás, megszilárdítás",
+              "weight": 1,
+              "synonyms": [
+                "végrehajt",
+                "bevezet",
+                "megszilárd",
+                "megvalósít",
+                "rögzít"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi a kontingenciaelmélet lényege?",
+          "answer": "A kontingencia helyzetfüggőséget jelent: nincs egyetlen, minden helyzetben legjobb szervezeti forma vagy vezetési módszer, a hatékony megoldás a helyzeti tényezőktől (környezet, technológia, méret, stratégia) függ. A szervezet akkor hatékony, ha a struktúrája illeszkedik ezekhez: stabil környezetben a mechanikus, dinamikusban az organikus szervezet a jó (Burns és Stalker).",
+          "concepts": [
+            {
+              "label": "helyzetfüggőség: a megoldás a körülményektől függ",
+              "weight": 2,
+              "synonyms": [
+                "helyzetfügg",
+                "függ",
+                "helyzet",
+                "körülmény",
+                "it depends"
+              ]
+            },
+            {
+              "label": "nincs egyetlen legjobb megoldás",
+              "weight": 2,
+              "synonyms": [
+                "nincs egyetlen",
+                "nincs egy",
+                "nincs legjobb",
+                "nincs olyan",
+                "nincs univerzális",
+                "egyetlen legjobb",
+                "one best way",
+                "nem létezik"
+              ]
+            },
+            {
+              "label": "helyzeti tényezők: környezet, technológia, méret",
+              "weight": 1,
+              "synonyms": [
+                "környezet",
+                "technológ",
+                "méret",
+                "nagyság",
+                "stratégi"
+              ]
+            },
+            {
+              "label": "illeszkedés; stabil → mechanikus, dinamikus → organikus",
+              "weight": 1,
+              "synonyms": [
+                "illeszked",
+                "illeszt",
+                "összhang",
+                "organikus",
+                "mechanikus",
+                "stabil",
+                "dinamikus"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mit mond az intézményi (institucionalista) irányzat?",
+          "answer": "A szervezetek nemcsak a hatékonyság, hanem a társadalmi legitimitás (elfogadottság) érdekében alakítják a struktúrájukat: átveszik a környezetükben elvárt, helyesnek tartott formákat, szabályokat és gyakorlatokat, ezért az egy területen működő szervezetek egyre hasonlóbbak lesznek (izomorfizmus). Ez is alkalmazkodás: a környezet hat a szervezetre.",
+          "concepts": [
+            {
+              "label": "legitimitás, társadalmi elfogadottság",
+              "weight": 2,
+              "synonyms": [
+                "legitim",
+                "elfogad",
+                "elismer",
+                "hiteles",
+                "presztízs",
+                "társadalmi elvárás"
+              ]
+            },
+            {
+              "label": "átveszi a környezetben elvárt formákat, szabályokat",
+              "weight": 2,
+              "synonyms": [
+                "átvesz",
+                "átvét",
+                "másol",
+                "utánoz",
+                "elvárt",
+                "elvárás",
+                "minta",
+                "divat"
+              ]
+            },
+            {
+              "label": "a szervezetek egyre hasonlóbbak (izomorfizmus)",
+              "weight": 1,
+              "synonyms": [
+                "hasonl",
+                "izomorf",
+                "egyforma"
+              ]
+            },
+            {
+              "label": "nem csak a hatékonyság számít",
+              "weight": 1,
+              "synonyms": [
+                "hatékony"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mit jelent az interakció a szervezet és a környezete viszonyában? Miben más, mint az alkalmazkodás?",
+          "answer": "Interakciónál a szervezet nemcsak igazodik a környezetéhez, hanem aktívan hat rá, és megpróbálja a saját képére formálni; a hatás kétirányú. Ilyen a stratégiai választás (Child: a vezetőknek van mozgásterük, megválaszthatják a piacot és a környezetet) és a politikai gazdaságtan (hatalmi alkuk, centrum és periféria). Eszközei: lobbizás, szövetségek, felvásárlás, hosszú távú szerződések, reklám, szabványok, innováció. Alkalmazkodásnál viszont csak a szervezet változik, a környezethez igazodva.",
+          "concepts": [
+            {
+              "label": "a szervezet alakítja, a saját képére formálja a környezetét",
+              "weight": 2,
+              "synonyms": [
+                "alakít",
+                "formál",
+                "befolyásol",
+                "megváltoztat",
+                "változtat",
+                "saját képére",
+                "hat rá",
+                "hat a környezet"
+              ]
+            },
+            {
+              "label": "a hatás kétirányú",
+              "weight": 1,
+              "synonyms": [
+                "kétirány",
+                "kölcsönös",
+                "oda-vissza",
+                "mindkét irány",
+                "kölcsönhat"
+              ]
+            },
+            {
+              "label": "stratégiai választás, politikai gazdaságtan",
+              "weight": 1,
+              "synonyms": [
+                "stratégiai választ",
+                "mozgáste",
+                "child",
+                "választhat",
+                "dönthet",
+                "politikai",
+                "hatalm",
+                "centrum"
+              ]
+            },
+            {
+              "label": "eszközei: lobbi, szövetség, felvásárlás, reklám, innováció",
+              "weight": 1,
+              "synonyms": [
+                "lobbi",
+                "szövetség",
+                "felvásárl",
+                "reklám",
+                "szabvány",
+                "szerződés",
+                "innováció",
+                "integráció",
+                "márka"
+              ]
+            },
+            {
+              "label": "alkalmazkodásnál a szervezet igazodik a környezethez",
+              "weight": 1,
+              "synonyms": [
+                "igazod",
+                "igazít",
+                "hozzáigaz",
+                "elszenved",
+                "passzív"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Jellemezd a divizionális szervezetet! Mik az előnyei és a hátrányai?",
+          "answer": "Egydimenziós, egyvonalas forma: a felső vezetés alatt tárgyi (termék, vevőcsoport) vagy regionális elv szerint önálló egységek, divíziók (üzletágak) jönnek létre. Mindegyiknek saját funkciói vannak, és felel az eredményéért (vállalat a vállalatban, decentralizált). Előnye: piacközeli, rugalmas, gyorsan reagál, a teljesítmény mérhető, a felső vezetés tehermentesül. Hátránya: a funkciók megkettőződése (költséges), kisebb méretgazdaságosság, divízió-egoizmus. Nagy, sokféle terméket gyártó vagy földrajzilag szétszórt cégnél jó.",
+          "concepts": [
+            {
+              "label": "tárgyi (termék, vevőcsoport) vagy regionális elv",
+              "weight": 2,
+              "synonyms": [
+                "termék",
+                "tárgyi",
+                "regionális",
+                "földrajz",
+                "vevőcsoport",
+                "régió",
+                "üzletág"
+              ]
+            },
+            {
+              "label": "önálló egységek saját funkciókkal, eredményfelelősség",
+              "weight": 2,
+              "synonyms": [
+                "önálló",
+                "saját funkci",
+                "eredményfelel",
+                "profit",
+                "vállalat a vállalat",
+                "decentraliz",
+                "felel"
+              ]
+            },
+            {
+              "label": "előny: piacközeli, rugalmas, gyors",
+              "weight": 1,
+              "synonyms": [
+                "rugalmas",
+                "gyors",
+                "piacközel",
+                "közel a piac",
+                "mérhető",
+                "tehermentes"
+              ]
+            },
+            {
+              "label": "hátrány: megkettőződő funkciók, költség, divízió-egoizmus",
+              "weight": 1,
+              "synonyms": [
+                "megkettőz",
+                "duplik",
+                "párhuzamos",
+                "költséges",
+                "drág",
+                "egoizmus",
+                "önző",
+                "méretgazdaságos"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Jellemezd a mátrix szervezetet! Mik az előnyei és a hátrányai?",
+          "answer": "Kétdimenziós és kétvonalas (többvonalas) forma: két munkamegosztási szempont, jellemzően a funkció és a termék (vagy projekt) egyszerre és egyenrangúan érvényesül, ezért a metszéspontban dolgozónak két főnöke van: a szakmai (funkcionális) vezető és a termék- vagy projektvezető. Előnye: egyszerre érvényesül a szakmai színvonal és a piac szempontja, rugalmas, jó az erőforrás-kihasználás és az információáramlás. Hátránya: sérül a parancsegység, konfliktusok, hatásköri viták, lassú döntés, sok egyeztetés, magas koordinációs költség. Dinamikus, összetett környezetben, projektalapú cégeknél jó.",
+          "concepts": [
+            {
+              "label": "két dimenzió (munkamegosztási szempont) egyszerre",
+              "weight": 1,
+              "synonyms": [
+                "kétdimenzi",
+                "két dimenzi",
+                "két szempont",
+                "két elv",
+                "két munkamegosztás",
+                "egyszerre",
+                "egyenrangú"
+              ]
+            },
+            {
+              "label": "két főnök: kettős alárendeltség (kétvonalas)",
+              "weight": 2,
+              "synonyms": [
+                "két főnök",
+                "két vezető",
+                "két felettes",
+                "kettős alárendel",
+                "kétvonal",
+                "többvonal",
+                "két irány"
+              ]
+            },
+            {
+              "label": "funkció és termék (projekt)",
+              "weight": 1,
+              "synonyms": [
+                "funkció",
+                "funkcionális",
+                "szakmai",
+                "projekt",
+                "termék"
+              ]
+            },
+            {
+              "label": "előny: rugalmas, jó erőforrás-kihasználás",
+              "weight": 1,
+              "synonyms": [
+                "rugalmas",
+                "*erőforrás",
+                "kihasznál",
+                "információáraml",
+                "tehermentes",
+                "szakmai színvonal"
+              ]
+            },
+            {
+              "label": "hátrány: konfliktus, sérül a parancsegység, lassú döntés",
+              "weight": 1,
+              "synonyms": [
+                "konfliktus",
+                "parancsegység",
+                "hatásköri",
+                "=vita",
+                "viták",
+                "lassú",
+                "egyeztet",
+                "koordinációs költség",
+                "stressz"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "question": "Mi az innováció, és miben különbözik a találmánytól? Milyen típusai vannak?",
+          "answer": "Az innováció egy új ötlet, termék, eljárás vagy módszer sikeres gyakorlati, piaci bevezetése. A találmány (invenció) csak az új ötlet, megoldás megszületése; innováció akkor lesz belőle, ha alkalmazzák, és értéket teremt. Schumpeter szerint típusai: új termék, új eljárás (technológia), új piac, új beszerzési forrás, új szervezet; a változás mértéke szerint fokozatos (inkrementális) vagy radikális. Organikus, decentralizált szervezet kedvez neki.",
+          "concepts": [
+            {
+              "label": "az új dolog sikeres gyakorlati, piaci bevezetése",
+              "weight": 2,
+              "synonyms": [
+                "bevezet",
+                "gyakorlat",
+                "piacra",
+                "alkalmaz",
+                "megvalósít",
+                "hasznosít",
+                "értékesít",
+                "értéket"
+              ]
+            },
+            {
+              "label": "a találmány csak az ötlet (invenció)",
+              "weight": 1,
+              "synonyms": [
+                "invenció",
+                "feltalál",
+                "ötlet",
+                "felfedez"
+              ]
+            },
+            {
+              "label": "típusai: termék, eljárás, piac, beszerzés, szervezet",
+              "weight": 1,
+              "synonyms": [
+                "termék",
+                "eljárás",
+                "technológ",
+                "=piac",
+                "piaci",
+                "szervezeti",
+                "marketing",
+                "beszerz",
+                "schumpeter"
+              ]
+            },
+            {
+              "label": "fokozatos (inkrementális) vagy radikális",
+              "weight": 1,
+              "synonyms": [
+                "fokozatos",
+                "inkrementális",
+                "radikális",
+                "ugrásszerű",
+                "kis lépés"
+              ]
+            }
+          ]
         }
       ]
     }

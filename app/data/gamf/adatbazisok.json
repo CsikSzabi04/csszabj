@@ -199,7 +199,7 @@
               "correct": false
             }
           ],
-          "explanation": "Az első két válasz ugyanazt mondja kétféleképpen: egy másodlagos attribútum (földrész) egy másik másodlagos attribútumon (ország) keresztül függ a kulcstól.\n\nA kulcs itt egyszerű (műtárgy_kód), és az 1NF lépés után már minden attribútum atomi. A javítás: ORSZÁGOK(ország, földrész) leválasztása."
+          "explanation": "A két helyes válasz ugyanazt mondja kétféleképpen: egy másodlagos attribútum (földrész) egy másik másodlagos attribútumon (ország) keresztül függ a kulcstól.\n\nA kulcs itt egyszerű (műtárgy_kód), és az 1NF lépés után már minden attribútum atomi. A javítás: ORSZÁGOK(ország, földrész) leválasztása."
         }
       ]
     },

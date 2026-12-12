@@ -22,11 +22,24 @@ export interface QuizOption {
   correct: boolean;
 }
 
+/**
+ * One idea an essay answer must contain. label: what the reader sees ("szakosodás, specializáció").
+ * synonyms: the ways to say it, as word stems (matching rules in desk/essay.ts). weight: its share of
+ * the score (default 1).
+ */
+export interface EssayConcept {
+  label: string;
+  weight: number;
+  synonyms: string[];
+}
+
 export type MaterialItem =
   | { type: "concept"; title: string; body: string; figure?: Figure }
   | { type: "code"; title: string; body: string; language?: string; code: string; notes?: string[]; figure?: Figure }
   | { type: "task"; title: string; body: string; solution: string; code?: string; language?: string; figure?: Figure }
-  | { type: "quiz"; question: string; options: QuizOption[]; explanation: string };
+  | { type: "quiz"; question: string; options: QuizOption[]; explanation: string }
+  /** An essay question: the reader writes the answer, and it is scored by the concepts it contains. */
+  | { type: "open"; question: string; answer: string; concepts: EssayConcept[]; explanation?: string };
 
 /** One slide of an assignment deck: an image under public/gamf/<folder>/; alt = the slide's headline. */
 export interface Slide {
@@ -70,6 +83,13 @@ export interface Question {
   options: { key: string; text: string; correct: boolean }[];
   explanation: string;
   type: "single" | "multi" | "text";
+  /** The explanation names answers by letter ("a b)"), so the letters must follow a shuffle. */
+  letterRefs?: boolean;
+  /**
+   * An essay question (type "text"): the reader types the answer, and it is scored in percent by
+   * these concepts instead of self-grading. options[0] holds the model answer.
+   */
+  concepts?: EssayConcept[];
 }
 
 /** Same text and same options = the same question, even when it appears in several tests. */

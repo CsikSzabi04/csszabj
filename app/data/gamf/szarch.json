@@ -768,7 +768,7 @@
               "correct": false
             }
           ],
-          "explanation": "Kifejtve Σ(xᵢ − x̄)² = Σxᵢ² − 2x̄·Σxᵢ + N·x̄² = Σxᵢ² − N·x̄², mert Σxᵢ = N·x̄. N-nel osztva (Σxᵢ²)/N − x̄² – ezt használja a projektek C++ része. Példa: (2; 4; 4; 4; 5; 5; 7; 9) → 232/8 − 5² = 29 − 25 = 4. A Σ(xᵢ − x̄) mindig 0, ezért az utolsó opció nem lehet jó."
+          "explanation": "Kifejtve Σ(xᵢ − x̄)² = Σxᵢ² − 2x̄·Σxᵢ + N·x̄² = Σxᵢ² − N·x̄², mert Σxᵢ = N·x̄. N-nel osztva (Σxᵢ²)/N − x̄² – ezt használja a projektek C++ része. Példa: (2; 4; 4; 4; 5; 5; 7; 9) → 232/8 − 5² = 29 − 25 = 4. A Σ(xᵢ − x̄) mindig 0, ezért a Σ(xᵢ − x̄)/N képlet nem lehet jó."
         }
       ]
     },

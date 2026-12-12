@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BatteryMedium, BookOpen, Check, Map as MapIcon, Play, RotateCcw, Shuffle, Terminal, Wifi, X } from "lucide-react";
 import { questionKey, type Question, type Test } from "../types";
 import { Ink } from "./BlockView";
+import { answerRuns, scoreEssay } from "./essay";
 import { useClock, useStored, writeStored } from "./store";
 
 /* The quiz app running on the laptop screen: test list on the left, one question at a time. */
@@ -22,6 +23,8 @@ interface Run {
   picked: Record<string, string[]>;
   checked: Record<string, boolean>;
   selfGrade: Record<string, boolean>;
+  /** What the reader typed for the essay questions. */
+  answers: Record<string, string>;
   finished: boolean;
   /** A retry of the missed questions: no best score is recorded for it. */
   retry?: boolean;
@@ -45,11 +48,65 @@ function shuffled<T>(list: readonly T[]): T[] {
   return copy;
 }
 
+const KEYS = "ABCDEFGH";
+// "Egyik sem", "Mindegyik", "Mindkettő…" speak about the other answers: they keep their place.
+const COLLECTIVE = /^(egyik sem|mindegyik|mindkettő|mind a (két|három|négy|öt))(?![\p{L}])/iu;
+// A letter that names an answer in an explanation: "A b)", "az (a)", "a)+d)" (code in backticks excluded).
+const LETTER_REF = /(^|[\s(„+])([a-h])\)/g;
+// The article before such a letter: "az" before a, e, f (read as a, e, ef), "a" before the rest.
+const ARTICLE = /(?<!\p{L})([Aa])z?(\s+\(?)([a-h])\)/gu;
+
+/**
+ * The answers of one question in a new random order, relabelled A, B, C… by position. If the
+ * explanation names answers by letter (the OS question bank does), those letters follow the shuffle.
+ */
+function mixOptions(q: Question): Question {
+  if (q.type === "text" || q.options.length < 2) return q;
+  const pinned = q.options.map((o) => COLLECTIVE.test(o.text.trim()));
+  const free = shuffled(q.options.map((_, i) => i).filter((i) => !pinned[i]));
+  let next = 0;
+  const order = q.options.map((_, i) => (pinned[i] ? i : free[next++])); // order[new] = old
+  const newIndex = new Map(order.map((old, i) => [old, i]));
+  const options = order.map((old, i) => ({ ...q.options[old], key: KEYS[i] }));
+  const explanation = !q.letterRefs
+    ? q.explanation
+    : q.explanation
+        .split(/(`[^`]*`)/)
+        .map((part) =>
+          part.startsWith("`")
+            ? part
+            : part
+                .replace(LETTER_REF, (all, before: string, letter: string) => {
+                  const at = newIndex.get(KEYS.indexOf(letter.toUpperCase()));
+                  return at === undefined ? all : `${before}${KEYS[at].toLowerCase()})`;
+                })
+                .replace(ARTICLE, (_, a: string, gap: string, letter: string) => `${"aef".includes(letter) ? `${a}z` : a}${gap}${letter})`),
+        )
+        .join("");
+  return { ...q, options, explanation };
+}
+
 const isRight = (q: Question, picked: string[]) => {
   const right = q.options.filter((o) => o.correct).map((o) => o.key);
   return picked.length === right.length && right.every((k) => picked.includes(k));
 };
-const passed = (run: Run, q: Question) => !!run.checked[q.id] && (q.type === "text" ? !!run.selfGrade[q.id] : isRight(q, run.picked[q.id] ?? []));
+/** A text question scored by its concepts (typed answer, percentage) instead of self-grading. */
+const isEssay = (q: Question) => q.type === "text" && !!q.concepts?.length;
+const essayResult = (run: Run, q: Question) => scoreEssay(q.concepts ?? [], run.answers[q.id] ?? "");
+/** An essay answer counts as right from this percentage on. */
+const ESSAY_PASS = 50;
+
+const passed = (run: Run, q: Question) =>
+  !!run.checked[q.id] &&
+  (isEssay(q) ? essayResult(run, q).percent >= ESSAY_PASS : q.type === "text" ? !!run.selfGrade[q.id] : isRight(q, run.picked[q.id] ?? []));
+
+/** The run's score in percent: an essay adds its own percentage, every other question all or nothing. */
+const runPercent = (run: Run) =>
+  Math.round(
+    (run.questions.reduce((n, x) => n + (isEssay(x) ? (run.checked[x.id] ? essayResult(run, x).percent / 100 : 0) : passed(run, x) ? 1 : 0), 0) /
+      run.questions.length) *
+      100,
+  );
 
 export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: Props) {
   const [run, setRun] = useState<Run | null>(null);
@@ -78,15 +135,19 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
   const featured = tests.find((t) => t.featured) ?? tests[0];
   // Distinct questions: the OS bank repeats some questions across tests under different ids.
   const total = useMemo(() => new Set(tests.flatMap((t) => t.questions.map(questionKey))).size, [tests]);
+  const hasEssays = useMemo(() => tests.some((t) => t.questions.some(isEssay)), [tests]);
 
+  // Every start: the questions in a random order, and the answers of each question shuffled too.
   const start = (test: Test, questions?: Question[]) => {
+    const order = shuffled(questions ?? test.questions);
     setRun({
       test,
-      questions: questions ?? (test.random ? shuffled(test.questions).slice(0, test.random) : test.questions),
+      questions: (test.random && !questions ? order.slice(0, test.random) : order).map(mixOptions),
       index: 0,
       picked: {},
       checked: {},
       selfGrade: {},
+      answers: {},
       finished: false,
       retry: !!questions,
     });
@@ -103,7 +164,11 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
     const next = q.type === "multi" ? (picked.includes(key) ? picked.filter((k) => k !== key) : [...picked, key]) : [key];
     update({ picked: { ...run.picked, [q.id]: next } });
   };
-  const check = () => run && q && update({ checked: { ...run.checked, [q.id]: true } });
+  const essay = !!q && isEssay(q);
+  const typed = (q && run?.answers[q.id]) || "";
+  const canCheck = !!q && (essay ? typed.trim() !== "" : q.type === "text" || picked.length > 0);
+  const check = () => run && q && canCheck && update({ checked: { ...run.checked, [q.id]: true } });
+  const write = (id: string, text: string) => setRun((r) => (r ? { ...r, answers: { ...r.answers, [id]: text } } : r));
   const grade = (knew: boolean) => run && q && update({ selfGrade: { ...run.selfGrade, [q.id]: knew } });
   const go = (i: number) => {
     update({ index: i });
@@ -111,8 +176,7 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
   };
   const finish = () => {
     if (!run) return;
-    const score = run.questions.filter((x) => passed(run, x)).length;
-    const percent = Math.round((score / run.questions.length) * 100);
+    const percent = runPercent(run);
     if (!run.retry) {
       writeStored(storageKey, JSON.stringify({ ...bests, [run.test.id]: Math.max(bests[run.test.id] ?? 0, percent) }));
     }
@@ -120,18 +184,27 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
     mainRef.current?.scrollTo({ top: 0 });
   };
   const next = () => (run && run.index + 1 < run.questions.length ? go(run.index + 1) : finish());
-  const awaitingGrade = !!(q && checked && q.type === "text" && run?.selfGrade[q.id] === undefined);
+  const awaitingGrade = !!(q && checked && q.type === "text" && !essay && run?.selfGrade[q.id] === undefined);
+
+  // The answer box takes the focus on a new essay question (not on touch screens: no surprise keyboard).
+  const essayRef = useRef<HTMLTextAreaElement>(null);
+  const qid = q?.id;
+  useEffect(() => {
+    if (essay && !checked && window.matchMedia("(pointer: fine)").matches) essayRef.current?.focus({ preventScroll: true });
+  }, [qid, essay, checked]);
 
   // Keys that do something now (they glow on the laptop keyboard).
   const live = useMemo(() => {
     if (!run) return featured ? ["Enter"] : [];
     if (run.finished) return ["Enter"];
     if (!q) return [];
+    // While an essay is typed, Enter makes a new line in the box: no key of the laptop acts.
+    if (essay) return checked ? ["Enter"] : [];
     if (q.type === "text") return checked ? (awaitingGrade ? ["I", "N"] : ["Enter"]) : ["Enter"];
     const keys = checked ? [] : q.options.map((o) => o.key);
     if (checked || picked.length) keys.push("Enter");
     return keys;
-  }, [run, q, checked, picked.length, awaitingGrade, featured]);
+  }, [run, q, checked, picked.length, awaitingGrade, featured, essay]);
 
   useEffect(() => onLive(live), [live, onLive]);
 
@@ -157,7 +230,7 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
     }
     if (k === "Enter") {
       if (!checked) {
-        if (q.type !== "text" && picked.length === 0) return false;
+        if (!canCheck) return false;
         check();
       } else if (!awaitingGrade) next();
       return true;
@@ -290,6 +363,11 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
                       <p>
                         <span className="dk-kbd">←</span> <span className="dk-kbd">→</span> lapozás a könyvben
                       </p>
+                      {hasEssays && (
+                        <p className="sm:col-span-2">
+                          Kifejtős kérdés: írd be a választ, <span className="dk-kbd">Ctrl</span> + <span className="dk-kbd">Enter</span>, és megkapod, hány %-os
+                        </p>
+                      )}
                     </div>
                   </>
                 ) : (
@@ -304,7 +382,7 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
                   <span className="truncate font-mono">
                     {run.index + 1}/{run.questions.length} · {q.source}
                     {q.type === "multi" && " · több helyes válasz"}
-                    {q.type === "text" && " · szöveges válasz"}
+                    {q.type === "text" && (essay ? " · kifejtős, %-os értékelés" : " · szöveges válasz")}
                   </span>
                   <span className="flex-none font-mono">
                     {answered} kész · <span className="text-emerald-300">{score} jó</span>
@@ -318,7 +396,37 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
                   <Ink text={q.text} />
                 </h3>
 
-                {q.type === "text" ? (
+                {essay ? (
+                  checked ? (
+                    <EssayFeedback q={q} answer={typed} />
+                  ) : (
+                    <div>
+                      <textarea
+                        ref={essayRef}
+                        value={typed}
+                        onChange={(e) => write(q.id, e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                            e.preventDefault();
+                            check();
+                          }
+                        }}
+                        rows={6}
+                        spellCheck
+                        lang="hu"
+                        aria-label="A válaszod"
+                        placeholder="Írd le a választ a saját szavaiddal…"
+                        className="block w-full resize-y rounded-xl border border-white/15 bg-black/30 p-3 text-[14.5px] leading-relaxed text-zinc-100 placeholder:text-zinc-500 focus:border-[var(--accent)] focus:outline-none"
+                      />
+                      <p className="mt-2 text-[12px] leading-relaxed text-zinc-500">
+                        A gép {q.concepts?.length} kulcsfogalmat keres a válaszodban (szinonimákkal, ragozva, ékezet nélkül is), és ebből adja meg, hány százalékos.{" "}
+                        <span className="whitespace-nowrap">
+                          <span className="dk-kbd">Ctrl</span> + <span className="dk-kbd">Enter</span> ellenőrzés
+                        </span>
+                      </p>
+                    </div>
+                  )
+                ) : q.type === "text" ? (
                   checked ? (
                     <div className="rounded-xl border border-emerald-400/40 bg-emerald-500/10 p-3 text-[14px] leading-relaxed text-emerald-50">
                       <Ink text={q.options[0]?.text ?? ""} />
@@ -367,8 +475,9 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
                       Előző
                     </button>
                     {!checked ? (
-                      <button type="button" onClick={check} disabled={q.type !== "text" && picked.length === 0} className="dk-btn is-primary">
-                        {q.type === "text" ? "Mintaválasz" : "Ellenőrzés"} <span className="dk-kbd !border-black/30 !text-[#0b0a10]">Enter</span>
+                      <button type="button" onClick={check} disabled={!canCheck} className="dk-btn is-primary">
+                        {q.type === "text" && !essay ? "Mintaválasz" : "Ellenőrzés"}{" "}
+                        <span className="dk-kbd !border-black/30 !text-[#0b0a10]">{essay ? "Ctrl+Enter" : "Enter"}</span>
                       </button>
                     ) : awaitingGrade ? (
                       <div className="flex gap-2">
@@ -431,8 +540,9 @@ export default function QuizApp({ tests, slug, subject, onLive, onBook, ref }: P
 
 function Result({ run, score, onAgain, onMissed, onMenu }: { run: Run; score: number; onAgain: () => void; onMissed: (qs: Question[]) => void; onMenu: () => void }) {
   const total = run.questions.length;
-  const percent = Math.round((score / total) * 100);
+  const percent = runPercent(run);
   const missed = run.questions.filter((x) => !passed(run, x));
+  const essays = run.questions.some(isEssay);
   const r = 44;
   const c = 2 * Math.PI * r;
   const verdict = percent >= 85 ? "Ez megvan!" : percent >= 60 ? "Majdnem. A hibásakat nézd át még egyszer." : "Még gyakorolj: olvasd el a könyvben, aztán újra.";
@@ -461,6 +571,7 @@ function Result({ run, score, onAgain, onMissed, onMenu }: { run: Run; score: nu
           <p className="text-[26px] font-bold">
             {score} / {total}
           </p>
+          {essays && <p className="text-[12.5px] text-zinc-500">válasz legalább {ESSAY_PASS}%-os · a kör a válaszok átlagos pontossága</p>}
           <p className="text-[13.5px] text-zinc-400">{verdict}</p>
         </div>
       </div>
@@ -487,6 +598,7 @@ function Result({ run, score, onAgain, onMissed, onMenu }: { run: Run; score: nu
                 <p className="mb-2 text-[14px] font-semibold leading-relaxed">
                   <Ink text={x.text} />
                 </p>
+                {isEssay(x) && <EssayMissing q={x} answer={run.answers[x.id] ?? ""} />}
                 <ul className="mb-1.5 space-y-0.5 text-[13px] text-emerald-300">
                   {(x.type === "text" ? x.options.slice(0, 1) : x.options.filter((o) => o.correct)).map((o) => (
                     <li key={o.key}>
@@ -506,5 +618,77 @@ function Result({ run, score, onAgain, onMissed, onMenu }: { run: Run; score: nu
         </>
       )}
     </div>
+  );
+}
+
+const TONE = (percent: number) =>
+  percent >= 80
+    ? { box: "border-emerald-400/40 bg-emerald-500/10", bar: "bg-emerald-400", text: "text-emerald-300", label: "Pontos válasz" }
+    : percent >= ESSAY_PASS
+      ? { box: "border-amber-400/40 bg-amber-500/10", bar: "bg-amber-400", text: "text-amber-200", label: "Részben jó" }
+      : { box: "border-red-400/40 bg-red-500/10", bar: "bg-red-400", text: "text-red-300", label: "Hiányos" };
+
+/** The checked essay: its percentage, which concepts it has, the answer with the matched words marked, the model answer. */
+function EssayFeedback({ q, answer }: { q: Question; answer: string }) {
+  const concepts = q.concepts ?? [];
+  const result = scoreEssay(concepts, answer);
+  const tone = TONE(result.percent);
+  return (
+    <div className="space-y-3">
+      <div className={`rounded-xl border p-3.5 ${tone.box}`}>
+        <div className="flex items-baseline justify-between gap-3">
+          <p className={`text-[14px] font-semibold ${tone.text}`}>{tone.label}</p>
+          <p className="font-mono text-[28px] font-bold leading-none tabular-nums">{result.percent}%</p>
+        </div>
+        <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <div className={`h-full ${tone.bar} transition-[width] duration-500`} style={{ width: `${result.percent}%` }} />
+        </div>
+        <ul className="mt-3 space-y-1 text-[13px]" aria-label="Kulcsfogalmak">
+          {concepts.map((c, i) => (
+            <li key={c.label} className={`flex items-start gap-2 ${result.found[i] ? "text-zinc-100" : "text-zinc-500"}`}>
+              <span className={`mt-px flex-none ${result.found[i] ? "text-emerald-300" : "text-red-300"}`} aria-label={result.found[i] ? "megvan" : "hiányzik"}>
+                {result.found[i] ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <X className="h-3.5 w-3.5" aria-hidden="true" />}
+              </span>
+              <span className="flex-1">{c.label}</span>
+              {c.weight > 1 && (
+                <span className="flex-none font-mono text-[11px] text-zinc-400" title={`${c.weight}-szeres súllyal számít`}>
+                  {c.weight}×
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">A válaszod</p>
+        <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-zinc-200">
+          {answerRuns(answer, result).map((r, i) =>
+            r.hit ? (
+              <mark key={i} className="rounded bg-[color-mix(in_srgb,var(--accent)_30%,transparent)] px-0.5 text-white">
+                {r.text}
+              </mark>
+            ) : (
+              <span key={i}>{r.text}</span>
+            ),
+          )}
+        </p>
+      </div>
+      <div className="rounded-xl border border-emerald-400/40 bg-emerald-500/10 p-3.5 text-[14px] leading-relaxed text-emerald-50">
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-300/80">Mintaválasz</p>
+        <Ink text={q.options[0]?.text ?? ""} />
+      </div>
+    </div>
+  );
+}
+
+/** In the result list: an essay's percentage and the concepts it missed. */
+function EssayMissing({ q, answer }: { q: Question; answer: string }) {
+  const concepts = q.concepts ?? [];
+  const result = scoreEssay(concepts, answer);
+  const missing = concepts.filter((_, i) => !result.found[i]).map((c) => c.label);
+  return (
+    <p className={`mb-1.5 text-[12.5px] ${TONE(result.percent).text}`}>
+      {result.percent}%{missing.length ? ` · hiányzott: ${missing.join("; ")}` : ""}
+    </p>
   );
 }
